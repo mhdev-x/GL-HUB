@@ -14,7 +14,7 @@
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
 
-    let SLUG_CLASSE_L2 = "l2-gl-2026-2027";
+    let SLUG_CLASSE_L2 = window.GLClasse.slug;
     let COLONNES = "id, classe_id, date_seance, heure_debut, heure_fin, intitule, type_seance, enseignant, salle, note, statut, modifie_le";
     let MAX_SEMAINES_REPETITION = 30;
     let INTERVALLE_RAFRAICHISSEMENT = 60000;

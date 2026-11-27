@@ -17,7 +17,7 @@
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
 
-    let SLUG_CLASSE_L2 = "l2-gl-2026-2027";
+    let SLUG_CLASSE_L2 = window.GLClasse.slug;
     let BUCKET_CHAT = "chat-l2";
     let DUREE_MAX_VOCAL = 120;                 // secondes
     let TAILLE_MAX_VOCAL = 2 * 1024 * 1024;    // octets, comme le bucket

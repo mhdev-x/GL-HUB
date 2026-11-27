@@ -14,7 +14,7 @@
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
 
-    let SLUG_CLASSE_L2 = "l2-gl-2026-2027";
+    let SLUG_CLASSE_L2 = window.GLClasse.slug;
 
     let vues = {
         chargement: document.querySelector("#vueChargement"),

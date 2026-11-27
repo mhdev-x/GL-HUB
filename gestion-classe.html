@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="STYLES/responsable-l2.css">
+    <link rel="stylesheet" href="STYLES/theme.css">
+    <link rel="stylesheet" href="STYLES/auth.css">
+    <link rel="stylesheet" href="STYLES/gestion-classe.css">
+    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
+    <title>GL HUB - Gérer la classe</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0B204C">
+    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
+    <script src="pwa.js" defer></script>
+    <link rel="stylesheet" href="STYLES/classes-nav.css">
+    <script src="notifications.js" defer></script>
+    <script src="notifications-l2.js" defer></script>
+</head>
+<body>
+
+    <!-- ===================== BARRE DE NAVIGATION ===================== -->
+    <nav>
+        <div class="nav-interieur">
+            <button id="boutonMenuMobile" class="bouton-menu-mobile" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-user-graduate"></i>GL HUB
+            </a>
+
+            <ul class="menu">
+                <li><a href="index.html"><i class="fa-solid fa-house fa-bounce" style="color: rgb(4, 51, 131);"></i>Accueil</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-envelope fa-bounce" style="color: rgb(4, 51, 131);"></i>Contact</a></li>
+                <li class="menu-classes">
+                    <div id="declencheurClasses" class="menu-classes-declencheur lien-menu-bouton" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="sousMenuClasses"><i class="fa-solid fa-people-group fa-bounce" style="color: rgb(4, 51, 131);"></i>Classes<i class="fa-solid fa-chevron-down icone-chevron"></i></div>
+                    <ul id="sousMenuClasses" class="sous-menu-classes" hidden></ul>
+                </li>
+                <li hidden><button id="boutonMatieres" class="lien-menu-bouton"><i class="fa-solid fa-bars"></i>Matières</button></li>
+                <li id="zoneAuthNav"><button id="boutonAuth" class="lien-menu-bouton"><i class="fa-solid fa-user"></i>Se connecter</button></li>
+                <li class="item-recherche">
+                    <form class="barre-recherche" role="search" autocomplete="off" onsubmit="return false;">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" name="q" id="rechercheCours" placeholder="Rechercher un cours..." autocomplete="off">
+                    </form>
+                    <div id="resultatsRecherche" class="resultats-recherche"></div>
+                </li>
+            </ul>
+
+            <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== HEADER SITE ===================== -->
+    <header class="site-header">
+        <div class="hero-overlay-texte">
+            <div class="logo-text-hero">GL HUB</div>
+            <p class="slogan-hero">
+                <span>Un Hub</span>
+                <span>Une Communauté</span>
+                <span>Une Progression</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- ===================== PANNEAU BURGER : MATIÈRES ===================== -->
+    <div id="voileMatieres" class="voile"></div>
+    <aside id="panneauMatieres" class="panneau-lateral">
+        <div class="panneau-entete">
+            <h3><i class="fa-solid fa-book"></i>Espace Matières</h3>
+            <button id="fermerPanneauMatieres" class="bouton-fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="matieresVerrouillees" class="panneau-message">
+            <i class="fa-solid fa-lock fa-2x"></i>
+            <p>Connecte-toi pour accéder aux cours, TD et examens de chaque matière.</p>
+            <button id="boutonConnexionDepuisPanneau" class="bouton-accent">Se connecter</button>
+        </div>
+        <ul id="listeMatieres" class="liste-matieres" style="display: none;">
+            <li><a href="langageC.html"><i class="fa-solid fa-bug" style="color: rgb(4, 51, 131);"></i>Langage C</a></li>
+            <li><a href="systemedExploitation.html"><i class="fa-brands fa-windows" style="color: rgb(6, 58, 147);"></i>Système d'Exploitation</a></li>
+            <li><a href="technologieWeb.html"><i class="fa-solid fa-laptop-code" style="color: rgb(6, 58, 147);"></i>Technologie Web</a></li>
+            <li><a href="basedeDonnees.html"><i class="fa-solid fa-database" style="color: rgb(6, 78, 146);"></i>Base de Données</a></li>
+            <li><a href="algo.html"><i class="fa-solid fa-brain" style="color: rgb(4, 51, 131);"></i>Algorithme</a></li>
+        </ul>
+    </aside>
+
+    <!-- ===================== MODALE : CONNEXION ===================== -->
+    <div id="voileAuth" class="voile"></div>
+    <div id="modaleAuth" class="modale">
+        <!-- Contenu construit par auth.js : un seul bouton, "Continuer avec Google" -->
+    </div>
+
+    <!-- ===================== CONTENU PRINCIPAL ===================== -->
+    <main class="container">
+
+        <h2 class="section-title titre-acces-l2"><i class="fa-solid fa-user-gear" style="color: rgb(4, 51, 131);"></i><span id="texteTitre">Gérer la classe</span></h2>
+
+        <!-- 1. Chargement -->
+        <section id="vueChargement" class="card carte-acces-l2" aria-live="polite">
+            <p class="message-chargement"><i class="fa-solid fa-spinner fa-spin"></i> Vérification de ton compte...</p>
+        </section>
+
+        <!-- 2. Pas connecté -->
+        <section id="vueConnexion" class="card carte-acces-l2" hidden>
+            <div class="card-icon"><i class="fa-solid fa-lock"></i></div>
+            <h4>Connecte-toi pour continuer</h4>
+            <p>Cet espace est réservé au responsable de la classe et à l'administrateur.</p>
+            <button type="button" id="boutonConnexionGestion" class="bouton-accent">Se connecter</button>
+        </section>
+
+        <!-- 3. Pas autorisé -->
+        <section id="vueInterdit" class="card carte-acces-l2" hidden>
+            <div class="card-icon"><i class="fa-solid fa-user-lock"></i></div>
+            <h4>Espace réservé au responsable de classe</h4>
+            <p>Ton compte n'a pas accès à la gestion de cette classe.</p>
+            <a href="acces-l2.html" class="bouton-accent bouton-lien">Retour à l'espace de la classe</a>
+        </section>
+
+        <!-- 4. Erreur -->
+        <section id="vueErreur" class="card carte-acces-l2" hidden>
+            <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h4>Un problème est survenu</h4>
+            <p id="messageErreurGestion"></p>
+            <button type="button" id="boutonReessayer" class="bouton-accent bouton-clair">Réessayer</button>
+        </section>
+
+        <!-- 5. Gestion -->
+        <div id="vueGestion" hidden>
+
+            <p id="messageGestion" class="gc-message" role="status" aria-live="polite" hidden></p>
+
+            <div class="gc-liens">
+                <a href="espace-l2.html" class="gc-bouton gc-bouton-clair"><i class="fa-solid fa-folder-open"></i>Ressources de la classe</a>
+                <a href="responsable-l2.html" class="gc-bouton gc-bouton-clair"><i class="fa-solid fa-cloud-arrow-up"></i>Déposer une ressource</a>
+                <a href="emploi-du-temps-l2.html" class="gc-bouton gc-bouton-clair"><i class="fa-solid fa-calendar-days"></i>Emploi du temps</a>
+            </div>
+
+            <div class="gc-stats">
+                <div class="gc-stat"><strong id="statDemandes">-</strong>Demandes en attente</div>
+                <div class="gc-stat"><strong id="statMembres">-</strong>Membres</div>
+                <div class="gc-stat"><strong id="statMatieres">-</strong>Matières</div>
+            </div>
+
+            <div class="gc-entete">
+                <h3 class="gc-titre"><i class="fa-solid fa-hourglass-half"></i>Demandes d'accès en attente</h3>
+                <button type="button" id="boutonActualiser" class="gc-bouton gc-bouton-clair"><i class="fa-solid fa-rotate"></i>Actualiser</button>
+            </div>
+            <p class="gc-aide">Compare le numéro avec celui du groupe WhatsApp de la classe : accepte s'il correspond, refuse sinon.</p>
+            <div id="listeDemandes" class="gc-liste">
+                <p class="gc-vide">Chargement...</p>
+            </div>
+
+            <h3 class="gc-titre"><i class="fa-solid fa-users"></i>Membres de la classe</h3>
+            <div id="listeMembres" class="gc-liste">
+                <p class="gc-vide">Chargement...</p>
+            </div>
+
+            <h3 class="gc-titre"><i class="fa-solid fa-book"></i>Matières</h3>
+            <p class="gc-aide">Les matières servent à classer les ressources et les séances de l'emploi du temps.</p>
+            <form id="formMatiere" class="gc-form-matiere" novalidate>
+                <label for="nomMatiere" class="gc-cache">Nom de la nouvelle matière</label>
+                <input type="text" id="nomMatiere" maxlength="100" placeholder="Ex : Algorithmique" required>
+                <button type="submit" id="boutonAjouterMatiere" class="gc-bouton gc-bouton-ok"><i class="fa-solid fa-plus"></i>Ajouter la matière</button>
+            </form>
+            <div id="listeMatieresClasse" class="gc-liste">
+                <p class="gc-vide">Chargement...</p>
+            </div>
+
+            <h3 class="gc-titre"><i class="fa-solid fa-clock-rotate-left"></i>Dernières demandes traitées</h3>
+            <div id="listeHistorique" class="gc-liste">
+                <p class="gc-vide">Chargement...</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ===================== PIED DE PAGE ===================== -->
+    <footer>
+        <p>&copy; 2026 - GL HUB | Département Informatique</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="auth.js"></script>
+    <script src="classes-nav.js"></script>
+    <script src="gestion-classe.js"></script>
+</body>
+</html>

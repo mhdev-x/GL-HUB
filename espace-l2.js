@@ -16,7 +16,7 @@
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
 
-    let SLUG_CLASSE_L2 = "l2-gl-2026-2027";
+    let SLUG_CLASSE_L2 = window.GLClasse.slug;
     let SEPT_JOURS = 7 * 24 * 60 * 60 * 1000;
 
     let vues = {
