@@ -3,11 +3,13 @@
 //
 //  - Visiteur : voit toutes les matières, mais doit se connecter
 //    pour lire ou télécharger.
-//  - Connecté : toutes les ressources de L1 (cours et TD) sont libres.
-//    Plus de quiz, plus de déblocage progressif, plus de paiement.
+//  - Connecté : l'archive L1 2025-2026 est payante par ressource.
+//    Elle est libre pour l'admin, pour les membres de la L2, et pour toute
+//    ressource dont le prix est 0 ; sinon il faut un paiement validé.
+//    Plus de quiz ni de déblocage progressif.
 //
-// La vraie protection reste côté serveur (Edge Function resource-access,
-// qui vérifie la session) : ici on ne fait qu'afficher l'interface.
+// La vraie protection reste côté serveur (Edge Function resource-access et
+// fonction SQL a_acces) : ici on ne fait qu'afficher l'interface.
 // ========================================================
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -188,19 +190,28 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        let { data: ressources, error } = await supabaseClient
-            .from("ressources")
-            .select("id, titre, chemin_fichier")
-            .eq("matiere_id", matiere.id);
+        // Les ressources de la matière + la liste de celles auxquelles CETTE personne a droit
+        // (admin, membre de la L2, prix à 0 ou paiement validé : c'est la base qui décide)
+        let [reponseRessources, reponseAcces] = await Promise.all([
+            supabaseClient
+                .from("ressources")
+                .select("id, titre, chemin_fichier, prix")
+                .eq("matiere_id", matiere.id),
+            supabaseClient.rpc("mes_ressources_accessibles")
+        ]);
 
         if (maVersion !== versionAffichage) return; // une version plus récente de l'affichage a pris le relais
 
+        let error = reponseRessources.error || reponseAcces.error;
         if (error) {
             console.error(error);
             notifier(`Impossible de charger les ressources (${error.message}). Recharge la page.`, "fa-solid fa-triangle-exclamation");
             afficherIndisponible();
             return;
         }
+
+        let ressources = reponseRessources.data;
+        let idsAccessibles = new Set(reponseAcces.data || []);
 
         // Rapprochement carte <-> base de données : d'abord le chemin exact, puis une comparaison souple
         // (on ignore majuscules, accents, espaces et séparateurs . - _ pour tolérer une petite différence d'écriture)
@@ -223,6 +234,23 @@ document.addEventListener("DOMContentLoaded", async () => {
                 let bouton = creerBouton("bouton-download bouton-verrouille", "fa-solid fa-triangle-exclamation", "Indisponible");
                 bouton.disabled = true;
                 zone.replaceChildren(bouton);
+                return;
+            }
+
+            // Ressource payante que cette personne n'a pas encore débloquée
+            if (!idsAccessibles.has(ressource.id)) {
+                let boutonDebloquer = creerBouton(
+                    "bouton-download bouton-verrouille",
+                    "fa-solid fa-lock",
+                    `Débloquer : ${ressource.prix} FCFA`
+                );
+                boutonDebloquer.addEventListener("click", () => {
+                    notifier(
+                        "Le paiement en ligne arrive bientôt. En attendant, contacte l'administrateur pour débloquer cette ressource.",
+                        "fa-solid fa-hourglass-half"
+                    );
+                });
+                zone.replaceChildren(boutonDebloquer);
                 return;
             }
 
