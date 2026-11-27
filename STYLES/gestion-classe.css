@@ -221,3 +221,31 @@ body.dark-theme .gc-message.erreur { background: #7f1d1d; color: #fecaca; }
     .gc-actions { width: 100%; }
     .gc-actions .gc-bouton { flex: 1 1 auto; justify-content: center; }
 }
+
+/* ---------- Champ de prix (page des tarifs) ---------- */
+.gc-prix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-weight: 600;
+}
+.gc-prix input,
+.gc-form-matiere select {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font: inherit;
+    background: #ffffff;
+    color: #0f172a;
+}
+.gc-prix input { width: 120px; }
+.gc-form-matiere select { flex: 1 1 200px; }
+body.dark-theme .gc-prix { color: #cbd5e1; }
+body.dark-theme .gc-prix input,
+body.dark-theme .gc-form-matiere select {
+    background: #0f1a33;
+    border-color: #2a3b61;
+    color: #f1f5f9;
+}
