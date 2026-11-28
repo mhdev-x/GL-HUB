@@ -5,9 +5,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let mettreAJourIcone = (theme) => {
         if (boutonTheme) {
-            // Utilise l'icône fa-moon pour le mode sombre et fa-sun (avec classe jaune) pour le mode clair
-            let icone = theme === "dark" ? "fa-solid fa-moon" : "fa-solid fa-sun icone-soleil";
-            boutonTheme.innerHTML = `<i class="${icone}"></i>`;
+            let estSombre = theme === "dark";
+
+            let icone = estSombre
+                ? "fa-solid fa-moon"
+                : "fa-solid fa-sun icone-soleil";
+
+            boutonTheme.innerHTML = `<i class="${icone}" aria-hidden="true"></i>`;
+            boutonTheme.setAttribute(
+                "aria-label",
+                estSombre ? "Activer le mode clair" : "Activer le mode sombre"
+            );
+            boutonTheme.setAttribute("aria-pressed", String(estSombre));
         }
     };
 

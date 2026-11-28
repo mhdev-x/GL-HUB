@@ -7,8 +7,8 @@
     <link rel="preload" as="image" href="MEDIAS/hero-banner-1600.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GL HUB — Plateforme gratuite pour les étudiants en Génie Logiciel : cours, TD et examens de la L1, et espace privé de la L2 avec ressources, emploi du temps et discussion.">
-    <meta property="og:title" content="GL HUB — Ressources Génie Logiciel">
+    <meta name="description" content="GL HUB est une plateforme éducative née en Génie Logiciel, avec l’ambition de s’étendre progressivement aux autres filières de l’établissement : ressources pédagogiques, espaces de classe, emplois du temps et échanges.">
+    <meta property="og:title" content="GL HUB — Plateforme éducative évolutive pour les filières de l’établissement">
     <meta property="og:image" content="MEDIAS/hero-banner.jpg">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -112,81 +112,213 @@
 
     <main class="container">
 
-        <!-- BIENVENUE -->
-        <div class="hero">
-            <h2 class="BGLHUB">Bienvenue sur GL HUB</h2>
-            <p>GL HUB est une initiative créée par un étudiant en Génie Logiciel, pour les étudiants.
-                Face à la dispersion des supports de cours et au manque de centralisation des ressources pédagogiques,
-                GL HUB réunit au même endroit tout ce dont une classe a besoin au quotidien : les cours, les TD, les
-                examens, l'emploi du temps, et un espace pour échanger.</p>
-            <p>Le site accueille désormais <strong>deux classes</strong> : la <strong>L1 Génie Logiciel</strong>, avec les
-                matières fondamentales du cursus, et la <strong>L2 Génie Logiciel</strong>, un espace privé réservé aux
-                membres de la classe. Choisis la tienne juste en dessous. Tout est gratuit : pas de paiement, pas
-                d'abonnement, tu avances à ton rythme, comme en classe.</p>
-            <p>GL HUB ambitionne de devenir un point de référence pour la communauté des étudiants en Génie Logiciel,
-                en encourageant le partage, la collaboration et l’excellence.</p>
+        <!-- PRÉSENTATION DE LA PLATEFORME -->
+        <section class="hero" aria-labelledby="titreBienvenue">
+            <h2 class="BGLHUB" id="titreBienvenue">Bienvenue sur GL HUB</h2>
+            <p>
+                GL HUB est une plateforme éducative créée par un étudiant en Génie Logiciel, pour les étudiants.
+                Elle répond à un besoin concret : retrouver au même endroit les ressources pédagogiques et les outils
+                utiles à l'organisation de la vie universitaire, sans dépendre de supports dispersés entre plusieurs
+                espaces et conversations.
+            </p>
+            <p>
+                La plateforme rassemble les cours, TD, examens et ressources complémentaires, tout en proposant des
+                espaces dédiés aux différentes promotions. Selon la classe, les étudiants peuvent également retrouver
+                leur emploi du temps, échanger avec leurs camarades, recevoir des notifications et accéder aux outils
+                de leur communauté.
+            </p>
+            <p>
+                Aujourd'hui, GL HUB propose des espaces pour la <strong>L1 Génie Logiciel</strong> et la
+                <strong>L2 Génie Logiciel</strong>, ainsi qu'une <strong>archive pédagogique de l'ancienne L1
+                (2025-2026)</strong>. La plateforme a vocation à évoluer avec les prochaines promotions et à devenir
+                progressivement un point de référence pour le partage, la collaboration et la progression des étudiants.
+                Les conditions d'accès sont précisées pour chaque espace et chaque ressource ; certaines ressources
+                d'archives peuvent être payantes.
+            </p>
 
-            <div class="welcome-grid">
+            <div class="welcome-grid" aria-label="En bref sur GL HUB">
                 <div class="stat-card">
-                    <span class="stat-number">2</span>
-                    Classes
+                    <span class="stat-number" id="statClasses">2</span>
+                    Classes actuellement configurées
                 </div>
                 <div class="stat-card">
-                    <span class="stat-number">5</span>
-                    Matières en L1
+                    <span class="stat-number" id="statArchives">1</span>
+                    Archive pédagogique distincte
                 </div>
                 <div class="stat-card">
-                    <span class="stat-number">57</span>
-                    Fichiers en L1
+                    <span class="stat-number">Cours · TD · Examens</span>
+                    Des supports centralisés pour travailler
                 </div>
                 <div class="stat-card">
-                    <span class="stat-number">70 %</span>
-                    Au quiz pour avancer en L1
+                    <span class="stat-number">Une communauté</span>
+                    Des espaces pour s'organiser et échanger
                 </div>
             </div>
+        </section>
+
+        <!-- ESPACES DE CLASSE ET ARCHIVE -->
+        <section class="choix-niveau" aria-labelledby="titreChoixNiveau">
+            <h2 class="titre-choix-niveau" id="titreChoixNiveau">Retrouve ton espace</h2>
+            <p class="soustitre-choix-niveau">
+                Sélectionne ta classe pour retrouver les ressources et les services correspondant à ta promotion.
+                L'archive de l'année précédente est présentée séparément.
+            </p>
+
+            <div class="cartes-niveau" id="cartesClasses" aria-live="polite">
+                <p class="chargement-classes">Chargement des espaces disponibles…</p>
+            </div>
+            <noscript>
+                <p class="message-classes-indisponibles">
+                    Active JavaScript pour afficher les espaces de classe disponibles.
+                </p>
+            </noscript>
+        </section>
+
+
+<!-- ===================== HISTOIRE DE GL HUB ===================== -->
+<section class="histoire-glhub" aria-labelledby="titreHistoireGLHUB">
+
+    <div class="histoire-contenu">
+
+        <span class="histoire-surtitre">
+            <i class="fa-solid fa-book-open"></i>
+            L'histoire du projet
+        </span>
+
+        <h2 id="titreHistoireGLHUB">
+            Tout a commencé par un projet d'examen...
+        </h2>
+
+        <p class="histoire-introduction">
+            GL HUB n'est pas né comme une grande plateforme.
+            À l'origine, c'était simplement un projet d'examen réalisé
+            dans le cadre du cours de <strong>Technologie Web,
+            au premier semestre de l'année académique 2025-2026</strong>.
+        </p>
+
+        <p>
+            Mais après l'examen, le projet a continué son chemin.
+            Au fil de mon apprentissage en Génie Logiciel, chaque
+            nouvelle notion découverte, chaque compétence acquise
+            et chaque nouvelle idée représentaient une occasion
+            d'améliorer le site.
+        </p>
+
+        <p>
+            Ce que j'apprenais, j'essayais progressivement de le
+            mettre en pratique dans GL HUB. Une fonctionnalité après
+            l'autre, une correction après l'autre, le projet a grandi
+            bien au-delà de son objectif initial.
+        </p>
+
+        <p>
+            Aujourd'hui, cette évolution continue. GL HUB grandit
+            avec les connaissances acquises, les besoins des étudiants
+            et les nouvelles idées qui restent à concrétiser.
+        </p>
+
+        <blockquote class="histoire-citation">
+            <i class="fa-solid fa-quote-left"></i>
+            D'un projet d'examen à une plateforme en constante évolution,
+            GL HUB est une aventure d'apprentissage, de persévérance
+            et de passion pour le développement logiciel.
+        </blockquote>
+
+        <div class="histoire-signature">
+            <span class="histoire-ligne"></span>
+            <span>Et l'histoire continue de s'écrire...</span>
         </div>
 
-        <!-- CHOIX DE LA CLASSE : L1 ou L2 -->
-        <section class="choix-niveau" aria-labelledby="titreChoixNiveau">
-            <h2 class="titre-choix-niveau" id="titreChoixNiveau">Choisis ta classe</h2>
-            <p class="soustitre-choix-niveau">Retrouve tes cours, TD, examens et ton emploi du temps selon ta classe.</p>
+    </div>
 
-            <div class="cartes-niveau">
-                <article class="carte-niveau" data-niveau="L1">
-                    <span class="badge-dernier-choix" hidden><i class="fa-solid fa-clock-rotate-left"></i>Ton dernier choix</span>
-                    <div class="icone-niveau"><i class="fa-solid fa-book-open"></i></div>
-                    <h3>L1 Génie Logiciel</h3>
-                    <div class="contenu-niveau">
-                        <p>Les matières fondamentales du cursus, avec cours magistraux, TD et projets. Crée un compte
-                            gratuitement : la première ressource de chaque matière est accessible tout de suite, et la
-                            suivante se débloque en réussissant un court quiz (70 % minimum).</p>
-                        <ul class="liens-matieres-l1" aria-label="Matières de la L1">
-                            <li><a href="langageC.html">Langage C</a></li>
-                            <li><a href="systemedExploitation.html">Systèmes d’Exploitation</a></li>
-                            <li><a href="technologieWeb.html">Technologies Web</a></li>
-                            <li><a href="basedeDonnees.html">Base de Données</a></li>
-                            <li><a href="algo.html">Algorithmique</a></li>
-                        </ul>
+    <div class="histoire-reperes" aria-label="Les grandes étapes de GL HUB">
+
+        <article class="histoire-repere">
+            <span class="repere-icone">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+            <div>
+                <span class="repere-date">2025-2026 · 1er semestre</span>
+                <h3>La naissance</h3>
+                <p>Un projet d'examen dans le cadre du cours de Technologie Web.</p>
+            </div>
+        </article>
+
+        <article class="histoire-repere">
+            <span class="repere-icone">
+                <i class="fa-solid fa-code"></i>
+            </span>
+            <div>
+                <span class="repere-date">Au fil de l'apprentissage</span>
+                <h3>L'évolution</h3>
+                <p>De nouvelles connaissances transformées en fonctionnalités et améliorations.</p>
+            </div>
+        </article>
+
+        <article class="histoire-repere histoire-repere-actuel">
+            <span class="repere-icone">
+                <i class="fa-solid fa-rocket"></i>
+            </span>
+            <div>
+                <span class="repere-date">Aujourd'hui et demain</span>
+                <h3>La continuité</h3>
+                <p>Un projet qui poursuit son évolution et dont le potentiel reste à construire.</p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+
+        <!-- AMBITION : EXTENSION AUX AUTRES FILIÈRES DE L'ÉTABLISSEMENT -->
+        <section class="ambition-etablissement" aria-labelledby="titreAmbitionEtablissement">
+            <div class="ambition-entete">
+                <span class="ambition-surtitre"><i class="fa-solid fa-compass"></i> Notre vision</span>
+                <h2 id="titreAmbitionEtablissement">Une ambition qui dépasse le Génie Logiciel</h2>
+                <p>
+                    GL HUB a commencé avec la filière Génie Logiciel. Mais l’ambition est plus large :
+                    construire progressivement une plateforme éducative qui pourra accompagner les
+                    étudiants des différentes filières de l’établissement.
+                </p>
+                <p>
+                    À terme, chaque filière pourrait disposer de son propre espace pour retrouver ses
+                    cours, TD, examens, emplois du temps, ressources pédagogiques et outils d’échange.
+                    L’objectif est de faciliter l’organisation du travail universitaire et de renforcer
+                    la collaboration entre étudiants, au sein d’un même environnement numérique.
+                </p>
+            </div>
+
+            <div class="ambition-etapes" aria-label="Les étapes de développement envisagées pour GL HUB">
+                <article class="ambition-etape ambition-etape-actuelle">
+                    <span class="ambition-numero"><i class="fa-solid fa-code"></i></span>
+                    <div>
+                        <h3>Le point de départ</h3>
+                        <p><strong>Génie Logiciel</strong><br>Les premiers espaces et services sont développés autour de cette filière.</p>
+                        <span class="ambition-statut">En cours de développement</span>
                     </div>
-                    <button type="button" id="boutonNiveauL1" class="bouton-accent bouton-niveau">Voir les matières L1</button>
                 </article>
-
-                <article class="carte-niveau" data-niveau="L2">
-                    <span class="badge-dernier-choix" hidden><i class="fa-solid fa-clock-rotate-left"></i>Ton dernier choix</span>
-                    <div class="icone-niveau"><i class="fa-solid fa-graduation-cap"></i></div>
-                    <h3>L2 Génie Logiciel</h3>
-                    <div class="contenu-niveau">
-                        <p>L'espace privé de la classe 2026/2027, réservé à ses membres (l'accès est validé par
-                            l'administrateur) :</p>
-                        <ul class="fonctions-l2">
-                            <li><i class="fa-solid fa-folder-open"></i><span><strong>Ressources</strong> : cours, TD, examens et vidéos, classés par matière</span></li>
-                            <li><i class="fa-solid fa-calendar-days"></i><span><strong>Emploi du temps</strong> : mis à jour en direct, avec les cours déplacés ou annulés</span></li>
-                            <li><i class="fa-solid fa-comments"></i><span><strong>Discussion</strong> : messages écrits et vocaux entre camarades</span></li>
-                        </ul>
+                <article class="ambition-etape">
+                    <span class="ambition-numero"><i class="fa-solid fa-layer-group"></i></span>
+                    <div>
+                        <h3>L’extension</h3>
+                        <p><strong>Les autres filières</strong><br>Adapter progressivement le modèle aux besoins pédagogiques de chaque filière.</p>
+                        <span class="ambition-statut">Objectif à venir</span>
                     </div>
-                    <a href="acces-l2.html" id="lienNiveauL2" class="bouton-accent bouton-niveau">Accéder à l'espace L2</a>
+                </article>
+                <article class="ambition-etape">
+                    <span class="ambition-numero"><i class="fa-solid fa-building-columns"></i></span>
+                    <div>
+                        <h3>La vision à long terme</h3>
+                        <p><strong>Un environnement commun</strong><br>Faire de GL HUB un outil utile à toute la communauté étudiante de l’établissement.</p>
+                        <span class="ambition-statut">Vision du projet</span>
+                    </div>
                 </article>
             </div>
+            <p class="ambition-precision">
+                Cette ouverture aux autres filières est une ambition de développement : leurs espaces
+                ne sont pas encore annoncés comme disponibles.
+            </p>
         </section>
 
     </main>
@@ -199,6 +331,7 @@
 <script src="theme.js"></script>
 <script src="auth.js"></script>
     <script src="classes-nav.js"></script>
+<script src="accueil.js"></script>
 <script src="niveau.js"></script>
 </body>
 </html>
