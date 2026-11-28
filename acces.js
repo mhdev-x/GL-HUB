@@ -5,7 +5,8 @@
 //    pour lire ou télécharger.
 //  - Connecté : l'archive L1 2025-2026 est payante par ressource.
 //    Elle est libre pour l'admin, pour les membres de la L2, et pour toute
-//    ressource dont le prix est 0 ; sinon il faut un paiement validé.
+//    ressource dont le prix est 0 ; sinon il faut un paiement validé
+//    (paiement en ligne SasPay : Edge Functions saspay-paiement et saspay-webhook).
 //    Plus de quiz ni de déblocage progressif.
 //
 // La vraie protection reste côté serveur (Edge Function resource-access et
@@ -141,6 +142,75 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     // ========================================================
+    // PAIEMENT (SasPay)
+    // ========================================================
+    // Appelle une Edge Function et récupère le message d'erreur du serveur
+    let appelerFonction = async (nom, corps) => {
+        try {
+            let { data, error } = await supabaseClient.functions.invoke(nom, { body: corps });
+            if (!error) return { data, erreur: null };
+
+            let detail = null;
+            if (error.context && typeof error.context.json === "function") {
+                try { detail = await error.context.json(); } catch (_) { /* pas de JSON */ }
+            }
+            console.error(`Fonction ${nom} :`, detail || error);
+            return { data: detail, erreur: (detail && detail.error) || "Une erreur est survenue. Réessaie dans un instant." };
+        } catch (e) {
+            console.error(e);
+            return { data: null, erreur: "Connexion impossible. Vérifie ton réseau." };
+        }
+    };
+
+    // Clic sur "Débloquer" : le serveur crée la page de paiement, puis on y envoie l'étudiant.
+    // Le prix n'est jamais envoyé d'ici : le serveur le lit lui-même en base.
+    let lancerPaiement = async (ressource, bouton) => {
+        let contenuOriginal = Array.from(bouton.childNodes);
+        bouton.disabled = true;
+        bouton.replaceChildren(icone("fa-solid fa-spinner fa-spin"), "Ouverture du paiement...");
+
+        let pageActuelle = window.location.pathname.split("/").pop() || "index.html";
+        let { data, erreur } = await appelerFonction("saspay-paiement", {
+            action: "creer",
+            ressource_id: ressource.id,
+            retour: pageActuelle
+        });
+
+        if (!erreur && data && data.deja_acces) {
+            window.location.reload();   // l'accès existe déjà : la page se met à jour
+            return;
+        }
+        if (!erreur && data && data.checkout_url) {
+            window.location.assign(data.checkout_url);
+            return;
+        }
+
+        bouton.disabled = false;
+        bouton.replaceChildren(...contenuOriginal);
+        notifier(erreur || "Le paiement est indisponible pour le moment.", "fa-solid fa-triangle-exclamation");
+    };
+
+    // Retour de la page de paiement (?paiement=ok) : on vérifie auprès du serveur,
+    // qui interroge SasPay. Le webhook peut arriver avec quelques secondes de retard,
+    // donc on réessaie un peu avant d'abandonner.
+    let traiterRetourPaiement = async () => {
+        let parametres = new URLSearchParams(window.location.search);
+        if (parametres.get("paiement") !== "ok") return;
+        window.history.replaceState({}, document.title, window.location.pathname);
+
+        notifier("Vérification de ton paiement...", "fa-solid fa-hourglass-half");
+        for (let essai = 0; essai < 6; essai++) {
+            let { data } = await appelerFonction("saspay-paiement", { action: "verifier" });
+            if (data && data.valides > 0) {
+                notifier("Paiement confirmé : ta ressource est débloquée !", "fa-solid fa-circle-check");
+                return;
+            }
+            await new Promise(resolu => setTimeout(resolu, 3000));
+        }
+        notifier("Ton paiement n'est pas encore confirmé. Recharge la page dans quelques minutes.", "fa-solid fa-hourglass-half");
+    };
+
+    // ========================================================
     // AFFICHAGE SUR LA PAGE
     // ========================================================
 
@@ -244,12 +314,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     "fa-solid fa-lock",
                     `Débloquer : ${ressource.prix} FCFA`
                 );
-                boutonDebloquer.addEventListener("click", () => {
-                    notifier(
-                        "Le paiement en ligne arrive bientôt. En attendant, contacte l'administrateur pour débloquer cette ressource.",
-                        "fa-solid fa-hourglass-half"
-                    );
-                });
+                boutonDebloquer.addEventListener("click", () => lancerPaiement(ressource, boutonDebloquer));
                 zone.replaceChildren(boutonDebloquer);
                 return;
             }
@@ -270,8 +335,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     let { data: sessionData } = await supabaseClient.auth.getSession();
     let idUtilisateurCourant = sessionData.session ? sessionData.session.user.id : null;
 
-    if (sessionData.session) afficherModeConnecte();
-    else afficherModeVisiteur();
+    if (sessionData.session) {
+        await traiterRetourPaiement();
+        afficherModeConnecte();
+    } else {
+        afficherModeVisiteur();
+    }
 
     supabaseClient.auth.onAuthStateChange((_evenement, session) => {
         let idNouveau = session ? session.user.id : null;
