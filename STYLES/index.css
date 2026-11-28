@@ -1177,3 +1177,30 @@ footer p {
         font-size: 0.93rem;
     }
 }
+
+
+
+/* Correction du badge de l'année académique */
+.cartes-niveau .etiquette-promotion {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100%;
+
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+
+    align-self: flex-start;
+    flex: 0 0 auto;
+
+    padding: 4px 12px !important;
+    margin: 0 0 8px !important;
+
+    border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.4 !important;
+}
