@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
         carte.append(icone);
 
         carte.append(creer("p", "etiquette-promotion", "Année académique 2025–2026"));
-        carte.append(creer("h3", "", "Archive pédagogique — L1"));
+        carte.append(creer("h3", "", "Archive pédagogique - L1"));
 
         const contenu = creer("div", "contenu-niveau");
         contenu.append(creer("p", "description-espace-classe",
