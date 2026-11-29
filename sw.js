@@ -20,7 +20,7 @@
 // « Nouvelle version disponible ». Sans changement dans ce fichier, rien n'est signalé
 // (les pages et scripts, eux, sont toujours rechargés depuis le réseau).
 // =====================================================================
-const VERSION = "glhub-v3";
+const VERSION = "glhub-v4";
 const PREFIXE = "glhub-";
 const CACHE_FIXE = `${VERSION}-fixe`;        // installé une fois : page hors connexion, icônes
 const CACHE_PAGES = `${VERSION}-pages`;      // pages, scripts, styles visités (réseau d'abord)
@@ -39,7 +39,7 @@ const PRECACHE = [
 ];
 
 // Jamais mis en cache : pages d'administration, page des anciens comptes, ce fichier lui-même
-const JAMAIS_EN_CACHE = [/\/admin[^/]*\.html$/, /\/connexion-ancien-compte\.html$/, /\/sw\.js$/];
+const JAMAIS_EN_CACHE = [/\/admin[^/]*\.html$/, /\/gestion-classe\.html$/, /\/connexion-ancien-compte\.html$/, /\/sw\.js$/];
 
 const adresse = (chemin) => new URL(chemin, self.registration.scope).href;
 
