@@ -1,10 +1,12 @@
 // ========================================================
-// ADMIN : TARIFS DE L'ARCHIVE L1 2025-2026
+// ADMIN : TARIFS DE L'ARCHIVE L1 2025-2026, PAR MODULE
 //
-// Réservé à l'administrateur. Le prix de chaque ressource est dans la
-// colonne ressources.prix (en FCFA, 0 = ressource libre) :
-//  - modification d'une ressource : règle RLS "ressources_admin_update"
-//  - prix en une fois : fonction SQL definir_prix_ressources (admin seulement)
+// Réservé à l'administrateur. Un module regroupe des matières ; l'étudiant
+// paie le module une fois et débloque toutes ses matières.
+//  - créer, renommer, changer le prix, supprimer un module (table modules)
+//  - rattacher chaque matière à un module (colonne matieres.module_id)
+// Toutes ces écritures sont réservées à l'admin par les règles RLS : même en
+// appelant Supabase directement, un autre compte serait refusé.
 // Le prix est relu côté serveur au moment du paiement : changer un montant
 // n'affecte jamais un paiement déjà fait.
 // Tous les textes affichés passent par textContent (jamais innerHTML).
@@ -23,16 +25,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let messageErreurTarifs = document.querySelector("#messageErreurTarifs");
     let messageTarifs = document.querySelector("#messageTarifs");
-    let statRessources = document.querySelector("#statRessources");
-    let statPayantes = document.querySelector("#statPayantes");
-    let statLibres = document.querySelector("#statLibres");
-    let formGlobal = document.querySelector("#formGlobal");
-    let matiereCible = document.querySelector("#matiereCible");
-    let prixGlobal = document.querySelector("#prixGlobal");
-    let boutonGlobal = document.querySelector("#boutonGlobal");
-    let listeTarifs = document.querySelector("#listeTarifs");
+    let statModules = document.querySelector("#statModules");
+    let statAcheteurs = document.querySelector("#statAcheteurs");
+    let statEncaisse = document.querySelector("#statEncaisse");
+    let listeModules = document.querySelector("#listeModules");
+    let formModule = document.querySelector("#formModule");
+    let nomNouveauModule = document.querySelector("#nomNouveauModule");
+    let prixNouveauModule = document.querySelector("#prixNouveauModule");
+    let boutonCreerModule = document.querySelector("#boutonCreerModule");
+    let alerteSansModule = document.querySelector("#alerteSansModule");
+    let listeMatieresArchive = document.querySelector("#listeMatieresArchive");
 
-    let etat = { matieres: [], ressources: [] };
+    let etat = { modules: [], matieres: [], ressources: [], paiements: [] };
     let minuteurMessage = null;
 
     // ---------- Utilitaires ----------
@@ -71,43 +75,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let formaterPrix = (prix) => `${prix} FCFA`;
 
-    // ---------- Une ligne : une ressource ----------
-    let creerLigne = (ressource) => {
+    let creerBouton = (classe, classeIcone, texte, auClic) => {
+        let bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.className = classe;
+        bouton.append(icone(classeIcone), texte);
+        bouton.addEventListener("click", auClic);
+        return bouton;
+    };
+
+    // ---------- Un module : nom, prix, statistiques ----------
+    let creerCarteModule = (module) => {
+        let matieresDuModule = etat.matieres.filter(m => m.module_id === module.id);
+        let paiementsDuModule = etat.paiements.filter(p => p.module_id === module.id);
+        let encaisse = paiementsDuModule.reduce((total, p) => total + (p.montant || 0), 0);
+
         let carte = document.createElement("div");
         carte.className = "gc-carte";
 
-        let infos = document.createElement("div");
-        infos.className = "gc-infos";
-        let titre = document.createElement("h4");
-        titre.textContent = ressource.titre;
-        let detail = document.createElement("p");
-        detail.textContent = `${ressource.type || "ressource"} | prix actuel : ${formaterPrix(ressource.prix)}${ressource.prix === 0 ? " (libre)" : ""}`;
-        infos.append(titre, detail);
+        let champs = document.createElement("div");
+        champs.className = "gc-champs";
+
+        let champNom = document.createElement("input");
+        champNom.type = "text";
+        champNom.maxLength = 80;
+        champNom.value = module.nom;
+        champNom.setAttribute("aria-label", "Nom du module");
 
         let zonePrix = document.createElement("div");
         zonePrix.className = "gc-prix";
+        let champPrix = document.createElement("input");
+        champPrix.type = "number";
+        champPrix.min = "0";
+        champPrix.max = String(PRIX_MAX);
+        champPrix.step = "50";
+        champPrix.value = String(module.prix);
+        champPrix.setAttribute("aria-label", `Prix du module ${module.nom} en FCFA`);
 
-        let champ = document.createElement("input");
-        champ.type = "number";
-        champ.min = "0";
-        champ.max = String(PRIX_MAX);
-        champ.step = "50";
-        champ.value = String(ressource.prix);
-        champ.setAttribute("aria-label", `Prix de ${ressource.titre} en FCFA`);
-
-        let boutonEnregistrer = document.createElement("button");
-        boutonEnregistrer.type = "button";
-        boutonEnregistrer.className = "gc-bouton gc-petit";
-        boutonEnregistrer.append(icone("fa-solid fa-floppy-disk"), "Enregistrer");
-        boutonEnregistrer.disabled = true;
-
-        champ.addEventListener("input", () => {
-            let prix = lirePrix(champ.value);
-            boutonEnregistrer.disabled = prix === null || prix === ressource.prix;
-        });
-
-        boutonEnregistrer.addEventListener("click", async () => {
-            let prix = lirePrix(champ.value);
+        let boutonEnregistrer = creerBouton("gc-bouton gc-petit", "fa-solid fa-floppy-disk", "Enregistrer", async () => {
+            let nom = champNom.value.trim();
+            let prix = lirePrix(champPrix.value);
+            if (!nom) {
+                afficherMessage("Donne un nom au module.", "erreur");
+                return;
+            }
             if (prix === null) {
                 afficherMessage(`Entre un prix entier entre 0 et ${PRIX_MAX} FCFA.`, "erreur");
                 return;
@@ -116,9 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 // .select() permet de vérifier qu'une ligne a bien été modifiée (la RLS ne renvoie pas d'erreur sinon)
                 let { data, error } = await supabaseClient
-                    .from("ressources")
-                    .update({ prix: prix })
-                    .eq("id", ressource.id)
+                    .from("modules")
+                    .update({ nom: nom, prix: prix })
+                    .eq("id", module.id)
                     .select("id");
                 if (error) throw error;
                 if (!data || data.length === 0) {
@@ -126,111 +137,205 @@ document.addEventListener("DOMContentLoaded", () => {
                     boutonEnregistrer.disabled = false;
                     return;
                 }
-                afficherMessage(`« ${ressource.titre} » : ${formaterPrix(prix)}.`, "succes");
+                afficherMessage(`« ${nom} » : ${formaterPrix(prix)}.`, "succes");
                 await chargerTout();
             } catch (e) {
-                console.error("Erreur Supabase (prix) :", e);
+                console.error("Erreur Supabase (module) :", e);
                 afficherMessage(`Enregistrement impossible : ${e.message || "réessaie dans un instant"}`, "erreur");
                 boutonEnregistrer.disabled = false;
             }
         });
+        boutonEnregistrer.disabled = true;
 
-        zonePrix.append(champ, document.createTextNode("FCFA"), boutonEnregistrer);
-        carte.append(infos, zonePrix);
+        // Le bouton ne s'active que si quelque chose a changé et reste valide
+        let surChangement = () => {
+            let prix = lirePrix(champPrix.value);
+            let nom = champNom.value.trim();
+            boutonEnregistrer.disabled = !nom || prix === null || (nom === module.nom && prix === module.prix);
+        };
+        champNom.addEventListener("input", surChangement);
+        champPrix.addEventListener("input", surChangement);
+
+        zonePrix.append(champPrix, document.createTextNode("FCFA"), boutonEnregistrer);
+        champs.append(champNom, zonePrix);
+
+        let infos = document.createElement("div");
+        infos.className = "gc-infos";
+        let ligneMatieres = document.createElement("p");
+        ligneMatieres.textContent = matieresDuModule.length > 0
+            ? `Matières : ${matieresDuModule.map(nomMatiere).join(", ")}`
+            : "Aucune matière rattachée pour le moment.";
+        let ligneVentes = document.createElement("p");
+        ligneVentes.textContent = `${paiementsDuModule.length} paiement${paiementsDuModule.length > 1 ? "s" : ""} validé${paiementsDuModule.length > 1 ? "s" : ""} | ${formaterPrix(encaisse)} encaissés${module.prix === 0 ? " | module libre" : ""}`;
+        infos.append(ligneMatieres, ligneVentes);
+
+        let boutonSupprimer = creerBouton("gc-bouton gc-bouton-danger gc-petit", "fa-solid fa-trash", "Supprimer", async () => {
+            let avertissement = matieresDuModule.length > 0
+                ? `\n${matieresDuModule.length} matière(s) n'auront plus de module et seront verrouillées (sauf pour toi et la L2).`
+                : "";
+            if (!confirm(`Supprimer le module « ${module.nom} » ?${avertissement}`)) return;
+            boutonSupprimer.disabled = true;
+            try {
+                let { error } = await supabaseClient.from("modules").delete().eq("id", module.id);
+                if (error) {
+                    boutonSupprimer.disabled = false;
+                    if (error.code === "23503") {
+                        afficherMessage("Des étudiants ont déjà payé ce module : il ne peut pas être supprimé. Tu peux le renommer ou mettre son prix à 0.", "erreur");
+                    } else {
+                        afficherMessage(`Suppression impossible : ${error.message}`, "erreur");
+                    }
+                    return;
+                }
+                afficherMessage(`Le module « ${module.nom} » a été supprimé.`, "succes");
+                await chargerTout();
+            } catch (e) {
+                console.error(e);
+                afficherMessage("Erreur réseau. Réessaie dans un instant.", "erreur");
+                boutonSupprimer.disabled = false;
+            }
+        });
+
+        let actions = document.createElement("div");
+        actions.className = "gc-actions";
+        actions.appendChild(boutonSupprimer);
+
+        carte.append(champs, infos, actions);
+        return carte;
+    };
+
+    // ---------- Une matière : à quel module appartient-elle ? ----------
+    let creerLigneMatiere = (matiere) => {
+        let nombreRessources = etat.ressources.filter(r => r.matiere_id === matiere.id).length;
+
+        let carte = document.createElement("div");
+        carte.className = "gc-carte";
+
+        let infos = document.createElement("div");
+        infos.className = "gc-infos";
+        let titre = document.createElement("h4");
+        titre.textContent = nomMatiere(matiere);
+        let detail = document.createElement("p");
+        detail.textContent = `${nombreRessources} ressource${nombreRessources > 1 ? "s" : ""}`;
+        infos.append(titre, detail);
+
+        let selection = document.createElement("select");
+        selection.className = "gc-select";
+        selection.setAttribute("aria-label", `Module de la matière ${nomMatiere(matiere)}`);
+        let options = [new Option("Aucun module (verrouillée)", "")];
+        etat.modules.forEach(m => options.push(new Option(`${m.nom} (${formaterPrix(m.prix)})`, m.id)));
+        selection.replaceChildren(...options);
+        selection.value = matiere.module_id || "";
+
+        selection.addEventListener("change", async () => {
+            let nouveau = selection.value || null;
+            selection.disabled = true;
+            try {
+                let { data, error } = await supabaseClient
+                    .from("matieres")
+                    .update({ module_id: nouveau })
+                    .eq("id", matiere.id)
+                    .select("id");
+                if (error) throw error;
+                if (!data || data.length === 0) {
+                    afficherMessage("Modification refusée : vérifie que ton compte est bien administrateur.", "erreur");
+                    selection.value = matiere.module_id || "";
+                    selection.disabled = false;
+                    return;
+                }
+                afficherMessage(`« ${nomMatiere(matiere)} » est mise à jour.`, "succes");
+                await chargerTout();
+            } catch (e) {
+                console.error("Erreur Supabase (matière) :", e);
+                afficherMessage(`Modification impossible : ${e.message || "réessaie dans un instant"}`, "erreur");
+                selection.value = matiere.module_id || "";
+                selection.disabled = false;
+            }
+        });
+
+        carte.append(infos, selection);
         return carte;
     };
 
     // ---------- Affichage ----------
     let afficher = () => {
-        let total = etat.ressources.length;
-        let libres = etat.ressources.filter(r => r.prix === 0).length;
-        statRessources.textContent = total;
-        statLibres.textContent = libres;
-        statPayantes.textContent = total - libres;
+        statModules.textContent = etat.modules.length;
+        statAcheteurs.textContent = etat.paiements.length;
+        statEncaisse.textContent = etat.paiements.reduce((total, p) => total + (p.montant || 0), 0);
 
-        // Menu de la matière concernée par "Appliquer en une fois"
-        let selection = matiereCible.value;
-        let options = [new Option("Toutes les matières", "")];
-        etat.matieres.forEach(m => options.push(new Option(nomMatiere(m), m.id)));
-        matiereCible.replaceChildren(...options);
-        matiereCible.value = etat.matieres.some(m => m.id === selection) ? selection : "";
-
-        // Une section par matière
-        let groupes = [];
-        etat.matieres.forEach(matiere => {
-            let ressources = etat.ressources.filter(r => r.matiere_id === matiere.id);
-            if (ressources.length === 0) return;
-
-            let titre = document.createElement("h4");
-            titre.className = "gc-titre";
-            titre.append(icone("fa-solid fa-book"), `${nomMatiere(matiere)} (${ressources.length})`);
-
-            let liste = document.createElement("div");
-            liste.className = "gc-liste";
-            liste.replaceChildren(...ressources.map(creerLigne));
-            groupes.push(titre, liste);
-        });
-
-        if (groupes.length === 0) {
+        if (etat.modules.length === 0) {
             let vide = document.createElement("p");
             vide.className = "gc-vide";
-            vide.textContent = "Aucune ressource dans l'archive.";
-            groupes.push(vide);
+            vide.textContent = "Aucun module pour le moment : crée le premier ci-dessous.";
+            listeModules.replaceChildren(vide);
+        } else {
+            listeModules.replaceChildren(...etat.modules.map(creerCarteModule));
         }
-        listeTarifs.replaceChildren(...groupes);
+
+        let sansModule = etat.matieres.filter(m => !m.module_id);
+        if (sansModule.length > 0) {
+            alerteSansModule.textContent = `Attention : ${sansModule.map(nomMatiere).join(", ")} n'${sansModule.length > 1 ? "ont" : "a"} aucun module. Ces matières restent verrouillées pour les étudiants (sauf la L2) tant que tu ne les rattaches pas à un module.`;
+            alerteSansModule.hidden = false;
+        } else {
+            alerteSansModule.hidden = true;
+        }
+
+        if (etat.matieres.length === 0) {
+            let vide = document.createElement("p");
+            vide.className = "gc-vide";
+            vide.textContent = "Aucune matière dans l'archive.";
+            listeMatieresArchive.replaceChildren(vide);
+        } else {
+            listeMatieresArchive.replaceChildren(...etat.matieres.map(creerLigneMatiere));
+        }
     };
 
     // ---------- Chargement ----------
     let chargerTout = async () => {
-        let [reponseMatieres, reponseRessources] = await Promise.all([
+        let [reponseModules, reponseMatieres, reponseRessources, reponsePaiements] = await Promise.all([
+            supabaseClient.from("modules").select("id, nom, prix, ordre").order("ordre", { ascending: true }).order("nom", { ascending: true }),
             supabaseClient.from("matieres").select("*"),
-            supabaseClient
-                .from("ressources")
-                .select("id, matiere_id, titre, type, prix, ordre")
-                .order("ordre", { ascending: true })
+            supabaseClient.from("ressources").select("id, matiere_id"),
+            supabaseClient.from("paiements").select("module_id, montant").eq("statut", "valide").not("module_id", "is", null)
         ]);
+        if (reponseModules.error) throw reponseModules.error;
         if (reponseMatieres.error) throw reponseMatieres.error;
         if (reponseRessources.error) throw reponseRessources.error;
+        if (reponsePaiements.error) throw reponsePaiements.error;
 
+        etat.modules = reponseModules.data || [];
         etat.matieres = (reponseMatieres.data || []).sort((a, b) => nomMatiere(a).localeCompare(nomMatiere(b), "fr"));
         etat.ressources = reponseRessources.data || [];
+        etat.paiements = reponsePaiements.data || [];
         afficher();
     };
 
-    // ---------- Prix en une fois ----------
-    formGlobal.addEventListener("submit", async (e) => {
+    // ---------- Créer un module ----------
+    formModule.addEventListener("submit", async (e) => {
         e.preventDefault();
-        let prix = lirePrix(prixGlobal.value);
+        let nom = nomNouveauModule.value.trim();
+        let prix = lirePrix(prixNouveauModule.value);
+        if (!nom) {
+            afficherMessage("Donne un nom au module.", "erreur");
+            return;
+        }
         if (prix === null) {
             afficherMessage(`Entre un prix entier entre 0 et ${PRIX_MAX} FCFA.`, "erreur");
             return;
         }
 
-        let idMatiere = matiereCible.value || null;
-        let concernees = idMatiere
-            ? etat.ressources.filter(r => r.matiere_id === idMatiere).length
-            : etat.ressources.length;
-        let portee = idMatiere
-            ? `la matière « ${nomMatiere(etat.matieres.find(m => m.id === idMatiere) || {})} »`
-            : "TOUTES les matières";
-
-        if (!confirm(`Mettre le prix de ${concernees} ressource${concernees > 1 ? "s" : ""} à ${formaterPrix(prix)} pour ${portee} ?`)) return;
-
-        boutonGlobal.disabled = true;
+        boutonCreerModule.disabled = true;
         try {
-            let { data, error } = await supabaseClient.rpc("definir_prix_ressources", {
-                p_prix: prix,
-                p_matiere: idMatiere
-            });
+            let ordre = etat.modules.length > 0 ? Math.max(...etat.modules.map(m => m.ordre || 0)) + 1 : 1;
+            let { error } = await supabaseClient.from("modules").insert({ nom: nom, prix: prix, ordre: ordre });
             if (error) throw error;
-            afficherMessage(`${data} ressource${data > 1 ? "s" : ""} à ${formaterPrix(prix)}.`, "succes");
-            prixGlobal.value = "";
+            nomNouveauModule.value = "";
+            afficherMessage(`Le module « ${nom} » a été créé. Rattache-lui maintenant ses matières.`, "succes");
             await chargerTout();
         } catch (erreur) {
-            console.error("Erreur Supabase (prix global) :", erreur);
-            afficherMessage(`Action impossible : ${erreur.message || "réessaie dans un instant"}`, "erreur");
+            console.error("Erreur Supabase (création de module) :", erreur);
+            afficherMessage(`Création impossible : ${erreur.message || "réessaie dans un instant"}`, "erreur");
         } finally {
-            boutonGlobal.disabled = false;
+            boutonCreerModule.disabled = false;
         }
     });
 
@@ -259,7 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
             montrerVue("tarifs");
         } catch (e) {
             console.error(e);
-            montrerErreur("Impossible de charger la page. Vérifie ta connexion, puis réessaie.");
+            montrerErreur("Impossible de charger la page. Vérifie ta connexion, puis réessaie. Si le problème continue, vérifie que la migration des modules a bien été exécutée.");
         }
     };
 

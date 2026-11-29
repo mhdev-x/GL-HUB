@@ -5,7 +5,7 @@
 //    pour lire ou télécharger.
 //  - Connecté : l'archive L1 2025-2026 est payante par ressource.
 //    Elle est libre pour l'admin, pour les membres de la L2, et pour toute
-//    ressource dont le prix est 0 ; sinon il faut un paiement validé
+//    module dont le prix est 0 ; sinon il faut avoir payé le module
 //    (paiement en ligne SasPay : Edge Functions saspay-paiement et saspay-webhook).
 //    Plus de quiz ni de déblocage progressif.
 //
@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Clic sur "Débloquer" : le serveur crée la page de paiement, puis on y envoie l'étudiant.
     // Le prix n'est jamais envoyé d'ici : le serveur le lit lui-même en base.
-    let lancerPaiement = async (ressource, bouton) => {
+    let lancerPaiement = async (moduleAPayer, bouton) => {
         let contenuOriginal = Array.from(bouton.childNodes);
         bouton.disabled = true;
         bouton.replaceChildren(icone("fa-solid fa-spinner fa-spin"), "Ouverture du paiement...");
@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         let pageActuelle = window.location.pathname.split("/").pop() || "index.html";
         let { data, erreur } = await appelerFonction("saspay-paiement", {
             action: "creer",
-            ressource_id: ressource.id,
+            module_id: moduleAPayer.id,
             retour: pageActuelle
         });
 
@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         for (let essai = 0; essai < 6; essai++) {
             let { data } = await appelerFonction("saspay-paiement", { action: "verifier" });
             if (data && data.valides > 0) {
-                notifier("Paiement confirmé : ta ressource est débloquée !", "fa-solid fa-circle-check");
+                notifier("Paiement confirmé : ton module est débloqué !", "fa-solid fa-circle-check");
                 return;
             }
             await new Promise(resolu => setTimeout(resolu, 3000));
@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         let { data: matiere } = await supabaseClient
             .from("matieres")
-            .select("id")
+            .select("id, module_id")
             .eq("slug", slugMatiere)
             .single();
         if (!matiere) {
@@ -260,14 +260,24 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
+        // Le module de la matière (nom, prix) et les matières qu'il débloque
+        let promesseModule = matiere.module_id
+            ? supabaseClient.from("modules").select("id, nom, prix").eq("id", matiere.module_id).maybeSingle()
+            : Promise.resolve({ data: null, error: null });
+        let promesseMatieresModule = matiere.module_id
+            ? supabaseClient.from("matieres").select("nom, slug").eq("module_id", matiere.module_id)
+            : Promise.resolve({ data: [], error: null });
+
         // Les ressources de la matière + la liste de celles auxquelles CETTE personne a droit
-        // (admin, membre de la L2, prix à 0 ou paiement validé : c'est la base qui décide)
-        let [reponseRessources, reponseAcces] = await Promise.all([
+        // (admin, membre de la L2, module libre ou payé : c'est la base qui décide)
+        let [reponseRessources, reponseAcces, reponseModule, reponseMatieresModule] = await Promise.all([
             supabaseClient
                 .from("ressources")
-                .select("id, titre, chemin_fichier, prix")
+                .select("id, titre, chemin_fichier")
                 .eq("matiere_id", matiere.id),
-            supabaseClient.rpc("mes_ressources_accessibles")
+            supabaseClient.rpc("mes_ressources_accessibles"),
+            promesseModule,
+            promesseMatieresModule
         ]);
 
         if (maVersion !== versionAffichage) return; // une version plus récente de l'affichage a pris le relais
@@ -282,6 +292,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         let ressources = reponseRessources.data;
         let idsAccessibles = new Set(reponseAcces.data || []);
+        let moduleMatiere = reponseModule.data || null;
+        let nomsMatieresModule = (reponseMatieresModule.data || []).map(m => m.nom || m.slug).filter(Boolean);
 
         // Rapprochement carte <-> base de données : d'abord le chemin exact, puis une comparaison souple
         // (on ignore majuscules, accents, espaces et séparateurs . - _ pour tolérer une petite différence d'écriture)
@@ -307,15 +319,27 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
 
-            // Ressource payante que cette personne n'a pas encore débloquée
+            // Ressource d'un module que cette personne n'a pas encore débloqué
             if (!idsAccessibles.has(ressource.id)) {
+                if (!moduleMatiere) {
+                    let boutonIndisponible = creerBouton("bouton-download bouton-verrouille", "fa-solid fa-lock", "Non disponible pour le moment");
+                    boutonIndisponible.disabled = true;
+                    zone.replaceChildren(boutonIndisponible);
+                    return;
+                }
+
                 let boutonDebloquer = creerBouton(
                     "bouton-download bouton-verrouille",
                     "fa-solid fa-lock",
-                    `Débloquer : ${ressource.prix} FCFA`
+                    `Débloquer le module « ${moduleMatiere.nom} » : ${moduleMatiere.prix} FCFA`
                 );
-                boutonDebloquer.addEventListener("click", () => lancerPaiement(ressource, boutonDebloquer));
-                zone.replaceChildren(boutonDebloquer);
+                boutonDebloquer.addEventListener("click", () => lancerPaiement(moduleMatiere, boutonDebloquer));
+
+                let elementsZone = [boutonDebloquer];
+                if (nomsMatieresModule.length > 0) {
+                    elementsZone.push(el("p", "info-module", `Débloque : ${nomsMatieresModule.join(", ")}`));
+                }
+                zone.replaceChildren(...elementsZone);
                 return;
             }
 

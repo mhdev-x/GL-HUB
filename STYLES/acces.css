@@ -63,3 +63,12 @@ body.dark-theme .bouton-download-clair:hover {
     cursor: not-allowed;
     opacity: 0.6;
 }
+
+/* Module d'une matiere verrouillee : liste des matieres incluses */
+.info-module {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0.85;
+}

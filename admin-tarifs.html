@@ -135,25 +135,34 @@
 
             <p id="messageTarifs" class="gc-message" role="status" aria-live="polite" hidden></p>
 
-            <p class="gc-aide">Chaque ressource de l'archive a son prix en FCFA. Un prix à <strong>0</strong> rend la ressource libre pour tout le monde. L'administrateur et les membres de la L2 y accèdent toujours gratuitement. Changer un prix n'affecte pas les paiements déjà faits.</p>
+            <p class="gc-aide">L'archive se vend <strong>par module</strong> : un étudiant paie une fois le module et débloque toutes les matières (et toutes les ressources, y compris les futures) qui lui sont rattachées. Un prix à <strong>0</strong> rend le module libre pour tout le monde. L'administrateur et les membres de la L2 y accèdent toujours gratuitement. Un nouveau prix s'applique aux prochains paiements : les paiements déjà faits ne changent pas.</p>
 
             <div class="gc-stats">
-                <div class="gc-stat"><strong id="statRessources">-</strong>Ressources</div>
-                <div class="gc-stat"><strong id="statPayantes">-</strong>Payantes</div>
-                <div class="gc-stat"><strong id="statLibres">-</strong>Libres (0 FCFA)</div>
+                <div class="gc-stat"><strong id="statModules">-</strong>Modules</div>
+                <div class="gc-stat"><strong id="statAcheteurs">-</strong>Paiements validés</div>
+                <div class="gc-stat"><strong id="statEncaisse">-</strong>FCFA encaissés</div>
             </div>
 
-            <h3 class="gc-titre"><i class="fa-solid fa-wand-magic-sparkles"></i>Appliquer un prix en une fois</h3>
-            <form id="formGlobal" class="gc-form-matiere" novalidate>
-                <label for="matiereCible" class="gc-cache">Matière concernée</label>
-                <select id="matiereCible"></select>
-                <label for="prixGlobal" class="gc-cache">Prix en FCFA</label>
-                <input type="number" id="prixGlobal" min="0" max="100000" step="50" placeholder="Prix en FCFA" required>
-                <button type="submit" id="boutonGlobal" class="gc-bouton gc-bouton-ok"><i class="fa-solid fa-check"></i>Appliquer</button>
+            <h3 class="gc-titre"><i class="fa-solid fa-layer-group"></i>Modules</h3>
+            <div id="listeModules" class="gc-liste">
+                <p class="gc-vide">Chargement...</p>
+            </div>
+
+            <h3 class="gc-titre"><i class="fa-solid fa-plus"></i>Créer un module</h3>
+            <form id="formModule" class="gc-form-matiere" novalidate>
+                <label for="nomNouveauModule" class="gc-cache">Nom du nouveau module</label>
+                <input type="text" id="nomNouveauModule" maxlength="80" placeholder="Nom du module" required>
+                <label for="prixNouveauModule" class="gc-cache">Prix en FCFA</label>
+                <input type="number" id="prixNouveauModule" min="0" max="100000" step="50" value="1000" required>
+                <button type="submit" id="boutonCreerModule" class="gc-bouton gc-bouton-ok"><i class="fa-solid fa-plus"></i>Créer le module</button>
             </form>
 
-            <h3 class="gc-titre"><i class="fa-solid fa-list"></i>Prix ressource par ressource</h3>
-            <div id="listeTarifs"></div>
+            <h3 class="gc-titre"><i class="fa-solid fa-book"></i>Matières et modules</h3>
+            <p class="gc-aide">Choisis, pour chaque matière, le module qui la débloque.</p>
+            <p id="alerteSansModule" class="gc-alerte" role="alert" hidden></p>
+            <div id="listeMatieresArchive" class="gc-liste">
+                <p class="gc-vide">Chargement...</p>
+            </div>
 
         </div>
 
