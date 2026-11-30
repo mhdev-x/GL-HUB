@@ -84,10 +84,18 @@
         return location.pathname.split("/").pop() || "index.html";
     }
 
-    // Titre affiché : les notifications regroupées s'additionnent ("3 nouveaux messages")
+    // Ignore les anciennes notifications qui pointent vers la fonctionnalité retirée.
+    // Les lignes restent dans Supabase : ce filtre ne supprime aucune donnée.
+    function estNotificationDiscussion(n) {
+        return n && (
+            n.cle === "discussion" ||
+            nomDePage(n.url) === "discussion-l2.html"
+        );
+    }
+
+    // Titre affiché : les notifications regroupées s'additionnent
     function titreAffiche(n) {
         if (n.nombre > 1) {
-            if (n.cle === "discussion") return n.nombre + " nouveaux messages";
             if (n.cle === "edt") return n.nombre + " changements d'emploi du temps";
             if (n.cle === "ressources") return n.nombre + " nouvelles ressources";
             if (n.cle === "demandes") return n.nombre + " nouvelles demandes d'accès";
@@ -389,7 +397,7 @@
         }
     }
 
-    // Les notifications d'une page déjà ouverte (discussion, emploi du temps) sont lues d'office
+    // Les notifications d'une page déjà ouverte (emploi du temps) sont lues d'office
     function autoLireSurPageCourante() {
         const ids = etat.notifs
             .filter(function (n) {
@@ -431,12 +439,15 @@
             console.warn("[GL HUB] Notifications illisibles :", reponse.error.message);
             return;
         }
-        etat.notifs = reponse.data || [];
+        etat.notifs = (reponse.data || []).filter(function (n) {
+            return !estNotificationDiscussion(n);
+        });
         etat.derniereCharge = Date.now();
         rendre();
     }
 
     function integrer(ligne) {
+        if (estNotificationDiscussion(ligne)) return;
         const position = etat.notifs.findIndex(function (n) { return n.id === ligne.id; });
         if (position === -1) {
             etat.notifs.push(ligne);
@@ -459,7 +470,7 @@
 
     function traiterChangement(charge) {
         const ligne = charge && charge.new;
-        if (!ligne || !ligne.id) return;
+        if (!ligne || !ligne.id || estNotificationDiscussion(ligne)) return;
         integrer(ligne);
         rendre();
         if (!ligne.lu_le) annoncer(ligne);

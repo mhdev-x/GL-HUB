@@ -5,7 +5,7 @@
 **GL HUB** est une plateforme éducative gratuite, créée par un étudiant en Génie Logiciel pour ses camarades. Elle centralise les ressources pédagogiques du cursus et accueille aujourd'hui **deux classes** :
 
 - **L1 Génie Logiciel** : les matières fondamentales (cours, TD, TP), avec une progression à son rythme grâce à des quiz ;
-- **L2 Génie Logiciel** : un espace privé réservé aux membres de la classe, avec les ressources déposées par le responsable, l'emploi du temps mis à jour en direct et une discussion écrite et vocale.
+- **L2 Génie Logiciel** : un espace privé réservé aux membres de la classe, avec les ressources déposées par le responsable et l'emploi du temps mis à jour en direct.
 
 [![Website](https://img.shields.io/badge/Website-Live-success)](https://glhub.vercel.app)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -39,12 +39,11 @@
 
 ## À propos
 
-Face à la dispersion des supports de cours et au manque de centralisation des ressources pédagogiques, GL HUB réunit au même endroit tout ce dont une classe de Génie Logiciel a besoin au quotidien : les cours, les TD, les examens, l'emploi du temps et un espace pour échanger.
+Face à la dispersion des supports de cours et au manque de centralisation des ressources pédagogiques, GL HUB réunit au même endroit les cours, les TD, les examens et l'emploi du temps.
 
 **Objectifs**
 - Faciliter l'accès aux cours magistraux, TD, examens et projets académiques
 - Favoriser l'autonomie et la progression des étudiants
-- Remplacer les ressources perdues dans les messages d'un groupe de discussion par un espace organisé
 - Devenir une référence durable pour la communauté étudiante
 - Encourager le partage, la collaboration et l'excellence
 
@@ -84,7 +83,6 @@ La page d'accueil présente les deux classes, et le menu **Classes** dirige chac
 - **Ressources** publiées directement par le responsable de classe ou par l'administrateur, classées par matière et par catégorie (cours, TD, examens, liens, autres), avec recherche
 - **Vidéos YouTube** : miniature affichée et lecteur intégré au site
 - **Emploi du temps** par semaine, modifiable uniquement par l'administrateur et le responsable, avec les changements (« Modifié », « Annulé ») visibles en direct
-- **Discussion** de la classe : messages écrits et vocaux (2 minutes maximum), supprimés automatiquement après 7 jours
 
 ---
 
@@ -121,7 +119,7 @@ Les administrateurs ont accès à toutes les ressources, sans quiz ni délai d'a
 1. **Connecte-toi avec Google** (ton compte est créé automatiquement à la première connexion).
 2. Menu **Classes** → **L2 Génie Logiciel** → **Demander l'accès**.
 3. Saisis le **numéro WhatsApp** que tu utilises dans le groupe de la classe. L'administrateur le compare avec le groupe pour vérifier que tu fais bien partie de la classe, puis accepte la demande. Le numéro n'est visible que par l'administrateur.
-4. Une fois accepté, tu accèdes à l'espace, qui contient trois onglets : **Ressources**, **Emploi du temps** et **Discussion**.
+4. Une fois accepté, tu accèdes à l'espace, qui contient deux onglets : **Ressources** et **Emploi du temps**.
 
 L'administrateur entre directement, sans formulaire ni numéro.
 
@@ -129,11 +127,11 @@ L'administrateur entre directement, sans formulaire ni numéro.
 
 | Rôle | Peut faire |
 |---|---|
-| **Étudiant** | Consulter les ressources publiées, voir l'emploi du temps, participer à la discussion, supprimer ses propres messages |
-| **Responsable de classe** | Tout ce que fait l'étudiant, plus : **publier directement** des ressources et corriger ou supprimer celles de sa classe, modifier l'emploi du temps, supprimer n'importe quel message de la discussion |
+| **Étudiant** | Consulter les ressources publiées et voir l'emploi du temps |
+| **Responsable de classe** | Tout ce que fait l'étudiant, plus : **publier directement** des ressources et corriger ou supprimer celles de sa classe, modifier l'emploi du temps |
 | **Administrateur** | Tout ce que fait le responsable, plus : valider les demandes d'accès, gérer les matières et les membres, nommer le responsable |
 
-### Les trois onglets
+### Les fonctionnalités de l'espace
 
 **Ressources**
 - Classées par matière et par catégorie (cours, TD, examens, liens, autres), avec une recherche qui ignore les accents.
@@ -146,11 +144,6 @@ L'administrateur entre directement, sans formulaire ni numéro.
 - Le responsable et l'administrateur ajoutent, modifient, annulent ou rétablissent une séance, ou copient la semaine précédente. Un changement d'horaire, de salle ou d'enseignant marque automatiquement la séance **Modifié**, une annulation la marque **Annulé**, avec une note facultative pour la classe.
 - Les changements apparaissent en direct chez tous les membres.
 
-**Discussion**
-- Messages écrits (1000 caractères maximum) et vocaux (2 minutes maximum), en temps réel.
-- **Fenêtre glissante de 7 jours** : un message de plus de 7 jours n'est plus visible, et un nettoyage nocturne supprime réellement les messages et les fichiers audio.
-- Les vocaux sont enregistrés en MP4 (AAC) quand le navigateur le permet, pour rester lisibles sur les appareils plus anciens.
-- Anti-spam : 20 messages par minute au maximum.
 
 ---
 
@@ -182,9 +175,8 @@ L'administrateur entre directement, sans formulaire ni numéro.
 | `matieres_classe` | Les matières propres à chaque classe |
 | `depots` | Les ressources déposées (fichier ou lien), leur état (`en_attente`, `publie`, `refuse`) et l'identifiant YouTube extrait automatiquement |
 | `seances_l2` | Les séances de l'emploi du temps (une ligne par séance datée) |
-| `messages_l2` | Les messages de la discussion (écrits et vocaux) |
 
-**Stockage (buckets privés)** : `ressources-privees` (L1), `ressources-l2` (ressources de la L2), `chat-l2` (messages vocaux).
+**Stockage (buckets privés)** : `ressources-privees` (L1) et `ressources-l2` (ressources de la L2).
 
 **Edge Functions**
 
@@ -194,14 +186,13 @@ L'administrateur entre directement, sans formulaire ni numéro.
 | `quiz-submit` | Corrige côté serveur, enregistre le score et débloque le cours suivant en cas de réussite (≥ 70 %) |
 | `resource-access` | Vérifie l'accès (TD libres, cours débloqués, admin) puis renvoie le **fichier lui-même** : aucun lien partageable n'est donné au navigateur |
 | `l2-resource-access` | Même principe pour la L2 : l'accès est décidé par les règles RLS de la table `depots` |
-| `l2-chat-purge` | Nettoyage nocturne de la discussion (messages de plus de 7 jours et leurs fichiers audio), déclenché par `pg_cron` et protégé par un secret |
 
 **Sécurité**
 - Les fichiers sont dans des buckets Storage privés, livrés uniquement par les Edge Functions, qui revérifient l'accès à chaque lecture ou téléchargement : le navigateur ne reçoit jamais de lien réutilisable ni partageable.
 - Les quiz sont tirés au hasard et corrigés côté serveur ; la table `questions_quiz` est protégée par RLS et invisible pour les étudiants.
 - La recherche publique passe par la vue `catalogue_public` (en `security_invoker`), qui n'expose que le titre, le type et la matière.
 - **Google est la seule façon de se connecter** : il n'y a plus de mot de passe à voler ou à oublier. Un ancien compte (adresse `@gl.com`) se lie à Google depuis le Profil grâce à la liaison manuelle d'identité (`linkIdentity`), ce qui évite les comptes en double.
-- **Dans l'espace L2, l'accès est contrôlé en base de données (RLS et triggers), pas seulement dans l'interface** : un étudiant ne peut ni s'accepter lui-même, ni publier un dépôt, ni lire les données d'une classe dont il n'est pas membre, même en appelant Supabase directement. Le nom et l'auteur d'un message ou d'une demande sont imposés par le serveur.
+- **Dans l'espace L2, l'accès est contrôlé en base de données (RLS et triggers), pas seulement dans l'interface** : un étudiant ne peut ni s'accepter lui-même, ni publier un dépôt, ni lire les données d'une classe dont il n'est pas membre, même en appelant Supabase directement.
 - Tous les textes saisis par les utilisateurs sont affichés avec `textContent` (jamais `innerHTML`), et le type d'un fichier est décidé par son extension : un fichier `.html` déposé par erreur ne peut pas s'exécuter sur le site.
 - Voir aussi [SECURITY.md](SECURITY.md).
 
@@ -216,7 +207,7 @@ GL-HUB/
 ├── systemedExploitation.html, technologieWeb.html      # L1
 ├── connexion-ancien-compte.html (+ .js)  # page non liée, pour lier un ancien compte à Google
 ├── acces-l2.html, espace-l2.html, emploi-du-temps-l2.html
-├── discussion-l2.html, responsable-l2.html              # L2
+├── responsable-l2.html                                  # L2
 ├── admin.html, admin-quiz.html, admin-l2.html           # espace administrateur
 ├── supabaseClient.js                    # configuration Supabase (clé publique "anon")
 ├── auth.js                              # connexion avec Google, session, recherche
@@ -225,20 +216,18 @@ GL-HUB/
 ├── niveau.js                            # choix de la classe sur l'accueil
 ├── l2-outils.js                         # outils communs de la L2 (YouTube, fichiers, ouverture sécurisée)
 ├── acces-l2.js, espace-l2.js, emploi-du-temps-l2.js
-├── discussion-l2.js, responsable-l2.js, admin-l2.js
+├── responsable-l2.js, admin-l2.js
 ├── profil.js, admin.js, admin-quiz.js, theme.js
 ├── verifier-nav.py                      # vérifie que la barre de navigation est identique partout
 ├── STYLES/                              # une feuille par page + theme.css, auth.css, acces.css, classes-nav.css...
 ├── MEDIAS/
 ├── supabase/
 │   ├── migrations/                      # scripts SQL, à lancer dans l'ordre
-│   ├── planification_purge_chat_l2.sql  # guide de mise en place du nettoyage nocturne
 │   └── functions/                       # Edge Functions (fichiers autonomes)
 │       ├── quiz-start/index.ts
 │       ├── quiz-submit/index.ts
 │       ├── resource-access/index.ts
 │       ├── l2-resource-access/index.ts
-│       └── l2-chat-purge/index.ts
 ├── README.md, DOCUMENTATION.md, CHANGELOG.md
 ├── LICENSE
 └── SECURITY.md
@@ -262,16 +251,14 @@ GL-HUB/
    | `006_quiz_seulement_pour_les_cours.sql` | Les quiz ne concernent que les cours ; les TD sont libres |
    | `007_corriger_chemins_fichiers.sql` | Corrige des chemins de fichiers *(spécifique aux données de ce projet ; contient deux requêtes de contrôle à lancer même si tu n'as pas ce problème)* |
    | `20261013_espace_l2.sql` | **Espace L2** : classes, membres, demandes d'accès, matières, dépôts, règles RLS, bucket `ressources-l2`. Relançable : il met aussi à niveau une base créée avec une version précédente du script |
-   | `20261014_chat_l2.sql` | **Discussion L2** : messages, règles RLS, bucket `chat-l2`, temps réel. Relançable |
    | `20261015_emploi_du_temps_l2.sql` | **Emploi du temps L2** : table `seances_l2`, règles RLS, temps réel. Relançable |
    | `20261019_publication_directe_l2.sql` | **Publication directe** : le responsable et l'administrateur publient sans validation. Sert à mettre à jour une base qui a déjà l'ancienne version (le script principal contient les mêmes règles). Relançable |
 
-4. Crée un **bucket privé** dans Storage et envoie-y tes fichiers de L1. Le chemin de chaque fichier doit correspondre à la colonne `chemin_fichier` de `ressources`. Le nom attendu est `ressources-privees` (constante en haut de `supabase/functions/resource-access/index.ts`) ; s'il est différent, la fonction cherche automatiquement le fichier dans les autres buckets. Les buckets `ressources-l2` et `chat-l2` sont créés par les scripts de la L2.
-5. Déploie les fonctions de `supabase/functions/` (`supabase functions deploy quiz-start`, etc., ou en collant le code dans le tableau de bord Supabase : chaque fichier est autonome). Désactive **Verify JWT** sur `quiz-start`, `quiz-submit`, `resource-access` et `l2-resource-access` : chaque fonction vérifie elle-même l'identité de l'utilisateur. `l2-chat-purge` se déploie avec `--no-verify-jwt` et exige un secret (voir l'étape suivante).
-6. **Planifie le nettoyage de la discussion** en suivant, étape par étape, `supabase/planification_purge_chat_l2.sql` : choisir un secret (`CRON_SECRET`), activer les extensions `pg_cron` et `pg_net` (*Database → Extensions*), enregistrer le secret dans le coffre (Vault), puis programmer le job de 03:00. Sans ce nettoyage, personne ne voit un message de plus de 7 jours, mais les données restent stockées.
-7. Ajoute ton compte dans la table `admins` (`user_id` de ton compte) pour accéder à l'espace administrateur.
-8. Dans **Admin → Espace L2**, crée les matières de la classe, puis nomme le responsable (il doit d'abord avoir créé son compte et demandé l'accès).
-9. **Active la connexion avec Google** (obligatoire : c'est la seule façon de se connecter) en suivant la section ci-dessous.
+4. Crée un **bucket privé** dans Storage et envoie-y tes fichiers de L1. Le chemin de chaque fichier doit correspondre à la colonne `chemin_fichier` de `ressources`. Le nom attendu est `ressources-privees` (constante en haut de `supabase/functions/resource-access/index.ts`) ; s'il est différent, la fonction cherche automatiquement le fichier dans les autres buckets. Le bucket `ressources-l2` est créé par le script de l'espace L2.
+5. Déploie les fonctions de `supabase/functions/` (`supabase functions deploy quiz-start`, etc., ou en collant le code dans le tableau de bord Supabase : chaque fichier est autonome). Désactive **Verify JWT** sur `quiz-start`, `quiz-submit`, `resource-access` et `l2-resource-access` : chaque fonction vérifie elle-même l'identité de l'utilisateur.
+6. Ajoute ton compte dans la table `admins` (`user_id` de ton compte) pour accéder à l'espace administrateur.
+7. Dans **Admin → Espace L2**, crée les matières de la classe, puis nomme le responsable (il doit d'abord avoir créé son compte et demandé l'accès).
+8. **Active la connexion avec Google** (obligatoire : c'est la seule façon de se connecter) en suivant la section ci-dessous.
 
 ---
 
@@ -345,7 +332,6 @@ Seuls les **cours** ont un quiz : les TD n'apparaissent qu'avec la mention « Ac
 - Dans l'onglet **Ressources**, le bouton **Déposer une ressource** ouvre le formulaire : matière, catégorie, titre, description, puis un fichier (PDF, Word, Excel, PowerPoint, images, archives, code ; 50 Mo maximum) ou, pour la catégorie *Lien*, une adresse (YouTube comprise).
 - La ressource est **publiée tout de suite** pour toute la classe : vérifie bien le fichier avant de l'envoyer. La liste *Ressources de la classe* montre ce qui est publié ; une erreur se corrige en **supprimant** la ressource (son fichier est supprimé aussi), puis en la déposant à nouveau.
 - Dans l'onglet **Emploi du temps**, le bouton **Modifier l'emploi du temps** permet d'ajouter (avec répétition hebdomadaire), de modifier, d'annuler, de rétablir ou de supprimer une séance, et de copier la semaine précédente.
-- Dans **Discussion**, le responsable peut supprimer n'importe quel message (bouton *Supprimer* sous le message).
 
 ---
 

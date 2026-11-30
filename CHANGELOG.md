@@ -6,6 +6,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/) ; le
 
 ---
 
+## [Non publié] — Retrait de la fonctionnalité de messagerie
+
+### Supprimé
+- Retrait de l'interface de messagerie, de ses scripts, de ses styles et de ses liens dans les espaces de classe.
+- Retrait des anciennes notifications et des entrées de navigation associées. Les anciennes notifications de messagerie sont ignorées afin qu'elles ne réapparaissent pas.
+- Les notifications de ressources et d'emploi du temps sont conservées.
+- Les anciennes entrées ci-dessous sont conservées pour l'historique des versions ; les services et données Supabase associés ne sont pas supprimés par cette modification du front-end.
+
+---
+
 ## [3.11.0] - 2026-10-19
 
 ### Modifié

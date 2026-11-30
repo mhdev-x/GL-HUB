@@ -18,9 +18,9 @@ const CLE_VAPID_PUBLIQUE = "COLLE_ICI_TA_CLE_VAPID_PUBLIQUE";
 const ESPACE = "l2";
 
 // Pages qui reçoivent les notifications (synchronisation silencieuse de l'abonnement)
-const PAGES_NOTIFICATIONS = ["discussion-l2.html", "emploi-du-temps-l2.html", "espace-l2.html"];
+const PAGES_NOTIFICATIONS = ["emploi-du-temps-l2.html", "espace-l2.html"];
 // Parmi elles, celles qui affichent le bouton « Activer les notifications »
-const PAGES_AVEC_BOUTON = ["discussion-l2.html", "espace-l2.html"];
+const PAGES_AVEC_BOUTON = ["espace-l2.html"];
 // Pages ignorées
 const IGNOREES = ["offline.html"];
 

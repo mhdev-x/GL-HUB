@@ -115,7 +115,7 @@
     background-color: var(--color-nav-link-active-bg);
 }
 
-/* ---- Onglets de l'espace L2 (Ressources / Emploi du temps / Discussion) ---- */
+/* ---- Onglets de l'espace de classe (Ressources / Emploi du temps) ---- */
 .onglets-l2 {
     /* Ces onglets sont un <nav> : on neutralise la règle globale "nav" (barre fixe en haut de page) */
     position: static;

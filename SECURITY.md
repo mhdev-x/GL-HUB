@@ -13,7 +13,7 @@ Seule la **dernière version** reçoit des correctifs de sécurité. Le numéro 
 
 ## Signaler une vulnérabilité
 
-**Ne publie pas la faille** (ni dans une issue, ni dans un groupe de discussion) avant qu'elle soit corrigée.
+**Ne publie pas la faille** (ni dans une issue publique, ni dans un espace communautaire) avant qu'elle soit corrigée.
 
 Deux moyens de me la signaler en privé :
 
@@ -44,7 +44,7 @@ Je confirme la réception du signalement dès que possible. Si la faille est con
 
 - le site (pages, scripts, styles) ;
 - les règles de sécurité de la base de données (RLS et triggers) ;
-- les Edge Functions : `quiz-start`, `quiz-submit`, `resource-access`, `l2-resource-access`, `l2-chat-purge` ;
+- les Edge Functions : `quiz-start`, `quiz-submit`, `resource-access`, `l2-resource-access` ;
 - la configuration des buckets de stockage privés.
 
 Les problèmes qui concernent les plateformes elles-mêmes (Supabase, Vercel, GitHub, Google) sont à signaler directement à ces services.

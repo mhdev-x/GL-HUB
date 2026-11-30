@@ -1,39 +1,105 @@
+
+/* =========================================================
+   GL HUB — FEUILLE DE STYLE PRINCIPALE
+   Identité visuelle : bleu marine #0B204C et or #FFB800
+   Compatible avec STYLES/theme.css
+========================================================= */
+
+
+/* =========================================================
+   1. RESET ET BASE
+========================================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--color-body-bg, #ffffff);
-    color: var(--color-text);
-    line-height: 1.6;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+
+    background-color: var(--color-body-bg, #ffffff);
+    color: var(--color-text);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+ul {
+    list-style: none;
 }
 
 hr {
+    width: 80%;
+    margin: 40px auto;
+    border: 0;
     border-top: 6px solid var(--color-hr);
     border-radius: 5px;
-    margin: 40px auto;
-    width: 80%;
-}    
+}
 
-/* --- HEADER (Bandeau au format 21:9) --- */
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   2. HEADER — BANNIÈRE PRINCIPALE
+========================================================= */
+
 .site-header {
-    background-image: linear-gradient(90deg, rgba(11,32,76,0.85) 0%, rgba(11,32,76,0.4) 45%, rgba(11,32,76,0) 80%),
-                       url("../MEDIAS/hero-banner-1600.webp");
-    background-size: cover;
-    background-position: left center;
-    min-height: 320px;
-    aspect-ratio: 21 / 9;
-    max-height: 420px;
     display: flex;
     align-items: center;
-    padding: 40px 5%;
+
     width: 100%;
+    min-height: 320px;
+    max-height: 420px;
+    aspect-ratio: 21 / 9;
+
+    padding: 40px 5%;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(11, 32, 76, 0.85) 0%,
+            rgba(11, 32, 76, 0.4) 45%,
+            rgba(11, 32, 76, 0) 80%
+        ),
+        url("../MEDIAS/hero-banner-1600.webp");
+
+    background-size: cover;
+    background-position: left center;
 }
 
 .hero-overlay-texte {
@@ -42,71 +108,81 @@ hr {
 }
 
 .logo-text-hero {
+    margin-bottom: 12px;
+
     font-family: inherit;
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 800;
-    color: #ffffff;
-    letter-spacing: -1px;
-    margin-bottom: 12px;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
     line-height: 1.1;
+    letter-spacing: -1px;
+
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
-/* Style de base du slogan (Grand Écran / Desktop) */
 .slogan-hero {
     display: flex;
     align-items: center;
-    gap: 15px; 
+    flex-wrap: wrap;
+    gap: 15px;
+
+    color: rgba(255, 255, 255, 0.95);
     font-size: clamp(0.9rem, 1.8vw, 1.2rem);
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.95);
-    text-shadow: 0 2px 10px rgba(0,0,0,0.55);
     line-height: 1.4;
-    flex-wrap: wrap;
+
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
 .slogan-hero span {
     white-space: nowrap;
 }
 
-/* Génération automatique des barres "|" uniquement sur grand écran */
 .slogan-hero span:not(:last-child)::after {
     content: "|";
     margin-left: 15px;
     color: rgba(255, 255, 255, 0.5);
 }
 
-/* --- NAVIGATION GENERALE --- */
+
+/* =========================================================
+   3. NAVIGATION
+========================================================= */
+
 nav {
-    background-color: var(--color-nav-bg);
-    border-bottom: 1px solid var(--color-nav-border);
     position: sticky;
     top: 0;
     z-index: 100;
+
     width: 100%;
+
+    background-color: var(--color-nav-bg);
+    border-bottom: 1px solid var(--color-nav-border);
 }
 
 .nav-interieur {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
+
     max-width: 1300px;
+    min-height: 70px;
     margin: 0 auto;
     padding: 10px 20px;
-    min-height: 70px;
-    gap: 15px;
 }
 
 .nav-logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 10px;
+
+    color: var(--color-text);
     font-size: 1.4rem;
     font-weight: 800;
-    color: var(--color-text);
-    text-decoration: none;
     letter-spacing: -0.5px;
-    flex-shrink: 0;
+    text-decoration: none;
 }
 
 .nav-logo i {
@@ -118,56 +194,72 @@ nav {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
+
     margin: 0;
     padding: 0;
 }
 
-ul {
-    list-style-type: none;
-}
-
-.menu li a, .lien-menu-bouton {
+.menu li a,
+.lien-menu-bouton {
     display: block;
+
     padding: 15px 18px;
-    text-decoration: none;
+
     color: var(--color-nav-link);
-    font-weight: 600;
-    font-size: 0.95rem;
     background: none;
     border: none;
     border-bottom: 3px solid transparent;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease;
 }
 
-.menu li a:hover, .lien-menu-bouton:hover {
-    color: var(--color-accent); 
+.menu li a:hover,
+.lien-menu-bouton:hover {
+    color: var(--color-accent);
     background-color: var(--color-nav-link-hover-bg);
 }
 
-/* Cache le bouton menu hamburger sur grand écran */
+/* Bouton hamburger : masqué sur ordinateur */
+
 .bouton-menu-mobile {
     display: none;
 }
 
-/* --- ZONE PRINCIPALE --- */
+
+/* =========================================================
+   4. CONTENU PRINCIPAL
+========================================================= */
+
 .container {
     flex: 1;
+
     width: 100%;
-    max-width: 1100px;  
+    max-width: 1100px;
+
     margin: 5px auto;
-    padding: 20px; 
+    padding: 20px;
 }
 
-/* --- SECTION BIENVENUE (ACCUEIL) --- */
+
+/* =========================================================
+   5. SECTION BIENVENUE
+========================================================= */
+
 .hero {
     width: 100%;
+    margin-bottom: 30px;
     padding: 50px;
+
+    background: var(--color-accent);
     border-radius: 20px;
+    box-shadow: 0 10px 25px var(--shadow-light);
+
     text-align: center;
-    box-shadow: 0 10px 25px var(--shadow-light); 
-    background: var(--color-accent); 
-    margin-bottom: 30px; 
 }
 
 .BGLHUB {
@@ -175,609 +267,125 @@ ul {
 }
 
 .hero h2 {
-    font-size: 3.2rem;
-    color: var(--color-accent-text); 
+    position: relative;
+
     margin: 20px auto 30px;
     padding-bottom: 20px;
-    position: relative;  
+
+    color: var(--color-accent-text);
+    font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
-.hero h2::after { 
+.hero h2::after {
     content: "";
+
     display: block;
     width: 80px;
     height: 4px;
-    background: var(--color-accent-text);
     margin: 15px auto 0;
+
+    background: var(--color-accent-text);
     border-radius: 2px;
 }
 
 .hero p {
-    font-size: 1.1rem;
-    color: var(--color-accent-text); 
     max-width: 800px;
-    margin: 20px auto 0; 
-    line-height: 1.8;  
+    margin: 20px auto 0;
+
+    color: var(--color-accent-text);
+    font-size: 1.1rem;
+    line-height: 1.8;
 }
 
 .hero2 {
     color: var(--color-accent-text);
 }
 
+.hero strong {
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   6. STATISTIQUES
+========================================================= */
+
 .welcome-grid {
     display: grid;
-    padding-top: 50px; 
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 25px;
-    margin-top: 20px; 
+
+    margin-top: 20px;
+    padding-top: 50px;
 }
 
 .stat-card {
-    background: var(--color-card-bg);
     padding: 30px;
-    border-radius: 15px;
-    transition: all 0.3s ease; 
+
+    background: var(--color-card-bg);
     border: 1px solid transparent;
-    text-align: center;  
-    font-weight: 500; 
+    border-radius: 15px;
+
+    font-weight: 500;
+    text-align: center;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .stat-card:hover {
-    transform: translateY(-10px);
-    background: var(--color-card-bg);
+    transform: translateY(-6px);
+
     border-color: var(--color-card-hover-border);
     box-shadow: 0 8px 20px var(--shadow-accent);
 }
 
 .stat-number {
     display: block;
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: var(--color-accent);
+
     margin-bottom: 10px;
+
+    color: var(--color-accent);
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
 }
 
-.contact, .réseaux-sociaux {
+
+/* =========================================================
+   7. CONTACT ET RÉSEAUX SOCIAUX
+========================================================= */
+
+.contact,
+.réseaux-sociaux {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
     align-items: center;
-    gap: 100px;
-    margin: 0 auto;
+    gap: 30px;
+
+    width: 100%;
     max-width: 100%;
+    margin: 0 auto;
 }
 
 .contact img {
     width: 50px;
 }
 
-.réseaux-sociaux, span.hero3, a {
-    font-size: 1.6rem;
+.réseaux-sociaux,
+span.hero3 {
+    font-size: 1.2rem;
     color: var(--color-text);
-}   
-
-/* --- FOOTER --- */
-footer {
-    background-color: var(--color-footer-bg);
-    color: var(--color-footer-text);
-    text-align: center;
-    padding: 20px 20px;
-    margin-top: 60px;
-}
-
-footer p {
-    font-size: 0.9rem;
-}
-
-/* ==========================================================================
-   RESPONSIVE LAPTOP (<= 1024px)
-   ========================================================================== */
-@media (max-width: 1024px) {
-    /* TRANSFORMATION DU SLOGAN EN VERTICAL */
-    .slogan-hero {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-
-    /* Suppression des barres de séparation "|" générées */
-    .slogan-hero span::after {
-        display: none !important;
-    }
-}
-
-/* ==========================================================================
-   RESPONSIVE TABLETTE & MOBILE (< 768px)
-   ========================================================================== */
-@media (max-width: 768px) {
-    
-    /* NAV : Ordonnancement sans chevauchement */
-    .nav-interieur {
-        padding: 8px 15px;
-        flex-wrap: wrap; /* Permet au menu de passer en dessous */
-        justify-content: space-between;
-    }
-
-    .bouton-menu-mobile {
-        display: flex;         /* Affiche le bouton */
-        align-items: center;
-        justify-content: center;
-        background: none;
-        border: none;
-        color: var(--color-text);
-        font-size: 1.35rem;
-        cursor: pointer;
-        width: 42px;
-        height: 42px;
-        order: 1;              /* Force la position tout à gauche */
-    }
-
-    .nav-logo {
-        order: 2;              /* Force la position au milieu */
-        font-size: 1.2rem;
-        margin: 0 auto;        /* Centre parfaitement le logo */
-    }
-
-    .theme-toggle {
-        order: 3;              /* Force la position tout à droite */
-    }
-
-    /* --- BANDEAU ILLUSTRÉ (HERO) --- */
-    .site-header {
-        aspect-ratio: auto;
-        min-height: 240px;
-        padding: 30px 20px;
-        background-position: left center;
-        background-image: linear-gradient(90deg, rgba(11,32,76,0.92) 0%, rgba(11,32,76,0.65) 100%),
-                           url("../MEDIAS/hero-banner-800.webp");
-    }
-
-    .hero-overlay-texte {
-        max-width: 100%;
-    }
-
-    .logo-text-hero {
-        font-size: 1.8rem;
-    }
-
-    .slogan-hero {
-        font-size: 0.95rem;
-    }
-
-    .hero {
-        padding: 30px;
-    }
-
-    .hero h2 {
-        font-size: 2rem;
-    }
-
-    .réseaux-sociaux {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-}
-
-/* --- TRÈS PETITS SMARTPHONES (< 400px) --- */
-@media (max-width: 400px) {
-    .nav-logo {
-        font-size: 1.05rem; 
-    }
-
-    .logo-text-hero {
-        font-size: 1.5rem;
-    }
-    
-    .slogan-hero {
-        font-size: 0.85rem;
-        gap: 6px;
-    }
-}
-
-/* ==========================================================================
-   CHOIX DU NIVEAU (L1 / L2)
-   (utilise les variables de theme.css : fonctionne en clair et en sombre)
-   ========================================================================== */
-[hidden] {
-    display: none !important;
-}
-
-.choix-niveau {
-    width: 100%;
-    margin-bottom: 40px;
-}
-
-.titre-choix-niveau {
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: var(--color-text);
-    text-align: center;
-    margin-bottom: 8px;
-}
-
-.soustitre-choix-niveau {
-    text-align: center;
-    color: var(--color-text-secondary);
-    margin-bottom: 28px;
-}
-
-.cartes-niveau {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-}
-
-.carte-niveau {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--color-card-bg);
-    border: 2px solid var(--color-card-border);
-    border-radius: 15px;
-    padding: 30px;
-    box-shadow: 0 4px 15px var(--shadow-light);
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.carte-niveau:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-card-hover-border);
-}
-
-.carte-niveau-active {
-    border-color: var(--color-accent);
-}
-
-.icone-niveau {
-    font-size: 2rem;
-    color: var(--color-accent);
-    margin-bottom: 14px;
-}
-
-.carte-niveau h3 {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--color-text-tertiary);
-    margin-bottom: 10px;
-}
-
-.carte-niveau p {
-    color: var(--color-text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: 20px;
-    flex-grow: 1;
-}
-
-.badge-dernier-choix {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background-color: var(--color-nav-link-active-bg);
-    color: var(--color-accent);
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 5px 11px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-}
-
-.bouton-niveau {
-    display: block;
-    width: 100%;
-    text-align: center;
-    text-decoration: none;
-    font-family: inherit;
-    line-height: 1.3;
-}
-
-/* La règle globale "a" de cette page met les liens en grand : on la neutralise pour ce bouton */
-.carte-niveau a.bouton-niveau {
-    font-size: 0.95rem;
-    color: var(--color-accent-text);
 }
 
 
-/* ==========================================================================
-   ACCUEIL : Bienvenue (deux classes) et contenu des cartes L1 / L2
-   ========================================================================== */
-.hero strong {
-    font-weight: 800;
-}
-
-/* Quatre statistiques au lieu de trois */
-.welcome-grid {
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-}
-
-.contenu-niveau {
-    flex-grow: 1;
-}
-
-.contenu-niveau p {
-    flex-grow: 0;
-    margin-bottom: 14px;
-}
-
-.liens-matieres-l1 {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 20px;
-    padding: 0;
-    list-style: none;
-}
-
-/* La règle globale "a" de cette page met les liens en grand : on la neutralise pour ces puces */
-.carte-niveau .liens-matieres-l1 a {
-    display: inline-block;
-    padding: 6px 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--color-accent);
-    background-color: var(--color-nav-link-active-bg);
-    border: 1px solid transparent;
-    border-radius: 999px;
-}
-
-.carte-niveau .liens-matieres-l1 a:hover,
-.carte-niveau .liens-matieres-l1 a:focus-visible {
-    border-color: var(--color-accent);
-}
-
-.fonctions-l2 {
-    display: grid;
-    gap: 10px;
-    margin: 0 0 20px;
-    padding: 0;
-    list-style: none;
-}
-
-.fonctions-l2 li {
-    display: flex;
-    gap: 10px;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    color: var(--color-text-secondary);
-}
-
-.fonctions-l2 i {
-    flex-shrink: 0;
-    width: 18px;
-    margin-top: 2px;
-    text-align: center;
-    color: var(--color-accent);
-}
-
-.fonctions-l2 strong {
-    color: var(--color-text-tertiary);
-}
-
-/* Sur téléphone, les quatre statistiques se rangent en 2 x 2 au lieu d'une longue colonne */
-@media (max-width: 600px) {
-    .hero .welcome-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .hero .welcome-grid .stat-card {
-        padding: 18px 10px;
-        font-size: 0.85rem;
-    }
-
-    .hero .welcome-grid .stat-number {
-        font-size: 1.9rem;
-    }
-}
-/* ==========================================================================
-   ACCUEIL GL HUB — présentation multi-classes et archive distincte
-   L'image du Hero (.site-header) n'est volontairement pas modifiée.
-   ========================================================================== */
-.hero .stat-number {
-    font-size: clamp(1.25rem, 2.2vw, 1.8rem);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-}
-
-.etiquette-promotion {
-    display: inline-flex;
-    align-self: flex-start;
-    margin: 0 0 8px !important;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--color-nav-link-active-bg);
-    color: var(--color-accent) !important;
-    font-size: 0.78rem !important;
-    font-weight: 700;
-    line-height: 1.4 !important;
-}
-
-.fonctions-classe {
-    display: grid;
-    gap: 10px;
-    margin: 0 0 20px;
-    padding: 0;
-    list-style: none;
-}
-
-.fonctions-classe li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    color: var(--color-text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.45;
-}
-
-.fonctions-classe li > i {
-    flex: 0 0 18px;
-    margin-top: 3px;
-    color: var(--color-accent);
-    text-align: center;
-}
-
-.fonctions-classe strong {
-    color: var(--color-text-tertiary);
-}
-
-.badge-archive {
-    display: inline-flex;
-    align-self: flex-start;
-    margin-bottom: 14px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--color-nav-link-active-bg);
-    color: var(--color-text-secondary);
-    font-size: 0.75rem;
-    font-weight: 700;
-}
-
-.carte-archive {
-    border-style: dashed;
-}
-
-.chargement-classes,
-.message-classes-indisponibles {
-    grid-column: 1 / -1;
-    padding: 18px;
-    color: var(--color-text-secondary);
-    text-align: center;
-}
-
-@media (max-width: 600px) {
-    .hero .welcome-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hero .welcome-grid .stat-number {
-        font-size: 1.2rem;
-    }
-
-    .carte-niveau {
-        padding: 22px;
-    }
-}
-
-
-/* ==========================================================================
-   ACCUEIL GL HUB — ambition d'extension aux autres filières
-   ========================================================================== */
-.ambition-etablissement {
-    margin: 56px 0 24px;
-    padding: clamp(24px, 4vw, 42px);
-    border: 1px solid var(--color-border, rgba(128, 128, 128, 0.25));
-    border-radius: 22px;
-    background: var(--color-card, var(--color-surface, transparent));
-}
-
-.ambition-entete {
-    max-width: 850px;
-    margin: 0 auto 30px;
-    text-align: center;
-}
-
-.ambition-surtitre {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
-    color: var(--color-accent);
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.ambition-entete h2 {
-    margin: 0 0 16px;
-    color: var(--color-text-primary);
-    font-size: clamp(1.45rem, 3vw, 2.1rem);
-    line-height: 1.2;
-}
-
-.ambition-entete p {
-    margin: 0 0 12px;
-    color: var(--color-text-secondary);
-    line-height: 1.7;
-}
-
-.ambition-etapes {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.ambition-etape {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    min-width: 0;
-    padding: 20px;
-    border: 1px solid var(--color-border, rgba(128, 128, 128, 0.2));
-    border-radius: 16px;
-    background: var(--color-background, transparent);
-}
-
-.ambition-etape-actuelle {
-    border-color: var(--color-accent);
-}
-
-.ambition-numero {
-    display: grid;
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--color-nav-link-active-bg);
-    color: var(--color-accent);
-    font-size: 1.1rem;
-}
-
-.ambition-etape h3 {
-    margin: 1px 0 8px;
-    color: var(--color-text-primary);
-    font-size: 1rem;
-}
-
-.ambition-etape p {
-    margin: 0 0 12px;
-    color: var(--color-text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.55;
-}
-
-.ambition-etape p strong {
-    color: var(--color-text-tertiary);
-}
-
-.ambition-statut {
-    display: inline-block;
-    color: var(--color-accent);
-    font-size: 0.76rem;
-    font-weight: 750;
-}
-
-.ambition-precision {
-    margin: 20px 0 0;
-    color: var(--color-text-secondary);
-    font-size: 0.82rem;
-    line-height: 1.5;
-    text-align: center;
-}
-
-@media (max-width: 850px) {
-    .ambition-etapes {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* ==========================================================================
-   ACCUEIL GL HUB — ESPACES DE CLASSE ET ARCHIVES
-   Respecte les variables de STYLES/theme.css (clair et sombre).
-   ========================================================================== */
+/* =========================================================
+   8. ESPACES DE CLASSE — L1 / L2 / ARCHIVES
+========================================================= */
 
 .choix-niveau {
     width: 100%;
@@ -786,37 +394,47 @@ footer p {
 
 .titre-choix-niveau {
     margin: 0 0 8px;
+
     color: var(--color-text);
     font-size: clamp(1.55rem, 2.5vw, 1.8rem);
     font-weight: 800;
     line-height: 1.3;
+
     text-align: center;
 }
 
 .soustitre-choix-niveau {
     max-width: 720px;
     margin: 0 auto 28px;
+
     color: var(--color-text-secondary);
     font-size: 0.95rem;
     line-height: 1.7;
+
     text-align: center;
 }
 
-/* Grille des promotions et de l'archive */
 .cartes-niveau {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
     align-items: stretch;
     gap: 22px;
+
     width: 100%;
 }
 
-/* Base commune des cartes */
+/* Cartes communes */
+
 .cartes-niveau .carte-niveau,
 .cartes-niveau .carte-archive {
     position: relative;
+
     display: flex;
     flex-direction: column;
+
     min-width: 0;
     min-height: 100%;
     padding: 26px;
@@ -835,40 +453,187 @@ footer p {
 .cartes-niveau .carte-niveau:hover,
 .cartes-niveau .carte-archive:hover {
     transform: translateY(-4px);
+
     border-color: var(--color-card-hover-border);
     box-shadow: 0 8px 20px var(--shadow-accent);
 }
 
-/* État sélectionné : conserve la classe utilisée par le JavaScript. */
+/* Carte sélectionnée */
+
 .cartes-niveau .carte-niveau.carte-niveau-active {
     border-color: var(--color-accent);
     box-shadow: 0 5px 18px var(--shadow-accent);
 }
 
-/* Titres et descriptions */
+/* Icônes */
+
+.icone-niveau {
+    margin-bottom: 14px;
+
+    color: var(--color-accent);
+    font-size: 2rem;
+}
+
+/* Titres */
+
 .cartes-niveau .carte-niveau h3,
 .cartes-niveau .carte-archive h3 {
     margin: 0 0 10px;
+
     color: var(--color-text-tertiary);
     font-size: 1.3rem;
     font-weight: 700;
     line-height: 1.35;
 }
 
+/* Descriptions */
+
 .cartes-niveau .carte-niveau p,
 .cartes-niveau .carte-archive p {
+    margin-bottom: 14px;
+
     color: var(--color-text-secondary);
     font-size: 0.93rem;
     line-height: 1.6;
 }
 
-/* Boutons : utilise les variables dédiées de theme.css. */
+/* Badge de dernière visite */
+
+.badge-dernier-choix {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+
+    margin-bottom: 14px;
+    padding: 5px 11px;
+
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-active-bg);
+    border-radius: 999px;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Badge promotion */
+
+.etiquette-promotion {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    flex: 0 0 auto;
+
+    width: fit-content !important;
+    max-width: 100%;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 0 8px !important;
+    padding: 4px 12px !important;
+
+    color: var(--color-accent) !important;
+    background: var(--color-nav-link-active-bg);
+
+    border-radius: 999px;
+
+    font-size: 0.78rem !important;
+    font-weight: 700;
+    line-height: 1.4 !important;
+    white-space: nowrap;
+}
+
+/* Contenu des cartes */
+
+.contenu-niveau {
+    flex-grow: 1;
+}
+
+.contenu-niveau p {
+    flex-grow: 0;
+}
+
+/* Matières L1 */
+
+.liens-matieres-l1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 0 0 20px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.carte-niveau .liens-matieres-l1 a {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-active-bg);
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.carte-niveau .liens-matieres-l1 a:hover,
+.carte-niveau .liens-matieres-l1 a:focus-visible {
+    border-color: var(--color-accent);
+}
+
+/* Fonctions L2 */
+
+.fonctions-l2,
+.fonctions-classe {
+    display: grid;
+    gap: 10px;
+
+    margin: 0 0 20px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.fonctions-l2 li,
+.fonctions-classe li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.fonctions-l2 i,
+.fonctions-classe li > i {
+    flex: 0 0 18px;
+    margin-top: 3px;
+
+    color: var(--color-accent);
+    text-align: center;
+}
+
+.fonctions-l2 strong,
+.fonctions-classe strong {
+    color: var(--color-text-tertiary);
+}
+
+/* Boutons des cartes */
+
 .cartes-niveau .bouton-niveau,
 .cartes-niveau button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     width: 100%;
     min-height: 44px;
     margin-top: auto;
@@ -885,6 +650,7 @@ footer p {
     line-height: 1.3;
     text-align: center;
     text-decoration: none;
+
     cursor: pointer;
 
     transition:
@@ -909,102 +675,62 @@ footer p {
     outline-offset: 3px;
 }
 
-/* Archive : distinction légère, sans couleur fixe ni rupture de thème. */
+/* Archive */
+
+.badge-archive {
+    display: inline-flex;
+    align-self: flex-start;
+
+    margin-bottom: 14px;
+    padding: 5px 11px;
+
+    color: var(--color-text-secondary);
+    background: var(--color-nav-link-active-bg);
+    border-radius: 999px;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
 .cartes-niveau .carte-archive {
     border-style: dashed;
     border-color: var(--color-card-hover-border);
-    background-color: var(--color-card-bg);
 }
 
-.cartes-niveau .carte-archive .badge-archive {
-    margin-bottom: 14px;
-}
+/* Chargement et erreurs */
 
-/* Chargement et message de secours */
 .chargement-classes,
 .message-classes-indisponibles {
     grid-column: 1 / -1;
+
     margin: 0;
     padding: 18px 20px;
+
     color: var(--color-text-secondary);
     background-color: var(--color-card-bg);
     border: 1px dashed var(--color-card-border);
     border-radius: 12px;
+
     font-size: 0.92rem;
     line-height: 1.6;
     text-align: center;
 }
 
-/* Tablettes */
-@media (max-width: 768px) {
-    .choix-niveau {
-        margin-bottom: 38px;
-    }
-
-    .cartes-niveau {
-        gap: 18px;
-    }
-
-    .cartes-niveau .carte-niveau,
-    .cartes-niveau .carte-archive {
-        padding: 23px;
-    }
-}
-
-/* Mobiles */
-@media (max-width: 480px) {
-    .titre-choix-niveau {
-        font-size: 1.55rem;
-    }
-
-    .soustitre-choix-niveau {
-        margin-bottom: 22px;
-        font-size: 0.9rem;
-        text-align: left;
-    }
-
-    .cartes-niveau {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 15px;
-    }
-
-    .cartes-niveau .carte-niveau,
-    .cartes-niveau .carte-archive {
-        padding: 21px;
-        border-radius: 13px;
-    }
-}
-
-/* Accessibilité : respecte la préférence de réduction des animations. */
-@media (prefers-reduced-motion: reduce) {
-    .cartes-niveau .carte-niveau,
-    .cartes-niveau .carte-archive,
-    .cartes-niveau .bouton-niveau,
-    .cartes-niveau button {
-        transition: none;
-    }
-
-    .cartes-niveau .carte-niveau:hover,
-    .cartes-niveau .carte-archive:hover,
-    .cartes-niveau .bouton-niveau:hover,
-    .cartes-niveau button:hover {
-        transform: none;
-    }
-}
-
-
 
 /* =========================================================
-   GL HUB — HISTOIRE ET ÉVOLUTION DU PROJET
+   9. SECTION — HISTOIRE DE GL HUB
+   Réutilisable dans apropos.html
 ========================================================= */
 
 .histoire-glhub {
     display: grid;
     grid-template-columns: 1.25fr 0.75fr;
-    gap: 40px;
     align-items: center;
+    gap: 40px;
+
     margin: 65px 0;
     padding: 35px;
+
     background: var(--color-card-bg);
     border: 1px solid var(--color-card-border);
     border-radius: 18px;
@@ -1019,16 +745,19 @@ footer p {
     display: inline-flex;
     align-items: center;
     gap: 9px;
+
     margin-bottom: 15px;
+
     color: var(--color-accent);
     font-size: 0.85rem;
     font-weight: 700;
-    text-transform: uppercase;
     letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .histoire-contenu h2 {
     margin: 0 0 20px;
+
     color: var(--color-text);
     font-size: clamp(1.5rem, 3vw, 2rem);
     line-height: 1.3;
@@ -1036,6 +765,7 @@ footer p {
 
 .histoire-contenu > p {
     margin: 0 0 15px;
+
     color: var(--color-text-secondary);
     font-size: 0.98rem;
     line-height: 1.8;
@@ -1047,12 +777,15 @@ footer p {
 
 .histoire-citation {
     position: relative;
+
     margin: 25px 0 20px;
     padding: 18px 20px;
+
+    color: var(--color-text);
+    background: var(--color-body-bg);
     border-left: 4px solid var(--color-accent);
     border-radius: 0 10px 10px 0;
-    background: var(--color-body-bg);
-    color: var(--color-text);
+
     font-weight: 600;
     line-height: 1.7;
 }
@@ -1060,6 +793,7 @@ footer p {
 .histoire-citation i {
     display: block;
     margin-bottom: 8px;
+
     color: var(--color-accent);
     font-size: 1.2rem;
 }
@@ -1068,6 +802,7 @@ footer p {
     display: flex;
     align-items: center;
     gap: 12px;
+
     color: var(--color-text-secondary);
     font-size: 0.9rem;
     font-style: italic;
@@ -1075,58 +810,71 @@ footer p {
 }
 
 .histoire-ligne {
+    flex-shrink: 0;
+
     width: 35px;
     height: 2px;
+
     background: var(--color-accent);
-    flex-shrink: 0;
 }
 
-/* Repères chronologiques */
+/* Chronologie */
 
 .histoire-reperes {
     display: flex;
     flex-direction: column;
     gap: 0;
+
     padding: 10px 0;
 }
 
 .histoire-repere {
     position: relative;
+
     display: flex;
     align-items: flex-start;
     gap: 16px;
+
     padding: 18px 0;
 }
 
 .histoire-repere:not(:last-child)::after {
     content: "";
+
     position: absolute;
-    left: 21px;
     top: 60px;
     bottom: -5px;
+    left: 21px;
+
     width: 2px;
+
     background: var(--color-card-border);
 }
 
 .repere-icone {
     position: relative;
     z-index: 1;
+
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+
     width: 44px;
     height: 44px;
-    flex-shrink: 0;
-    border-radius: 12px;
+
+    color: var(--color-accent);
     background: var(--color-body-bg);
     border: 1px solid var(--color-card-border);
-    color: var(--color-accent);
+    border-radius: 12px;
+
     font-size: 1.1rem;
 }
 
 .repere-date {
     display: block;
     margin-bottom: 5px;
+
     color: var(--color-text-secondary);
     font-size: 0.75rem;
     font-weight: 600;
@@ -1134,29 +882,546 @@ footer p {
 
 .histoire-repere h3 {
     margin: 0 0 6px;
+
     color: var(--color-text);
     font-size: 1rem;
 }
 
 .histoire-repere p {
     margin: 0;
+
     color: var(--color-text-secondary);
     font-size: 0.88rem;
     line-height: 1.6;
 }
 
 .histoire-repere-actuel .repere-icone {
-    background: var(--color-button-bg);
     color: var(--color-accent-text);
+    background: var(--color-button-bg);
     border-color: var(--color-button-bg);
 }
 
-/* Responsive */
+
+/* =========================================================
+   10. SECTION — VISION ET AMBITION
+   Réutilisable dans apropos.html
+========================================================= */
+
+.ambition-etablissement {
+    margin: 56px 0 24px;
+    padding: clamp(24px, 4vw, 42px);
+
+    background: var(--color-card, var(--color-surface, transparent));
+    border: 1px solid var(--color-border, rgba(128, 128, 128, 0.25));
+    border-radius: 22px;
+}
+
+.ambition-entete {
+    max-width: 850px;
+    margin: 0 auto 30px;
+
+    text-align: center;
+}
+
+.ambition-surtitre {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ambition-entete h2 {
+    margin: 0 0 16px;
+
+    color: var(--color-text-primary);
+    font-size: clamp(1.45rem, 3vw, 2.1rem);
+    line-height: 1.2;
+}
+
+.ambition-entete p {
+    margin: 0 0 12px;
+
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.ambition-etapes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ambition-etape {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 20px;
+
+    background: var(--color-background, transparent);
+    border: 1px solid var(--color-border, rgba(128, 128, 128, 0.2));
+    border-radius: 16px;
+}
+
+.ambition-etape-actuelle {
+    border-color: var(--color-accent);
+}
+
+.ambition-numero {
+    display: grid;
+    flex: 0 0 42px;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--color-accent);
+    background: var(--color-nav-link-active-bg);
+    border-radius: 12px;
+
+    font-size: 1.1rem;
+}
+
+.ambition-etape h3 {
+    margin: 1px 0 8px;
+
+    color: var(--color-text-primary);
+    font-size: 1rem;
+}
+
+.ambition-etape p {
+    margin: 0 0 12px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.ambition-etape p strong {
+    color: var(--color-text-tertiary);
+}
+
+.ambition-statut {
+    display: inline-block;
+
+    color: var(--color-accent);
+    font-size: 0.76rem;
+    font-weight: 750;
+}
+
+.ambition-precision {
+    margin: 20px 0 0;
+
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.ambition-conclusion {
+    margin: 24px 0 0;
+    padding-top: 20px;
+
+    color: var(--color-accent);
+    border-top: 1px solid var(--color-card-border);
+
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   11. SECTION — INSTALLATION PWA
+========================================================= */
+
+.installation-apercu {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    width: 100%;
+    margin: 55px auto;
+    padding: 32px 36px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        rgba(11, 32, 76, 0.07),
+        rgba(255, 184, 0, 0.10)
+    );
+
+    border: 1px solid rgba(11, 32, 76, 0.12);
+    border-radius: 20px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.installation-apercu::before {
+    content: "";
+
+    position: absolute;
+    top: -55px;
+    right: -45px;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255, 184, 0, 0.10);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.installation-apercu:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(255, 184, 0, 0.55);
+    box-shadow: 0 12px 30px rgba(11, 32, 76, 0.09);
+}
+
+.installation-apercu-icone {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 76px;
+
+    width: 76px;
+    height: 76px;
+
+    color: #0B204C;
+    background: #FFB800;
+    border-radius: 20px;
+
+    font-size: 2rem;
+}
+
+.installation-apercu-contenu {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.installation-apercu-contenu h2 {
+    margin: 0 0 12px;
+
+    color: #0B204C;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.installation-apercu-contenu p {
+    margin: 0 0 18px;
+
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.installation-apercu-lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #0B204C;
+    font-size: 0.96rem;
+    font-weight: 750;
+    text-decoration: none;
+
+    transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.installation-apercu-lien:hover {
+    gap: 15px;
+    color: #A87500;
+}
+
+.installation-apercu-lien:focus-visible {
+    outline: 3px solid #FFB800;
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   12. SECTION — DÉCOUVRIR GL HUB
+========================================================= */
+
+.decouvrir-glhub {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    width: 100%;
+    margin: 55px auto;
+    padding: 38px;
+
+    overflow: hidden;
+
+    color: #ffffff;
+    background: #0B204C;
+    border-radius: 22px;
+
+    box-shadow: 0 12px 32px rgba(11, 32, 76, 0.13);
+}
+
+.decouvrir-contenu {
+    position: relative;
+    z-index: 1;
+
+    max-width: 680px;
+}
+
+.decouvrir-surtitre {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 14px;
+
+    color: #FFB800;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.decouvrir-glhub h2 {
+    margin: 0 0 14px;
+
+    color: #ffffff;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.decouvrir-glhub p {
+    max-width: 600px;
+    margin: 0 0 23px;
+
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.decouvrir-lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 12px 19px;
+
+    color: #0B204C;
+    background: #FFB800;
+    border: 1px solid #FFB800;
+    border-radius: 10px;
+
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.decouvrir-lien:hover {
+    transform: translateY(-3px);
+
+    background: #FFD05A;
+    box-shadow: 0 7px 18px rgba(255, 184, 0, 0.22);
+}
+
+.decouvrir-lien:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.decouvrir-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 125px;
+
+    width: 125px;
+    height: 125px;
+
+    color: rgba(255, 184, 0, 0.95);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 32px;
+
+    font-size: 4rem;
+    transform: rotate(-8deg);
+}
+
+
+/* =========================================================
+   13. FOOTER
+========================================================= */
+
+footer {
+    margin-top: 60px;
+    padding: 20px;
+
+    color: var(--color-footer-text);
+    background-color: var(--color-footer-bg);
+
+    text-align: center;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   14. RESPONSIVE — LAPTOP
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .slogan-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .slogan-hero span::after {
+        display: none !important;
+    }
+}
+
+
+/* =========================================================
+   15. RESPONSIVE — TABLETTES
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .ambition-etapes {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 768px) {
+
+    /* Navigation */
+
+    .nav-interieur {
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        padding: 8px 15px;
+    }
+
+    .bouton-menu-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        order: 1;
+
+        width: 42px;
+        height: 42px;
+
+        color: var(--color-text);
+        background: none;
+        border: none;
+
+        font-size: 1.35rem;
+        cursor: pointer;
+    }
+
+    .nav-logo {
+        order: 2;
+
+        margin: 0 auto;
+
+        font-size: 1.2rem;
+    }
+
+    .theme-toggle {
+        order: 3;
+    }
+
+    /* Bannière */
+
+    .site-header {
+        aspect-ratio: auto;
+        min-height: 240px;
+
+        padding: 30px 20px;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(11, 32, 76, 0.92) 0%,
+                rgba(11, 32, 76, 0.65) 100%
+            ),
+            url("../MEDIAS/hero-banner-800.webp");
+
+        background-position: left center;
+    }
+
+    .hero-overlay-texte {
+        max-width: 100%;
+    }
+
+    .logo-text-hero {
+        font-size: 1.8rem;
+    }
+
+    .slogan-hero {
+        font-size: 0.95rem;
+    }
+
+    /* Bienvenue */
+
+    .hero {
+        padding: 30px;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .réseaux-sociaux {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Histoire */
+
     .histoire-glhub {
         grid-template-columns: 1fr;
         gap: 25px;
+
         margin: 40px 0;
         padding: 25px 20px;
     }
@@ -1165,9 +1430,139 @@ footer p {
         padding-top: 0;
         border-top: 1px solid var(--color-card-border);
     }
+
+    /* Classes */
+
+    .choix-niveau {
+        margin-bottom: 38px;
+    }
+
+    .cartes-niveau {
+        gap: 18px;
+    }
+
+    .cartes-niveau .carte-niveau,
+    .cartes-niveau .carte-archive {
+        padding: 23px;
+    }
+
+    /* Installation et découverte */
+
+    .installation-apercu {
+        gap: 20px;
+
+        margin: 40px auto;
+        padding: 25px;
+    }
+
+    .installation-apercu-icone {
+        flex-basis: 62px;
+
+        width: 62px;
+        height: 62px;
+
+        border-radius: 16px;
+        font-size: 1.7rem;
+    }
+
+    .decouvrir-glhub {
+        gap: 20px;
+
+        margin: 40px auto;
+        padding: 30px;
+    }
+
+    .decouvrir-icone {
+        flex-basis: 90px;
+
+        width: 90px;
+        height: 90px;
+
+        font-size: 3rem;
+    }
+}
+
+
+/* =========================================================
+   16. RESPONSIVE — MOBILES
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .hero .welcome-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hero .welcome-grid .stat-card {
+        padding: 18px 10px;
+        font-size: 0.85rem;
+    }
+
+    .hero .welcome-grid .stat-number {
+        font-size: 1.2rem;
+    }
 }
 
 @media (max-width: 480px) {
+
+    /* Navigation */
+
+    .nav-logo {
+        font-size: 1.05rem;
+    }
+
+    /* Bannière */
+
+    .logo-text-hero {
+        font-size: 1.5rem;
+    }
+
+    .slogan-hero {
+        gap: 6px;
+        font-size: 0.85rem;
+    }
+
+    /* Bienvenue */
+
+    .hero {
+        padding: 24px 18px;
+    }
+
+    .hero h2 {
+        font-size: 1.7rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    /* Classes */
+
+    .titre-choix-niveau {
+        font-size: 1.55rem;
+    }
+
+    .soustitre-choix-niveau {
+        margin-bottom: 22px;
+
+        font-size: 0.9rem;
+        text-align: left;
+    }
+
+    .cartes-niveau {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .cartes-niveau .carte-niveau,
+    .cartes-niveau .carte-archive {
+        padding: 21px;
+        border-radius: 13px;
+    }
+
+    /* Histoire */
+
     .histoire-glhub {
         padding: 22px 16px;
         border-radius: 14px;
@@ -1176,49 +1571,151 @@ footer p {
     .histoire-contenu > p {
         font-size: 0.93rem;
     }
-}
 
+    /* Installation */
 
+    .installation-apercu {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
 
-/* Correction du badge de l'année académique */
-.cartes-niveau .etiquette-promotion {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
+        margin: 30px auto;
+        padding: 22px 19px;
 
-    width: fit-content !important;
-    min-width: 0 !important;
-    max-width: 100%;
+        border-radius: 16px;
+    }
 
-    height: auto !important;
-    min-height: 0 !important;
-    aspect-ratio: auto !important;
+    .installation-apercu-icone {
+        flex-basis: 56px;
 
-    align-self: flex-start;
-    flex: 0 0 auto;
+        width: 56px;
+        height: 56px;
 
-    padding: 4px 12px !important;
-    margin: 0 0 8px !important;
+        border-radius: 14px;
+        font-size: 1.5rem;
+    }
 
-    border-radius: 999px;
-    white-space: nowrap;
-    line-height: 1.4 !important;
+    .installation-apercu-contenu h2 {
+        font-size: 1.25rem;
+    }
+
+    .installation-apercu-contenu p {
+        font-size: 0.93rem;
+        line-height: 1.65;
+    }
+
+    .installation-apercu-lien {
+        align-items: flex-start;
+        font-size: 0.9rem;
+    }
+
+    /* Découvrir GL HUB */
+
+    .decouvrir-glhub {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 25px;
+
+        margin: 30px auto;
+        padding: 25px 20px;
+
+        border-radius: 17px;
+    }
+
+    .decouvrir-glhub h2 {
+        font-size: 1.45rem;
+    }
+
+    .decouvrir-glhub p {
+        font-size: 0.94rem;
+    }
+
+    .decouvrir-lien {
+        justify-content: center;
+
+        width: 100%;
+        padding: 13px 14px;
+
+        font-size: 0.9rem;
+    }
+
+    .decouvrir-icone {
+        display: none;
+    }
+
+    /* Statistiques */
+
+    .hero .welcome-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 
 /* =========================================================
-   GL HUB — CONCLUSION DE LA VISION ISI HUB
-   ========================================================= */
+   17. MODE SOMBRE — SECTIONS PERSONNALISÉES
+========================================================= */
 
-.ambition-conclusion {
-    margin: 24px 0 0;
-    padding-top: 20px;
-    border-top: 1px solid var(--color-card-border);
+body.dark-theme .installation-apercu {
+    background: linear-gradient(
+        120deg,
+        rgba(59, 130, 246, 0.10),
+        rgba(255, 184, 0, 0.07)
+    );
 
-    color: var(--color-accent);
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    font-weight: 800;
-    line-height: 1.5;
-    text-align: center;
-    letter-spacing: 0.2px;
+    border-color: rgba(148, 163, 184, 0.17);
+}
+
+body.dark-theme .installation-apercu:hover {
+    border-color: rgba(255, 184, 0, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
+}
+
+body.dark-theme .installation-apercu-contenu h2 {
+    color: #e2e8f0;
+}
+
+body.dark-theme .installation-apercu-lien {
+    color: #FFB800;
+}
+
+body.dark-theme .installation-apercu-lien:hover {
+    color: #ffd66e;
+}
+
+body.dark-theme .decouvrir-glhub {
+    background: #111827;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+
+/* =========================================================
+   18. ACCESSIBILITÉ — RÉDUCTION DES ANIMATIONS
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .stat-card,
+    .cartes-niveau .carte-niveau,
+    .cartes-niveau .carte-archive,
+    .cartes-niveau .bouton-niveau,
+    .cartes-niveau button,
+    .installation-apercu,
+    .installation-apercu-lien,
+    .decouvrir-lien {
+        transition: none;
+    }
+
+    .stat-card:hover,
+    .cartes-niveau .carte-niveau:hover,
+    .cartes-niveau .carte-archive:hover,
+    .cartes-niveau .bouton-niveau:hover,
+    .cartes-niveau button:hover,
+    .installation-apercu:hover,
+    .decouvrir-lien:hover {
+        transform: none;
+    }
 }

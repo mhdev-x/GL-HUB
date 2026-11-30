@@ -1,376 +1,594 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preload" as="image" href="MEDIAS/hero-banner-800.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
-    <link rel="preload" as="image" href="MEDIAS/hero-banner-1600.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GL HUB est une plateforme éducative née en Génie Logiciel, avec l’ambition de s’étendre progressivement aux autres filières de l’établissement : ressources pédagogiques, espaces de classe, emplois du temps et échanges.">
-    <meta property="og:title" content="GL HUB — Plateforme éducative évolutive pour les filières de l’établissement">
-    <meta property="og:image" content="MEDIAS/hero-banner.jpg">
+
+    <title>GL HUB — Ressources et espaces de classe</title>
+
+    <meta name="description"
+        content="GL HUB centralise les ressources pédagogiques, les espaces de classe et les emplois du temps des étudiants en Génie Logiciel.">
+
+    <meta name="theme-color" content="#0B204C">
+
+    <meta property="og:title" content="GL HUB — Plateforme éducative">
+    <meta property="og:description"
+        content="Retrouve tes ressources pédagogiques et ton espace de classe sur GL HUB.">
+    <meta property="og:image" content="MEDIAS/hero-banner-1600.webp">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <link rel="preload"
+        as="image"
+        href="MEDIAS/hero-banner-800.webp"
+        type="image/webp"
+        media="(max-width: 768px)"
+        fetchpriority="high">
+
+    <link rel="preload"
+        as="image"
+        href="MEDIAS/hero-banner-1600.webp"
+        type="image/webp"
+        media="(min-width: 769px)"
+        fetchpriority="high">
+
+    <!-- Icônes -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
+
+    <!-- Feuilles de style -->
     <link rel="stylesheet" href="STYLES/index.css">
     <link rel="stylesheet" href="STYLES/theme.css">
     <link rel="stylesheet" href="STYLES/auth.css">
-    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
-    <title>GL HUB</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B204C">
-    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
-    <script src="pwa.js" defer></script>
     <link rel="stylesheet" href="STYLES/classes-nav.css">
+
+    <!-- Favicon et PWA -->
+    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
+    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Scripts PWA et notifications -->
+    <script src="pwa.js" defer></script>
     <script src="notifications.js" defer></script>
     <script src="notifications-l2.js" defer></script>
 </head>
 
 <body>
+
+    <!-- =====================================================
+         NAVIGATION PRINCIPALE
+    ====================================================== -->
+
     <nav>
         <div class="nav-interieur">
-            <!-- 1. Bouton Menu Mobile (Placé à gauche) -->
-            <button id="boutonMenuMobile" class="bouton-menu-mobile" aria-label="Menu">
+
+            <button
+                id="boutonMenuMobile"
+                class="bouton-menu-mobile"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false">
+
                 <i class="fa-solid fa-bars"></i>
             </button>
 
-            <!-- 2. Logo de la barre (Centre sur mobile) -->
             <a href="index.html" class="nav-logo">
-                <i class="fa-solid fa-user-graduate"></i>GL HUB
+                <i class="fa-solid fa-user-graduate"></i>
+                GL HUB
             </a>
 
-            <!-- 3. Menu complet (Desktop) -->
             <ul class="menu">
-                <li><a href="index.html"><i class="fa-solid fa-house fa-bounce" style="color: rgb(4, 51, 131);"></i>Accueil</a></li>
-                <li><a href="contact.html"><i class="fa-solid fa-envelope fa-bounce" style="color: rgb(4, 51, 131);"></i>Contact</a></li>
+
+                <li>
+                    <a href="index.html" aria-current="page">
+                        <i class="fa-solid fa-house"></i>
+                        Accueil
+                    </a>
+                </li>
+
+                <li>
+                    <a href="apropos.html">
+                        <i class="fa-solid fa-circle-info"></i>
+                        À propos
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact.html">
+                        <i class="fa-solid fa-envelope"></i>
+                        Contact
+                    </a>
+                </li>
+
                 <li class="menu-classes">
-                    <div id="declencheurClasses" class="menu-classes-declencheur lien-menu-bouton" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="sousMenuClasses"><i class="fa-solid fa-people-group fa-bounce" style="color: rgb(4, 51, 131);"></i>Classes<i class="fa-solid fa-chevron-down icone-chevron"></i></div>
-                    <ul id="sousMenuClasses" class="sous-menu-classes" hidden>
-                        <li><button type="button" id="choixL1"><i class="fa-solid fa-book-open"></i>L1 Génie Logiciel</button></li>
-                        <li><a href="acces-l2.html" id="choixL2"><i class="fa-solid fa-graduation-cap"></i>L2 Génie Logiciel</a></li>
+
+                    <div
+                        id="declencheurClasses"
+                        class="menu-classes-declencheur lien-menu-bouton"
+                        role="button"
+                        tabindex="0"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="sousMenuClasses">
+
+                        <i class="fa-solid fa-people-group"></i>
+                        Classes
+                        <i class="fa-solid fa-chevron-down icone-chevron"></i>
+                    </div>
+
+                    <ul
+                        id="sousMenuClasses"
+                        class="sous-menu-classes"
+                        hidden>
+
+                        <li>
+                            <button type="button" id="choixL1">
+                                <i class="fa-solid fa-book-open"></i>
+                                L1 Génie Logiciel
+                            </button>
+                        </li>
+
+                        <li>
+                            <a href="acces-l2.html" id="choixL2">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                L2 Génie Logiciel
+                            </a>
+                        </li>
+
                     </ul>
                 </li>
-                <li hidden><button id="boutonMatieres" class="lien-menu-bouton"><i class="fa-solid fa-bars"></i>Matières</button></li>
-                <li id="zoneAuthNav"><button id="boutonAuth" class="lien-menu-bouton"><i class="fa-solid fa-user"></i>Se connecter</button></li>
-                <li class="item-recherche">
-                    <form class="barre-recherche" role="search" autocomplete="off" onsubmit="return false;">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" name="q" id="rechercheCours" placeholder="Rechercher un cours..." autocomplete="off">
-                    </form>
-                    <div id="resultatsRecherche" class="resultats-recherche"></div>
+
+                <!-- Conservé pour le fonctionnement de niveau.js -->
+                <li hidden>
+                    <button
+                        id="boutonMatieres"
+                        class="lien-menu-bouton"
+                        type="button">
+
+                        <i class="fa-solid fa-book"></i>
+                        Matières
+                    </button>
                 </li>
+
+                <li id="zoneAuthNav">
+                    <button
+                        id="boutonAuth"
+                        class="lien-menu-bouton"
+                        type="button">
+
+                        <i class="fa-solid fa-user"></i>
+                        Se connecter
+                    </button>
+                </li>
+
+                <li class="item-recherche">
+
+                    <form
+                        class="barre-recherche"
+                        role="search"
+                        autocomplete="off"
+                        onsubmit="return false;">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            name="q"
+                            id="rechercheCours"
+                            placeholder="Rechercher un cours..."
+                            autocomplete="off">
+
+                    </form>
+
+                    <div
+                        id="resultatsRecherche"
+                        class="resultats-recherche">
+                    </div>
+
+                </li>
+
             </ul>
 
-            <!-- 4. Bouton Thème (Intégré à droite) -->
-            <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
+            <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Changer de thème">
+
                 <i class="fa-solid fa-moon"></i>
             </button>
+
         </div>
     </nav>
 
+
+    <!-- =====================================================
+         BANDEAU PRINCIPAL
+    ====================================================== -->
+
     <header class="site-header">
+
         <div class="hero-overlay-texte">
-            <div class="logo-text-hero">GL HUB</div>
+
+            <div class="logo-text-hero">
+                GL HUB
+            </div>
+
             <p class="slogan-hero">
                 <span>Un Hub</span>
-                <span>Une Communauté</span>
+                <span>Des Ressources</span>
                 <span>Une Progression</span>
             </p>
+
         </div>
+
     </header>
 
-    <!-- ===================== PANNEAU BURGER : MATIÈRES ===================== -->
+
+    <!-- =====================================================
+         PANNEAU LATÉRAL : MATIÈRES
+    ====================================================== -->
+
     <div id="voileMatieres" class="voile"></div>
+
     <aside id="panneauMatieres" class="panneau-lateral">
+
         <div class="panneau-entete">
-            <h3><i class="fa-solid fa-book"></i>Espace Matières</h3>
-            <button id="fermerPanneauMatieres" class="bouton-fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+
+            <h3>
+                <i class="fa-solid fa-book"></i>
+                Espace Matières
+            </h3>
+
+            <button
+                id="fermerPanneauMatieres"
+                class="bouton-fermer"
+                type="button"
+                aria-label="Fermer">
+
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
         </div>
 
-        <!-- Affiché si l'étudiant N'EST PAS connecté -->
+        <!-- Étudiant non connecté -->
+
         <div id="matieresVerrouillees" class="panneau-message">
+
             <i class="fa-solid fa-lock fa-2x"></i>
-            <p>Connecte-toi pour accéder aux cours, TD et examens de chaque matière.</p>
-            <button id="boutonConnexionDepuisPanneau" class="bouton-accent">Se connecter</button>
+
+            <p>
+                Connecte-toi pour accéder aux cours, TD et examens
+                de chaque matière.
+            </p>
+
+            <button
+                id="boutonConnexionDepuisPanneau"
+                class="bouton-accent"
+                type="button">
+
+                Se connecter
+            </button>
+
         </div>
 
-        <!-- Affiché si l'étudiant EST connecté -->
-        <ul id="listeMatieres" class="liste-matieres" style="display: none;">
-            <li><a href="langageC.html"><i class="fa-solid fa-bug" style="color: rgb(4, 51, 131);"></i>Langage C</a></li>
-            <li><a href="systemedExploitation.html"><i class="fa-brands fa-windows" style="color: rgb(6, 58, 147);"></i>Système d'Exploitation</a></li>
-            <li><a href="technologieWeb.html"><i class="fa-solid fa-laptop-code" style="color: rgb(6, 58, 147);"></i>Technologie Web</a></li>
-            <li><a href="basedeDonnees.html"><i class="fa-solid fa-database" style="color: rgb(6, 78, 146);"></i>Base de Données</a></li>
-            <li><a href="algo.html"><i class="fa-solid fa-brain" style="color: rgb(4, 51, 131);"></i>Algorithme</a></li>
+        <!-- Étudiant connecté -->
+
+        <ul
+            id="listeMatieres"
+            class="liste-matieres"
+            style="display: none;">
+
+            <li>
+                <a href="langageC.html">
+                    <i class="fa-solid fa-bug"></i>
+                    Langage C
+                </a>
+            </li>
+
+            <li>
+                <a href="systemedExploitation.html">
+                    <i class="fa-brands fa-windows"></i>
+                    Système d'Exploitation
+                </a>
+            </li>
+
+            <li>
+                <a href="technologieWeb.html">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    Technologie Web
+                </a>
+            </li>
+
+            <li>
+                <a href="basedeDonnees.html">
+                    <i class="fa-solid fa-database"></i>
+                    Base de Données
+                </a>
+            </li>
+
+            <li>
+                <a href="algo.html">
+                    <i class="fa-solid fa-brain"></i>
+                    Algorithme
+                </a>
+            </li>
+
         </ul>
+
     </aside>
 
-    <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
+
+    <!-- =====================================================
+         MODALE AUTHENTIFICATION
+    ====================================================== -->
+
     <div id="voileAuth" class="voile"></div>
+
     <div id="modaleAuth" class="modale">
-            <!-- Contenu construit par auth.js : un seul bouton, "Continuer avec Google" -->
-        </div>
+        <!-- Contenu généré par auth.js -->
+    </div>
+
+
+    <!-- =====================================================
+         CONTENU PRINCIPAL
+    ====================================================== -->
 
     <main class="container">
 
-        <!-- PRÉSENTATION DE LA PLATEFORME -->
+
+        <!-- PRÉSENTATION -->
+
         <section class="hero" aria-labelledby="titreBienvenue">
-            <h2 class="BGLHUB" id="titreBienvenue">Bienvenue sur GL HUB</h2>
+
+            <h2 class="BGLHUB" id="titreBienvenue">
+                Bienvenue sur GL HUB
+            </h2>
+
             <p>
-                GL HUB est une plateforme éducative créée par un étudiant en Génie Logiciel, pour les étudiants.
-                Elle répond à un besoin concret : retrouver au même endroit les ressources pédagogiques et les outils
-                utiles à l'organisation de la vie universitaire, sans dépendre de supports dispersés entre plusieurs
-                espaces et conversations.
+                Une plateforme éducative pensée pour faciliter
+                l'accès aux ressources pédagogiques et accompagner
+                les étudiants tout au long de leur parcours universitaire.
             </p>
+
             <p>
-                La plateforme rassemble les cours, TD, examens et ressources complémentaires, tout en proposant des
-                espaces dédiés aux différentes promotions. Selon la classe, les étudiants peuvent également retrouver
-                leur emploi du temps, échanger avec leurs camarades, recevoir des notifications et accéder aux outils
-                de leur communauté.
+                Retrouvez les cours, TD, examens, emplois du temps
+                et différents outils organisés dans des espaces
+                adaptés à chaque promotion.
             </p>
+
             <p>
-                Aujourd'hui, GL HUB propose des espaces pour la <strong>L1 Génie Logiciel</strong> et la
-                <strong>L2 Génie Logiciel</strong>, ainsi qu'une <strong>archive pédagogique de l'ancienne L1
-                (2025-2026)</strong>. La plateforme a vocation à évoluer avec les prochaines promotions et à devenir
-                progressivement un point de référence pour le partage, la collaboration et la progression des étudiants.
-                Les conditions d'accès sont précisées pour chaque espace et chaque ressource ; certaines ressources
-                d'archives peuvent être payantes.
+                GL HUB propose actuellement des espaces dédiés à la
+                <strong>L1 Génie Logiciel</strong> et à la
+                <strong>L2 Génie Logiciel</strong>, ainsi qu'une
+                archive pédagogique de l'ancienne promotion
+                <strong>L1 2025-2026</strong>.
             </p>
 
-            <div class="welcome-grid" aria-label="En bref sur GL HUB">
+            <!-- Statistiques -->
+
+            <div class="welcome-grid" aria-label="GL HUB en quelques chiffres">
+
                 <div class="stat-card">
-                    <span class="stat-number" id="statClasses">2</span>
-                    Classes actuellement configurées
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number" id="statArchives">1</span>
-                    Archive pédagogique distincte
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">Cours · TD · Examens</span>
-                    Des supports centralisés pour travailler
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">Une communauté</span>
-                    Des espaces pour s'organiser et échanger
-                </div>
-            </div>
-        </section>
 
-        <!-- ESPACES DE CLASSE ET ARCHIVE -->
-        <section class="choix-niveau" aria-labelledby="titreChoixNiveau">
-            <h2 class="titre-choix-niveau" id="titreChoixNiveau">Retrouve ton espace</h2>
-            <p class="soustitre-choix-niveau">
-                Sélectionne ta classe pour retrouver les ressources et les services correspondant à ta promotion.
-                L'archive de l'année précédente est présentée séparément.
-            </p>
-
-            <div class="cartes-niveau" id="cartesClasses" aria-live="polite">
-                <p class="chargement-classes">Chargement des espaces disponibles…</p>
-            </div>
-            <noscript>
-                <p class="message-classes-indisponibles">
-                    Active JavaScript pour afficher les espaces de classe disponibles.
-                </p>
-            </noscript>
-        </section>
-
-
-<!-- ===================== HISTOIRE DE GL HUB ===================== -->
-<section class="histoire-glhub" aria-labelledby="titreHistoireGLHUB">
-
-    <div class="histoire-contenu">
-
-        <span class="histoire-surtitre">
-            <i class="fa-solid fa-book-open"></i>
-            L'histoire du projet
-        </span>
-
-        <h2 id="titreHistoireGLHUB">
-            Tout a commencé par un projet d'examen...
-        </h2>
-
-        <p class="histoire-introduction">
-            GL HUB n'est pas né comme une grande plateforme.
-            À l'origine, c'était simplement un projet d'examen réalisé
-            dans le cadre du cours de <strong>Technologie Web,
-            au premier semestre de l'année académique 2025-2026</strong>.
-        </p>
-
-        <p>
-            Mais après l'examen, le projet a continué son chemin.
-            Au fil de mon apprentissage en Génie Logiciel, chaque
-            nouvelle notion découverte, chaque compétence acquise
-            et chaque nouvelle idée représentaient une occasion
-            d'améliorer le site.
-        </p>
-
-        <p>
-            Ce que j'apprenais, j'essayais progressivement de le
-            mettre en pratique dans GL HUB. Une fonctionnalité après
-            l'autre, une correction après l'autre, le projet a grandi
-            bien au-delà de son objectif initial.
-        </p>
-
-        <p>
-            Aujourd'hui, cette évolution continue. GL HUB grandit
-            avec les connaissances acquises, les besoins des étudiants
-            et les nouvelles idées qui restent à concrétiser.
-        </p>
-
-        <blockquote class="histoire-citation">
-            <i class="fa-solid fa-quote-left"></i>
-            D'un projet d'examen à une plateforme en constante évolution,
-            GL HUB est une aventure d'apprentissage, de persévérance
-            et de passion pour le développement logiciel.
-        </blockquote>
-
-        <div class="histoire-signature">
-            <span class="histoire-ligne"></span>
-            <span>Et l'histoire continue de s'écrire...</span>
-        </div>
-
-    </div>
-
-    <div class="histoire-reperes" aria-label="Les grandes étapes de GL HUB">
-
-        <article class="histoire-repere">
-            <span class="repere-icone">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </span>
-            <div>
-                <span class="repere-date">2025-2026 · 1er semestre</span>
-                <h3>La naissance</h3>
-                <p>Un projet d'examen dans le cadre du cours de Technologie Web.</p>
-            </div>
-        </article>
-
-        <article class="histoire-repere">
-            <span class="repere-icone">
-                <i class="fa-solid fa-code"></i>
-            </span>
-            <div>
-                <span class="repere-date">Au fil de l'apprentissage</span>
-                <h3>L'évolution</h3>
-                <p>De nouvelles connaissances transformées en fonctionnalités et améliorations.</p>
-            </div>
-        </article>
-
-        <article class="histoire-repere histoire-repere-actuel">
-            <span class="repere-icone">
-                <i class="fa-solid fa-rocket"></i>
-            </span>
-            <div>
-                <span class="repere-date">Aujourd'hui et demain</span>
-                <h3>La continuité</h3>
-                <p>Un projet qui poursuit son évolution et dont le potentiel reste à construire.</p>
-            </div>
-        </article>
-
-    </div>
-
-</section>
-
-
-                    <!-- AMBITION : ÉVOLUTION VERS ISI HUB -->
-            <section class="ambition-etablissement" aria-labelledby="titreAmbitionEtablissement">
-
-                <div class="ambition-entete">
-                    <span class="ambition-surtitre">
-                        <i class="fa-solid fa-compass"></i> Notre vision
+                    <span class="stat-number" id="statClasses">
+                        2
                     </span>
 
-                    <h2 id="titreAmbitionEtablissement">
-                        Une ambition qui dépasse le Génie Logiciel
-                    </h2>
-
-                    <p>
-                        GL HUB est né au sein de la filière Génie Logiciel,
-                        mais sa vision ne s'arrête pas là. L'ambition est de
-                        construire progressivement un environnement numérique
-                        commun à toute la communauté étudiante de l'ISI Keur Massar.
-                    </p>
-                </div>
-
-                <div class="ambition-etapes" aria-label="La vision à long terme du projet">
-
-                    <article class="ambition-etape ambition-etape-actuelle">
-                        <span class="ambition-numero">
-                            <i class="fa-solid fa-code"></i>
-                        </span>
-
-                        <div>
-                            <h3>Le point de départ</h3>
-                            <p>
-                                <strong>GL HUB</strong><br>
-                                Une plateforme initialement développée autour
-                                du Génie Logiciel, qui continue d'évoluer pour
-                                répondre aux besoins des étudiants.
-                            </p>
-                            <span class="ambition-statut">Projet actuel</span>
-                        </div>
-                    </article>
-
-                    <article class="ambition-etape">
-                        <span class="ambition-numero">
-                            <i class="fa-solid fa-layer-group"></i>
-                        </span>
-
-                        <div>
-                            <h3>Un environnement commun</h3>
-                            <p>
-                                <strong>Les différentes filières</strong><br>
-                                Étendre progressivement la plateforme pour
-                                proposer à chaque filière des espaces adaptés :
-                                cours, TD, examens, emplois du temps, ressources
-                                pédagogiques et outils d'échange.
-                            </p>
-                            <span class="ambition-statut">Objectif à venir</span>
-                        </div>
-                    </article>
-
-                    <article class="ambition-etape">
-                        <span class="ambition-numero">
-                            <i class="fa-solid fa-building-columns"></i>
-                        </span>
-
-                        <div>
-                            <h3>Vers ISI HUB</h3>
-                            <p>
-                                <strong>Une plateforme pour tout l'ISI</strong><br>
-                                Faire évoluer GL HUB vers ISI HUB : un
-                                environnement numérique centralisé, accessible
-                                et pensé pour accompagner les étudiants tout
-                                au long de leur parcours académique.
-                            </p>
-                            <span class="ambition-statut">Vision à long terme</span>
-                        </div>
-                    </article>
+                    Classes configurées
 
                 </div>
 
-                <p class="ambition-precision">
-                    ISI HUB représente une ambition pour l'avenir.
-                    Son développement dépendra de l'évolution du projet
-                    et de son ouverture progressive aux autres filières.
+                <div class="stat-card">
+
+                    <span class="stat-number" id="statArchives">
+                        1
+                    </span>
+
+                    Archive pédagogique
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+                        Cours · TD · Examens
+                    </span>
+
+                    Des supports centralisés
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+                        Une plateforme
+                    </span>
+
+                    Des espaces organisés par promotion
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ESPACES DE CLASSE ET ARCHIVE
+        ================================================== -->
+
+        <section
+            class="choix-niveau"
+            aria-labelledby="titreChoixNiveau">
+
+            <h2
+                class="titre-choix-niveau"
+                id="titreChoixNiveau">
+
+                Retrouve ton espace
+
+            </h2>
+
+            <p class="soustitre-choix-niveau">
+
+                Sélectionne ta classe pour retrouver les ressources
+                et les services correspondant à ta promotion.
+                L'archive de l'année précédente est présentée séparément.
+
+            </p>
+
+            <div
+                class="cartes-niveau"
+                id="cartesClasses"
+                aria-live="polite">
+
+                <p class="chargement-classes">
+                    Chargement des espaces disponibles…
                 </p>
 
-                <p class="ambition-conclusion">
-                    GL HUB aujourd'hui. ISI HUB demain, Inshaa’Allah.
+            </div>
+
+            <noscript>
+
+                <p class="message-classes-indisponibles">
+                    Active JavaScript pour afficher les espaces
+                    de classe disponibles.
                 </p>
 
-            </section>
+            </noscript>
+
+        </section>
+
+
+        <!-- =================================================
+             INSTALLATION DE GL HUB
+        ================================================== -->
+
+        <section
+            class="installation-apercu"
+            aria-labelledby="titreInstallation">
+
+            <div class="installation-apercu-icone">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+
+            <div class="installation-apercu-contenu">
+
+                <h2 id="titreInstallation">
+                    GL HUB vous accompagne partout
+                </h2>
+
+                <p>
+                    Installe la plateforme sur ton téléphone ou ton
+                    ordinateur pour retrouver plus facilement tes
+                    espaces de classe, directement depuis ton écran
+                    d'accueil.
+                </p>
+
+                <a
+                    href="apropos.html#installation"
+                    class="installation-apercu-lien">
+
+                    Découvrir comment installer GL HUB
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DÉCOUVRIR LE PROJET
+        ================================================== -->
+
+        <section
+            class="decouvrir-glhub"
+            aria-labelledby="titreDecouvrir">
+
+            <div class="decouvrir-contenu">
+
+                <span class="decouvrir-surtitre">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Découvrir le projet
+                </span>
+
+                <h2 id="titreDecouvrir">
+                    Derrière GL HUB, une idée et une ambition
+                </h2>
+
+                <p>
+                    Découvre l'histoire du projet, son évolution,
+                    ses objectifs et sa vision pour les prochaines années.
+                </p>
+
+                <a href="apropos.html" class="decouvrir-lien">
+
+                    En savoir plus sur GL HUB
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+            <div class="decouvrir-icone">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+        </section>
+
 
     </main>
 
+
+    <!-- =====================================================
+         PIED DE PAGE
+    ====================================================== -->
+
     <footer>
-        <p>&copy; 2026 - GL HUB | Département Informatique</p>
+
+        <p>
+            &copy; 2026 GL HUB.
+            Projet personnel développé dans un cadre académique.
+        </p>
+
+        <p>
+            Une initiative indépendante, sans représentation
+            institutionnelle officielle.
+        </p>
+
+        <p>
+            <a href="apropos.html">À propos du projet</a>
+            <span aria-hidden="true"> · </span>
+            <a href="contact.html">Contact</a>
+        </p>
+
     </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabaseClient.js"></script>
-<script src="theme.js"></script>
-<script src="auth.js"></script>
+
+
+    <!-- =====================================================
+         SCRIPTS
+    ====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabaseClient.js"></script>
+    <script src="theme.js"></script>
+    <script src="auth.js"></script>
     <script src="classes-nav.js"></script>
-<script src="accueil.js"></script>
-<script src="niveau.js"></script>
+    <script src="accueil.js"></script>
+    <script src="niveau.js"></script>
+
 </body>
 </html>

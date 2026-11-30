@@ -2,7 +2,7 @@
   "id": "/",
   "name": "GL HUB",
   "short_name": "GL HUB",
-  "description": "Plateforme gratuite pour les étudiants en Génie Logiciel : cours, TD, examens, emploi du temps et discussion de classe.",
+  "description": "Plateforme gratuite pour les étudiants en Génie Logiciel : cours, TD, examens, ressources pédagogiques et emploi du temps.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html?source=pwa",
@@ -19,7 +19,6 @@
   ],
   "shortcuts": [
     { "name": "Emploi du temps", "short_name": "Emploi du temps", "url": "./emploi-du-temps-l2.html" },
-    { "name": "Discussion de la classe", "short_name": "Discussion", "url": "./discussion-l2.html" },
     { "name": "Ressources de la classe", "short_name": "Ressources", "url": "./espace-l2.html" }
   ]
 }

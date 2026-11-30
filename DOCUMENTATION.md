@@ -44,7 +44,7 @@ J'ai voulu un endroit unique où :
 - l'accès est **simple** (un navigateur suffit, sur téléphone comme sur ordinateur) ;
 - la plateforme reste **gratuite** ;
 - les étudiants peuvent **progresser à leur rythme** ;
-- et, pour notre classe, l'**emploi du temps** et les **échanges** sont au même endroit que les cours.
+- et, pour notre classe, l'**emploi du temps** est au même endroit que les cours.
 
 ---
 
@@ -64,7 +64,7 @@ Entre mars et octobre 2026, le projet a changé de nature plusieurs fois :
 2. **Des comptes** : en août, avec Supabase, les étudiants ont pu s'inscrire et se connecter.
 3. **Un modèle à repenser** : un premier système de paiement par ressource a existé, puis il a été remplacé en septembre par un déblocage progressif grâce à des quiz. La plateforme est devenue 100 % gratuite.
 4. **De la sécurité** : les fichiers ne sont plus livrés par des liens copiables, mais par une fonction serveur qui vérifie l'accès à chaque fois.
-5. **Plusieurs classes** : en octobre, GL HUB accueille la **L1** et la **L2**, avec pour la L2 un espace privé (ressources, emploi du temps, discussion).
+5. **Plusieurs classes** : en octobre, GL HUB accueille la **L1** et la **L2**, avec pour la L2 un espace privé (ressources et emploi du temps).
 6. **Une connexion plus simple** : le formulaire d'inscription, le mot de passe et l'adresse institutionnelle générée automatiquement disparaissent au profit d'un seul bouton, « Continuer avec Google ».
 
 ---
@@ -104,14 +104,13 @@ Le détail complet est dans le [journal des versions](CHANGELOG.md). Voici le fi
 | Comptes | Authentification **Supabase**, avec **Google** comme seule connexion | Éviter de gérer des mots de passe : pas d'oubli, pas de vol |
 | Fichiers | **Supabase Storage** (buckets privés) | Des fichiers qui ne sont jamais publics |
 | Code serveur | **Edge Functions** Supabase | Vérifier les accès et corriger les quiz côté serveur, là où on ne peut pas tricher |
-| Temps réel | **Supabase Realtime** | Messages et emploi du temps qui se mettent à jour sans recharger |
-| Tâches planifiées | **pg_cron** | Nettoyer automatiquement la discussion chaque nuit |
+| Temps réel | **Supabase Realtime** | Emploi du temps qui se met à jour sans recharger |
 | Hébergement | **Vercel** | Un déploiement automatique à chaque envoi sur GitHub |
 
 ### Les principes que j'ai suivis
 
 1. **La sécurité est dans la base de données, pas dans l'interface.** Cacher un bouton ne protège rien : quelqu'un peut appeler la base directement. Les règles qui décident qui peut lire ou écrire sont donc écrites en SQL (RLS et triggers), et l'interface ne fait que les refléter.
-2. **Le navigateur n'est jamais cru sur parole.** L'auteur d'un message, l'état d'un dépôt ou le nom affiché sont imposés par le serveur.
+2. **Le navigateur n'est jamais cru sur parole.** L'auteur d'un dépôt, son état ou le nom affiché sont imposés par le serveur.
 3. **Un fichier privé reste privé.** Il n'est jamais donné au navigateur sous la forme d'un lien réutilisable : une fonction serveur vérifie l'accès, puis renvoie le fichier lui-même.
 4. **Tout ce qui est affiché est traité comme du texte.** Aucun contenu saisi par un utilisateur n'est interprété comme du code (`textContent` plutôt que `innerHTML`).
 5. **Des scripts relançables.** Chaque script SQL peut être exécuté plusieurs fois sans casser la base.
@@ -132,7 +131,6 @@ Voici comment cette idée est devenue l'espace L2.
 | Ne pas dépendre d'une seule personne | Le responsable et l'administrateur publient directement, et peuvent corriger ou supprimer une ressource de leur classe |
 | Partager des vidéos | Liens YouTube avec miniature et lecteur intégré au site |
 | Un emploi du temps qui change en cours de semaine | Une séance par ligne, marquée « Modifié » ou « Annulé » automatiquement, visible en direct |
-| Échanger en écrit et en vocal sans alourdir la base | Fenêtre glissante de 7 jours : masquage par la base, puis suppression réelle chaque nuit |
 | Que chacun trouve la bonne page | Menu « Classes » : L1, L2, connexion ou demande d'accès selon la situation |
 
 ---
@@ -218,8 +216,8 @@ alter table demandes drop column if exists nom;
 
 #### 11. Supprimer une ligne ne supprime pas le fichier
 
-- **Problème** : pour alléger la base, la discussion doit être effacée après 7 jours. Mais supprimer une ligne de la table des fichiers dans la base **ne supprime pas** le vrai fichier stocké.
-- **Solution** : une Edge Function de nettoyage, qui passe par l'API de Storage pour retirer d'abord les fichiers, puis les messages. En plus, une règle RLS masque dès maintenant tout message de plus de 7 jours : même si le nettoyage est en panne, personne ne voit un ancien message.
+- **Problème** : supprimer une ligne qui référence un fichier dans la base **ne supprime pas** le fichier réellement stocké.
+- **Solution** : supprimer explicitement le fichier dans Storage, puis la ligne correspondante dans la base.
 - **Leçon** : quand une donnée existe à deux endroits (la base et le stockage), il faut la supprimer aux **deux** endroits.
 
 #### 12. Supprimer un fichier demande aussi le droit de le lire
@@ -267,7 +265,7 @@ bouton.addEventListener("click", () => {
 
 #### 17. Une règle CSS qui visait trop large
 
-- **Problème** : les onglets de l'espace L2 (Ressources, Emploi du temps, Discussion) restaient collés en haut de la page, par-dessus la barre de navigation.
+- **Problème** : les onglets de l'espace L2 (Ressources, Emploi du temps) restaient collés en haut de la page, par-dessus la barre de navigation.
 - **Cause** : ils étaient écrits avec la balise `<nav>`, et la feuille de style contenait une règle globale `nav { position: sticky; top: 0; }` destinée à la barre du site.
 - **Solution** : une règle plus précise qui neutralise celle-là pour les onglets.
 - **Leçon** : une règle CSS écrite pour une balise s'applique à **toutes** les balises du même nom. Préférer des classes.
@@ -374,7 +372,7 @@ Placez les fichiers dans un **bucket privé**, et ne donnez jamais de lien direc
 
 ### Étape 8 : le temps réel et les tâches planifiées (si besoin)
 
-Pour une discussion ou un emploi du temps qui change, le temps réel évite de recharger la page. Prévoyez toujours un **secours** (un rafraîchissement régulier) au cas où la connexion temps réel est coupée. Pour nettoyer des données chaque nuit, utilisez une tâche planifiée (`pg_cron`) qui appelle une fonction serveur protégée par un secret.
+Pour un emploi du temps qui change, le temps réel évite de recharger la page. Prévoyez toujours un **secours** (un rafraîchissement régulier) au cas où la connexion temps réel est coupée. Pour nettoyer des données chaque nuit, utilisez une tâche planifiée (`pg_cron`) qui appelle une fonction serveur protégée par un secret.
 
 ### Étape 9 : tester, y compris ce qui ne doit pas marcher
 
@@ -400,7 +398,7 @@ Pour une discussion ou un emploi du temps qui change, le temps réel évite de r
 - [ ] La page a été testée sur téléphone, en thème sombre, et sur un appareil ancien
 - [ ] Il existe un moyen de supprimer un contenu abusif (modération)
 - [ ] Aucune action importante ne dépend d'une seule personne qui pourrait être absente
-- [ ] Les utilisateurs savent ce qui est conservé et pendant combien de temps (ici : 7 jours pour la discussion)
+- [ ] Les utilisateurs savent quelles données sont conservées et pendant combien de temps
 - [ ] Le README explique comment installer et administrer le projet
 
 ### Erreurs à éviter

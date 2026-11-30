@@ -1,352 +1,924 @@
+
 // ========================================================
-// CLASSES - menu "Classes" et adaptation des pages d'espace de classe
+// CLASSES - Menu "Classes" et adaptation des pages d'espace
 //
-//  1. Le menu "Classes" est construit ici (L1, L2, archive), pour ne pas
-//     avoir à modifier toutes les pages HTML.
-//  2. window.GLClasse indique la classe de la page courante, lue dans
-//     l'adresse (?classe=l1-gl-2026-2027). Sans paramètre : la L2, donc les
-//     adresses actuelles de la L2 continuent de fonctionner.
-//  3. Sur une page d'une autre classe que la L2, le script adapte
-//     automatiquement les liens (ajout de ?classe=...), les textes
-//     ("L2" devient "L1") et masque la discussion si la classe n'en a pas.
+// 1. Le menu "Classes" est construit ici (L1, L2, archive).
+// 2. window.GLClasse indique la classe de la page courante.
+// 3. Les liens, textes et fonctionnalités sont adaptés selon
+//    la classe sélectionnée.
 //
-// Pour ajouter une classe plus tard : une ligne dans CLASSES ci-dessous
-// (et la ligne correspondante dans la table "classes" de Supabase).
+// Pour ajouter une classe plus tard :
+// - ajouter une configuration dans CLASSES ;
+// - ajouter la classe correspondante dans Supabase.
 //
-// La vraie protection est en base (RLS) : ce fichier ne fait que diriger
-// l'utilisateur vers la bonne page et adapter l'affichage.
+// IMPORTANT :
+// La véritable protection des données est assurée par les
+// politiques RLS de Supabase. Ce fichier gère uniquement
+// la navigation et l'affichage.
 // ========================================================
+
 (function () {
 
-    let SLUG_PAR_DEFAUT = "l2-gl-2026-2027";
-    let CLE_REPRISE = "glhubReprendreClasse";
-    let PAGE_ACCES = "acces-l2.html";
-    let PAGE_ESPACE = "espace-l2.html";
-    let PAGE_GESTION = "gestion-classe.html";
+    // ====================================================
+    // CONFIGURATION GÉNÉRALE
+    // ====================================================
 
-    // Pages qui dépendent de la classe : leurs liens reçoivent ?classe=... hors L2
-    let PAGES_CLASSE = [
-        "acces-l2.html", "espace-l2.html", "responsable-l2.html",
-        "emploi-du-temps-l2.html", "discussion-l2.html", "gestion-classe.html"
+    const SLUG_PAR_DEFAUT = "l2-gl-2026-2027";
+    const CLE_REPRISE = "glhubReprendreClasse";
+
+    const PAGE_ACCES = "acces-l2.html";
+    const PAGE_ESPACE = "espace-l2.html";
+    const PAGE_GESTION = "gestion-classe.html";
+
+    // Pages dont les liens dépendent de la classe sélectionnée.
+
+    const PAGES_CLASSE = [
+        "acces-l2.html",
+        "espace-l2.html",
+        "responsable-l2.html",
+        "emploi-du-temps-l2.html",
+        "gestion-classe.html"
     ];
 
-    let CLASSES = [
+
+    // ====================================================
+    // CONFIGURATION DES CLASSES
+    // ====================================================
+
+        const CLASSES = [
         {
             slug: "l1-gl-2026-2027",
             libelle: "L1 Génie Logiciel",
             court: "L1",
             long: "Licence 1",
             icone: "fa-book-open",
-            discussion: false,
+
+            emploiDuTemps: true,
             gestionParResponsable: true
         },
+
         {
             slug: "l2-gl-2026-2027",
             libelle: "L2 Génie Logiciel",
             court: "L2",
             long: "Licence 2",
             icone: "fa-graduation-cap",
-            discussion: true,
-            gestionParResponsable: false
+
+            emploiDuTemps: true,
+            gestionParResponsable: true
         }
     ];
 
-    // ---------- Classe de la page courante ----------
-    let slugDemande = new URLSearchParams(window.location.search).get("classe");
-    let configCourante = CLASSES.find(c => c.slug === slugDemande)
-        || CLASSES.find(c => c.slug === SLUG_PAR_DEFAUT);
-    let parDefaut = configCourante.slug === SLUG_PAR_DEFAUT;
 
-    // Adresse d'une page de classe : la L2 garde ses adresses d'origine
-    let url = (page, slug) => {
-        let cible = slug || configCourante.slug;
-        return cible === SLUG_PAR_DEFAUT ? page : `${page}?classe=${encodeURIComponent(cible)}`;
+    // ====================================================
+    // DÉTECTION DE LA CLASSE COURANTE
+    // ====================================================
+
+    const slugDemande =
+        new URLSearchParams(window.location.search).get("classe");
+
+    const configCourante =
+        CLASSES.find(c => c.slug === slugDemande) ||
+        CLASSES.find(c => c.slug === SLUG_PAR_DEFAUT);
+
+    const parDefaut =
+        configCourante.slug === SLUG_PAR_DEFAUT;
+
+
+    // ====================================================
+    // CONSTRUCTION DES URLS
+    // ====================================================
+
+    // La L2 conserve ses anciennes adresses.
+    // Les autres classes utilisent ?classe=...
+
+    const url = (page, slug) => {
+
+        const cible = slug || configCourante.slug;
+
+        return cible === SLUG_PAR_DEFAUT
+            ? page
+            : `${page}?classe=${encodeURIComponent(cible)}`;
     };
 
+
+    // ====================================================
+    // API GLOBALE DES CLASSES
+    // ====================================================
+
     window.GLClasse = Object.freeze({
+
         slug: configCourante.slug,
         config: configCourante,
         parDefaut: parDefaut,
         url: url,
         toutes: CLASSES
+
     });
 
-    let pageCourante = () => window.location.pathname.split("/").pop() || "index.html";
 
-    // ---------- Où envoyer l'utilisateur pour une classe ? ----------
-    let destination = async (slug, utilisateur) => {
+    const pageCourante = () =>
+        window.location.pathname.split("/").pop() || "index.html";
+
+
+    // ====================================================
+    // DÉTERMINER LA DESTINATION D'UN UTILISATEUR
+    // ====================================================
+
+    const destination = async (slug, utilisateur) => {
+
         try {
-            let { data: classe, error: erreurClasse } = await supabaseClient
-                .from("classes").select("id").eq("slug", slug).maybeSingle();
-            if (erreurClasse || !classe) return url(PAGE_ACCES, slug);
 
-            let [reponseMembre, reponseAdmin] = await Promise.all([
-                supabaseClient.from("membres_classe").select("role")
-                    .eq("classe_id", classe.id).eq("user_id", utilisateur.id).maybeSingle(),
-                supabaseClient.from("admins").select("user_id")
-                    .eq("user_id", utilisateur.id).maybeSingle()
+            // Recherche de la classe dans Supabase.
+
+            const { data: classe, error: erreurClasse } =
+                await supabaseClient
+                    .from("classes")
+                    .select("id")
+                    .eq("slug", slug)
+                    .maybeSingle();
+
+            if (erreurClasse || !classe) {
+                return url(PAGE_ACCES, slug);
+            }
+
+
+            // Vérification de l'appartenance à la classe
+            // et du statut administrateur.
+
+            const [reponseMembre, reponseAdmin] = await Promise.all([
+
+                supabaseClient
+                    .from("membres_classe")
+                    .select("role")
+                    .eq("classe_id", classe.id)
+                    .eq("user_id", utilisateur.id)
+                    .maybeSingle(),
+
+                supabaseClient
+                    .from("admins")
+                    .select("user_id")
+                    .eq("user_id", utilisateur.id)
+                    .maybeSingle()
+
             ]);
-            if (reponseMembre.data || reponseAdmin.data) return url(PAGE_ESPACE, slug);
+
+
+            // Un membre ou un administrateur peut accéder
+            // à l'espace correspondant.
+
+            if (reponseMembre.data || reponseAdmin.data) {
+                return url(PAGE_ESPACE, slug);
+            }
+
+            // Sinon, il doit passer par la page d'accès.
+
             return url(PAGE_ACCES, slug);
+
         } catch (e) {
+
             console.error("Menu Classes :", e);
+
             return url(PAGE_ACCES, slug);
         }
     };
 
-    let ouvrirClasse = async (slug, evenement) => {
-        if (evenement && evenement.preventDefault) evenement.preventDefault();
 
-        let { data } = await supabaseClient.auth.getSession();
+    // ====================================================
+    // OUVERTURE D'UN ESPACE DE CLASSE
+    // ====================================================
+
+    const ouvrirClasse = async (slug, evenement) => {
+
+        if (evenement && evenement.preventDefault) {
+            evenement.preventDefault();
+        }
+
+        const { data } =
+            await supabaseClient.auth.getSession();
+
+
+        // Utilisateur non connecté.
+
         if (!data.session) {
+
             if (window.ouvrirModaleAuth) {
-                // Après la connexion, on reprend le chemin vers cette classe automatiquement
-                try { sessionStorage.setItem(CLE_REPRISE, slug); } catch (_) { /* stockage bloqué : tant pis */ }
+
+                // Mémorisation de la classe demandée.
+                // L'utilisateur sera redirigé après connexion.
+
+                try {
+                    sessionStorage.setItem(CLE_REPRISE, slug);
+                } catch (_) {
+                    // Le stockage peut être indisponible.
+                }
+
                 window.ouvrirModaleAuth();
+
             } else {
+
                 window.location.href = url(PAGE_ACCES, slug);
             }
+
             return;
         }
-        window.location.href = await destination(slug, data.session.user);
+
+
+        // Utilisateur connecté :
+        // déterminer sa destination.
+
+        window.location.href =
+            await destination(slug, data.session.user);
     };
 
-    // L'archive (ex "L1") : le panneau des matières
-    let ouvrirArchive = () => {
-        let boutonMatieres = document.querySelector("#boutonMatieres");
-        if (boutonMatieres) boutonMatieres.click();
+
+    // ====================================================
+    // OUVERTURE DE L'ARCHIVE PÉDAGOGIQUE
+    // ====================================================
+
+    const ouvrirArchive = () => {
+
+        const boutonMatieres =
+            document.querySelector("#boutonMatieres");
+
+        if (boutonMatieres) {
+            boutonMatieres.click();
+        }
     };
 
-    // Noms conservés pour les scripts qui les utiliseraient déjà
+
+    // ====================================================
+    // API DE NAVIGATION HISTORIQUE
+    // ====================================================
+
+    // Ces noms sont conservés pour éviter de casser
+    // d'éventuels appels provenant d'autres scripts.
+
     window.GLClasses = Object.freeze({
-        ouvrirL2: (evenement) => ouvrirClasse(SLUG_PAR_DEFAUT, evenement),
+
+        ouvrirL2: (evenement) =>
+            ouvrirClasse(SLUG_PAR_DEFAUT, evenement),
+
         ouvrirL1: ouvrirArchive,
+
         ouvrirClasse: ouvrirClasse,
+
         ouvrirArchive: ouvrirArchive
+
     });
 
-    // ---------- Construction du menu ----------
-    let creerIcone = (classes) => {
-        let i = document.createElement("i");
-        i.className = `fa-solid ${classes}`;
-        return i;
+
+    // ====================================================
+    // OUTIL DE CRÉATION DES ICÔNES
+    // ====================================================
+
+    const creerIcone = (classes) => {
+
+        const icone = document.createElement("i");
+
+        icone.className = `fa-solid ${classes}`;
+        icone.setAttribute("aria-hidden", "true");
+
+        return icone;
     };
 
-    let declencheur = document.querySelector("#declencheurClasses");
-    let sousMenu = document.querySelector("#sousMenuClasses");
+
+    // ====================================================
+    // CONSTRUCTION DU MENU "CLASSES"
+    // ====================================================
+
+    const declencheur =
+        document.querySelector("#declencheurClasses");
+
+    const sousMenu =
+        document.querySelector("#sousMenuClasses");
+
 
     if (declencheur && sousMenu) {
-        let elementsMenu = CLASSES.map(cfg => {
-            let li = document.createElement("li");
-            let lien = document.createElement("a");
-            lien.id = `choix-${cfg.slug}`;
-            lien.href = url(PAGE_ACCES, cfg.slug);
-            lien.append(creerIcone(cfg.icone), cfg.libelle);
-            lien.addEventListener("click", (e) => { fermerMenu(); ouvrirClasse(cfg.slug, e); });
+
+        // -----------------------------------------------
+        // Liens des classes actives
+        // -----------------------------------------------
+
+        const elementsMenu = CLASSES.map(config => {
+
+            const li = document.createElement("li");
+
+            const lien = document.createElement("a");
+
+            lien.id = `choix-${config.slug}`;
+            lien.href = url(PAGE_ACCES, config.slug);
+
+            lien.append(
+                creerIcone(config.icone),
+                config.libelle
+            );
+
+            lien.addEventListener("click", (evenement) => {
+
+                fermerMenu();
+
+                ouvrirClasse(config.slug, evenement);
+            });
+
             li.appendChild(lien);
+
             return li;
         });
 
-        let liArchive = document.createElement("li");
-        let boutonArchive = document.createElement("button");
+
+        // -----------------------------------------------
+        // Entrée de l'archive
+        // -----------------------------------------------
+
+        const liArchive = document.createElement("li");
+
+        const boutonArchive =
+            document.createElement("button");
+
         boutonArchive.type = "button";
         boutonArchive.id = "choixArchive";
-        boutonArchive.append(creerIcone("fa-box-archive"), "Archive L1 2025-2026");
-        boutonArchive.addEventListener("click", () => { fermerMenu(); ouvrirArchive(); });
+
+        boutonArchive.append(
+            creerIcone("fa-box-archive"),
+            "Archive L1 2025-2026"
+        );
+
+        boutonArchive.addEventListener("click", () => {
+
+            fermerMenu();
+
+            ouvrirArchive();
+        });
+
         liArchive.appendChild(boutonArchive);
 
-        sousMenu.replaceChildren(...elementsMenu, liArchive);
 
-        // ---------- Menu déroulant ----------
-        let ouvrirMenu = () => {
+        // Injection des éléments du menu.
+
+        sousMenu.replaceChildren(
+            ...elementsMenu,
+            liArchive
+        );
+
+
+        // -----------------------------------------------
+        // Gestion ouverture / fermeture
+        // -----------------------------------------------
+
+        const ouvrirMenu = () => {
+
             sousMenu.hidden = false;
-            declencheur.setAttribute("aria-expanded", "true");
+
+            declencheur.setAttribute(
+                "aria-expanded",
+                "true"
+            );
         };
+
+
         function fermerMenu() {
+
             sousMenu.hidden = true;
-            declencheur.setAttribute("aria-expanded", "false");
-        }
-        let basculerMenu = () => (sousMenu.hidden ? ouvrirMenu() : fermerMenu());
 
-        declencheur.addEventListener("click", basculerMenu);
-        declencheur.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
-                e.preventDefault();
+            declencheur.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        }
+
+
+        const basculerMenu = () => {
+
+            sousMenu.hidden
+                ? ouvrirMenu()
+                : fermerMenu();
+        };
+
+
+        declencheur.addEventListener(
+            "click",
+            basculerMenu
+        );
+
+
+        // -----------------------------------------------
+        // Navigation clavier
+        // -----------------------------------------------
+
+        declencheur.addEventListener("keydown", (evenement) => {
+
+            if (
+                evenement.key === "Enter" ||
+                evenement.key === " " ||
+                evenement.key === "ArrowDown"
+            ) {
+
+                evenement.preventDefault();
+
                 ouvrirMenu();
-                let premier = sousMenu.querySelector("button, a");
-                if (premier) premier.focus();
-            } else if (e.key === "Escape") {
+
+                const premier =
+                    sousMenu.querySelector("button, a");
+
+                if (premier) {
+                    premier.focus();
+                }
+
+            } else if (evenement.key === "Escape") {
+
                 fermerMenu();
             }
         });
 
-        sousMenu.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
+
+        sousMenu.addEventListener("keydown", (evenement) => {
+
+            if (evenement.key === "Escape") {
+
                 fermerMenu();
+
                 declencheur.focus();
+
                 return;
             }
-            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                e.preventDefault();
-                let elements = Array.from(sousMenu.querySelectorAll("button, a"));
-                let index = elements.indexOf(document.activeElement);
-                let suivant = e.key === "ArrowDown" ? index + 1 : index - 1;
-                elements[(suivant + elements.length) % elements.length].focus();
+
+
+            if (
+                evenement.key === "ArrowDown" ||
+                evenement.key === "ArrowUp"
+            ) {
+
+                evenement.preventDefault();
+
+                const elements = Array.from(
+                    sousMenu.querySelectorAll("button, a")
+                );
+
+                const index =
+                    elements.indexOf(document.activeElement);
+
+                const suivant =
+                    evenement.key === "ArrowDown"
+                        ? index + 1
+                        : index - 1;
+
+                elements[
+                    (suivant + elements.length) % elements.length
+                ].focus();
             }
         });
 
-        document.addEventListener("click", (e) => {
-            if (!sousMenu.hidden && !e.target.closest(".menu-classes")) fermerMenu();
+
+        // Fermeture lorsque l'utilisateur clique ailleurs.
+
+        document.addEventListener("click", (evenement) => {
+
+            if (
+                !sousMenu.hidden &&
+                !evenement.target.closest(".menu-classes")
+            ) {
+
+                fermerMenu();
+            }
         });
     }
 
-    // ---------- Reprise après connexion (fenêtre de connexion ou retour de Google) ----------
-    let reprendreSiDemande = async (session) => {
+
+    // ====================================================
+    // REPRISE APRÈS CONNEXION
+    // ====================================================
+
+    const reprendreSiDemande = async (session) => {
+
         let slug = null;
-        try { slug = sessionStorage.getItem(CLE_REPRISE); } catch (_) { return; }
-        if (!slug || !session) return;
-        try { sessionStorage.removeItem(CLE_REPRISE); } catch (_) { /* rien */ }
-        if (!CLASSES.some(c => c.slug === slug)) slug = SLUG_PAR_DEFAUT;
-        window.location.href = await destination(slug, session.user);
-    };
 
-    supabaseClient.auth.onAuthStateChange((evenement, session) => {
-        if (evenement === "SIGNED_IN" || evenement === "INITIAL_SESSION") {
-            // setTimeout : on n'appelle pas Supabase pendant le callback d'authentification
-            setTimeout(() => reprendreSiDemande(session), 0);
-        }
-    });
+        try {
 
-    // =====================================================================
-    // ADAPTATION DES PAGES D'ESPACE DE CLASSE
-    // =====================================================================
-    let main = document.querySelector("main");
-    let page = pageCourante();
-    let estPageClasse = PAGES_CLASSE.includes(page);
+            slug = sessionStorage.getItem(CLE_REPRISE);
 
-    // Une classe sans discussion : on ne reste pas sur la page de discussion
-    if (page === "discussion-l2.html" && configCourante.discussion === false) {
-        window.location.replace(url(PAGE_ESPACE));
-        return;
-    }
+        } catch (_) {
 
-    // Textes propres au fonctionnement d'une classe gérée par son responsable
-    let CORRECTIONS_RESPONSABLE = [
-        ["L'administrateur compare ton numéro WhatsApp", "Le responsable de ta classe compare ton numéro WhatsApp"],
-        ["seul l'administrateur peut le voir", "seuls le responsable de ta classe et l'administrateur peuvent le voir"],
-        ["l'administrateur la vérifiera", "le responsable de la classe la vérifiera"],
-        ["Demande à l'administrateur d'en ajouter.", "Ajoute-en depuis la page « Gérer la classe »."]
-    ];
-
-    // Contenus saisis par les utilisateurs : jamais modifiés
-    let SAUF_TEXTES = "#grilleRessources, #listeMessages, #grilleSemaine, #listeMesDepots, #filtresMatieres, #filtresCategories, input, textarea, select, option, script, style";
-
-    let adapterLiens = () => {
-        document.querySelectorAll("a[href]").forEach(lien => {
-            let href = lien.getAttribute("href");
-            if (!href || href.includes("?") || href.includes("#") || /^[a-z]+:/i.test(href)) return;
-
-            if (href === "discussion-l2.html" && configCourante.discussion === false) {
-                lien.hidden = true;
-                lien.style.display = "none";
-                return;
-            }
-            if (parDefaut) return;
-
-            if (PAGES_CLASSE.includes(href)) {
-                lien.setAttribute("href", url(href));
-            } else if (href === "admin-l2.html") {
-                // L'admin gère les autres classes depuis la page de gestion
-                lien.setAttribute("href", url(PAGE_GESTION));
-            }
-        });
-    };
-
-    let adapterTextes = () => {
-        if (parDefaut || !main) return;
-
-        let remplacer = (texte) => {
-            let resultat = texte
-                .replace(/\bL2\b/g, configCourante.court)
-                .replace(/Licence 2/g, configCourante.long);
-            if (configCourante.gestionParResponsable) {
-                CORRECTIONS_RESPONSABLE.forEach(([ancien, nouveau]) => {
-                    resultat = resultat.split(ancien).join(nouveau);
-                });
-            }
-            return resultat;
-        };
-
-        let marche = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-        let noeud;
-        while ((noeud = marche.nextNode())) {
-            let parent = noeud.parentElement;
-            if (!parent || parent.closest(SAUF_TEXTES)) continue;
-            let nouveau = remplacer(noeud.nodeValue);
-            if (nouveau !== noeud.nodeValue) noeud.nodeValue = nouveau;
-        }
-
-        let titre = remplacer(document.title);
-        if (titre !== document.title) document.title = titre;
-    };
-
-    // Accès rapide à la page de gestion, visible seulement pour ceux qui voient
-    // le lien d'origine (responsable ou admin) : on recopie son état "hidden"
-    let ajouterRaccourcisGestion = () => {
-        if (!estPageClasse || page === PAGE_GESTION) return;
-
-        let fabriquer = (classes, texte) => {
-            let lien = document.createElement("a");
-            lien.id = "lienGestion";
-            lien.href = url(PAGE_GESTION);
-            lien.className = classes;
-            lien.append(creerIcone("fa-user-gear"), texte);
-            return lien;
-        };
-
-        if (page === "responsable-l2.html") {
-            let zone = document.querySelector("#vueResponsable");
-            if (zone && !document.querySelector("#lienGestion")) {
-                let lien = fabriquer("bouton-accent bouton-clair bouton-lien", "Gérer les demandes, les membres et les matières");
-                lien.style.marginBottom = "16px";
-                zone.insertBefore(lien, zone.firstChild);
-            }
             return;
         }
 
-        let selecteurSource = page === "acces-l2.html" ? "#lienResponsable"
-            : page === "espace-l2.html" ? "#lienDeposer" : null;
-        let source = selecteurSource ? document.querySelector(selecteurSource) : null;
-        if (!source || document.querySelector("#lienGestion")) return;
 
-        let copie = fabriquer(source.className, "Gérer la classe");
-        copie.hidden = source.hidden;
-        source.insertAdjacentElement("afterend", copie);
-        new MutationObserver(() => { copie.hidden = source.hidden; })
-            .observe(source, { attributes: true, attributeFilter: ["hidden"] });
+        if (!slug || !session) {
+            return;
+        }
+
+
+        try {
+
+            sessionStorage.removeItem(CLE_REPRISE);
+
+        } catch (_) {
+
+            // Rien à faire si le stockage est indisponible.
+        }
+
+
+        // Vérifier que le slug existe toujours.
+
+        if (!CLASSES.some(config => config.slug === slug)) {
+            slug = SLUG_PAR_DEFAUT;
+        }
+
+
+        // Redirection vers la destination appropriée.
+
+        window.location.href =
+            await destination(slug, session.user);
     };
 
-    let adapterTout = () => {
+
+    // Écoute des événements d'authentification Supabase.
+
+    supabaseClient.auth.onAuthStateChange(
+        (evenement, session) => {
+
+            if (
+                evenement === "SIGNED_IN" ||
+                evenement === "INITIAL_SESSION"
+            ) {
+
+                // On évite d'appeler Supabase directement
+                // pendant le callback d'authentification.
+
+                setTimeout(
+                    () => reprendreSiDemande(session),
+                    0
+                );
+            }
+        }
+    );
+
+
+    // ====================================================
+    // ADAPTATION DES PAGES D'ESPACE DE CLASSE
+    // ====================================================
+
+    const main = document.querySelector("main");
+
+    const page = pageCourante();
+
+    const estPageClasse =
+        PAGES_CLASSE.includes(page);
+
+
+    // ====================================================
+    // TEXTES PROPRES À LA GESTION PAR RESPONSABLE
+    // ====================================================
+
+    const CORRECTIONS_RESPONSABLE = [
+
+        [
+            "L'administrateur compare ton numéro WhatsApp",
+            "Le responsable de ta classe compare ton numéro WhatsApp"
+        ],
+
+        [
+            "seul l'administrateur peut le voir",
+            "seuls le responsable de ta classe et l'administrateur peuvent le voir"
+        ],
+
+        [
+            "l'administrateur la vérifiera",
+            "le responsable de la classe la vérifiera"
+        ],
+
+        [
+            "Demande à l'administrateur d'en ajouter.",
+            "Ajoute-en depuis la page « Gérer la classe »."
+        ]
+
+    ];
+
+
+    // Les contenus dynamiques et les champs de saisie
+    // ne doivent pas être modifiés automatiquement.
+
+    const SAUF_TEXTES = [
+        "#grilleRessources",
+        "#grilleSemaine",
+        "#listeMesDepots",
+        "#filtresMatieres",
+        "#filtresCategories",
+        "input",
+        "textarea",
+        "select",
+        "option",
+        "script",
+        "style"
+    ].join(", ");
+
+
+    // ====================================================
+    // ADAPTATION DES LIENS
+    // ====================================================
+
+    const adapterLiens = () => {
+
+        document.querySelectorAll("a[href]").forEach(lien => {
+
+            const href = lien.getAttribute("href");
+
+            if (
+                !href ||
+                href.includes("?") ||
+                href.includes("#") ||
+                /^[a-z]+:/i.test(href)
+            ) {
+                return;
+            }
+
+
+            // La L2 conserve ses liens d'origine.
+
+            if (parDefaut) {
+                return;
+            }
+
+
+            // Adapter les liens internes à la classe.
+
+            if (PAGES_CLASSE.includes(href)) {
+
+                lien.setAttribute(
+                    "href",
+                    url(href)
+                );
+
+            } else if (href === "admin-l2.html") {
+
+                // La gestion des autres classes passe
+                // par la page de gestion centralisée.
+
+                lien.setAttribute(
+                    "href",
+                    url(PAGE_GESTION)
+                );
+            }
+        });
+    };
+
+
+    // ====================================================
+    // ADAPTATION DES TEXTES
+    // ====================================================
+
+    const adapterTextes = () => {
+
+        if (parDefaut || !main) {
+            return;
+        }
+
+
+        const remplacer = (texte) => {
+
+            let resultat = texte
+
+                .replace(/\bL2\b/g, configCourante.court)
+
+                .replace(
+                    /Licence 2/g,
+                    configCourante.long
+                );
+
+
+            // Adaptations supplémentaires pour une classe
+            // dont la gestion est confiée à un responsable.
+
+            if (configCourante.gestionParResponsable) {
+
+                CORRECTIONS_RESPONSABLE.forEach(
+                    ([ancien, nouveau]) => {
+
+                        resultat = resultat
+                            .split(ancien)
+                            .join(nouveau);
+                    }
+                );
+            }
+
+            return resultat;
+        };
+
+
+        // Parcours des nœuds texte du contenu principal.
+
+        const marche = document.createTreeWalker(
+            main,
+            NodeFilter.SHOW_TEXT
+        );
+
+        let noeud;
+
+        while ((noeud = marche.nextNode())) {
+
+            const parent = noeud.parentElement;
+
+            if (
+                !parent ||
+                parent.closest(SAUF_TEXTES)
+            ) {
+                continue;
+            }
+
+
+            const nouveau = remplacer(noeud.nodeValue);
+
+            if (nouveau !== noeud.nodeValue) {
+                noeud.nodeValue = nouveau;
+            }
+        }
+
+
+        // Adaptation du titre de la page.
+
+        const titre = remplacer(document.title);
+
+        if (titre !== document.title) {
+            document.title = titre;
+        }
+    };
+
+
+    // ====================================================
+    // RACCOURCIS VERS LA GESTION DE CLASSE
+    // ====================================================
+
+    const ajouterRaccourcisGestion = () => {
+
+        if (
+            !estPageClasse ||
+            page === PAGE_GESTION
+        ) {
+            return;
+        }
+
+
+        const fabriquer = (classes, texte) => {
+
+            const lien = document.createElement("a");
+
+            lien.id = "lienGestion";
+            lien.href = url(PAGE_GESTION);
+            lien.className = classes;
+
+            lien.append(
+                creerIcone("fa-user-gear"),
+                texte
+            );
+
+            return lien;
+        };
+
+
+        // Page du responsable.
+
+        if (page === "responsable-l2.html") {
+
+            const zone =
+                document.querySelector("#vueResponsable");
+
+            if (
+                zone &&
+                !document.querySelector("#lienGestion")
+            ) {
+
+                const lien = fabriquer(
+                    "bouton-accent bouton-clair bouton-lien",
+                    "Gérer les demandes, les membres et les matières"
+                );
+
+                lien.style.marginBottom = "16px";
+
+                zone.insertBefore(
+                    lien,
+                    zone.firstChild
+                );
+            }
+
+            return;
+        }
+
+
+        // Pages d'accès et espace de classe.
+
+        const selecteurSource =
+            page === "acces-l2.html"
+                ? "#lienResponsable"
+                : page === "espace-l2.html"
+                    ? "#lienDeposer"
+                    : null;
+
+
+        const source = selecteurSource
+            ? document.querySelector(selecteurSource)
+            : null;
+
+
+        if (
+            !source ||
+            document.querySelector("#lienGestion")
+        ) {
+            return;
+        }
+
+
+        const copie = fabriquer(
+            source.className,
+            "Gérer la classe"
+        );
+
+        copie.hidden = source.hidden;
+
+        source.insertAdjacentElement(
+            "afterend",
+            copie
+        );
+
+
+        // Synchronisation de la visibilité du raccourci.
+
+        new MutationObserver(() => {
+
+            copie.hidden = source.hidden;
+
+        }).observe(source, {
+
+            attributes: true,
+
+            attributeFilter: ["hidden"]
+
+        });
+    };
+
+
+    // ====================================================
+    // APPLICATION DES ADAPTATIONS
+    // ====================================================
+
+    const adapterTout = () => {
+
         adapterLiens();
+
         adapterTextes();
     };
 
+
     if (estPageClasse && main) {
+
         ajouterRaccourcisGestion();
+
         adapterTout();
 
-        // Les pages construisent leur contenu après le chargement : on adapte aussi ce qui arrive ensuite
+
+        // Les pages peuvent construire leur contenu
+        // dynamiquement après le chargement initial.
+        // On adapte donc également les nouveaux éléments.
+
         let planifie = false;
-        let observateur = new MutationObserver(() => {
-            if (planifie) return;
+
+        const observateur = new MutationObserver(() => {
+
+            if (planifie) {
+                return;
+            }
+
             planifie = true;
+
             requestAnimationFrame(() => {
+
                 planifie = false;
+
                 observateur.disconnect();
+
                 adapterTout();
-                observateur.observe(main, { childList: true, subtree: true, characterData: true });
+
+                observateur.observe(main, {
+
+                    childList: true,
+
+                    subtree: true,
+
+                    characterData: true
+
+                });
             });
         });
-        observateur.observe(main, { childList: true, subtree: true, characterData: true });
+
+
+        observateur.observe(main, {
+
+            childList: true,
+
+            subtree: true,
+
+            characterData: true
+
+        });
     }
+
 })();
