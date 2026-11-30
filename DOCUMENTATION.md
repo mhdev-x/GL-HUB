@@ -1,6 +1,6 @@
 # Documentation du projet GL HUB
 
-**Version du document : 3.11.0 (19 octobre 2026)**
+**Version du document : 3.12.0 (30 novembre 2026)**
 
 Ce document raconte comment GL HUB est né, les étapes que j'ai suivies, les difficultés que j'ai rencontrées et ce que j'en ai appris. Il s'adresse :
 
@@ -42,8 +42,8 @@ J'ai voulu un endroit unique où :
 
 - chaque ressource est **rangée par matière** et facile à retrouver ;
 - l'accès est **simple** (un navigateur suffit, sur téléphone comme sur ordinateur) ;
-- la plateforme reste **gratuite** ;
-- les étudiants peuvent **progresser à leur rythme** ;
+- les ressources sont organisées selon les classes et les matières, avec des conditions d'accès adaptées à chaque espace ;
+- les étudiants disposent d'un accès simple depuis leur téléphone ou leur ordinateur ;
 - et, pour notre classe, l'**emploi du temps** est au même endroit que les cours.
 
 ---
@@ -58,14 +58,16 @@ Je l'ai présenté à mes camarades lors de l'**examen pratique du premier semes
 
 ### De catalogue à plateforme
 
-Entre mars et octobre 2026, le projet a changé de nature plusieurs fois :
+Entre mars et novembre 2026, le projet a changé de nature plusieurs fois :
 
 1. **Un nom et une identité** : le projet est devenu « GL HUB » en mai, avec un logo, un README et une licence MIT.
 2. **Des comptes** : en août, avec Supabase, les étudiants ont pu s'inscrire et se connecter.
-3. **Un modèle à repenser** : un premier système de paiement par ressource a existé, puis il a été remplacé en septembre par un déblocage progressif grâce à des quiz. La plateforme est devenue 100 % gratuite.
-4. **De la sécurité** : les fichiers ne sont plus livrés par des liens copiables, mais par une fonction serveur qui vérifie l'accès à chaque fois.
-5. **Plusieurs classes** : en octobre, GL HUB accueille la **L1** et la **L2**, avec pour la L2 un espace privé (ressources et emploi du temps).
-6. **Une connexion plus simple** : le formulaire d'inscription, le mot de passe et l'adresse institutionnelle générée automatiquement disparaissent au profit d'un seul bouton, « Continuer avec Google ».
+3. **Un modèle à repenser** : après un premier système de paiement par ressource, GL HUB a expérimenté le déblocage progressif par quiz. Ce système a ensuite été abandonné. En novembre, un paiement avec SasPay a été mis en place pour l'archive pédagogique L1 2025–2026, avec une tarification par matière et un premier cours gratuit dans chaque matière.
+4. **De la sécurité** : les fichiers privés sont servis après vérification des droits par des mécanismes côté serveur, plutôt que par de simples liens partageables.
+5. **Plusieurs classes et promotions** : GL HUB distingue les espaces de classe actifs et les archives pédagogiques. L1 2025–2026 est une archive, tandis que L1 2026–2027 et L2 2026–2027 disposent de leurs espaces respectifs.
+6. **Une connexion plus simple** : le formulaire d'inscription, le mot de passe et l'adresse institutionnelle générée automatiquement ont laissé place à un seul bouton, « Continuer avec Google ».
+7. **Une plateforme plus complète** : notifications par classe, notifications push, installation comme application PWA, page de présentation et harmonisation de l'interface.
+8. **Une nouvelle ambition** : GL HUB constitue le point de départ d'une réflexion plus large autour d'ISI HUB, un environnement numérique qui pourrait à terme servir plusieurs filières de l'ISI Keur Massar.
 
 ---
 
@@ -90,6 +92,7 @@ Le détail complet est dans le [journal des versions](CHANGELOG.md). Voici le fi
 | **3.9.0** | 18 oct. 2026 | Nouvelle page d'accueil, documentation, README | Raconter le projet et le rendre reproductible |
 | **3.10.0** | 19 oct. 2026 | **Publication directe** par le responsable et l'administrateur | Ne plus dépendre d'une seule personne |
 | **3.11.0** | 19 oct. 2026 | **Connexion uniquement avec Google** | Supprimer le formulaire d'inscription, le mot de passe et l'adresse `@gl.com` |
+| **3.12.0** | 30 nov. 2026 | Archive L1 payante, SasPay, tarification par matière, gestion des promotions, notifications push, PWA et refonte de l'interface | Faire évoluer GL HUB vers une plateforme multi-classes plus complète |
 
 ---
 
@@ -103,9 +106,10 @@ Le détail complet est dans le [journal des versions](CHANGELOG.md). Voici le fi
 | Base de données | PostgreSQL via **Supabase** | Une vraie base relationnelle, avec des règles de sécurité intégrées (RLS) |
 | Comptes | Authentification **Supabase**, avec **Google** comme seule connexion | Éviter de gérer des mots de passe : pas d'oubli, pas de vol |
 | Fichiers | **Supabase Storage** (buckets privés) | Des fichiers qui ne sont jamais publics |
-| Code serveur | **Edge Functions** Supabase | Vérifier les accès et corriger les quiz côté serveur, là où on ne peut pas tricher |
-| Temps réel | **Supabase Realtime** | Emploi du temps qui se met à jour sans recharger |
+| Code serveur | **Edge Functions** Supabase | Effectuer les opérations qui nécessitent une vérification côté serveur, notamment certains contrôles d'accès et le traitement des paiements |
+| Temps réel | **Supabase Realtime** | Synchroniser les changements de données, notamment ceux de l'emploi du temps, sans recharger la page |
 | Hébergement | **Vercel** | Un déploiement automatique à chaque envoi sur GitHub |
+| Application web progressive | **PWA** (manifest, service worker et notifications push) | Permettre l'installation de GL HUB sur les appareils compatibles, mettre en cache les éléments nécessaires à certaines fonctions hors ligne et recevoir des notifications |
 
 ### Les principes que j'ai suivis
 
@@ -141,11 +145,12 @@ Cette section est la plus utile si vous voulez créer un projet semblable : voic
 
 ### Avant la version 3.5.0
 
-#### 1. Un modèle économique qui ne convenait plus
+#### 1. Un modèle économique qui a évolué
 
 - **Problème** : la première plateforme faisait payer chaque ressource (500 FCFA) avec Wave et Orange Money, et livrait les fichiers par des liens temporaires.
-- **Solution** : en version 3.0.0, le paiement est remplacé par un déblocage progressif : le premier cours est libre, les suivants se débloquent en réussissant un quiz (70 % minimum). Les étudiants qui avaient déjà payé ont gardé leur accès.
-- **Leçon** : un modèle économique n'est pas gravé dans le marbre. Prévoir dès le départ une façon de **migrer les utilisateurs existants** (ici, conserver les accès payés) évite de les pénaliser.
+- **Première évolution** : en version 3.0.0, le paiement a été remplacé par un déblocage progressif : le premier cours était libre, les suivants se débloquaient en réussissant un quiz (70 % minimum). Les étudiants qui avaient déjà payé ont conservé leur accès.
+- **Évolution actuelle** : le système de quiz a ensuite été abandonné. En version 3.12.0, le paiement avec SasPay a été introduit pour l'archive pédagogique L1 2025–2026. L'accès est organisé par matière, avec un premier cours gratuit dans chaque matière. Les espaces de classe actifs conservent leur fonctionnement propre.
+- **Leçon** : un modèle économique n'est pas gravé dans le marbre. Il faut pouvoir le faire évoluer sans pénaliser les utilisateurs qui ont déjà obtenu un accès.
 
 #### 2. Des fichiers « privés » qui pouvaient être partagés
 
@@ -234,6 +239,8 @@ alter table demandes drop column if exists nom;
 - **Solution** : l'activation est maintenant une étape explicite du guide, avec une requête de vérification, et la création du secret ne crée plus de doublon si on la relance.
 - **Leçon** : dans un guide d'installation, **vérifier les prérequis** avant chaque étape.
 
+Les difficultés suivantes concernent l'ancien module de discussion de l'espace L2. Son interface a été retirée en version 3.12.0. Ces éléments sont conservés ici pour documenter les problèmes rencontrés pendant son développement.
+
 #### 14. Les vocaux : un navigateur n'est pas un autre
 
 - **Problème** : un vocal enregistré sur un MacBook ne se lisait pas sur un iPad Air 2 (« Impossible de lire ce message vocal »).
@@ -319,7 +326,11 @@ Sur une feuille, listez **ce que le site doit mémoriser** et comment les élém
 - une **classe** a des **membres** et des **matières** ;
 - une **matière** a des **ressources** ;
 - un **membre** a un **rôle** (étudiant, responsable, administrateur) ;
-- un **message** appartient à une classe et à un auteur.
+- une **demande d'accès** relie un étudiant à une classe ;
+- un **emploi du temps** regroupe les séances d'une classe ;
+- des **paiements** peuvent donner accès à une archive ou à une matière.
+
+Ces relations sont des exemples conceptuels : le schéma réel dépend des fonctionnalités activées.
 
 Chaque liste devient une **table**. Prendre ce temps évite de tout refaire plus tard.
 
@@ -345,13 +356,26 @@ create policy depots_select on public.depots
 ```
 
 ```sql
--- Imposer l'auteur côté serveur : le navigateur ne peut pas mentir
-create function preparer_message() returns trigger language plpgsql as $$
+-- Exemple pédagogique : adapter les noms à sa propre base de données.
+-- À exécuter dans Supabase > SQL Editor, pas dans le terminal.
+
+create or replace function public.preparer_depot()
+returns trigger
+language plpgsql
+as $$
 begin
-  new.auteur_id := auth.uid();   -- toujours l'utilisateur connecté
-  new.cree_le := now();          -- jamais une date envoyée par le navigateur
+  new.depose_par := auth.uid(); -- utilisateur connecté
+  new.cree_le := now();         -- date définie côté serveur
   return new;
-end $$;
+end;
+$$;
+
+-- La fonction seule ne suffit pas : le trigger l'appelle à chaque insertion.
+-- Exemple à adapter à la table concernée.
+create trigger preparer_depot_avant_insertion
+before insert on public.depots
+for each row
+execute function public.preparer_depot();
 ```
 
 ### Étape 5 : les comptes
@@ -415,12 +439,11 @@ Pour un emploi du temps qui change, le temps réel évite de recharger la page. 
 
 Ce sont des idées, pas des engagements :
 
-- **Notifications** quand une ressource est publiée ou qu'un cours est annulé ;
 - **Export de l'emploi du temps** vers un agenda (fichier `.ics`) ;
-- **Installation comme application** sur le téléphone ;
 - **Statistiques anonymes** pour l'administrateur (ressources les plus consultées) ;
-- **Nouvelles classes** (L3, autres filières), sur le modèle de la L2 ;
-- **Plus de contributions** d'étudiants : corrections, ressources, traductions.
+- **Nouvelles classes** (L3, autres filières), sur le modèle des espaces existants ;
+- **Plus de contributions** d'étudiants : corrections, ressources, traductions ;
+- **ISI HUB** : explorer à terme une plateforme plus large pouvant réunir plusieurs filières de l'ISI Keur Massar.
 
 ---
 
@@ -428,7 +451,7 @@ Ce sont des idées, pas des engagements :
 
 Ce projet n'aurait pas pris la même forme sans **Mouhamed Diop** et **Mory Ndour**.
 
-Ce sont eux, mes camarades, qui m'ont parlé de **Supabase**, et cette découverte a été décisive : elle m'a permis de gérer, au même endroit, la **base de données**, l'**authentification** et la **partie serveur** de la plateforme (stockage privé, règles de sécurité, fonctions serveur), sans avoir à monter et à maintenir moi-même un serveur. C'est grâce à ce conseil que GL HUB est passé d'un simple catalogue statique à une véritable plateforme avec des comptes, des quiz et, aujourd'hui, un espace complet pour la classe.
+Ce sont eux, mes camarades, qui m'ont parlé de **Supabase**, et cette découverte a été décisive : elle m'a permis de gérer, au même endroit, la **base de données**, l'**authentification** et la **partie serveur** de la plateforme (stockage privé, règles de sécurité, fonctions serveur), sans avoir à monter et à maintenir moi-même un serveur. C'est grâce à ce conseil que GL HUB est passé d'un simple catalogue statique à une véritable plateforme avec des comptes, des espaces de classe, des archives pédagogiques et des services associés.
 
 Merci à vous deux pour votre inspiration et pour votre générosité dans le partage de vos connaissances. Baarakallahou fiikoum.
 

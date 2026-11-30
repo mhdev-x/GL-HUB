@@ -2,31 +2,31 @@
 
 ![GL HUB Logo](MEDIAS/LOGO-GL-HUB.png)
 
-**GL HUB** est une plateforme éducative gratuite, créée par un étudiant en Génie Logiciel pour ses camarades. Elle centralise les ressources pédagogiques du cursus et accueille aujourd'hui **deux classes** :
+**GL HUB** est une plateforme pédagogique créée par un étudiant en Génie Logiciel pour centraliser les ressources, les espaces de classe et les outils utiles aux étudiants.
 
-- **L1 Génie Logiciel** : les matières fondamentales (cours, TD, TP), avec une progression à son rythme grâce à des quiz ;
-- **L2 Génie Logiciel** : un espace privé réservé aux membres de la classe, avec les ressources déposées par le responsable et l'emploi du temps mis à jour en direct.
+Le projet propose notamment :
+
+- **L1 Génie Logiciel 2025-2026** : une archive pédagogique dont les ressources sont accessibles selon un système de paiement par matière.
+- **L1 Génie Logiciel 2026-2027** : un espace de classe organisé autour des ressources pédagogiques.
+- **L2 Génie Logiciel 2026-2027** : un espace privé avec ressources de classe, emploi du temps et notifications.
 
 [![Website](https://img.shields.io/badge/Website-Live-success)](https://glhub.vercel.app)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Version actuelle : 3.11.0** (voir le [journal des versions](CHANGELOG.md)). Pour comprendre comment le projet est né, les difficultés rencontrées et comment créer un projet du même genre, lis la [documentation du projet](DOCUMENTATION.md).
-
+**Version actuelle : 3.12.0** (voir le [journal des versions](CHANGELOG.md)). Pour comprendre comment le projet est né, les difficultés rencontrées et les choix techniques, consulte la [documentation du projet](DOCUMENTATION.md).
 ---
 
 ## Table des matières
 
 - [À propos](#à-propos)
-- [Les deux classes](#les-deux-classes)
+- [Les classes et les ressources](#les-classes-et-les-ressources)
 - [Fonctionnalités](#fonctionnalités)
-- [L1 : comment fonctionne le déblocage par quiz](#l1--comment-fonctionne-le-déblocage-par-quiz)
 - [L1 : matières couvertes](#l1--matières-couvertes)
 - [L2 : l'espace de la classe](#l2--lespace-de-la-classe)
 - [Architecture technique](#architecture-technique)
 - [Structure du projet](#structure-du-projet)
 - [Installer ou reprendre le projet](#installer-ou-reprendre-le-projet)
 - [Activer la connexion avec Google](#activer-la-connexion-avec-google)
-- [Gérer les quiz (administrateurs)](#gérer-les-quiz-administrateurs)
 - [Gérer l'espace L2 (administrateur et responsable)](#gérer-lespace-l2-administrateur-et-responsable)
 - [Vérifier la barre de navigation](#vérifier-la-barre-de-navigation)
 - [Documentation et journal des versions](#documentation-et-journal-des-versions)
@@ -34,8 +34,6 @@
 - [Remerciements](#remerciements)
 - [Auteur](#auteur)
 - [Licence](#licence)
-
----
 
 ## À propos
 
@@ -49,56 +47,48 @@ Face à la dispersion des supports de cours et au manque de centralisation des r
 
 ---
 
-## Les deux classes
+## Les classes et les ressources
 
-Depuis la barre de navigation, le menu **Classes** propose :
+Le menu **Classes** permet d'accéder aux espaces pédagogiques disponibles.
 
-| Classe | Pour qui | Accès |
+| Espace | Public | Fonctionnement |
 |---|---|---|
-| **L1 Génie Logiciel** | Les cinq matières fondamentales du cursus | Catalogue visible par tous ; lecture et téléchargement avec un compte |
-| **L2 Génie Logiciel** | La classe 2026/2027 | Espace privé : accès sur demande, validé par l'administrateur |
+| **Archive L1 2025-2026** | Anciens étudiants et visiteurs | Catalogue consultable ; déblocage des ressources par matière avec paiement SasPay, selon le tarif défini |
+| **L1 Génie Logiciel 2026-2027** | Membres de la classe | Espace de classe et ressources pédagogiques |
+| **L2 Génie Logiciel 2026-2027** | Membres de la classe | Espace privé avec ressources, emploi du temps et notifications |
 
-La page d'accueil présente les deux classes, et le menu **Classes** dirige chacun au bon endroit : la connexion s'il n'est pas connecté, l'espace de la classe s'il en fait partie, la demande d'accès sinon.
-
----
+Les règles d'accès et les fonctionnalités peuvent différer selon l'espace. Le fonctionnement de l'archive L1 ne doit donc pas être confondu avec celui des classes actives.
 
 ## Fonctionnalités
 
-**Communes aux deux classes**
-- **100 % gratuit** : pas de paiement, pas d'abonnement
-- **Connexion uniquement avec Google**, en un clic : pas de formulaire d'inscription, pas de mot de passe, pas d'adresse à créer. Le compte est créé automatiquement à la première connexion
-- **Thème clair et sombre**, interface responsive (téléphone, tablette, ordinateur)
-- **Espace administrateur** pour gérer les étudiants, les quiz et la classe L2
+**Fonctionnalités communes**
+- **Connexion avec Google** : création automatique du compte lors de la première connexion.
+- **Interface responsive**, adaptée aux téléphones, tablettes et ordinateurs.
+- **Thème clair et sombre**.
+- **Espace administrateur** pour gérer les utilisateurs, les paiements et les espaces de classe.
+- **Application web progressive (PWA)** : installation possible sur les appareils compatibles et détection des nouvelles versions.
+- **Notifications** : notifications dans l'espace L2 et prise en charge des notifications push sur les appareils compatibles.
 
-**L1 Génie Logiciel**
-- **5 matières**, 57 ressources pédagogiques (cours, TD, TP, projet d'examen)
-- **Déblocage progressif des cours** : le premier cours de chaque matière est libre, les suivants se débloquent avec un quiz (70 % minimum). Les **TD sont libres pour tout le monde**
-- **Quiz aléatoires** : deux étudiants n'ont pas forcément les mêmes questions
-- **Lecture en ligne ou téléchargement** de chaque ressource (utilisateurs connectés)
-- **Historique personnel** des dernières ressources lues et téléchargées
-- **Catalogue ouvert à tous** : tout visiteur voit les matières et peut utiliser la recherche
+**Archive L1 2025-2026**
+- Catalogue de matières et de ressources pédagogiques.
+- **Paiement SasPay par matière** : l'achat débloque les cours, TD et examens de la matière concernée.
+- **Premier cours gratuit** dans chaque matière.
+- Une matière dont le tarif est fixé à **0 FCFA** est libre d'accès.
+- Les paiements déjà validés ne sont pas modifiés lorsqu'un administrateur change le tarif.
 
-**L2 Génie Logiciel**
-- **Accès réservé à la classe**, validé par l'administrateur après vérification du numéro WhatsApp
-- **Ressources** publiées directement par le responsable de classe ou par l'administrateur, classées par matière et par catégorie (cours, TD, examens, liens, autres), avec recherche
-- **Vidéos YouTube** : miniature affichée et lecteur intégré au site
-- **Emploi du temps** par semaine, modifiable uniquement par l'administrateur et le responsable, avec les changements (« Modifié », « Annulé ») visibles en direct
+**Classes actives**
+- Accès réservé aux membres autorisés de chaque classe.
+- Ressources pédagogiques organisées par matière et catégorie.
+- Pour la L2, dépôt et publication directe des ressources par le responsable ou l'administrateur.
+- Emploi du temps modifiable par les personnes autorisées, avec changements visibles en temps réel.
+- Notifications relatives à la vie de la classe.
 
----
+**Sécurité et accès aux ressources**
+- Vérification des droits côté serveur et dans la base de données.
+- Stockage privé des ressources concernées.
+- Contrôle des accès selon le compte et l'espace pédagogique.
 
-## L1 : comment fonctionne le déblocage par quiz
 
-1. **Connecte-toi avec Google** (gratuit) : ton compte est créé automatiquement.
-2. **Les TD, TP et projets sont libres** : tu peux les lire ou les télécharger tout de suite.
-3. **Le premier cours** de chaque matière est libre aussi.
-4. Pour débloquer le **cours suivant**, passe le **quiz du cours que tu viens de lire** : 10 questions tirées au hasard dans une banque de questions.
-5. Il faut **70 % minimum**. En cas d'échec, tu peux réessayer après 2 minutes, avec des questions qui peuvent être différentes.
-6. Après une réussite, tu vois la **correction** avec les explications, et le cours suivant est débloqué.
-7. Les cours suivent un **ordre pédagogique** (Chapitre 1 avant Chapitre 2...). Chaque carte indique son numéro (« Cours 3 sur 8 ») ou « Accès libre » pour un TD.
-
-Les administrateurs ont accès à toutes les ressources, sans quiz ni délai d'attente. Les étudiants qui avaient déjà payé l'ancien système (500 FCFA par ressource) ont gardé l'accès à leurs ressources.
-
----
 
 ## L1 : matières couvertes
 
@@ -149,116 +139,129 @@ L'administrateur entre directement, sans formulaire ni numéro.
 
 ## Architecture technique
 
-- **Front-end** : HTML, CSS et JavaScript (sans framework), hébergé sur **Vercel** ([glhub.vercel.app](https://glhub.vercel.app)). Icônes : Font Awesome.
-- **Back-end** : [Supabase](https://supabase.com) (authentification, base PostgreSQL avec RLS, stockage privé, Edge Functions, temps réel).
+- **Front-end :** HTML, CSS et JavaScript sans framework.
+- **Hébergement :** Vercel — [glhub.vercel.app](https://glhub.vercel.app).
+- **Back-end :** Supabase pour l'authentification, PostgreSQL, les règles RLS, le stockage, les fonctions serveur et le temps réel.
+- **PWA :** manifeste, service worker, installation et détection des mises à jour.
+- **Notifications :** notifications de l'espace L2 et prise en charge des notifications push.
 
-**Tables principales : L1**
+### Principaux éléments fonctionnels
 
-| Table | Rôle |
+| Élément | Rôle |
 |---|---|
-| `matieres` | Les 5 matières de la L1 |
-| `ressources` | Les fichiers pédagogiques, avec leur `type` (cours / td / ...) et leur `ordre` dans la matière |
-| `questions_quiz` | La banque de questions (lisible uniquement par les administrateurs) |
-| `tentatives_quiz` | Chaque passage de quiz : questions tirées, score, réussite |
-| `deblocages` | Les cours débloqués par chaque étudiant |
-| `evenements_ressources` | L'historique des lectures et téléchargements |
-| `profils`, `admins` | Profils des étudiants et comptes administrateurs |
-| `paiements`, `liens_temporaires` | Ancien système de paiement, conservé mais plus utilisé |
+| `matieres` | Matières pédagogiques et tarifs de l'archive |
+| `ressources` | Ressources pédagogiques de l'archive |
+| `profils` et `admins` | Profils et comptes administrateurs |
+| `paiements` | Historique des paiements SasPay |
+| `classes` et `membres_classe` | Classes et membres autorisés |
+| `demandes_acces` | Demandes d'accès aux espaces de classe |
+| `matieres_classe` et `depots` | Matières et ressources des classes |
+| `seances_l2` | Emploi du temps L2 |
+| `notifications_l2` | Notifications de l'espace L2 |
 
-**Tables principales : L2**
+Cette liste est indicative et ne remplace pas le schéma complet de la base de données.
 
-| Table | Rôle |
-|---|---|
-| `classes` | Les classes (ici la L2 2026/2027) |
-| `membres_classe` | Les membres de chaque classe et leur rôle (`etudiant` ou `responsable`) |
-| `demandes_acces` | Les demandes d'accès, avec le numéro WhatsApp normalisé (unique par classe) |
-| `matieres_classe` | Les matières propres à chaque classe |
-| `depots` | Les ressources déposées (fichier ou lien), leur état (`en_attente`, `publie`, `refuse`) et l'identifiant YouTube extrait automatiquement |
-| `seances_l2` | Les séances de l'emploi du temps (une ligne par séance datée) |
-
-**Stockage (buckets privés)** : `ressources-privees` (L1) et `ressources-l2` (ressources de la L2).
-
-**Edge Functions**
+### Fonctions serveur
 
 | Fonction | Rôle |
 |---|---|
-| `quiz-start` | Vérifie l'accès, tire 10 questions au hasard parmi les questions actives du cours et les envoie **sans les bonnes réponses** |
-| `quiz-submit` | Corrige côté serveur, enregistre le score et débloque le cours suivant en cas de réussite (≥ 70 %) |
-| `resource-access` | Vérifie l'accès (TD libres, cours débloqués, admin) puis renvoie le **fichier lui-même** : aucun lien partageable n'est donné au navigateur |
-| `l2-resource-access` | Même principe pour la L2 : l'accès est décidé par les règles RLS de la table `depots` |
+| `resource-access` | Contrôle l'accès aux ressources de l'archive L1 |
+| `l2-resource-access` | Contrôle l'accès aux ressources L2 |
+| `saspay-paiement` | Gestion des paiements SasPay |
+| `verifier-paiement` | Vérification des paiements |
+| `supprimer-mon-compte` | Suppression d'un compte |
+| `reinitialiser-mot-de-passe-etudiant` | Réinitialisation du mot de passe |
 
-**Sécurité**
-- Les fichiers sont dans des buckets Storage privés, livrés uniquement par les Edge Functions, qui revérifient l'accès à chaque lecture ou téléchargement : le navigateur ne reçoit jamais de lien réutilisable ni partageable.
-- Les quiz sont tirés au hasard et corrigés côté serveur ; la table `questions_quiz` est protégée par RLS et invisible pour les étudiants.
-- La recherche publique passe par la vue `catalogue_public` (en `security_invoker`), qui n'expose que le titre, le type et la matière.
-- **Google est la seule façon de se connecter** : il n'y a plus de mot de passe à voler ou à oublier. Un ancien compte (adresse `@gl.com`) se lie à Google depuis le Profil grâce à la liaison manuelle d'identité (`linkIdentity`), ce qui évite les comptes en double.
-- **Dans l'espace L2, l'accès est contrôlé en base de données (RLS et triggers), pas seulement dans l'interface** : un étudiant ne peut ni s'accepter lui-même, ni publier un dépôt, ni lire les données d'une classe dont il n'est pas membre, même en appelant Supabase directement.
-- Tous les textes saisis par les utilisateurs sont affichés avec `textContent` (jamais `innerHTML`), et le type d'un fichier est décidé par son extension : un fichier `.html` déposé par erreur ne peut pas s'exécuter sur le site.
-- Voir aussi [SECURITY.md](SECURITY.md).
+Le traitement du webhook SasPay est également assuré côté serveur.
+
+### Sécurité
+
+- Les ressources protégées sont stockées dans des buckets privés.
+- Les droits d'accès sont vérifiés côté serveur et par les règles RLS.
+- Les clés secrètes ne doivent jamais être exposées dans le JavaScript public.
+- Les notifications sont contrôlées selon les droits des utilisateurs.
+- Les textes saisis sont affichés avec des méthodes adaptées, notamment `textContent`.
+
+Voir également [SECURITY.md](SECURITY.md).
 
 ---
 
 ## Structure du projet
 
+Le dépôt contient les pages HTML, les feuilles de style, les scripts JavaScript, les médias et les documents du projet.
+
 ```text
 GL-HUB/
-├── index.html, contact.html, profil.html
+├── index.html, apropos.html, contact.html
+├── profil.html, connexion-ancien-compte.html
 ├── algo.html, langageC.html, basedeDonnees.html
-├── systemedExploitation.html, technologieWeb.html      # L1
-├── connexion-ancien-compte.html (+ .js)  # page non liée, pour lier un ancien compte à Google
-├── acces-l2.html, espace-l2.html, emploi-du-temps-l2.html
-├── responsable-l2.html                                  # L2
-├── admin.html, admin-quiz.html, admin-l2.html           # espace administrateur
-├── supabaseClient.js                    # configuration Supabase (clé publique "anon")
-├── auth.js                              # connexion avec Google, session, recherche
-├── acces.js                             # lecture, téléchargement, quiz, déblocage (L1)
-├── classes-nav.js                       # menu Classes
-├── niveau.js                            # choix de la classe sur l'accueil
-├── l2-outils.js                         # outils communs de la L2 (YouTube, fichiers, ouverture sécurisée)
-├── acces-l2.js, espace-l2.js, emploi-du-temps-l2.js
-├── responsable-l2.js, admin-l2.js
-├── profil.js, admin.js, admin-quiz.js, theme.js
-├── verifier-nav.py                      # vérifie que la barre de navigation est identique partout
-├── STYLES/                              # une feuille par page + theme.css, auth.css, acces.css, classes-nav.css...
+├── systemedExploitation.html, technologieWeb.html
+├── acces-l2.html, espace-l2.html
+├── emploi-du-temps-l2.html
+├── responsable-l2.html, gestion-classe.html
+├── admin.html, admin-l2.html, admin-tarifs.html
+├── supabaseClient.js, auth.js, acces.js
+├── acces-l2.js, l2-outils.js, espace-l2.js
+├── admin.js, admin-l2.js, admin-tarifs.js
+├── notifications.js, notifications-l2.js
+├── pwa.js, ajouter-pwa.js
+├── manifest.json, sw.js, offline.html
+├── STYLES/
 ├── MEDIAS/
-├── supabase/
-│   ├── migrations/                      # scripts SQL, à lancer dans l'ordre
-│   └── functions/                       # Edge Functions (fichiers autonomes)
-│       ├── quiz-start/index.ts
-│       ├── quiz-submit/index.ts
-│       ├── resource-access/index.ts
-│       ├── l2-resource-access/index.ts
+├── vercel.json, verifier-nav.py
 ├── README.md, DOCUMENTATION.md, CHANGELOG.md
-├── LICENSE
-└── SECURITY.md
+├── SECURITY.md, LICENSE
+└── autres fichiers JavaScript et ressources du projet
 ```
+
+Cette arborescence présente les principaux éléments du dépôt. Elle n'est pas exhaustive.
+
+**Important :** le dépôt actuel ne contient pas de dossier `supabase/`. Le schéma SQL, les migrations et le code source des fonctions Edge doivent être sauvegardés séparément pour permettre une reconstruction complète du service.
 
 ---
 
 ## Installer ou reprendre le projet
 
-1. Crée un projet Supabase et renseigne son URL et sa clé **anon** dans `supabaseClient.js`. N'utilise **jamais** la clé `service_role` dans le navigateur.
-2. Crée les tables `matieres`, `ressources`, `paiements`, `admins` et `profils`, puis ajoute tes matières et tes ressources (avec une colonne `type` : `cours`, `td`, etc.).
-3. Dans le **SQL Editor**, lance les scripts de `supabase/migrations/` dans l'ordre :
+GL HUB utilise un front-end statique connecté aux services Supabase. Cloner le dépôt permet de récupérer le code de l'interface, mais ne suffit pas à reconstruire toute l'application.
 
-   | Script | Rôle |
-   |---|---|
-   | `001_quiz_unlock.sql` | Tables du quiz, règle d'accès, règles RLS |
-   | `002_reorganiser_ordre.sql` | Ordre pédagogique des ressources *(spécifique aux titres actuels, à adapter si tu changes les ressources)* |
-   | `003_droits_lecture.sql` | Droits de lecture des nouvelles tables |
-   | `004_recherche_publique_et_admin_quiz.sql` | Recherche ouverte aux visiteurs, gestion des questions par les admins |
-   | `005_vue_catalogue_securisee.sql` | Sécurise la vue de recherche (droits par colonne) |
-   | `006_quiz_seulement_pour_les_cours.sql` | Les quiz ne concernent que les cours ; les TD sont libres |
-   | `007_corriger_chemins_fichiers.sql` | Corrige des chemins de fichiers *(spécifique aux données de ce projet ; contient deux requêtes de contrôle à lancer même si tu n'as pas ce problème)* |
-   | `20261013_espace_l2.sql` | **Espace L2** : classes, membres, demandes d'accès, matières, dépôts, règles RLS, bucket `ressources-l2`. Relançable : il met aussi à niveau une base créée avec une version précédente du script |
-   | `20261015_emploi_du_temps_l2.sql` | **Emploi du temps L2** : table `seances_l2`, règles RLS, temps réel. Relançable |
-   | `20261019_publication_directe_l2.sql` | **Publication directe** : le responsable et l'administrateur publient sans validation. Sert à mettre à jour une base qui a déjà l'ancienne version (le script principal contient les mêmes règles). Relançable |
+### Prérequis
 
-4. Crée un **bucket privé** dans Storage et envoie-y tes fichiers de L1. Le chemin de chaque fichier doit correspondre à la colonne `chemin_fichier` de `ressources`. Le nom attendu est `ressources-privees` (constante en haut de `supabase/functions/resource-access/index.ts`) ; s'il est différent, la fonction cherche automatiquement le fichier dans les autres buckets. Le bucket `ressources-l2` est créé par le script de l'espace L2.
-5. Déploie les fonctions de `supabase/functions/` (`supabase functions deploy quiz-start`, etc., ou en collant le code dans le tableau de bord Supabase : chaque fichier est autonome). Désactive **Verify JWT** sur `quiz-start`, `quiz-submit`, `resource-access` et `l2-resource-access` : chaque fonction vérifie elle-même l'identité de l'utilisateur.
-6. Ajoute ton compte dans la table `admins` (`user_id` de ton compte) pour accéder à l'espace administrateur.
-7. Dans **Admin → Espace L2**, crée les matières de la classe, puis nomme le responsable (il doit d'abord avoir créé son compte et demandé l'accès).
-8. **Active la connexion avec Google** (obligatoire : c'est la seule façon de se connecter) en suivant la section ci-dessous.
+- Git et un compte GitHub.
+- Un projet Supabase.
+- Un compte Vercel pour l'hébergement.
+- Un projet Google Cloud configuré pour l'authentification OAuth.
+- Les sauvegardes du schéma de base de données et du code des fonctions serveur.
+
+### Récupérer le code
+
+```bash
+git clone https://github.com/mhdev-x/GL-HUB.git
+cd GL-HUB
+```
+
+### Configuration Supabase
+
+Le fichier `supabaseClient.js` utilise l'URL du projet Supabase et sa clé publique `anon`.
+
+Pour reconstruire une instance indépendante, il faut également disposer :
+
+- du schéma PostgreSQL et de ses règles RLS ;
+- des fonctions RPC utilisées par l'application ;
+- des fonctions Edge nécessaires aux accès aux ressources, aux paiements et à la gestion des comptes ;
+- de la configuration des buckets privés ;
+- des paramètres Realtime et des notifications push.
+
+Ces éléments ne sont pas tous présents dans le dépôt actuel. Il faut donc les sauvegarder séparément.
+
+**Sécurité :** ne place jamais une clé `service_role`, un secret SasPay ou une clé privée VAPID dans le JavaScript public ou dans GitHub.
+
+### Paiements SasPay
+
+L'archive L1 2025-2026 utilise un paiement par matière. Le montant est déterminé côté serveur à partir du tarif enregistré dans la base de données. Les secrets et la configuration du fournisseur de paiement doivent être restaurés séparément.
+
+### Hébergement
+
+Le site de production est hébergé sur Vercel. Pour déployer une nouvelle instance, configure le dépôt GitHub dans Vercel et vérifie les chemins des fichiers ainsi que les URL autorisées dans Supabase.
 
 ---
 
@@ -282,38 +285,18 @@ Google est **la seule façon de se connecter** à GL HUB : il faut donc le confi
 
 ### Anciens comptes (adresse `@gl.com` et mot de passe)
 
-Un étudiant qui avait un compte créé avant la version 3.11.0 **ne peut plus se connecter** avec son mot de passe depuis le site. S'il se connectait avec Google sans autre précaution, il obtiendrait un **compte neuf, sans sa progression**. Pour éviter cela :
+Les comptes créés avant le passage à la connexion Google peuvent nécessiter une liaison avec leur identité Google pour conserver leur historique et leurs droits. Cette procédure concerne les anciens comptes encore présents dans la base.
 
 1. il ouvre la page non liée **`connexion-ancien-compte.html`** et se connecte une dernière fois avec son ancienne adresse et son mot de passe ;
 2. il est envoyé sur son **Profil**, où il clique sur **Lier mon compte Google** ;
 3. ensuite, il utilise toujours « Continuer avec Google », avec toute sa progression.
 
-> **Administrateur : fais-le en premier.** Ton compte administrateur est un ancien compte : lie ton compte Google à celui-ci **avant** de déployer la version 3.11.0, puis vérifie dans une fenêtre de navigation privée que « Continuer avec Google » te connecte bien en administrateur. Sinon Google te connecterait à un compte neuf, sans droits d'administration.
+> **Administrateur :** si ton compte fait partie des anciens comptes, vérifie que son identité Google est bien liée avant de compter sur cette connexion pour accéder à l'administration.
 
 Un compte Google déjà lié à quelqu'un d'autre ne peut pas être relié une seconde fois : le site l'indique clairement plutôt que de planter. Un étudiant qui oublie son mot de passe ancien se fait aider par l'administrateur.
 
 ---
 
-## Gérer les quiz (administrateurs)
-
-Depuis l'espace **Admin → Quiz** (`admin-quiz.html`) :
-
-- choisis une matière, puis un cours : un badge indique combien de questions il possède (**20 questions ou plus** sont conseillées pour varier les quiz, 10 au minimum) ;
-- ajoute une question avec le formulaire (2 à 6 propositions, une bonne réponse, une explication facultative), modifie-la, désactive-la ou supprime-la ;
-- ou **importe plusieurs questions d'un coup** en collant du JSON :
-
-```json
-[
-  {
-    "question": "Quelle boucle s'exécute au moins une fois ?",
-    "options": ["Pour", "Tant que", "Répéter ... jusqu'à", "Aucune"],
-    "bonne_reponse": "Répéter ... jusqu'à",
-    "explication": "Le test est fait après le premier passage."
-  }
-]
-```
-
-Seuls les **cours** ont un quiz : les TD n'apparaissent qu'avec la mention « Accès libre ». Le dernier cours de chaque matière n'a pas besoin de quiz, puisqu'il ne débloque rien. Un cours sans question bloque le cours suivant : remplis la banque avant d'ouvrir une nouvelle matière au public.
 
 ---
 

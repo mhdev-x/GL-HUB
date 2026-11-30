@@ -1,59 +1,70 @@
 # Politique de sécurité
 
-GL HUB est une plateforme éducative utilisée par de vraies classes : la protection des données des étudiants (comptes, numéros de téléphone, messages) est prise au sérieux. Merci de m'aider à la maintenir.
+GL HUB est une plateforme éducative utilisée par de vraies classes. La protection des données des étudiants (comptes, coordonnées, ressources et messages) est une priorité.
+
+Merci de contribuer à la sécurité du projet en signalant tout comportement suspect ou toute vulnérabilité.
 
 ## Versions maintenues
 
-Seule la **dernière version** reçoit des correctifs de sécurité. Le numéro de la version actuelle figure dans le [journal des versions](CHANGELOG.md).
+Seule la dernière version stable reçoit des correctifs de sécurité. La version actuelle est indiquée dans le [journal des versions](CHANGELOG.md).
 
 | Version | Maintenue |
-| ------- | --------- |
-| 3.9.x   | :white_check_mark: |
-| < 3.9   | :x: |
+|---|---|
+| 3.12.x | :white_check_mark: |
+| Versions antérieures | :x: |
 
 ## Signaler une vulnérabilité
 
-**Ne publie pas la faille** (ni dans une issue publique, ni dans un espace communautaire) avant qu'elle soit corrigée.
+**Ne publie pas une faille avant qu'elle soit corrigée**, que ce soit dans une issue publique ou dans un espace communautaire.
 
-Deux moyens de me la signaler en privé :
+Tu peux me la signaler en privé :
 
-1. **Depuis GitHub** : sur la page du dépôt, onglet **Security**, puis **Report a vulnerability**. Le signalement n'est visible que par toi et par moi.
-2. **Par message** : écris-moi via mon profil GitHub, [@mhdev-x](https://github.com/mhdev-x), en demandant un échange privé.
+1. **Depuis GitHub :** sur la page du dépôt, onglet **Security**, puis **Report a vulnerability**, si cette fonctionnalité est disponible.
+2. **Par message :** contacte-moi via mon profil GitHub, [@mhdev-x](https://github.com/mhdev-x), en demandant un échange privé.
 
-Si tu es **étudiant** et que tu constates un problème d'accès (par exemple, tu vois le contenu d'une classe dont tu ne fais pas partie, ou tu peux faire une action réservée à l'administrateur), préviens-moi directement, sans partager ta découverte avec les autres.
+Si tu es étudiant et que tu constates un problème d'accès (par exemple, tu vois le contenu d'une classe dont tu ne fais pas partie ou tu peux effectuer une action réservée à l'administration), préviens-moi directement.
 
-### Ce qu'il est utile d'indiquer
+### Informations utiles à fournir
 
-- la page ou la fonctionnalité concernée ;
-- les étapes pour reproduire le problème ;
-- ce que tu as pu obtenir ou faire grâce à la faille ;
-- ton navigateur et ton appareil.
+- La page ou la fonctionnalité concernée ;
+- Les étapes permettant de reproduire le problème ;
+- Le résultat obtenu et le comportement attendu ;
+- Ton navigateur et ton appareil.
 
-### Ce que tu peux attendre
+### Traitement du signalement
 
-Je confirme la réception du signalement dès que possible. Si la faille est confirmée, je la corrige, j'indique la correction dans le journal des versions, et je te remercie si tu le souhaites. Si elle n'est pas confirmée, je t'explique pourquoi.
+Je confirme la réception du signalement dès que possible. Si la vulnérabilité est confirmée, je prépare une correction et j'en indique les changements dans le journal des versions. Si elle n'est pas confirmée, je t'explique pourquoi.
 
 ## Règles pour tester
 
-- Teste uniquement avec **tes propres comptes**, jamais avec ceux d'autres personnes.
-- N'accède pas aux données des autres étudiants, et ne les copie pas.
-- Ne fais pas de test qui perturbe le service (envoi massif de requêtes, saturation du stockage).
-- Ne supprime ni ne modifie des données qui ne sont pas les tiennes.
+- Utilise uniquement tes propres comptes ou un environnement de test autorisé.
+- N'accède pas aux données des autres étudiants et ne les copie pas.
+- Ne réalise aucun test susceptible de perturber le service.
+- Ne supprime et ne modifie pas les données d'autres utilisateurs.
+- Ne tente pas de contourner les droits d'accès.
 
-## Ce qui est couvert
+## Périmètre couvert
 
-- le site (pages, scripts, styles) ;
-- les règles de sécurité de la base de données (RLS et triggers) ;
-- les Edge Functions : `quiz-start`, `quiz-submit`, `resource-access`, `l2-resource-access` ;
-- la configuration des buckets de stockage privés.
+Cette politique concerne notamment :
 
-Les problèmes qui concernent les plateformes elles-mêmes (Supabase, Vercel, GitHub, Google) sont à signaler directement à ces services.
+- Le site : pages HTML, scripts JavaScript et feuilles de style ;
+- L'authentification et la gestion des comptes ;
+- Les règles de sécurité de la base de données (RLS et triggers) ;
+- Les fonctions serveur Supabase utilisées par l'application, notamment `resource-access`, `l2-resource-access`, `saspay-paiement`, `saspay-webhook`, `verifier-paiement`, `supprimer-mon-compte` et `reinitialiser-mot-de-passe-etudiant` ;
+- Les buckets de stockage privés ;
+- Les notifications et les abonnements Web Push ;
+- Les mécanismes de paiement SasPay.
 
-## Comment la sécurité est conçue
+Les vulnérabilités propres aux plateformes tierces (Supabase, Vercel, GitHub ou Google) doivent également être signalées à leurs équipes respectives.
 
-- Les règles d'accès sont dans la **base de données** (RLS et triggers), pas seulement dans l'interface.
-- Les fichiers sont dans des **buckets privés** et livrés par des fonctions serveur qui vérifient l'accès à chaque fois : aucun lien partageable.
-- Les textes saisis par les utilisateurs sont affichés **comme du texte**, jamais comme du code.
-- La clé `service_role` de Supabase n'est **jamais** présente dans le code du navigateur.
+## Principes de sécurité
 
-Le détail est dans la section « Sécurité » du [README](README.md).
+- Les droits d'accès doivent être contrôlés côté serveur et par les règles RLS, et non uniquement par l'interface.
+- Les ressources protégées sont stockées dans des buckets privés.
+- Les fonctions serveur vérifient les autorisations nécessaires avant de traiter les demandes sensibles.
+- Les textes saisis par les utilisateurs sont affichés comme du texte, notamment avec `textContent`, afin d'éviter leur interprétation comme du code HTML.
+- La clé publique `anon` de Supabase peut être utilisée côté navigateur, mais elle ne remplace jamais les règles RLS.
+- La clé `service_role`, les secrets SasPay et les clés privées VAPID ne doivent jamais être exposés dans le JavaScript public ou dans le dépôt GitHub.
+- Les opérations sensibles doivent être vérifiées côté serveur.
+
+Pour davantage de détails sur l'architecture, consulte la section « Sécurité » du [README](README.md).

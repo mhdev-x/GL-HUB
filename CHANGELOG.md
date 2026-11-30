@@ -6,13 +6,38 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/) ; le
 
 ---
 
-## [Non publié] — Retrait de la fonctionnalité de messagerie
+## [3.12.0] - 2026-11-30
+
+### Ajouté
+- **Gestion de plusieurs promotions et classes.** Le menu « Classes » distingue les espaces actifs et les archives pédagogiques. L'archive L1 2025–2026 est indépendante des classes actives.
+- **Archive pédagogique L1 2025–2026.** Mise en place d'un espace dédié aux ressources de l'ancienne promotion.
+- **Paiement en ligne avec SasPay.** Intégration du paiement pour l'accès à l'archive L1 2025–2026, avec des fonctions serveur dédiées à l'initialisation et à la vérification des paiements.
+- **Tarification par matière.** L'achat porte sur une matière complète. Le premier cours de chaque matière est gratuit. Un prix nul permet de rendre une matière accessible gratuitement.
+- **Gestion des tarifs par l'administrateur.** Nouvelle page `admin-tarifs.html` permettant de modifier les prix des matières et de consulter les paiements validés.
+- **Espace L1 2026–2027 géré par son responsable.** Ajout des pages et des outils nécessaires à la gestion des ressources de la promotion.
+- **Notifications par classe.** Adaptation des notifications à la classe de l'étudiant, notamment pour les nouvelles ressources et les changements d'emploi du temps.
+- **Notifications push et installation PWA.** Mise en place des abonnements aux notifications, de leur envoi côté serveur, d'un bouton d'installation et d'un message signalant les mises à jour de l'application.
+- **Nouvelle page de présentation de GL HUB.** La page `apropos.html` présente l'origine du projet, son évolution, ses fonctionnalités et ses perspectives.
+- **Présentation de la vision ISI HUB.** GL HUB est présenté comme le point de départ d'une ambition d'évolution vers un environnement numérique destiné à plusieurs filières de l'ISI Keur Massar. Cette évolution reste un objectif futur.
+- **Améliorations de l'expérience utilisateur.** Refonte de la page d'accueil, harmonisation des menus et des pieds de page, ajout d'une page hors ligne et amélioration de la présentation des classes.
+- **Optimisation des images.** Utilisation de bannières au format WebP et amélioration de leur chargement.
+- Mise à jour de l'adresse e-mail de contact.
+
+### Modifié
+- **Suppression du système de quiz.** Les quiz ne sont plus utilisés pour débloquer les cours. L'ancien fonctionnement fondé sur une progression avec un score minimal de 70 % appartient à l'historique du projet.
+- **Évolution du système de paiement.** Le modèle de tarification par module est remplacé par une tarification par matière, avec un premier cours gratuit.
+- **Service worker v4.** Mise à jour du cache de l'application et exclusion de `gestion-classe.html` de la mise en cache.
+- **Navigation et interface.** Modernisation de la page d'accueil, harmonisation des menus et adaptation des pages aux nouveaux espaces de classe.
 
 ### Supprimé
-- Retrait de l'interface de messagerie, de ses scripts, de ses styles et de ses liens dans les espaces de classe.
-- Retrait des anciennes notifications et des entrées de navigation associées. Les anciennes notifications de messagerie sont ignorées afin qu'elles ne réapparaissent pas.
-- Les notifications de ressources et d'emploi du temps sont conservées.
-- Les anciennes entrées ci-dessous sont conservées pour l'historique des versions ; les services et données Supabase associés ne sont pas supprimés par cette modification du front-end.
+- **Messagerie de classe L2.** Retrait de l'interface de discussion, de ses scripts, de ses styles et des liens de navigation associés.
+- Les anciennes notifications liées aux messages ne sont plus utilisées. Les notifications relatives aux ressources et à l'emploi du temps sont conservées.
+- Le retrait de la messagerie concerne le front-end : il ne signifie pas que les tables, fichiers ou services Supabase associés ont été supprimés.
+
+### Corrigé
+- Correction de la couleur des liens du pied de page.
+- Correction du dimensionnement du badge de promotion.
+- Divers ajustements de navigation, de présentation et de compatibilité avec la nouvelle structure des pages.
 
 ---
 
