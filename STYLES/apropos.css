@@ -1,0 +1,1065 @@
+
+/* =========================================================
+   GL HUB — PAGE À PROPOS
+   Identité : bleu marine #0B204C et or #FFB800
+   Compatible avec theme.css et index.css
+========================================================= */
+
+
+/* =========================================================
+   1. BASE DE LA PAGE
+========================================================= */
+
+html {
+    scroll-padding-top: 100px;
+}
+
+.apropos-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 20px;
+}
+
+.apropos-container h2,
+.apropos-container h3 {
+    color: var(--color-text);
+}
+
+.apropos-container p {
+    color: var(--color-text-secondary);
+}
+
+
+/* =========================================================
+   2. INTRODUCTION — HERO
+========================================================= */
+
+.apropos-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    min-height: 360px;
+    padding: 65px max(7%, calc((100% - 1100px) / 2));
+
+    overflow: hidden;
+
+    color: #ffffff;
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(255, 184, 0, 0.17),
+            transparent 28%
+        ),
+        linear-gradient(120deg, #0B204C, #142F63);
+
+    isolation: isolate;
+}
+
+.apropos-hero-contenu {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+}
+
+.apropos-surtitre {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 18px;
+
+    color: #FFB800;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.apropos-hero h1 {
+    margin: 0 0 20px;
+
+    color: #ffffff;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+}
+
+.apropos-hero h1 span {
+    display: block;
+    color: #FFB800;
+}
+
+.apropos-hero-contenu > p {
+    max-width: 650px;
+    margin-bottom: 28px;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.apropos-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.apropos-bouton-principal,
+.apropos-bouton-secondaire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 46px;
+    padding: 12px 19px;
+
+    border-radius: 10px;
+
+    font-size: 0.93rem;
+    font-weight: 750;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.apropos-bouton-principal {
+    color: #0B204C;
+    background: #FFB800;
+    border: 1px solid #FFB800;
+}
+
+.apropos-bouton-principal:hover {
+    transform: translateY(-2px);
+    background: #FFD05A;
+    border-color: #FFD05A;
+}
+
+.apropos-bouton-secondaire {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.apropos-bouton-secondaire:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.apropos-hero-decoration {
+    position: absolute;
+    top: 50%;
+    right: 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 210px;
+    height: 210px;
+
+    color: rgba(255, 184, 0, 0.85);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 48px;
+
+    font-size: 6rem;
+
+    transform: translateY(-50%) rotate(8deg);
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   3. SECTIONS COMMUNES
+========================================================= */
+
+.apropos-section {
+    margin: 70px 0;
+}
+
+.section-entete {
+    max-width: 780px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.section-surtitre {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.section-entete h2 {
+    margin: 0 0 15px;
+
+    color: var(--color-text);
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.section-entete > p {
+    margin: 0 auto;
+
+    color: var(--color-text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.75;
+}
+
+
+/* =========================================================
+   4. HISTOIRE — ADAPTATION DES STYLES EXISTANTS
+========================================================= */
+
+.histoire-glhub {
+    margin-top: 55px;
+}
+
+.histoire-citation {
+    color: var(--color-text);
+}
+
+.histoire-citation i {
+    color: var(--color-accent);
+}
+
+.histoire-signature {
+    color: var(--color-text-secondary);
+}
+
+.repere-icone {
+    color: var(--color-accent);
+    background: var(--color-body-bg);
+}
+
+.histoire-repere h3 {
+    color: var(--color-text);
+}
+
+.histoire-repere p {
+    color: var(--color-text-secondary);
+}
+
+
+/* =========================================================
+   5. MISSION ET OBJECTIFS
+========================================================= */
+
+.mission-grille {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mission-carte {
+    min-width: 0;
+    padding: 25px 21px;
+
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 16px;
+
+    box-shadow: 0 5px 18px var(--shadow-light);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.mission-carte:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--color-card-hover-border);
+    box-shadow: 0 10px 25px var(--shadow-accent);
+}
+
+.mission-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    margin-bottom: 19px;
+
+    color: var(--color-accent);
+    background: var(--color-nav-link-active-bg);
+    border-radius: 14px;
+
+    font-size: 1.35rem;
+}
+
+.mission-carte h3 {
+    margin: 0 0 11px;
+
+    color: var(--color-text);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.mission-carte p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   6. FONCTIONNALITÉS
+========================================================= */
+
+.fonctionnalites-section {
+    margin-top: 75px;
+}
+
+.fonctionnalites-grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.fonctionnalite-carte {
+    display: flex;
+    align-items: flex-start;
+    gap: 19px;
+
+    min-width: 0;
+    padding: 25px;
+
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 16px;
+
+    box-shadow: 0 5px 18px var(--shadow-light);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.fonctionnalite-carte:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--color-card-hover-border);
+    box-shadow: 0 9px 23px var(--shadow-accent);
+}
+
+.fonctionnalite-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 52px;
+
+    width: 52px;
+    height: 52px;
+
+    color: var(--color-accent);
+    background: var(--color-nav-link-active-bg);
+    border-radius: 14px;
+
+    font-size: 1.3rem;
+}
+
+.fonctionnalite-contenu {
+    min-width: 0;
+}
+
+.fonctionnalite-categorie {
+    display: inline-block;
+    margin-bottom: 7px;
+
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.fonctionnalite-contenu h3 {
+    margin: 0 0 9px;
+
+    color: var(--color-text);
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+
+.fonctionnalite-contenu p {
+    margin: 0 0 13px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+.fonctionnalite-contenu ul {
+    display: grid;
+    gap: 7px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.fonctionnalite-contenu li {
+    position: relative;
+    padding-left: 19px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.fonctionnalite-contenu li::before {
+    content: "";
+
+    position: absolute;
+    top: 8px;
+    left: 0;
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--color-accent);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   7. VISION — ADAPTATION DES STYLES EXISTANTS
+========================================================= */
+
+.ambition-etablissement {
+    margin: 75px 0;
+    padding: clamp(25px, 4vw, 42px);
+
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 20px;
+
+    box-shadow: 0 7px 24px var(--shadow-light);
+}
+
+.ambition-entete h2 {
+    color: var(--color-text);
+}
+
+.ambition-entete p {
+    color: var(--color-text-secondary);
+}
+
+.ambition-entete p strong {
+    color: var(--color-text);
+}
+
+.ambition-etape {
+    background: var(--color-body-bg);
+    border-color: var(--color-card-border);
+}
+
+.ambition-etape h3 {
+    color: var(--color-text);
+}
+
+.ambition-etape p {
+    color: var(--color-text-secondary);
+}
+
+.ambition-etape p strong {
+    color: var(--color-text);
+}
+
+.ambition-statut {
+    color: var(--color-accent);
+}
+
+.ambition-precision {
+    color: var(--color-text-secondary);
+}
+
+.ambition-conclusion {
+    color: var(--color-accent);
+    border-color: var(--color-card-border);
+}
+
+
+/* =========================================================
+   8. INSTALLATION — INTRODUCTION
+========================================================= */
+
+.installation-section {
+    margin: 80px 0;
+    scroll-margin-top: 100px;
+}
+
+.installation-introduction {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    margin-bottom: 25px;
+    padding: 26px;
+
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 16px;
+}
+
+.installation-intro-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 64px;
+
+    width: 64px;
+    height: 64px;
+
+    color: #0B204C;
+    background: #FFB800;
+    border-radius: 17px;
+
+    font-size: 1.7rem;
+}
+
+.installation-introduction h3 {
+    margin: 0 0 8px;
+
+    color: var(--color-text);
+    font-size: 1.15rem;
+}
+
+.installation-introduction p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   9. INSTALLATION — CARTES PAR APPAREIL
+========================================================= */
+
+.installation-appareils {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.installation-carte {
+    min-width: 0;
+    padding: 25px;
+
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 16px;
+
+    box-shadow: 0 5px 18px var(--shadow-light);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.installation-carte:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--color-card-hover-border);
+    box-shadow: 0 9px 22px var(--shadow-accent);
+}
+
+.installation-carte-entete {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--color-card-border);
+}
+
+.installation-appareil-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 50px;
+
+    width: 50px;
+    height: 50px;
+
+    color: var(--color-accent);
+    background: var(--color-nav-link-active-bg);
+    border-radius: 13px;
+
+    font-size: 1.55rem;
+}
+
+.installation-carte-entete span {
+    display: block;
+    margin-bottom: 3px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+}
+
+.installation-carte-entete h3 {
+    margin: 0;
+
+    color: var(--color-text);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.installation-carte > p {
+    margin-bottom: 13px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.installation-carte ol {
+    display: grid;
+    gap: 11px;
+
+    margin: 0 0 18px;
+    padding-left: 23px;
+}
+
+.installation-carte ol li {
+    padding-left: 4px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.89rem;
+    line-height: 1.65;
+}
+
+.installation-carte ol li::marker {
+    color: var(--color-accent);
+    font-weight: 800;
+}
+
+.installation-carte ol strong {
+    color: var(--color-text);
+}
+
+.installation-carte .installation-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    margin: 0;
+    padding: 12px;
+
+    color: var(--color-text-secondary);
+    background: var(--color-body-bg);
+    border-radius: 10px;
+
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.installation-note i {
+    flex: 0 0 auto;
+    margin-top: 3px;
+
+    color: var(--color-accent);
+}
+
+
+/* =========================================================
+   10. CONSEILS D'INSTALLATION
+========================================================= */
+
+.installation-conseil {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+
+    margin-top: 23px;
+    padding: 23px;
+
+    background: var(--color-nav-link-active-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 15px;
+}
+
+.installation-conseil > i {
+    flex: 0 0 auto;
+    margin-top: 3px;
+
+    color: var(--color-accent);
+    font-size: 1.5rem;
+}
+
+.installation-conseil h3 {
+    margin: 0 0 12px;
+
+    color: var(--color-text);
+    font-size: 1rem;
+}
+
+.installation-conseil ul {
+    display: grid;
+    gap: 8px;
+
+    margin: 0;
+    padding-left: 19px;
+}
+
+.installation-conseil li {
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   11. CONCLUSION
+========================================================= */
+
+.apropos-conclusion {
+    margin: 75px 0 35px;
+    padding: 45px 30px;
+
+    color: #ffffff;
+    background: #0B204C;
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.conclusion-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 20px;
+
+    color: #0B204C;
+    background: #FFB800;
+    border-radius: 20px;
+
+    font-size: 1.8rem;
+}
+
+.apropos-conclusion h2 {
+    margin: 0 0 13px;
+
+    color: #ffffff;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+}
+
+.apropos-conclusion p {
+    max-width: 650px;
+    margin: 0 auto 24px;
+
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.97rem;
+    line-height: 1.75;
+}
+
+.conclusion-bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 45px;
+    padding: 12px 19px;
+
+    color: #0B204C;
+    background: #FFB800;
+    border: 1px solid #FFB800;
+    border-radius: 10px;
+
+    font-size: 0.93rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.conclusion-bouton:hover {
+    transform: translateY(-2px);
+    background: #FFD05A;
+}
+
+
+/* =========================================================
+   12. PIED DE PAGE
+========================================================= */
+
+.apropos-footer {
+    margin-top: 30px;
+}
+
+.apropos-footer a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.apropos-footer a:hover {
+    color: #FFB800;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   13. MODE SOMBRE
+========================================================= */
+
+body.dark-theme .apropos-hero {
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(255, 184, 0, 0.12),
+            transparent 28%
+        ),
+        linear-gradient(120deg, #060c18, #111827);
+}
+
+body.dark-theme .mission-carte,
+body.dark-theme .fonctionnalite-carte,
+body.dark-theme .installation-carte,
+body.dark-theme .installation-introduction {
+    background: var(--color-card-bg);
+    border-color: var(--color-card-border);
+}
+
+body.dark-theme .installation-introduction h3,
+body.dark-theme .installation-carte-entete h3,
+body.dark-theme .installation-carte ol strong {
+    color: var(--color-text);
+}
+
+body.dark-theme .installation-carte .installation-note {
+    background: #111827;
+}
+
+body.dark-theme .installation-conseil {
+    background: rgba(59, 130, 246, 0.09);
+    border-color: var(--color-card-border);
+}
+
+body.dark-theme .apropos-conclusion {
+    background: #060c18;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+
+/* =========================================================
+   14. RESPONSIVE — TABLETTES
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .apropos-hero-decoration {
+        right: 4%;
+        width: 160px;
+        height: 160px;
+        font-size: 4.5rem;
+    }
+
+    .mission-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ambition-etapes {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   15. RESPONSIVE — MOBILES
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .apropos-hero {
+        min-height: 330px;
+        padding: 50px 25px;
+    }
+
+    .apropos-hero-decoration {
+        top: auto;
+        right: -30px;
+        bottom: -45px;
+
+        width: 150px;
+        height: 150px;
+
+        font-size: 4rem;
+        opacity: 0.45;
+
+        transform: rotate(8deg);
+    }
+
+    .apropos-hero-contenu > p {
+        font-size: 0.97rem;
+    }
+
+    .apropos-container {
+        padding: 15px;
+    }
+
+    .histoire-glhub {
+        margin: 40px 0;
+        padding: 25px 20px;
+    }
+
+    .apropos-section {
+        margin: 55px 0;
+    }
+
+    .fonctionnalites-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .installation-section {
+        margin: 60px 0;
+    }
+
+    .installation-appareils {
+        grid-template-columns: 1fr;
+    }
+
+    .apropos-conclusion {
+        margin-top: 55px;
+        padding: 35px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .apropos-hero {
+        min-height: 350px;
+        padding: 40px 20px;
+    }
+
+    .apropos-hero h1 {
+        font-size: 2rem;
+        letter-spacing: -0.6px;
+    }
+
+    .apropos-hero-contenu > p {
+        font-size: 0.92rem;
+        line-height: 1.7;
+    }
+
+    .apropos-hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .apropos-bouton-principal,
+    .apropos-bouton-secondaire {
+        width: 100%;
+    }
+
+    .apropos-hero-decoration {
+        width: 115px;
+        height: 115px;
+        font-size: 3rem;
+    }
+
+    .mission-grille {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .mission-carte {
+        padding: 22px;
+    }
+
+    .fonctionnalite-carte {
+        flex-direction: column;
+        gap: 14px;
+        padding: 21px;
+    }
+
+    .fonctionnalite-icone {
+        width: 47px;
+        height: 47px;
+        flex-basis: 47px;
+    }
+
+    .installation-introduction {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .installation-carte {
+        padding: 21px;
+    }
+
+    .installation-conseil {
+        gap: 12px;
+        padding: 19px;
+    }
+
+    .ambition-etablissement {
+        padding: 23px 17px;
+    }
+
+    .apropos-conclusion {
+        padding: 30px 18px;
+    }
+}
+
+
+/* =========================================================
+   16. ACCESSIBILITÉ
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .apropos-bouton-principal,
+    .apropos-bouton-secondaire,
+    .mission-carte,
+    .fonctionnalite-carte,
+    .installation-carte,
+    .conclusion-bouton {
+        transition: none;
+    }
+
+    .apropos-bouton-principal:hover,
+    .apropos-bouton-secondaire:hover,
+    .mission-carte:hover,
+    .fonctionnalite-carte:hover,
+    .installation-carte:hover,
+    .conclusion-bouton:hover {
+        transform: none;
+    }
+}
