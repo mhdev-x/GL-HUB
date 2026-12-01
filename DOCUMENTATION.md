@@ -108,7 +108,8 @@ Le détail complet est dans le [journal des versions](CHANGELOG.md). Voici le fi
 | Fichiers | **Supabase Storage** (buckets privés) | Des fichiers qui ne sont jamais publics |
 | Code serveur | **Edge Functions** Supabase | Effectuer les opérations qui nécessitent une vérification côté serveur, notamment certains contrôles d'accès et le traitement des paiements |
 | Temps réel | **Supabase Realtime** | Synchroniser les changements de données, notamment ceux de l'emploi du temps, sans recharger la page |
-| Hébergement | **Vercel** | Un déploiement automatique à chaque envoi sur GitHub |
+| Nom de domaine | **glhub.app** | Domaine personnalisé acheté pour le projet ; site accessible sur https://www.glhub.app |
+| Hébergement | **Vercel** | Hébergement du site et déploiement automatique à chaque envoi sur GitHub |
 | Application web progressive | **PWA** (manifest, service worker et notifications push) | Permettre l'installation de GL HUB sur les appareils compatibles, mettre en cache les éléments nécessaires à certaines fonctions hors ligne et recevoir des notifications |
 
 ### Les principes que j'ai suivis

@@ -140,7 +140,8 @@ L'administrateur entre directement, sans formulaire ni numéro.
 ## Architecture technique
 
 - **Front-end :** HTML, CSS et JavaScript sans framework.
-- **Hébergement :** Vercel — [glhub.vercel.app](https://glhub.vercel.app).
+- **Nom de domaine :** `glhub.app` — domaine personnalisé acheté pour le projet ; [www.glhub.app](https://www.glhub.app).
+- **Hébergement et déploiement :** Vercel.
 - **Back-end :** Supabase pour l'authentification, PostgreSQL, les règles RLS, le stockage, les fonctions serveur et le temps réel.
 - **PWA :** manifeste, service worker, installation et détection des mises à jour.
 - **Notifications :** notifications de l'espace L2 et prise en charge des notifications push.
@@ -261,7 +262,7 @@ L'archive L1 2025-2026 utilise un paiement par matière. Le montant est détermi
 
 ### Hébergement
 
-Le site de production est hébergé sur Vercel. Pour déployer une nouvelle instance, configure le dépôt GitHub dans Vercel et vérifie les chemins des fichiers ainsi que les URL autorisées dans Supabase.
+GL HUB dispose désormais de son propre nom de domaine personnalisé, **glhub.app**, acheté pour professionnaliser son identité en ligne. Le site est accessible à l'adresse https://www.glhub.app. L'hébergement et le déploiement continu restent assurés par Vercel. Pour déployer une nouvelle instance, configure le dépôt GitHub dans Vercel et vérifie les chemins des fichiers ainsi que les URL autorisées dans Supabase.
 
 ---
 
