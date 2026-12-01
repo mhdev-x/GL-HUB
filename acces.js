@@ -264,12 +264,23 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Les ressources de la matière + la liste de celles auxquelles CETTE personne a droit
         // (admin, membre de la L2, premier cours gratuit, matière achetée : c'est la base qui décide)
         let [reponseRessources, reponseAcces] = await Promise.all([
-            supabaseClient
+        supabaseClient
                 .from("ressources")
                 .select("id, titre, chemin_fichier, type, ordre")
                 .eq("matiere_id", matiere.id),
-            supabaseClient.rpc("mes_ressources_accessibles")
+
+        supabaseClient.rpc("mes_ressources_accessibles")
         ]);
+
+        console.log("[DIAGNOSTIC GL HUB] Ressources :", {
+                data: reponseRessources.data,
+                error: reponseRessources.error
+        });
+
+        console.log("[DIAGNOSTIC GL HUB] Accès :", {
+                data: reponseAcces.data,
+                error: reponseAcces.error
+        });
 
         if (maVersion !== versionAffichage) return; // une version plus récente de l'affichage a pris le relais
 
