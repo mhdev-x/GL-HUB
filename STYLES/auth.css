@@ -448,12 +448,6 @@
     gap: 10px;
 }
 
-.prix-a-payer {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--color-accent);
-    margin-bottom: 15px;
-}
 
 .instructions-paiement {
     color: var(--color-text-secondary);

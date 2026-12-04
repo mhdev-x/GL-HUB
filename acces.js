@@ -3,15 +3,11 @@
 //
 //  - Visiteur : voit toutes les matières, mais doit se connecter
 //    pour lire ou télécharger.
-//  - Connecté : l'archive L1 2025-2026 est payante par ressource.
-//    Elle est libre pour l'admin, pour les membres de la L2, et pour toute
-//    matière dont le prix est 0 ; sinon il faut avoir acheté la matière.
-//    Le premier cours de chaque matière est gratuit (mise en bouche)
-//    (paiement en ligne SasPay : Edge Functions saspay-paiement et saspay-webhook).
-//    Plus de quiz ni de déblocage progressif.
+//  - Connecté : lecture et téléchargement gratuits pour toutes les ressources.
+//    Plus de paiement, plus de quiz, plus de déblocage progressif.
 //
-// La vraie protection reste côté serveur (Edge Function resource-access et
-// fonction SQL a_acces) : ici on ne fait qu'afficher l'interface.
+// La vraie protection reste côté serveur (Edge Function resource-access) :
+// ici on ne fait qu'afficher l'interface.
 // ========================================================
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -143,75 +139,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     // ========================================================
-    // PAIEMENT (SasPay)
-    // ========================================================
-    // Appelle une Edge Function et récupère le message d'erreur du serveur
-    let appelerFonction = async (nom, corps) => {
-        try {
-            let { data, error } = await supabaseClient.functions.invoke(nom, { body: corps });
-            if (!error) return { data, erreur: null };
-
-            let detail = null;
-            if (error.context && typeof error.context.json === "function") {
-                try { detail = await error.context.json(); } catch (_) { /* pas de JSON */ }
-            }
-            console.error(`Fonction ${nom} :`, detail || error);
-            return { data: detail, erreur: (detail && detail.error) || "Une erreur est survenue. Réessaie dans un instant." };
-        } catch (e) {
-            console.error(e);
-            return { data: null, erreur: "Connexion impossible. Vérifie ton réseau." };
-        }
-    };
-
-    // Clic sur "Débloquer" : le serveur crée la page de paiement, puis on y envoie l'étudiant.
-    // Le prix n'est jamais envoyé d'ici : le serveur le lit lui-même en base.
-    let lancerPaiement = async (matiereAPayer, bouton) => {
-        let contenuOriginal = Array.from(bouton.childNodes);
-        bouton.disabled = true;
-        bouton.replaceChildren(icone("fa-solid fa-spinner fa-spin"), "Ouverture du paiement...");
-
-        let pageActuelle = window.location.pathname.split("/").pop() || "index.html";
-        let { data, erreur } = await appelerFonction("saspay-paiement", {
-            action: "creer",
-            matiere_id: matiereAPayer.id,
-            retour: pageActuelle
-        });
-
-        if (!erreur && data && data.deja_acces) {
-            window.location.reload();   // l'accès existe déjà : la page se met à jour
-            return;
-        }
-        if (!erreur && data && data.checkout_url) {
-            window.location.assign(data.checkout_url);
-            return;
-        }
-
-        bouton.disabled = false;
-        bouton.replaceChildren(...contenuOriginal);
-        notifier(erreur || "Le paiement est indisponible pour le moment.", "fa-solid fa-triangle-exclamation");
-    };
-
-    // Retour de la page de paiement (?paiement=ok) : on vérifie auprès du serveur,
-    // qui interroge SasPay. Le webhook peut arriver avec quelques secondes de retard,
-    // donc on réessaie un peu avant d'abandonner.
-    let traiterRetourPaiement = async () => {
-        let parametres = new URLSearchParams(window.location.search);
-        if (parametres.get("paiement") !== "ok") return;
-        window.history.replaceState({}, document.title, window.location.pathname);
-
-        notifier("Vérification de ton paiement...", "fa-solid fa-hourglass-half");
-        for (let essai = 0; essai < 6; essai++) {
-            let { data } = await appelerFonction("saspay-paiement", { action: "verifier" });
-            if (data && data.valides > 0) {
-                notifier("Paiement confirmé : ta matière est débloquée !", "fa-solid fa-circle-check");
-                return;
-            }
-            await new Promise(resolu => setTimeout(resolu, 3000));
-        }
-        notifier("Ton paiement n'est pas encore confirmé. Recharge la page dans quelques minutes.", "fa-solid fa-hourglass-half");
-    };
-
-    // ========================================================
     // AFFICHAGE SUR LA PAGE
     // ========================================================
 
@@ -252,7 +179,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         let { data: matiere } = await supabaseClient
             .from("matieres")
-            .select("*")
+            .select("id, nom, slug")
             .eq("slug", slugMatiere)
             .single();
         if (!matiere) {
@@ -261,38 +188,19 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        // Les ressources de la matière + la liste de celles auxquelles CETTE personne a droit
-        // (admin, membre de la L2, premier cours gratuit, matière achetée : c'est la base qui décide)
-        let [reponseRessources, reponseAcces] = await Promise.all([
-            supabaseClient
-                .from("ressources")
-                .select("id, titre, chemin_fichier, type, ordre")
-                .eq("matiere_id", matiere.id),
-            supabaseClient.rpc("mes_ressources_accessibles")
-        ]);
+        let { data: ressources, error } = await supabaseClient
+            .from("ressources")
+            .select("id, chemin_fichier")
+            .eq("matiere_id", matiere.id);
 
         if (maVersion !== versionAffichage) return; // une version plus récente de l'affichage a pris le relais
 
-        let error = reponseRessources.error || reponseAcces.error;
         if (error) {
             console.error(error);
             notifier(`Impossible de charger les ressources (${error.message}). Recharge la page.`, "fa-solid fa-triangle-exclamation");
             afficherIndisponible();
             return;
         }
-
-        let ressources = reponseRessources.data;
-        let idsAccessibles = new Set(reponseAcces.data || []);
-        let nomMatiereAffichee = matiere.nom || matiere.slug || "cette matière";
-
-        // Le premier cours de la matière (plus petit ordre parmi les cours) est gratuit
-        let cours = (ressources || []).filter(r => String(r.type || "").trim().toLowerCase() === "cours" && r.ordre !== null);
-        let ordrePremierCours = cours.length > 0 ? Math.min(...cours.map(r => r.ordre)) : null;
-        let estPremierCours = (r) => ordrePremierCours !== null
-            && String(r.type || "").trim().toLowerCase() === "cours" && r.ordre === ordrePremierCours;
-
-        // Matière débloquée (achetée, ou accès privilégié) : une ressource autre que le premier cours est accessible
-        let matiereDebloquee = (ressources || []).some(r => !estPremierCours(r) && idsAccessibles.has(r.id));
 
         // Rapprochement carte <-> base de données : d'abord le chemin exact, puis une comparaison souple
         // (on ignore majuscules, accents, espaces et séparateurs . - _ pour tolérer une petite différence d'écriture)
@@ -318,21 +226,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
 
-            // Ressource de la matière que cette personne n'a pas encore débloquée
-            if (!idsAccessibles.has(ressource.id)) {
-                let boutonDebloquer = creerBouton(
-                    "bouton-download bouton-verrouille",
-                    "fa-solid fa-lock",
-                    `Débloquer la matière : ${matiere.prix} FCFA`
-                );
-                boutonDebloquer.addEventListener("click", () => lancerPaiement(matiere, boutonDebloquer));
-                zone.replaceChildren(
-                    boutonDebloquer,
-                    el("p", "info-module", `Débloque tous les cours, TD et examens de « ${nomMatiereAffichee} ». Le premier cours est gratuit.`)
-                );
-                return;
-            }
-
             let boutonLire = creerBouton("bouton-download", "fa-solid fa-book-open", "Lire");
             boutonLire.addEventListener("click", () => ouvrirRessource(ressource, "lecture", boutonLire));
 
@@ -341,11 +234,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             let rangeeActions = el("div", "rangee-actions");
             rangeeActions.append(boutonLire, boutonTelecharger);
-            let elementsZone = [rangeeActions];
-            if (estPremierCours(ressource) && !matiereDebloquee) {
-                elementsZone.push(el("p", "info-module", "Premier cours offert : débloque la matière pour lire la suite."));
-            }
-            zone.replaceChildren(...elementsZone);
+            zone.replaceChildren(rangeeActions);
         });
     };
 
@@ -354,7 +243,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     let idUtilisateurCourant = sessionData.session ? sessionData.session.user.id : null;
 
     if (sessionData.session) {
-        await traiterRetourPaiement();
         afficherModeConnecte();
     } else {
         afficherModeVisiteur();
