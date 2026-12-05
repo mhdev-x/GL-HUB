@@ -1,15 +1,15 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ---------- Petite notification stylisée (remplace alert() pour un rendu propre) ----------
+    // ---------- Petite notification stylisée ----------
     window.afficherToast = (message, icone = "fa-solid fa-circle-check") => {
         let toast = document.createElement("div");
         toast.className = "toast-notification";
         toast.innerHTML = `<i class="${icone}"></i>`;
-        toast.append(message); // le texte est ajouté via append (jamais innerHTML) par sécurité
+        toast.append(message);
 
         document.body.appendChild(toast);
 
-        // Petite animation d'entrée, puis disparition automatique après quelques secondes
         requestAnimationFrame(() => toast.classList.add("toast-visible"));
         setTimeout(() => {
             toast.classList.remove("toast-visible");
@@ -18,22 +18,69 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
 
-    // Nom à afficher : celui saisi à l'inscription, sinon celui fourni par Google
+    // ---------- Informations utilisateur ----------
     let nomDe = (utilisateur) => {
         let m = utilisateur.user_metadata || {};
         return m.nom || m.full_name || m.name || "";
     };
 
+    let profilGoogleVerifie = false;
+
+    let completerProfilGoogle = async (utilisateur) => {
+        let estGoogle = (utilisateur.identities || []).some(i => i.provider === "google");
+        if (!estGoogle || profilGoogleVerifie) return;
+
+        profilGoogleVerifie = true;
+
+        let m = utilisateur.user_metadata || {};
+        let nomComplet = m.full_name || m.name || "";
+
+        let { data: profil } = await supabaseClient
+            .from("profils")
+            .select("nom, prenom, nom_famille, email_personnel")
+            .eq("user_id", utilisateur.id)
+            .maybeSingle();
+
+        if (!profil) return;
+
+        let majNoms = {};
+
+        if (!profil.nom && nomComplet) majNoms.nom = nomComplet;
+        if (!profil.prenom && m.given_name) majNoms.prenom = m.given_name;
+        if (!profil.nom_famille && m.family_name) majNoms.nom_famille = m.family_name;
+
+        if (Object.keys(majNoms).length > 0) {
+            let { error } = await supabaseClient
+                .from("profils")
+                .update(majNoms)
+                .eq("user_id", utilisateur.id);
+
+            if (error) console.warn("Profil Google : noms non enregistrés :", error.message);
+        }
+
+        if (!profil.email_personnel && utilisateur.email) {
+            let { error } = await supabaseClient
+                .from("profils")
+                .update({ email_personnel: utilisateur.email })
+                .eq("user_id", utilisateur.id);
+
+            if (error) console.warn("Profil Google : adresse personnelle non enregistrée :", error.message);
+        }
+    };
+
+
     // ---------- Retour d'une connexion Google qui a échoué ----------
-    // (Supabase renvoie ici avec "error" et "error_description" dans l'adresse)
     let afficherErreurRetourGoogle = () => {
         let dansLUrl = new URLSearchParams(window.location.search);
         let dansLeHash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+
         let code = dansLUrl.get("error") || dansLeHash.get("error");
         let description = dansLUrl.get("error_description") || dansLeHash.get("error_description");
+
         if (!code && !description) return;
 
         let message;
+
         if (code === "access_denied") {
             message = "Connexion Google annulée.";
         } else if (description && description.includes("Database error saving new user")) {
@@ -47,61 +94,28 @@ document.addEventListener("DOMContentLoaded", () => {
         afficherToast(message, "fa-solid fa-triangle-exclamation");
         window.history.replaceState({}, document.title, window.location.pathname);
     };
+
     afficherErreurRetourGoogle();
 
-    // ---------- Compte créé avec Google : on complète la ligne "profils" avec les infos données par Google ----------
-    let profilGoogleVerifie = false;
-    let completerProfilGoogle = async (utilisateur) => {
-        let estGoogle = (utilisateur.identities || []).some(i => i.provider === "google");
-        if (!estGoogle || profilGoogleVerifie) return;
-        profilGoogleVerifie = true;
 
-        let m = utilisateur.user_metadata || {};
-        let nomComplet = m.full_name || m.name || "";
-
-        let { data: profil } = await supabaseClient
-            .from("profils")
-            .select("nom, prenom, nom_famille, email_personnel")
-            .eq("user_id", utilisateur.id)
-            .maybeSingle();
-        if (!profil) return; // pas de ligne (ou pas de droit de lecture) : on ne force rien
-
-        let majNoms = {};
-        if (!profil.nom && nomComplet) majNoms.nom = nomComplet;
-        if (!profil.prenom && m.given_name) majNoms.prenom = m.given_name;
-        if (!profil.nom_famille && m.family_name) majNoms.nom_famille = m.family_name;
-
-        if (Object.keys(majNoms).length > 0) {
-            let { error } = await supabaseClient.from("profils").update(majNoms).eq("user_id", utilisateur.id);
-            if (error) console.warn("Profil Google : noms non enregistrés :", error.message);
-        }
-
-        // Séparément : cette colonne est unique, un conflit ne doit pas empêcher d'enregistrer les noms
-        if (!profil.email_personnel && utilisateur.email) {
-            let { error } = await supabaseClient.from("profils").update({ email_personnel: utilisateur.email }).eq("user_id", utilisateur.id);
-            if (error) console.warn("Profil Google : adresse personnelle non enregistrée :", error.message);
-        }
-    };
-
-    // Si le navigateur restaure une page "gelée" (retour en arrière depuis une autre
-    // page par exemple), on force un vrai rechargement pour repartir sur un état propre
+    // ---------- Rechargement des pages restaurées ----------
     window.addEventListener("pageshow", (evenement) => {
         if (evenement.persisted) {
             window.location.reload();
         }
     });
 
-    // ===== Éléments de la modale Connexion/Inscription =====
+
+    // ---------- Éléments de la modale Connexion ----------
     let boutonConnexionDepuisPanneau = document.querySelector("#boutonConnexionDepuisPanneau");
     let voileAuth = document.querySelector("#voileAuth");
     let modaleAuth = document.querySelector("#modaleAuth");
-    let fermerModaleAuth = null;      // creees par construireModaleAuth()
+    let fermerModaleAuth = null;
     let boutonGoogleAuth = null;
     let erreurGoogleAuth = null;
 
 
-
-    // ===== Éléments du panneau Matières =====
+    // ---------- Éléments du panneau Matières ----------
     let boutonMatieres = document.querySelector("#boutonMatieres");
     let voileMatieres = document.querySelector("#voileMatieres");
     let panneauMatieres = document.querySelector("#panneauMatieres");
@@ -109,30 +123,81 @@ document.addEventListener("DOMContentLoaded", () => {
     let matieresVerrouillees = document.querySelector("#matieresVerrouillees");
     let listeMatieres = document.querySelector("#listeMatieres");
 
-    // ===== Zone du bouton Auth dans la nav =====
+
+    // ---------- Zone d'authentification dans la navigation ----------
     let zoneAuthNav = document.querySelector("#zoneAuthNav");
+
+
+    // ---------- Gestion des canaux et de la session ----------
+    let utilisateurAfficheId = null;
+    let utilisateurEnCoursId = null;
+
+    let canalPastilleMessagerie = null;
+    let canalPresenceEtudiants = null;
+    let rafraichirPastilleActuel = null;
+
+    let sequenceAuth = 0;
+
+    let nettoyerCanauxUtilisateur = async () => {
+        if (rafraichirPastilleActuel) {
+            window.removeEventListener(
+                "support-non-lus-change",
+                rafraichirPastilleActuel
+            );
+
+            rafraichirPastilleActuel = null;
+        }
+
+        let canaux = [
+            canalPastilleMessagerie,
+            canalPresenceEtudiants
+        ].filter(Boolean);
+
+        canalPastilleMessagerie = null;
+        canalPresenceEtudiants = null;
+
+        await Promise.all(
+            canaux.map(async (canal) => {
+                try {
+                    await supabaseClient.removeChannel(canal);
+                } catch (error) {
+                    console.warn("Impossible de fermer un canal Realtime :", error);
+                }
+            })
+        );
+    };
+
 
     // ---------- Ouvrir / fermer la modale d'authentification ----------
     let ouvrirModaleAuth = () => {
+        if (!voileAuth || !modaleAuth) return;
+
         voileAuth.classList.add("visible");
         modaleAuth.classList.add("visible");
     };
 
-    // Rendue accessible aux autres scripts (les boutons "Se connecter pour accéder" des cartes)
     window.ouvrirModaleAuth = ouvrirModaleAuth;
 
     let fermerLaModaleAuth = () => {
+        if (!voileAuth || !modaleAuth) return;
+
         voileAuth.classList.remove("visible");
         modaleAuth.classList.remove("visible");
     };
 
     let attacherBoutonAuth = () => {
         let boutonAuth = document.querySelector("#boutonAuth");
-        if (boutonAuth) boutonAuth.addEventListener("click", ouvrirModaleAuth);
+
+        if (boutonAuth) {
+            boutonAuth.addEventListener("click", ouvrirModaleAuth);
+        }
     };
 
     attacherBoutonAuth();
-    if (voileAuth) voileAuth.addEventListener("click", fermerLaModaleAuth);
+
+    if (voileAuth) {
+        voileAuth.addEventListener("click", fermerLaModaleAuth);
+    }
 
     if (boutonConnexionDepuisPanneau) {
         boutonConnexionDepuisPanneau.addEventListener("click", () => {
@@ -141,50 +206,42 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+
     // ---------- Ouvrir / fermer le panneau Matières ----------
     let ouvrirLePanneauMatieres = () => {
+        if (!voileMatieres || !panneauMatieres) return;
+
         voileMatieres.classList.add("visible");
         panneauMatieres.classList.add("ouvert");
     };
 
     let fermerLePanneauMatieres = () => {
+        if (!voileMatieres || !panneauMatieres) return;
+
         voileMatieres.classList.remove("visible");
         panneauMatieres.classList.remove("ouvert");
     };
 
-    if (boutonMatieres) boutonMatieres.addEventListener("click", ouvrirLePanneauMatieres);
-    if (fermerPanneauMatieres) fermerPanneauMatieres.addEventListener("click", fermerLePanneauMatieres);
-    if (voileMatieres) voileMatieres.addEventListener("click", fermerLePanneauMatieres);
+    if (boutonMatieres) {
+        boutonMatieres.addEventListener("click", ouvrirLePanneauMatieres);
+    }
 
-    // ---------- Recherche de cours dans la nav ----------
+    if (fermerPanneauMatieres) {
+        fermerPanneauMatieres.addEventListener("click", fermerLePanneauMatieres);
+    }
+
+    if (voileMatieres) {
+        voileMatieres.addEventListener("click", fermerLePanneauMatieres);
+    }
+
+
+    // ---------- Recherche de cours dans la navigation ----------
     let champRecherche = document.querySelector("#rechercheCours");
     let resultatsRecherche = document.querySelector("#resultatsRecherche");
 
-    if (champRecherche && resultatsRecherche) {
-        let delaiRecherche = null;
-
-        champRecherche.addEventListener("input", () => {
-            clearTimeout(delaiRecherche);
-            let terme = champRecherche.value.trim();
-
-            if (!terme) {
-                resultatsRecherche.classList.remove("visible");
-                return;
-            }
-
-            delaiRecherche = setTimeout(() => lancerRecherche(terme), 300);
-        });
-
-        document.addEventListener("click", (e) => {
-            if (!e.target.closest(".item-recherche")) {
-                resultatsRecherche.classList.remove("visible");
-            }
-        });
-    }
-
     let lancerRecherche = async (terme) => {
-        // La recherche est ouverte à tout le monde (visiteurs inclus) : elle passe par la vue
-        // "catalogue_public" qui n'expose que le titre de la ressource et sa matière.
+        if (!resultatsRecherche) return;
+
         let { data: resultats, error } = await supabaseClient
             .from("catalogue_public")
             .select("id, titre, matiere_nom, matiere_slug")
@@ -195,13 +252,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (error || !resultats || resultats.length === 0) {
             if (error) console.error(error);
+
             let message = document.createElement("p");
             message.className = "message-recherche";
+
             message.textContent = error
                 ? "La recherche est momentanément indisponible."
                 : `Aucun résultat pour "${terme}".`;
+
             resultatsRecherche.appendChild(message);
             resultatsRecherche.classList.add("visible");
+
             return;
         }
 
@@ -227,177 +288,363 @@ document.addEventListener("DOMContentLoaded", () => {
         resultatsRecherche.classList.add("visible");
     };
 
+    if (champRecherche && resultatsRecherche) {
+        let delaiRecherche = null;
+
+        champRecherche.addEventListener("input", () => {
+            clearTimeout(delaiRecherche);
+
+            let terme = champRecherche.value.trim();
+
+            if (!terme) {
+                resultatsRecherche.classList.remove("visible");
+                return;
+            }
+
+            delaiRecherche = setTimeout(() => lancerRecherche(terme), 300);
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".item-recherche")) {
+                resultatsRecherche.classList.remove("visible");
+            }
+        });
+    }
+
+
+    // ---------- Déconnexion ----------
+    let attacherBoutonDeconnexion = () => {
+        let boutonDeconnexion = zoneAuthNav?.querySelector("#boutonDeconnexion");
+
+        if (!boutonDeconnexion) return;
+
+        boutonDeconnexion.addEventListener("click", async (e) => {
+            e.preventDefault();
+
+            if (boutonDeconnexion.disabled) return;
+
+            boutonDeconnexion.disabled = true;
+
+            try {
+                let { error } = await supabaseClient.auth.signOut();
+
+                if (error) throw error;
+
+                window.location.href = "index.html";
+
+            } catch (error) {
+                console.error("Erreur lors de la déconnexion :", error);
+
+                boutonDeconnexion.disabled = false;
+
+                afficherToast(
+                    "Impossible de se déconnecter. Réessaie.",
+                    "fa-solid fa-circle-exclamation"
+                );
+            }
+        });
+    };
+
 
     // ---------- Mettre à jour l'interface selon l'état de connexion ----------
     let afficherEtatConnecte = async (utilisateur) => {
-        completerProfilGoogle(utilisateur); // sans attendre : n'a aucun effet pour un compte classique
+        if (!utilisateur) return;
 
-        if (matieresVerrouillees) matieresVerrouillees.style.display = "none";
-        if (listeMatieres) listeMatieres.style.display = "block";
+        if (
+            utilisateurAfficheId === utilisateur.id ||
+            utilisateurEnCoursId === utilisateur.id
+        ) {
+            return;
+        }
 
-        // Vérifie si ce compte est admin, pour afficher (ou pas) le raccourci
-        let { data: admin } = await supabaseClient
+        utilisateurEnCoursId = utilisateur.id;
+
+        await nettoyerCanauxUtilisateur();
+
+        if (utilisateurEnCoursId !== utilisateur.id) return;
+
+        completerProfilGoogle(utilisateur).catch(error => {
+            console.warn("Complément du profil Google impossible :", error);
+        });
+
+        if (matieresVerrouillees) {
+            matieresVerrouillees.style.display = "none";
+        }
+
+        if (listeMatieres) {
+            listeMatieres.style.display = "block";
+        }
+
+        let { data: admin, error: erreurAdmin } = await supabaseClient
             .from("admins")
             .select("user_id")
             .eq("user_id", utilisateur.id)
             .maybeSingle();
 
-        let lienAdmin = admin ? `<a href="admin.html" class="lien-menu-bouton"><i class="fa-solid fa-user-shield"></i>Admin</a>` : "";
+        if (erreurAdmin) {
+            console.error("Vérification du statut administrateur impossible :", erreurAdmin);
+        }
+
+        if (utilisateurEnCoursId !== utilisateur.id) return;
+
+        utilisateurAfficheId = utilisateur.id;
+        utilisateurEnCoursId = null;
+
+        let lienAdmin = admin
+            ? `<a href="admin.html" class="lien-menu-bouton"><i class="fa-solid fa-user-shield"></i>Admin</a>`
+            : "";
 
         if (zoneAuthNav) {
-            let nom = nomDe(utilisateur) || utilisateur.email;
+            let nom = nomDe(utilisateur) || utilisateur.email || "";
 
-            zoneAuthNav.innerHTML = `${lienAdmin}<a href="profil.html" class="lien-menu-bouton" id="lienProfil"><i class="fa-solid fa-user"></i></a><button id="boutonDeconnexion" class="lien-menu-bouton" title="Se déconnecter"><i class="fa-solid fa-right-from-bracket"></i></button>`;
-            // Le nom est ajouté via textContent (jamais innerHTML) pour empêcher
-            // qu'un nom contenant du code HTML/JS ne s'exécute dans la page
-            document.querySelector("#lienProfil").append(nom);
+            zoneAuthNav.innerHTML = `
+                ${lienAdmin}
+                <a href="profil.html" class="lien-menu-bouton" id="lienProfil">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+                <button
+                    id="boutonDeconnexion"
+                    class="lien-menu-bouton"
+                    title="Se déconnecter"
+                    type="button"
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            `;
 
-            // ---------- Pastille : messages non lus de la messagerie ----------
-            // Étudiant : sur « Mon profil » (réponses de l'admin)
-            // Admin    : sur « Admin » (messages des étudiants)
+            let lienProfil = zoneAuthNav.querySelector("#lienProfil");
+
+            if (lienProfil) {
+                lienProfil.append(nom);
+            }
+
+            // L'écouteur de déconnexion est installé avant les opérations Realtime.
+            // Une erreur de messagerie ne peut donc plus bloquer le bouton.
+            attacherBoutonDeconnexion();
+
+
+            // ---------- Pastille : messages non lus ----------
             let lienPastille = admin
                 ? zoneAuthNav.querySelector('a[href="admin.html"]')
-                : document.querySelector("#lienProfil");
+                : lienProfil;
 
             if (lienPastille) {
                 let pastille = document.createElement("span");
+
                 pastille.className = "badge-messages";
                 pastille.hidden = true;
                 pastille.title = "Messages non lus";
+
                 lienPastille.appendChild(pastille);
 
                 let rafraichirPastille = async () => {
-                    let { data: total, error } = await supabaseClient.rpc("support_non_lus");
-                    if (error) return;   // messagerie pas installée : on n'affiche rien
-                    if (total > 0) {
-                        pastille.textContent = total > 99 ? "99+" : String(total);
-                        pastille.hidden = false;
-                    } else {
-                        pastille.hidden = true;
+                    if (!pastille.isConnected) return;
+
+                    try {
+                        let { data: total, error } = await supabaseClient.rpc("support_non_lus");
+
+                        if (error) {
+                            console.warn("Actualisation de la pastille impossible :", error.message);
+                            return;
+                        }
+
+                        if (!pastille.isConnected) return;
+
+                        if (total > 0) {
+                            pastille.textContent = total > 99 ? "99+" : String(total);
+                            pastille.hidden = false;
+                        } else {
+                            pastille.hidden = true;
+                        }
+
+                    } catch (error) {
+                        console.error("Erreur lors du comptage des messages non lus :", error);
                     }
                 };
+
+                rafraichirPastilleActuel = rafraichirPastille;
+
                 rafraichirPastille();
 
-                // Un nouveau message arrive : on recompte (la sécurité RLS filtre déjà
-                // pour ne recevoir que les messages qui nous concernent)
-                supabaseClient
-                    .channel("pastille-messagerie-" + utilisateur.id)
-                    .on("postgres_changes",
-                        { event: "INSERT", schema: "public", table: "messages_support" },
-                        rafraichirPastille)
-                    .subscribe();
+                window.addEventListener(
+                    "support-non-lus-change",
+                    rafraichirPastilleActuel
+                );
 
-                // Les pages de messagerie préviennent quand des messages passent en « lus »
-                window.addEventListener("support-non-lus-change", rafraichirPastille);
+                // Le canal est conservé dans une variable pour pouvoir le fermer.
+                // Une erreur Realtime ne bloque pas le reste de l'interface.
+                try {
+                    canalPastilleMessagerie = supabaseClient
+                        .channel("pastille-messagerie-" + utilisateur.id)
+                        .on(
+                            "postgres_changes",
+                            {
+                                event: "INSERT",
+                                schema: "public",
+                                table: "messages_support"
+                            },
+                            rafraichirPastille
+                        );
+
+                    canalPastilleMessagerie.subscribe((statut, erreur) => {
+                        if (statut === "CHANNEL_ERROR" || statut === "TIMED_OUT") {
+                            console.error(
+                                "Erreur du canal de la pastille :",
+                                statut,
+                                erreur
+                            );
+                        }
+                    });
+
+                } catch (error) {
+                    console.error(
+                        "Impossible d'initialiser le canal de la pastille :",
+                        error
+                    );
+
+                    canalPastilleMessagerie = null;
+                }
             }
-
-            document.querySelector("#boutonDeconnexion").addEventListener("click", async (e) => {
-                e.preventDefault();
-                await supabaseClient.auth.signOut();
-                window.location.href = "index.html";
-            });
         }
 
-        // ---------- Message de bienvenue après confirmation d'email ----------
-        // On ne l'affiche qu'une seule fois, juste après le clic sur le lien reçu par mail
 
-        // ---------- Signaler sa présence en temps réel (pour l'admin) ----------
-        // Un seul canal de présence pour tout le site : quiconque le rejoint apparaît
-        // "en ligne" pour l'admin, et disparaît automatiquement en fermant l'onglet
+        // ---------- Signaler la présence des étudiants ----------
         if (!admin) {
             let nomAffiche = nomDe(utilisateur) || utilisateur.email;
-            let canalPresence = supabaseClient.channel("presence-etudiants", {
-                config: {
-                    private: true,
-                    presence: { key: utilisateur.id }
-                }
-            });
 
-            canalPresence.subscribe(async (statut) => {
-                if (statut === "SUBSCRIBED") {
-                    await canalPresence.track({
-                        nom: nomAffiche,
-                        page: document.title || window.location.pathname,
-                        depuis: new Date().toISOString()
-                    });
-                }
-            });
+            try {
+                canalPresenceEtudiants = supabaseClient.channel("presence-etudiants", {
+                    config: {
+                        private: true,
+                        presence: {
+                            key: utilisateur.id
+                        }
+                    }
+                });
+
+                canalPresenceEtudiants.subscribe(async (statut) => {
+                    if (statut === "SUBSCRIBED") {
+                        try {
+                            await canalPresenceEtudiants.track({
+                                nom: nomAffiche,
+                                page: document.title || window.location.pathname,
+                                depuis: new Date().toISOString()
+                            });
+                        } catch (error) {
+                            console.error("Impossible de signaler la présence :", error);
+                        }
+                    }
+
+                    if (statut === "CHANNEL_ERROR" || statut === "TIMED_OUT") {
+                        console.error("Erreur du canal de présence :", statut);
+                    }
+                });
+
+            } catch (error) {
+                console.error("Impossible d'initialiser le canal de présence :", error);
+                canalPresenceEtudiants = null;
+            }
         }
     };
 
+
+    // ---------- Afficher l'interface déconnectée ----------
     let afficherEtatDeconnecte = () => {
-        // Les matières sont visibles par tout le monde ; seule la lecture / le téléchargement demande une connexion
-        if (matieresVerrouillees) matieresVerrouillees.style.display = "none";
-        if (listeMatieres) listeMatieres.style.display = "block";
+        utilisateurAfficheId = null;
+        utilisateurEnCoursId = null;
+
+        nettoyerCanauxUtilisateur();
+
+        if (matieresVerrouillees) {
+            matieresVerrouillees.style.display = "none";
+        }
+
+        if (listeMatieres) {
+            listeMatieres.style.display = "block";
+        }
 
         if (zoneAuthNav) {
-            zoneAuthNav.innerHTML = `<button id="boutonAuth" class="lien-menu-bouton"><i class="fa-solid fa-user"></i>Se connecter</button>`;
+            zoneAuthNav.innerHTML = `
+                <button id="boutonAuth" class="lien-menu-bouton" type="button">
+                    <i class="fa-solid fa-user"></i>Se connecter
+                </button>
+            `;
+
             attacherBoutonAuth();
         }
     };
 
-    // ---------- Vérifier la session au chargement de la page ----------
-    let verifierSession = async () => {
-        let { data } = await supabaseClient.auth.getSession();
-        if (data.session) {
-            afficherEtatConnecte(data.session.user);
-        } else {
-            afficherEtatDeconnecte();
-        }
-    };
 
-    verifierSession();
-
-
-    // Réagit en direct si l'utilisateur se connecte/déconnecte (autre onglet, expiration...)
+    // ---------- Réagir aux changements d'authentification ----------
+    // INITIAL_SESSION permet de récupérer la session existante.
+    // Le traitement est différé pour ne pas lancer de requêtes Supabase
+    // directement depuis le callback interne d'authentification.
     supabaseClient.auth.onAuthStateChange((_evenement, session) => {
-        if (session) {
-            afficherEtatConnecte(session.user);
-        } else {
-            afficherEtatDeconnecte();
-        }
+        let sequence = ++sequenceAuth;
+
+        window.setTimeout(() => {
+            if (sequence !== sequenceAuth) return;
+
+            if (session) {
+                afficherEtatConnecte(session.user).catch(error => {
+                    console.error("Erreur lors de l'affichage de la session :", error);
+                });
+            } else {
+                afficherEtatDeconnecte();
+            }
+        }, 0);
     });
 
-    // ---------- Connexion avec Google (la seule façon de se connecter) ----------
-    // Le compte est créé automatiquement à la première connexion : plus de formulaire d'inscription,
-    // plus de mot de passe, plus d'adresse institutionnelle à générer.
+
+    // ---------- Connexion avec Google ----------
     let connecterAvecGoogle = async () => {
         if (!boutonGoogleAuth) return;
+
         let contenuOriginal = Array.from(boutonGoogleAuth.childNodes);
+
         erreurGoogleAuth.textContent = "";
         boutonGoogleAuth.disabled = true;
+
         let icone = document.createElement("i");
         icone.className = "fa-solid fa-spinner fa-spin";
-        boutonGoogleAuth.replaceChildren(icone, "Redirection vers Google...");
+
+        boutonGoogleAuth.replaceChildren(
+            icone,
+            "Redirection vers Google..."
+        );
 
         let { error } = await supabaseClient.auth.signInWithOAuth({
             provider: "google",
             options: {
-                // On revient sur la page où l'étudiant se trouvait
                 redirectTo: window.location.origin + window.location.pathname,
-                // Laisse choisir le compte Google (utile sur un appareil partagé)
-                queryParams: { prompt: "select_account" }
+                queryParams: {
+                    prompt: "select_account"
+                }
             }
         });
 
         if (error) {
             console.error(error);
+
             boutonGoogleAuth.disabled = false;
             boutonGoogleAuth.replaceChildren(...contenuOriginal);
-            erreurGoogleAuth.textContent = "Connexion avec Google impossible pour le moment. Réessaie dans un instant.";
+
+            erreurGoogleAuth.textContent =
+                "Connexion avec Google impossible pour le moment. Réessaie dans un instant.";
         }
     };
 
-    // ---------- Contenu de la fenêtre de connexion ----------
-    // Construit ici : même si une page HTML contient encore l'ancien formulaire (e-mail, mot de passe,
-    // inscription), il est remplacé par le seul bouton "Continuer avec Google".
+
+    // ---------- Construire la fenêtre de connexion ----------
     let construireModaleAuth = () => {
         if (!modaleAuth) return;
 
         let creer = (balise, classe, texte) => {
             let element = document.createElement(balise);
+
             if (classe) element.className = classe;
             if (texte) element.textContent = texte;
+
             return element;
         };
 
@@ -405,37 +652,68 @@ document.addEventListener("DOMContentLoaded", () => {
         fermerModaleAuth.id = "fermerModaleAuth";
         fermerModaleAuth.type = "button";
         fermerModaleAuth.setAttribute("aria-label", "Fermer");
+
         let iconeFermer = document.createElement("i");
         iconeFermer.className = "fa-solid fa-xmark";
+
         fermerModaleAuth.appendChild(iconeFermer);
 
         let titre = creer("h3", "titre-connexion", "Connecte-toi à GL HUB");
         titre.id = "titreModaleAuth";
-        let introduction = creer("p", "texte-connexion",
-            "Un seul clic avec ton compte Google : pas de formulaire à remplir, pas de mot de passe à retenir.");
+
+        let introduction = creer(
+            "p",
+            "texte-connexion",
+            "Un seul clic avec ton compte Google : pas de formulaire à remplir, pas de mot de passe à retenir."
+        );
 
         boutonGoogleAuth = creer("button", "bouton-google");
         boutonGoogleAuth.id = "boutonGoogleConnexion";
         boutonGoogleAuth.type = "button";
+
         let iconeGoogle = document.createElement("i");
         iconeGoogle.className = "fa-brands fa-google";
-        boutonGoogleAuth.append(iconeGoogle, "Continuer avec Google");
+
+        boutonGoogleAuth.append(
+            iconeGoogle,
+            "Continuer avec Google"
+        );
+
         boutonGoogleAuth.addEventListener("click", connecterAvecGoogle);
 
         erreurGoogleAuth = creer("p", "message-erreur");
         erreurGoogleAuth.setAttribute("role", "alert");
 
-        let aideNavigateur = creer("p", "aide-connexion",
-            "Si Google refuse la connexion (par exemple depuis le navigateur intégré d'une application), ouvre GL HUB dans Chrome ou Safari.");
-        let aideDonnees = creer("p", "aide-connexion",
-            "GL HUB utilise seulement ton nom et ton adresse e-mail Google pour créer ton profil. Rien n'est publié sur ton compte.");
+        let aideNavigateur = creer(
+            "p",
+            "aide-connexion",
+            "Si Google refuse la connexion (par exemple depuis le navigateur intégré d'une application), ouvre GL HUB dans Chrome ou Safari."
+        );
 
-        modaleAuth.replaceChildren(fermerModaleAuth, titre, introduction, boutonGoogleAuth, erreurGoogleAuth, aideNavigateur, aideDonnees);
+        let aideDonnees = creer(
+            "p",
+            "aide-connexion",
+            "GL HUB utilise seulement ton nom et ton adresse e-mail Google pour créer ton profil. Rien n'est publié sur ton compte."
+        );
+
+        modaleAuth.replaceChildren(
+            fermerModaleAuth,
+            titre,
+            introduction,
+            boutonGoogleAuth,
+            erreurGoogleAuth,
+            aideNavigateur,
+            aideDonnees
+        );
+
         modaleAuth.setAttribute("role", "dialog");
         modaleAuth.setAttribute("aria-modal", "true");
         modaleAuth.setAttribute("aria-labelledby", "titreModaleAuth");
     };
 
     construireModaleAuth();
-    if (fermerModaleAuth) fermerModaleAuth.addEventListener("click", fermerLaModaleAuth);
+
+    if (fermerModaleAuth) {
+        fermerModaleAuth.addEventListener("click", fermerLaModaleAuth);
+    }
 });
