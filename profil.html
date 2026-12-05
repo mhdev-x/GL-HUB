@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="STYLES/profil.css">
     <link rel="stylesheet" href="STYLES/theme.css">
     <link rel="stylesheet" href="STYLES/auth.css">
+    <link rel="stylesheet" href="STYLES/messagerie.css">
     <title>GL HUB - Mon Profil</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0B204C">
@@ -171,6 +172,27 @@
 
         <hr>
 
+        <!-- ===================== MESSAGERIE AVEC L'ADMINISTRATEUR ===================== -->
+        <div id="blocMessagerie">
+            <h2 class="section-title" id="messagerie"><i class="fa-solid fa-comments"></i>Contacter l'administrateur</h2>
+            <p class="messagerie-intro">Une difficulté, une question ? Écris-moi ici. Cette discussion est privée : seuls toi et l'administrateur pouvez la lire.</p>
+
+            <section class="messagerie-profil">
+                <div class="messagerie-fil" id="zoneMessages">
+                    <p class="message-chargement">Chargement...</p>
+                </div>
+                <p class="messagerie-erreur" id="erreurMessage"></p>
+                <div class="messagerie-saisie">
+                    <textarea id="champMessage" rows="1" maxlength="2000" placeholder="Écris ton message..."></textarea>
+                    <button type="button" id="boutonEnvoyerMessage" class="bouton-accent">
+                        <i class="fa-solid fa-paper-plane"></i> Envoyer
+                    </button>
+                </div>
+            </section>
+
+            <hr>
+        </div>
+
         <h2 class="section-title" style="color:#dc2626;"><i class="fa-solid fa-triangle-exclamation"></i>Zone de danger</h2>
         <section class="carte-profil carte-danger">
             <p>Supprimer ton compte est <strong>définitif et irréversible</strong>. Toutes tes données (profil et historique) seront effacées. Les ressources déjà téléchargées sur ton appareil ne sont pas concernées.</p>
@@ -204,5 +226,6 @@
     <script src="auth.js"></script>
     <script src="classes-nav.js"></script>
     <script src="profil.js"></script>
+    <script src="messagerie-profil.js"></script>
 </body>
 </html>

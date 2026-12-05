@@ -5,6 +5,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     let statInscrits = document.querySelector("#statInscrits");
     let statEnLigne = document.querySelector("#statEnLigne");
     let boutonDeconnexionAdmin = document.querySelector("#boutonDeconnexionAdmin");
+    let badgeMessagesAdmin = document.querySelector("#badgeMessagesAdmin");
+
+    // ---------- Pastille : nombre de messages non lus ----------
+    let { data: nombreNonLus } = await supabaseClient.rpc("support_non_lus");
+    if (badgeMessagesAdmin && nombreNonLus > 0) {
+        badgeMessagesAdmin.textContent = nombreNonLus > 99 ? "99+" : String(nombreNonLus);
+        badgeMessagesAdmin.hidden = false;
+    }
 
     boutonDeconnexionAdmin.addEventListener("click", async () => {
         await supabaseClient.auth.signOut();
@@ -102,10 +110,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             boutonReinitialiser.innerHTML = `<i class="fa-solid fa-key"></i> Réinitialiser mot de passe`;
             boutonReinitialiser.addEventListener("click", () => reinitialiserMotDePasse(etudiant.user_id, etudiant.nom));
 
+            // Bouton « Écrire » : ouvre la discussion privée avec cet étudiant
+            let boutonEcrire = document.createElement("a");
+            boutonEcrire.className = "bouton-refuser";
+            boutonEcrire.href = "admin-messages.html?etudiant=" + encodeURIComponent(etudiant.user_id);
+            boutonEcrire.style.textDecoration = "none";
+            boutonEcrire.innerHTML = `<i class="fa-solid fa-comment-dots"></i> Écrire`;
+
             let blocDroite = document.createElement("div");
             blocDroite.style.display = "flex";
             blocDroite.style.alignItems = "center";
-            blocDroite.append(boutonReinitialiser);
+            blocDroite.append(boutonEcrire, boutonReinitialiser);
 
             carte.append(infos, blocDroite);
             listeEtudiants.appendChild(carte);

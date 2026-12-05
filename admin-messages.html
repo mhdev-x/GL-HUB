@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="STYLES/admin.css">
+    <link rel="stylesheet" href="STYLES/theme.css">
+    <link rel="stylesheet" href="STYLES/auth.css">
+    <link rel="stylesheet" href="STYLES/messagerie.css">
+    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
+    <title>GL HUB — Messages</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script>
+        // GARDE D'ACCÈS ADMIN — connecté ET présent dans la table "admins"
+        document.documentElement.style.visibility = "hidden";
+        (async () => {
+            let { data: sessionData } = await supabaseClient.auth.getSession();
+            if (!sessionData.session) {
+                window.location.replace("index.html");
+                return;
+            }
+            let { data: admin } = await supabaseClient
+                .from("admins")
+                .select("user_id")
+                .eq("user_id", sessionData.session.user.id)
+                .maybeSingle();
+
+            if (!admin) {
+                window.location.replace("index.html");
+            } else {
+                document.documentElement.style.visibility = "visible";
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="STYLES/classes-nav.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0B204C">
+    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
+    <script src="pwa.js" defer></script>
+    <script src="notifications.js" defer></script>
+    <script src="notifications-l2.js" defer></script>
+</head>
+<body>
+
+    <!-- ===================== BARRE DE NAVIGATION ===================== -->
+    <nav>
+        <div class="nav-interieur">
+            <button id="boutonMenuMobile" class="bouton-menu-mobile" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-user-shield"></i>GL HUB — Admin
+            </a>
+
+            <ul class="menu">
+                <li><a href="index.html"><i class="fa-solid fa-house fa-bounce" style="color: rgb(4, 51, 131);"></i>Accueil du site</a></li>
+                <li><a href="admin.html" class="lien-menu-bouton"><i class="fa-solid fa-users"></i>Étudiants</a></li>
+                <li><a href="admin-messages.html" class="lien-menu-bouton" aria-current="page"><i class="fa-solid fa-comments"></i>Messages<span id="badgeMessagesAdmin" class="badge-messages" hidden></span></a></li>
+                <li><a href="admin-l2.html" class="lien-menu-bouton"><i class="fa-solid fa-graduation-cap"></i>Espace L2</a></li>
+                <li><a href="apropos.html"><i class="fa-solid fa-circle-info"></i>À propos</a></li>
+                <li><a href="profil.html" id="lienProfilAdmin" class="lien-menu-bouton"><i class="fa-solid fa-user"></i>Mon profil</a></li>
+                <li><button id="boutonDeconnexionAdmin" class="lien-menu-bouton"><i class="fa-solid fa-right-from-bracket"></i>Se déconnecter</button></li>
+            </ul>
+
+            <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== CONTENU PRINCIPAL ===================== -->
+    <main class="container">
+
+        <h2 class="section-title"><i class="fa-solid fa-comments"></i>Messages des étudiants</h2>
+
+        <div class="messagerie-admin" id="messagerieAdmin">
+
+            <!-- Colonne de gauche : toutes les conversations -->
+            <aside class="messagerie-liste" id="listeConversations">
+                <p class="message-chargement" style="padding:14px;">Chargement...</p>
+            </aside>
+
+            <!-- Colonne de droite : la discussion choisie -->
+            <section class="messagerie-fenetre" id="fenetreDiscussion">
+                <p class="messagerie-aucune-selection" id="aucuneSelection">
+                    <i class="fa-solid fa-comments fa-2x"></i><br><br>
+                    Choisis une conversation à gauche, ou clique sur
+                    « Écrire » depuis la liste des étudiants pour contacter quelqu'un.
+                </p>
+
+                <div id="discussionActive" style="display:none; flex-direction:column; flex:1; min-height:0;">
+                    <header class="messagerie-entete">
+                        <button type="button" id="boutonRetourListe" class="bouton-retour-liste" aria-label="Retour à la liste">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <div>
+                            <strong id="nomInterlocuteur"></strong>
+                            <p id="emailInterlocuteur"></p>
+                        </div>
+                    </header>
+
+                    <div class="messagerie-fil" id="filAdmin" style="flex:1;"></div>
+                    <p class="messagerie-erreur" id="erreurAdminMessage"></p>
+
+                    <div class="messagerie-saisie">
+                        <textarea id="champReponse" rows="1" maxlength="2000" placeholder="Écris ta réponse..."></textarea>
+                        <button type="button" id="boutonEnvoyerReponse" class="bouton-accent">
+                            <i class="fa-solid fa-paper-plane"></i> Envoyer
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ===================== PIED DE PAGE ===================== -->
+    <footer>
+        <p>
+            &copy; 2026 GL HUB.
+            Projet personnel développé dans un cadre académique.
+        </p>
+        <p>
+            Une initiative indépendante, sans représentation
+            institutionnelle officielle.
+        </p>
+        <p>
+            <a href="apropos.html">À propos du projet</a>
+            <span aria-hidden="true"> · </span>
+            <a href="contact.html">Contact</a>
+        </p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="admin-messages.js"></script>
+</body>
+</html>

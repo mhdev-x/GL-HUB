@@ -252,6 +252,45 @@ document.addEventListener("DOMContentLoaded", () => {
             // qu'un nom contenant du code HTML/JS ne s'exécute dans la page
             document.querySelector("#lienProfil").append(nom);
 
+            // ---------- Pastille : messages non lus de la messagerie ----------
+            // Étudiant : sur « Mon profil » (réponses de l'admin)
+            // Admin    : sur « Admin » (messages des étudiants)
+            let lienPastille = admin
+                ? zoneAuthNav.querySelector('a[href="admin.html"]')
+                : document.querySelector("#lienProfil");
+
+            if (lienPastille) {
+                let pastille = document.createElement("span");
+                pastille.className = "badge-messages";
+                pastille.hidden = true;
+                pastille.title = "Messages non lus";
+                lienPastille.appendChild(pastille);
+
+                let rafraichirPastille = async () => {
+                    let { data: total, error } = await supabaseClient.rpc("support_non_lus");
+                    if (error) return;   // messagerie pas installée : on n'affiche rien
+                    if (total > 0) {
+                        pastille.textContent = total > 99 ? "99+" : String(total);
+                        pastille.hidden = false;
+                    } else {
+                        pastille.hidden = true;
+                    }
+                };
+                rafraichirPastille();
+
+                // Un nouveau message arrive : on recompte (la sécurité RLS filtre déjà
+                // pour ne recevoir que les messages qui nous concernent)
+                supabaseClient
+                    .channel("pastille-messagerie-" + utilisateur.id)
+                    .on("postgres_changes",
+                        { event: "INSERT", schema: "public", table: "messages_support" },
+                        rafraichirPastille)
+                    .subscribe();
+
+                // Les pages de messagerie préviennent quand des messages passent en « lus »
+                window.addEventListener("support-non-lus-change", rafraichirPastille);
+            }
+
             document.querySelector("#boutonDeconnexion").addEventListener("click", async (e) => {
                 e.preventDefault();
                 await supabaseClient.auth.signOut();
