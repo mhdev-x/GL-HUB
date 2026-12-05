@@ -1,239 +1,226 @@
 # GL HUB
 
-![GL HUB Logo](MEDIAS/LOGO-GL-HUB.png)
+**Une plateforme pour centraliser les ressources pédagogiques du Génie Logiciel.**
 
-**GL HUB** est une plateforme pédagogique créée par un étudiant en Génie Logiciel pour centraliser les ressources, les espaces de classe et les outils utiles aux étudiants.
+[![Site web](https://img.shields.io/badge/Site-glhub.app-0B204C?style=flat-square)](https://www.glhub.app)
+[![Licence MIT](https://img.shields.io/badge/Licence-MIT-FFB800?style=flat-square)](LICENSE)
 
-Le projet propose notamment :
+GL HUB est une plateforme web conçue pour faciliter l'accès aux ressources pédagogiques des étudiants en Génie Logiciel. Elle permet de retrouver les cours, TD, examens et autres documents dans des espaces organisés par classe et par matière.
 
-- **L1 Génie Logiciel 2025-2026** : une archive pédagogique dont les ressources sont accessibles selon un système de paiement par matière.
-- **L1 Génie Logiciel 2026-2027** : un espace de classe organisé autour des ressources pédagogiques.
-- **L2 Génie Logiciel 2026-2027** : un espace privé avec ressources de classe, emploi du temps et notifications.
+Le projet a commencé le **5 mars 2026** comme un catalogue statique réalisé dans le cadre d'un examen de Technologies Web. Il a progressivement évolué vers une plateforme utilisant une base de données, l'authentification, le stockage privé, des fonctions serveur, des notifications et une application web progressive (PWA).
 
-[![Website](https://img.shields.io/badge/Website-Live-success)](https://glhub.vercel.app)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**Site officiel : [https://www.glhub.app](https://www.glhub.app)**
 
-**Version actuelle : 3.12.0** (voir le [journal des versions](CHANGELOG.md)). Pour comprendre comment le projet est né, les difficultés rencontrées et les choix techniques, consulte la [documentation du projet](DOCUMENTATION.md).
+Le nom de domaine `glhub.app` a été acheté pour le projet. L'ancienne adresse Vercel n'est plus l'adresse officielle à communiquer.
+
 ---
 
-## Table des matières
+## Sommaire
 
-- [À propos](#à-propos)
-- [Les classes et les ressources](#les-classes-et-les-ressources)
 - [Fonctionnalités](#fonctionnalités)
-- [L1 : matières couvertes](#l1--matières-couvertes)
-- [L2 : l'espace de la classe](#l2--lespace-de-la-classe)
-- [Architecture technique](#architecture-technique)
-- [Structure du projet](#structure-du-projet)
-- [Installer ou reprendre le projet](#installer-ou-reprendre-le-projet)
-- [Activer la connexion avec Google](#activer-la-connexion-avec-google)
-- [Gérer l'espace L2 (administrateur et responsable)](#gérer-lespace-l2-administrateur-et-responsable)
-- [Vérifier la barre de navigation](#vérifier-la-barre-de-navigation)
-- [Documentation et journal des versions](#documentation-et-journal-des-versions)
-- [Contribution](#contribution)
-- [Remerciements](#remerciements)
-- [Auteur](#auteur)
+- [Espaces disponibles](#espaces-disponibles)
+- [Messagerie privée](#messagerie-privée)
+- [Technologies utilisées](#technologies-utilisées)
+- [Architecture générale](#architecture-générale)
+- [Sécurité](#sécurité)
+- [Installation et configuration](#installation-et-configuration)
+- [Authentification](#authentification)
+- [Application PWA](#application-pwa)
+- [Administration](#administration)
+- [Documentation](#documentation)
 - [Licence](#licence)
-
-## À propos
-
-Face à la dispersion des supports de cours et au manque de centralisation des ressources pédagogiques, GL HUB réunit au même endroit les cours, les TD, les examens et l'emploi du temps.
-
-**Objectifs**
-- Faciliter l'accès aux cours magistraux, TD, examens et projets académiques
-- Favoriser l'autonomie et la progression des étudiants
-- Devenir une référence durable pour la communauté étudiante
-- Encourager le partage, la collaboration et l'excellence
+- [Auteur](#auteur)
 
 ---
-
-## Les classes et les ressources
-
-Le menu **Classes** permet d'accéder aux espaces pédagogiques disponibles.
-
-| Espace | Public | Fonctionnement |
-|---|---|---|
-| **Archive L1 2025-2026** | Anciens étudiants et visiteurs | Catalogue consultable ; déblocage des ressources par matière avec paiement SasPay, selon le tarif défini |
-| **L1 Génie Logiciel 2026-2027** | Membres de la classe | Espace de classe et ressources pédagogiques |
-| **L2 Génie Logiciel 2026-2027** | Membres de la classe | Espace privé avec ressources, emploi du temps et notifications |
-
-Les règles d'accès et les fonctionnalités peuvent différer selon l'espace. Le fonctionnement de l'archive L1 ne doit donc pas être confondu avec celui des classes actives.
 
 ## Fonctionnalités
 
-**Fonctionnalités communes**
-- **Connexion avec Google** : création automatique du compte lors de la première connexion.
-- **Interface responsive**, adaptée aux téléphones, tablettes et ordinateurs.
-- **Thème clair et sombre**.
-- **Espace administrateur** pour gérer les utilisateurs, les paiements et les espaces de classe.
-- **Application web progressive (PWA)** : installation possible sur les appareils compatibles et détection des nouvelles versions.
-- **Notifications** : notifications dans l'espace L2 et prise en charge des notifications push sur les appareils compatibles.
+Les espaces actifs **L1 Génie Logiciel 2026–2027** et **L2 Génie Logiciel 2026–2027** disposent des mêmes fonctionnalités générales.
 
-**Archive L1 2025-2026**
-- Catalogue de matières et de ressources pédagogiques.
-- **Paiement SasPay par matière** : l'achat débloque les cours, TD et examens de la matière concernée.
-- **Premier cours gratuit** dans chaque matière.
-- Une matière dont le tarif est fixé à **0 FCFA** est libre d'accès.
-- Les paiements déjà validés ne sont pas modifiés lorsqu'un administrateur change le tarif.
+### Ressources pédagogiques
 
-**Classes actives**
-- Accès réservé aux membres autorisés de chaque classe.
-- Ressources pédagogiques organisées par matière et catégorie.
-- Pour la L2, dépôt et publication directe des ressources par le responsable ou l'administrateur.
-- Emploi du temps modifiable par les personnes autorisées, avec changements visibles en temps réel.
-- Notifications relatives à la vie de la classe.
+- Organisation des ressources par classe et par matière.
+- Classement par catégories : cours, TD, examens, liens et autres documents.
+- Consultation et recherche des ressources.
+- Lecture en ligne des formats pris en charge.
+- Téléchargement des documents.
+- Affichage des liens vidéo YouTube avec aperçu et lecteur intégré lorsque disponible.
+- Gestion des ressources par les personnes autorisées.
 
-**Sécurité et accès aux ressources**
-- Vérification des droits côté serveur et dans la base de données.
-- Stockage privé des ressources concernées.
-- Contrôle des accès selon le compte et l'espace pédagogique.
+### Emploi du temps
 
+- Consultation de l'emploi du temps de la classe.
+- Organisation des séances.
+- Affichage des modifications et des annulations.
+- Mise à jour des informations pour les étudiants.
+- Gestion réservée aux personnes disposant des autorisations nécessaires.
 
+### Notifications
 
-## L1 : matières couvertes
+- Notifications relatives aux nouvelles ressources.
+- Notifications relatives aux changements de l'emploi du temps.
+- Notifications push sur les appareils et navigateurs compatibles, après autorisation de l'utilisateur.
 
-| Matière | Description | Lien |
-|---|---|---|
-| **Algorithmique** | Notions préliminaires, structures conditionnelles et itératives, types composés, chaînes, tableaux, programmation modulaire | [Accéder →](algo.html) |
-| **Langage C** | Généralités, structures conditionnelles et itératives, types composés, chaînes, tableaux, programmation modulaire | [Accéder →](langageC.html) |
-| **Base de Données** | Merise et MCD, modèle entité-association, SGBD, introduction au SQL | [Accéder →](basedeDonnees.html) |
-| **Systèmes d'Exploitation** | Windows : dossiers et fichiers, utilisateurs locaux, restauration et tâches planifiées, batch, variables d'environnement | [Accéder →](systemedExploitation.html) |
-| **Technologies Web** | HTML (listes, médias, liens, formulaires), CSS, JavaScript (DOM, Web Storage) | [Accéder →](technologieWeb.html) |
+### Gestion des classes et des membres
 
----
+- Espaces distincts pour les promotions.
+- Gestion des membres et des accès.
+- Rôles adaptés aux responsabilités de chacun.
+- Outils de gestion réservés à l'administrateur et aux responsables autorisés.
 
-## L2 : l'espace de la classe
+### Profil utilisateur
 
-### Comment y entrer
+- Consultation des informations du compte.
+- Accès aux fonctionnalités personnelles disponibles.
+- Gestion de la liaison du compte Google pour les anciens comptes concernés.
 
-1. **Connecte-toi avec Google** (ton compte est créé automatiquement à la première connexion).
-2. Menu **Classes** → **L2 Génie Logiciel** → **Demander l'accès**.
-3. Saisis le **numéro WhatsApp** que tu utilises dans le groupe de la classe. L'administrateur le compare avec le groupe pour vérifier que tu fais bien partie de la classe, puis accepte la demande. Le numéro n'est visible que par l'administrateur.
-4. Une fois accepté, tu accèdes à l'espace, qui contient deux onglets : **Ressources** et **Emploi du temps**.
+### Messagerie privée
 
-L'administrateur entre directement, sans formulaire ni numéro.
+- Échanges privés entre l'administrateur et les utilisateurs.
+- Consultation des messages depuis le profil utilisateur.
+- Interface de gestion des messages côté administration.
+- Actualisation des messages et des indicateurs de messages non lus lorsque le temps réel est disponible.
 
-### Les trois rôles
-
-| Rôle | Peut faire |
-|---|---|
-| **Étudiant** | Consulter les ressources publiées et voir l'emploi du temps |
-| **Responsable de classe** | Tout ce que fait l'étudiant, plus : **publier directement** des ressources et corriger ou supprimer celles de sa classe, modifier l'emploi du temps |
-| **Administrateur** | Tout ce que fait le responsable, plus : valider les demandes d'accès, gérer les matières et les membres, nommer le responsable |
-
-### Les fonctionnalités de l'espace
-
-**Ressources**
-- Classées par matière et par catégorie (cours, TD, examens, liens, autres), avec une recherche qui ignore les accents.
-- Les PDF, images et fichiers texte s'ouvrent dans le navigateur (bouton **Lire**) ; les autres formats se téléchargent.
-- Les liens YouTube affichent leur miniature, et la vidéo se lit dans une fenêtre sur le site.
-- Les nouveautés portent la mention « Nouveau » pendant 7 jours.
-
-**Emploi du temps**
-- Vue par semaine, du lundi au samedi (le dimanche s'il y a une séance), avec la journée du jour en évidence et le prochain cours.
-- Le responsable et l'administrateur ajoutent, modifient, annulent ou rétablissent une séance, ou copient la semaine précédente. Un changement d'horaire, de salle ou d'enseignant marque automatiquement la séance **Modifié**, une annulation la marque **Annulé**, avec une note facultative pour la classe.
-- Les changements apparaissent en direct chez tous les membres.
-
+La messagerie n'est pas un espace de discussion entre étudiants : les utilisateurs ne disposent pas d'une messagerie entre eux ni d'un salon de discussion collectif.
 
 ---
 
-## Architecture technique
+## Espaces disponibles
 
-- **Front-end :** HTML, CSS et JavaScript sans framework.
-- **Nom de domaine :** `glhub.app` — domaine personnalisé acheté pour le projet ; [www.glhub.app](https://www.glhub.app).
-- **Hébergement et déploiement :** Vercel.
-- **Back-end :** Supabase pour l'authentification, PostgreSQL, les règles RLS, le stockage, les fonctions serveur et le temps réel.
-- **PWA :** manifeste, service worker, installation et détection des mises à jour.
-- **Notifications :** notifications de l'espace L2 et prise en charge des notifications push.
+GL HUB distingue les archives pédagogiques des espaces de classe actifs.
 
-### Principaux éléments fonctionnels
+| Espace | Période | Statut | Description |
+|---|---|---|---|
+| Archive L1 Génie Logiciel | 2025–2026 | Archive | Ressources de l'ancienne promotion |
+| L1 Génie Logiciel | 2026–2027 | Actif | Espace pédagogique de la promotion actuelle |
+| L2 Génie Logiciel | 2026–2027 | Actif | Espace pédagogique de la promotion actuelle |
 
-| Élément | Rôle |
+Les deux espaces actifs, L1 et L2, disposent des mêmes fonctionnalités générales : ressources pédagogiques, emploi du temps, notifications, gestion des membres et messagerie privée avec l'administrateur.
+
+Chaque classe conserve ses propres données, ressources, membres et paramètres d'accès. Les modalités d'accès peuvent varier selon l'espace.
+
+### Archive L1 2025–2026
+
+L'archive regroupe les ressources de cinq matières :
+
+| Matière | Contenu |
 |---|---|
-| `matieres` | Matières pédagogiques et tarifs de l'archive |
-| `ressources` | Ressources pédagogiques de l'archive |
-| `profils` et `admins` | Profils et comptes administrateurs |
-| `paiements` | Historique des paiements SasPay |
-| `classes` et `membres_classe` | Classes et membres autorisés |
-| `demandes_acces` | Demandes d'accès aux espaces de classe |
-| `matieres_classe` et `depots` | Matières et ressources des classes |
-| `seances_l2` | Emploi du temps L2 |
-| `notifications_l2` | Notifications de l'espace L2 |
+| Algorithmique | Notions préliminaires, structures conditionnelles et itératives, types composés, chaînes, tableaux et programmation modulaire |
+| Langage C | Généralités, structures conditionnelles et itératives, types composés, chaînes, tableaux et programmation modulaire |
+| Base de Données | Merise, MCD, modèle entité-association, SGBD et introduction au SQL |
+| Systèmes d'Exploitation | Windows : dossiers, fichiers, utilisateurs locaux, restauration et tâches planifiées |
+| Technologies Web | HTML, CSS, JavaScript, DOM et Web Storage |
 
-Cette liste est indicative et ne remplace pas le schéma complet de la base de données.
-
-### Fonctions serveur
-
-| Fonction | Rôle |
-|---|---|
-| `resource-access` | Contrôle l'accès aux ressources de l'archive L1 |
-| `l2-resource-access` | Contrôle l'accès aux ressources L2 |
-| `saspay-paiement` | Gestion des paiements SasPay |
-| `verifier-paiement` | Vérification des paiements |
-| `supprimer-mon-compte` | Suppression d'un compte |
-| `reinitialiser-mot-de-passe-etudiant` | Réinitialisation du mot de passe |
-
-Le traitement du webhook SasPay est également assuré côté serveur.
-
-### Sécurité
-
-- Les ressources protégées sont stockées dans des buckets privés.
-- Les droits d'accès sont vérifiés côté serveur et par les règles RLS.
-- Les clés secrètes ne doivent jamais être exposées dans le JavaScript public.
-- Les notifications sont contrôlées selon les droits des utilisateurs.
-- Les textes saisis sont affichés avec des méthodes adaptées, notamment `textContent`.
-
-Voir également [SECURITY.md](SECURITY.md).
+**Accès aux ressources :** les ressources concernées sont accessibles aux utilisateurs authentifiés, sans paiement requis. Les contrôles d'accès sont effectués côté serveur.
 
 ---
 
-## Structure du projet
+## Messagerie privée
 
-Le dépôt contient les pages HTML, les feuilles de style, les scripts JavaScript, les médias et les documents du projet.
+GL HUB propose une messagerie destinée aux échanges entre l'administrateur et les utilisateurs.
+
+- **Côté utilisateur :** la messagerie est accessible depuis la page Profil.
+- **Côté administrateur :** les messages sont gérés depuis l'interface d'administration dédiée.
+- **Temps réel :** les nouveaux messages et les changements d'état peuvent être actualisés grâce à Supabase Realtime.
+
+Cette fonctionnalité ne permet pas aux étudiants de communiquer entre eux. L'ancienne discussion de classe, qui avait existé dans l'espace L2, a été retirée.
+
+---
+
+## Technologies utilisées
+
+| Technologie | Utilisation |
+|---|---|
+| HTML5 | Structure des pages |
+| CSS3 | Mise en forme, responsive design et thèmes |
+| JavaScript | Interactions et logique côté navigateur |
+| PostgreSQL | Base de données relationnelle |
+| Supabase Auth | Authentification des utilisateurs |
+| Supabase Storage | Stockage des fichiers |
+| Supabase Realtime | Synchronisation des changements |
+| Supabase Edge Functions | Opérations et vérifications côté serveur |
+| Vercel | Hébergement et déploiement |
+| Git et GitHub | Gestion du code source et historique |
+| Font Awesome | Icônes |
+| PWA | Installation de la plateforme comme application web progressive |
+
+Le projet utilise volontairement HTML, CSS et JavaScript sans framework front-end.
+
+---
+
+## Architecture générale
+
+GL HUB repose sur une architecture séparant l'interface utilisateur, les données et les opérations sensibles.
 
 ```text
-GL-HUB/
-├── index.html, apropos.html, contact.html
-├── profil.html, connexion-ancien-compte.html
-├── algo.html, langageC.html, basedeDonnees.html
-├── systemedExploitation.html, technologieWeb.html
-├── acces-l2.html, espace-l2.html
-├── emploi-du-temps-l2.html
-├── responsable-l2.html, gestion-classe.html
-├── admin.html, admin-l2.html, admin-tarifs.html
-├── supabaseClient.js, auth.js, acces.js
-├── acces-l2.js, l2-outils.js, espace-l2.js
-├── admin.js, admin-l2.js, admin-tarifs.js
-├── notifications.js, notifications-l2.js
-├── pwa.js, ajouter-pwa.js
-├── manifest.json, sw.js, offline.html
-├── STYLES/
-├── MEDIAS/
-├── vercel.json, verifier-nav.py
-├── README.md, DOCUMENTATION.md, CHANGELOG.md
-├── SECURITY.md, LICENSE
-└── autres fichiers JavaScript et ressources du projet
+GL HUB
+│
+├── Interface web
+│   ├── HTML
+│   ├── CSS
+│   └── JavaScript
+│
+├── Supabase
+│   ├── PostgreSQL
+│   ├── Auth
+│   ├── Storage
+│   ├── Realtime
+│   ├── Row Level Security (RLS)
+│   └── Edge Functions
+│
+├── Application PWA
+│   ├── manifest.json
+│   ├── service worker
+│   └── gestion de l'installation
+│
+└── Déploiement
+    ├── GitHub
+    └── Vercel
 ```
 
-Cette arborescence présente les principaux éléments du dépôt. Elle n'est pas exhaustive.
+### Identité visuelle
 
-**Important :** le dépôt actuel ne contient pas de dossier `supabase/`. Le schéma SQL, les migrations et le code source des fonctions Edge doivent être sauvegardés séparément pour permettre une reconstruction complète du service.
+Les couleurs principales du projet sont :
+
+- Bleu : `#0B204C`
+- Jaune : `#FFB800`
+
+Les thèmes clair et sombre sont gérés à partir des styles partagés du projet.
 
 ---
 
-## Installer ou reprendre le projet
+## Sécurité
 
-GL HUB utilise un front-end statique connecté aux services Supabase. Cloner le dépôt permet de récupérer le code de l'interface, mais ne suffit pas à reconstruire toute l'application.
+La sécurité ne repose pas uniquement sur les contrôles de l'interface.
+
+GL HUB utilise notamment :
+
+- **Row Level Security (RLS)** pour contrôler les accès aux données.
+- Des règles SQL et des triggers pour encadrer les opérations sensibles.
+- Des buckets privés Supabase Storage pour les fichiers protégés.
+- Des Edge Functions pour effectuer les vérifications d'accès côté serveur.
+- Une séparation des rôles et des permissions selon les espaces.
+- L'affichage des contenus utilisateurs comme du texte, notamment avec `textContent`, afin d'éviter leur interprétation comme du code HTML.
+
+Les fichiers privés ne doivent pas être rendus accessibles par de simples liens publics réutilisables. Les opérations sensibles doivent être contrôlées côté serveur.
+
+La clé `service_role` de Supabase ne doit jamais être exposée dans le code exécuté par le navigateur.
+
+---
+
+## Installation et configuration
+
+GL HUB est un projet front-end sans étape de compilation imposée par un framework. Son fonctionnement dépend toutefois de la configuration du projet Supabase et des services associés.
 
 ### Prérequis
 
-- Git et un compte GitHub.
-- Un projet Supabase.
-- Un compte Vercel pour l'hébergement.
-- Un projet Google Cloud configuré pour l'authentification OAuth.
-- Les sauvegardes du schéma de base de données et du code des fonctions serveur.
+- Git
+- Un navigateur web récent
+- Un compte GitHub
+- Un projet Supabase
+- Un environnement de déploiement compatible, comme Vercel
 
-### Récupérer le code
+### Récupérer le projet
 
 ```bash
 git clone https://github.com/mhdev-x/GL-HUB.git
@@ -242,140 +229,118 @@ cd GL-HUB
 
 ### Configuration Supabase
 
-Le fichier `supabaseClient.js` utilise l'URL du projet Supabase et sa clé publique `anon`.
+Pour exécuter une copie du projet, il faut disposer de son propre projet Supabase et configurer les éléments nécessaires :
 
-Pour reconstruire une instance indépendante, il faut également disposer :
+1. La base de données PostgreSQL et ses migrations SQL.
+2. L'authentification Google dans Supabase Auth.
+3. Les URL de redirection autorisées.
+4. Les buckets de stockage nécessaires.
+5. Les politiques RLS et les triggers.
+6. Les Edge Functions utilisées par les fonctionnalités du projet.
+7. Les secrets nécessaires aux fonctions serveur.
 
-- du schéma PostgreSQL et de ses règles RLS ;
-- des fonctions RPC utilisées par l'application ;
-- des fonctions Edge nécessaires aux accès aux ressources, aux paiements et à la gestion des comptes ;
-- de la configuration des buckets privés ;
-- des paramètres Realtime et des notifications push.
+Les paramètres publics nécessaires au client doivent être configurés dans le fichier ou le mécanisme de configuration prévu par le projet. Ne jamais intégrer une clé secrète dans le JavaScript livré au navigateur.
 
-Ces éléments ne sont pas tous présents dans le dépôt actuel. Il faut donc les sauvegarder séparément.
+Les noms des tables, fonctions et variables d'environnement doivent être repris depuis les fichiers et migrations réellement présents dans le dépôt. Il ne faut pas créer des noms de remplacement arbitraires.
 
-**Sécurité :** ne place jamais une clé `service_role`, un secret SasPay ou une clé privée VAPID dans le JavaScript public ou dans GitHub.
+### Lancement local
 
-### Paiements SasPay
-
-L'archive L1 2025-2026 utilise un paiement par matière. Le montant est déterminé côté serveur à partir du tarif enregistré dans la base de données. Les secrets et la configuration du fournisseur de paiement doivent être restaurés séparément.
-
-### Hébergement
-
-GL HUB dispose désormais de son propre nom de domaine personnalisé, **glhub.app**, acheté pour professionnaliser son identité en ligne. Le site est accessible à l'adresse https://www.glhub.app. L'hébergement et le déploiement continu restent assurés par Vercel. Pour déployer une nouvelle instance, configure le dépôt GitHub dans Vercel et vérifie les chemins des fichiers ainsi que les URL autorisées dans Supabase.
-
----
-
-## Activer la connexion avec Google
-
-Google est **la seule façon de se connecter** à GL HUB : il faut donc le configurer une fois, avant de mettre le site en ligne.
-
-1. **Google Cloud Console** → *APIs & Services* → *Credentials* → *Create credentials* → *OAuth client ID* (type **Web application**).
-   - *Authorized JavaScript origins* : l'adresse de ton site, par exemple `https://glhub.vercel.app` (et `http://127.0.0.1:5500` pour tester en local).
-   - *Authorized redirect URIs* : `https://<ton-projet>.supabase.co/auth/v1/callback`.
-   - Dans *OAuth consent screen*, renseigne le nom « GL HUB » et passe l'application en **production** (sinon seuls les comptes de test peuvent se connecter).
-2. **Supabase** → *Authentication* → *Sign In / Providers* → **Google** : active-le et colle le *Client ID* et le *Client Secret*.
-3. **Supabase** → *Authentication* → *Sign In / Providers* → active **Allow manual linking of accounts** (nécessaire pour lier un ancien compte, voir plus bas).
-4. **Supabase** → *Authentication* → *URL Configuration* :
-   - *Site URL* : l'adresse de ton site, par exemple `https://glhub.vercel.app/`
-   - *Redirect URLs* : `https://glhub.vercel.app/**` et `http://127.0.0.1:5500/**`
-
-**Un nouvel étudiant** clique sur « Se connecter », puis « Continuer avec Google » : son compte est créé automatiquement, sans formulaire ni mot de passe.
-
-**Si Google refuse la connexion**, c'est souvent parce que le lien a été ouvert dans le navigateur intégré d'une application (par exemple un réseau social) : il suffit d'ouvrir GL HUB dans Chrome ou Safari.
-
-### Anciens comptes (adresse `@gl.com` et mot de passe)
-
-Les comptes créés avant le passage à la connexion Google peuvent nécessiter une liaison avec leur identité Google pour conserver leur historique et leurs droits. Cette procédure concerne les anciens comptes encore présents dans la base.
-
-1. il ouvre la page non liée **`connexion-ancien-compte.html`** et se connecte une dernière fois avec son ancienne adresse et son mot de passe ;
-2. il est envoyé sur son **Profil**, où il clique sur **Lier mon compte Google** ;
-3. ensuite, il utilise toujours « Continuer avec Google », avec toute sa progression.
-
-> **Administrateur :** si ton compte fait partie des anciens comptes, vérifie que son identité Google est bien liée avant de compter sur cette connexion pour accéder à l'administration.
-
-Un compte Google déjà lié à quelqu'un d'autre ne peut pas être relié une seconde fois : le site l'indique clairement plutôt que de planter. Un étudiant qui oublie son mot de passe ancien se fait aider par l'administrateur.
-
----
-
-
----
-
-## Gérer l'espace L2 (administrateur et responsable)
-
-### Administrateur : page Admin → Espace L2 (`admin-l2.html`)
-
-- **Dépôts en attente** : depuis la version 3.10.0, le responsable et toi publiez directement. Cette liste ne contient que d'éventuels anciens dépôts restés en attente : ouvre chaque fichier ou lien avant de le publier, ou refuse-le avec un motif.
-- **Demandes en attente** : compare le numéro WhatsApp affiché (boutons *Copier* et *Ouvrir dans WhatsApp*) avec celui du groupe de la classe, puis **Accepter** ou **Refuser** (avec un motif facultatif). Vérifie aussi que le nom correspond.
-- **Matières de la L2** : ajoute une matière en tapant son nom ; une matière ne peut être supprimée que si aucune ressource ne l'utilise.
-- **Membres** : nomme un responsable, retire-lui ce rôle, ou retire un membre (il perd l'accès et doit refaire une demande).
-- **Ressources publiées** : supprime une ressource (son fichier est supprimé aussi). Le responsable peut le faire aussi, sans attendre l'administrateur.
-
-### Responsable : page Espace responsable (`responsable-l2.html`)
-
-- Dans l'onglet **Ressources**, le bouton **Déposer une ressource** ouvre le formulaire : matière, catégorie, titre, description, puis un fichier (PDF, Word, Excel, PowerPoint, images, archives, code ; 50 Mo maximum) ou, pour la catégorie *Lien*, une adresse (YouTube comprise).
-- La ressource est **publiée tout de suite** pour toute la classe : vérifie bien le fichier avant de l'envoyer. La liste *Ressources de la classe* montre ce qui est publié ; une erreur se corrige en **supprimant** la ressource (son fichier est supprimé aussi), puis en la déposant à nouveau.
-- Dans l'onglet **Emploi du temps**, le bouton **Modifier l'emploi du temps** permet d'ajouter (avec répétition hebdomadaire), de modifier, d'annuler, de rétablir ou de supprimer une séance, et de copier la semaine précédente.
-
----
-
-## Vérifier la barre de navigation
-
-La barre de navigation est écrite dans chaque page : pour éviter qu'elle diffère d'une page à l'autre, lance depuis la racine du dépôt, avant un commit :
+Le projet étant constitué de pages statiques, il peut être servi avec un serveur HTTP local. Par exemple, avec Python :
 
 ```bash
-python3 verifier-nav.py
+python3 -m http.server 8000
 ```
 
-Le script compare la barre de chaque page publique à celle de `acces-l2.html` et le menu des trois pages d'administration. Il affiche les pages à corriger (code de sortie 1) ou « Toutes les barres de navigation sont identiques ». Il ne modifie aucun fichier.
+Ouvrir ensuite :
+
+```text
+http://localhost:8000
+```
+
+Certaines fonctionnalités ne fonctionneront pas tant que Supabase, Google OAuth, les fonctions serveur et leurs paramètres n'auront pas été configurés.
 
 ---
 
-## Documentation et journal des versions
+## Authentification
 
-- [**DOCUMENTATION.md**](DOCUMENTATION.md) : comment le projet est né, les étapes suivies, les difficultés rencontrées et un guide pour créer un projet du même genre.
-- [**CHANGELOG.md**](CHANGELOG.md) : toutes les évolutions, version par version.
-- [**SECURITY.md**](SECURITY.md) : versions maintenues et signalement d'une vulnérabilité.
+La connexion actuelle repose sur **Google** via Supabase Auth.
 
----
+Le parcours normal est le suivant :
 
-## Contribution
+1. L'utilisateur choisit « Continuer avec Google ».
+2. Il autorise la connexion avec son compte Google.
+3. Supabase Auth gère l'authentification et la session.
+4. GL HUB applique les règles d'accès correspondant à son compte et à la classe concernée.
 
-Les contributions sont les bienvenues, notamment pour :
-
-- ajouter ou améliorer des ressources pédagogiques
-- corriger un bug ou améliorer l'interface
-- proposer une nouvelle fonctionnalité
-
-Étapes :
-
-1. **Forker** le projet
-2. **Créer une branche** (`git checkout -b feature/amelioration`)
-3. **Commit** tes changements (`git commit -m "feat: ..."`)
-4. **Pousser** la branche (`git push origin feature/amelioration`)
-5. **Ouvrir une Pull Request**
-
-Avant de proposer un changement qui touche la barre de navigation, lance `python3 verifier-nav.py`.
+Les anciens comptes créés avec une adresse institutionnelle et un mot de passe appartiennent à l'ancien système. Une procédure de liaison Google a été prévue pour les comptes concernés afin de conserver leur historique et leurs droits.
 
 ---
 
-## Remerciements
+## Application PWA
 
-Un grand merci à mes camarades **Mouhamed Diop** et **Mory Ndour**, qui m'ont fait découvrir **Supabase**. Grâce à eux, j'ai pu gérer la base de données, l'authentification et la partie serveur de cette plateforme. Le récit complet est dans la [documentation du projet](DOCUMENTATION.md#remerciements).
+GL HUB peut être installé comme une application sur les appareils et navigateurs compatibles.
 
-Merci aussi à mes camarades de classe, qui ont découvert GL HUB lors de l'examen pratique du premier semestre et qui l'utilisent aujourd'hui.
+La PWA s'appuie notamment sur :
+
+- un fichier `manifest.json` ;
+- un service worker ;
+- la gestion de l'installation ;
+- la gestion du cache de certaines ressources ;
+- les notifications push lorsque le navigateur et l'appareil les prennent en charge.
+
+L'installation permet d'accéder à GL HUB depuis une icône sur l'écran d'accueil ou le bureau, sans passer systématiquement par la saisie de l'adresse du site.
+
+Les fonctionnalités hors ligne restent limitées aux éléments prévus dans le cache. L'accès aux données privées et aux ressources protégées nécessite toujours les contrôles et services correspondants.
 
 ---
 
-## Auteur
+## Administration
 
-**Mohamed BATHILY** – Étudiant en Génie Logiciel
+Les fonctions d'administration sont réservées aux comptes autorisés.
 
-- GitHub : [@mhdev-x](https://github.com/mhdev-x)
-- Projet : [GL HUB](https://github.com/mhdev-x/GL-HUB)
+Selon les permissions attribuées, les responsables et l'administrateur peuvent notamment :
+
+- gérer les ressources pédagogiques de leur classe ;
+- organiser les contenus par matière et catégorie ;
+- consulter et gérer les membres ;
+- intervenir sur l'emploi du temps ;
+- gérer les notifications liées à leur espace ;
+- traiter les messages privés reçus par l'administration, pour le compte autorisé.
+
+Les responsables sont limités à leur classe. L'administrateur dispose des permissions globales prévues par les règles de sécurité.
+
+---
+
+## Documentation
+
+Les documents suivants complètent ce README :
+
+| Fichier | Rôle |
+|---|---|
+| `README.md` | Présentation du projet, installation et administration |
+| `DOCUMENTATION.md` | Histoire du projet, choix techniques, difficultés et guide de réalisation |
+| `CHANGELOG.md` | Historique chronologique des évolutions |
+| `SECURITY.md` | Politique de sécurité et signalement des vulnérabilités |
+| `LICENSE` | Licence du projet |
+
+---
+
+## Perspectives
+
+GL HUB constitue également une base de réflexion pour une évolution plus large appelée **ISI HUB**.
+
+L'objectif envisagé serait de proposer, à terme, un environnement numérique pouvant accueillir plusieurs filières de l'ISI Keur Massar. Cette perspective reste un projet futur : GL HUB n'est pas une plateforme officiellement adoptée ou administrée par l'établissement.
 
 ---
 
 ## Licence
 
-Ce projet est sous licence **MIT** : voir le fichier [LICENSE](LICENSE) pour plus de détails.
+Ce projet est distribué sous licence **MIT**. Voir le fichier [LICENSE](LICENSE).
+
+## Auteur
+
+**Mohamed BATHILY**  
+Étudiant en Génie Logiciel  
+GitHub : [@mhdev-x](https://github.com/mhdev-x)
+
+Site officiel : [https://www.glhub.app](https://www.glhub.app)

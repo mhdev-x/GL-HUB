@@ -1,227 +1,393 @@
 # Journal des versions
 
-Toutes les évolutions notables de GL HUB sont listées ici, dans l'ordre chronologique réel du dépôt Git.
+Toutes les évolutions notables de GL HUB sont répertoriées dans ce document, dans l'ordre chronologique.
 
-Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/) ; les numéros suivent le [versionnage sémantique](https://semver.org/lang/fr/) (MAJEUR.MINEUR.CORRECTIF). Les versions 1.x et 2.x regroupent plusieurs commits proches en une seule entrée, quand ils forment un même ensemble cohérent.
+Le format est inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/) et le versionnage suit les principes de [Semantic Versioning](https://semver.org/lang/fr/).
+
+Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles ont réellement existé, même si elles ne sont plus disponibles aujourd'hui.
+
+---
+
+## [Non publié] - Depuis le 1er décembre 2026
+
+### Ajouté
+
+- **Messagerie privée entre l'administrateur et les utilisateurs.** Mise en place d'un système de messages privés accessible depuis le profil utilisateur et d'une interface dédiée côté administration.
+- Gestion des messages non lus avec la fonction `support_non_lus`.
+- Actualisation des messages et des indicateurs grâce à Supabase Realtime.
+- **Page de présentation du projet.** Ajout de `apropos.html` pour présenter GL HUB, son origine, ses fonctionnalités et ses perspectives.
+
+### Modifié
+
+- **Domaine officiel : `https://www.glhub.app`.** Le domaine personnalisé acheté pour le projet devient l'adresse officielle à communiquer.
+- Redirection de l'ancienne adresse Vercel vers le domaine personnalisé.
+- Mise à jour de la documentation pour mentionner le domaine officiel.
+- Amélioration des métadonnées SEO et Open Graph sur les pages publiques.
+- Ajout de `sitemap.xml` et de `robots.txt`.
+- Mise à jour des titres et métadonnées de la page de présentation et des pages concernées.
+- Adaptation des espaces L1 et L2 : les deux espaces actifs disposent des mêmes fonctionnalités générales.
+- **Accès aux ressources de l'archive :** retrait de l'exigence de paiement du flux `resource-access`. Les utilisateurs authentifiés peuvent accéder aux ressources concernées sans paiement. Les contrôles d'accès côté serveur restent appliqués.
+- Les notifications et les fonctionnalités de messagerie sont distinguées : les notifications pédagogiques restent disponibles indépendamment des messages privés.
+
+### Sécurité
+
+- Ajout de directives empêchant l'indexation des pages privées par les moteurs de recherche.
+- Conservation des vérifications d'accès côté serveur après la suppression de l'exigence de paiement.
+- Amélioration de la gestion de la déconnexion et des abonnements Supabase Realtime.
+
+### Supprimé
+
+- **Ancien système de discussion entre étudiants.** Cette fonctionnalité avait été retirée de l'interface dans la version 3.12.0. Elle ne fait plus partie des fonctionnalités actuelles.
+- Les mécanismes de paiement ne sont plus requis dans le flux d'accès aux ressources concernées de l'archive L1 2025–2026.
+- Les fonctionnalités de tarification par matière ne sont plus présentées comme des fonctionnalités actives.
+- Les anciennes références au domaine Vercel comme adresse officielle sont remplacées par `www.glhub.app`.
+
+### Corrigé
+
+- Fiabilisation de la déconnexion.
+- Amélioration de la gestion des canaux Realtime afin d'éviter les initialisations et abonnements incorrects.
+- Amélioration de la mise à jour du badge de messages non lus.
+- Corrections de navigation et de présentation liées à l'évolution du domaine et des pages publiques.
 
 ---
 
 ## [3.12.0] - 2026-11-30
 
 ### Ajouté
-- **Gestion de plusieurs promotions et classes.** Le menu « Classes » distingue les espaces actifs et les archives pédagogiques. L'archive L1 2025–2026 est indépendante des classes actives.
+
+- **Gestion de plusieurs promotions et classes.** Le menu « Classes » distingue les espaces actifs et les archives pédagogiques.
 - **Archive pédagogique L1 2025–2026.** Mise en place d'un espace dédié aux ressources de l'ancienne promotion.
 - **Paiement en ligne avec SasPay.** Intégration du paiement pour l'accès à l'archive L1 2025–2026, avec des fonctions serveur dédiées à l'initialisation et à la vérification des paiements.
-- **Tarification par matière.** L'achat porte sur une matière complète. Le premier cours de chaque matière est gratuit. Un prix nul permet de rendre une matière accessible gratuitement.
-- **Gestion des tarifs par l'administrateur.** Nouvelle page `admin-tarifs.html` permettant de modifier les prix des matières et de consulter les paiements validés.
-- **Espace L1 2026–2027 géré par son responsable.** Ajout des pages et des outils nécessaires à la gestion des ressources de la promotion.
-- **Notifications par classe.** Adaptation des notifications à la classe de l'étudiant, notamment pour les nouvelles ressources et les changements d'emploi du temps.
-- **Notifications push et installation PWA.** Mise en place des abonnements aux notifications, de leur envoi côté serveur, d'un bouton d'installation et d'un message signalant les mises à jour de l'application.
-- **Nouvelle page de présentation de GL HUB.** La page `apropos.html` présente l'origine du projet, son évolution, ses fonctionnalités et ses perspectives.
-- **Présentation de la vision ISI HUB.** GL HUB est présenté comme le point de départ d'une ambition d'évolution vers un environnement numérique destiné à plusieurs filières de l'ISI Keur Massar. Cette évolution reste un objectif futur.
+- **Tarification par matière.** L'achat porte sur une matière complète. Le premier cours de chaque matière est gratuit.
+- **Gestion des tarifs par l'administrateur.** Ajout d'une interface permettant de modifier les prix et de consulter les paiements validés.
+- **Espace L1 2026–2027.** Mise en place des outils nécessaires à la gestion des ressources de la promotion.
+- **Notifications par classe.** Adaptation des notifications aux espaces pédagogiques, notamment pour les nouvelles ressources et les changements d'emploi du temps.
+- **Notifications push et installation PWA.** Mise en place des abonnements aux notifications, de leur envoi côté serveur et de la possibilité d'installer GL HUB comme application sur les appareils compatibles.
+- **Page de présentation de GL HUB.** Présentation de l'origine du projet, de son évolution et de ses perspectives.
+- **Vision ISI HUB.** Présentation d'une éventuelle évolution vers un environnement numérique destiné à plusieurs filières de l'ISI Keur Massar. Cette évolution reste un objectif futur.
 - **Améliorations de l'expérience utilisateur.** Refonte de la page d'accueil, harmonisation des menus et des pieds de page, ajout d'une page hors ligne et amélioration de la présentation des classes.
 - **Optimisation des images.** Utilisation de bannières au format WebP et amélioration de leur chargement.
 - Mise à jour de l'adresse e-mail de contact.
 
 ### Modifié
-- **Suppression du système de quiz.** Les quiz ne sont plus utilisés pour débloquer les cours. L'ancien fonctionnement fondé sur une progression avec un score minimal de 70 % appartient à l'historique du projet.
-- **Évolution du système de paiement.** Le modèle de tarification par module est remplacé par une tarification par matière, avec un premier cours gratuit.
-- **Service worker v4.** Mise à jour du cache de l'application et exclusion de `gestion-classe.html` de la mise en cache.
-- **Navigation et interface.** Modernisation de la page d'accueil, harmonisation des menus et adaptation des pages aux nouveaux espaces de classe.
+
+- **Suppression du système de quiz.** Les quiz ne sont plus utilisés pour débloquer les cours. L'ancien fonctionnement fondé sur un score minimal de 70 % appartient à l'historique du projet.
+- Évolution du modèle de paiement : remplacement de l'ancien modèle par ressource ou module par une tarification par matière pour l'archive.
+- Mise à jour du service worker en version 4.
+- Exclusion de `gestion-classe.html` de la mise en cache.
+- Modernisation de la navigation et adaptation des pages aux nouveaux espaces de classe.
 
 ### Supprimé
-- **Messagerie de classe L2.** Retrait de l'interface de discussion, de ses scripts, de ses styles et des liens de navigation associés.
-- Les anciennes notifications liées aux messages ne sont plus utilisées. Les notifications relatives aux ressources et à l'emploi du temps sont conservées.
-- Le retrait de la messagerie concerne le front-end : il ne signifie pas que les tables, fichiers ou services Supabase associés ont été supprimés.
 
-### Corrigé
-- Correction de la couleur des liens du pied de page.
-- Correction du dimensionnement du badge de promotion.
-- Divers ajustements de navigation, de présentation et de compatibilité avec la nouvelle structure des pages.
+- **Ancienne discussion de classe L2.** Retrait de l'interface de discussion, de ses scripts, de ses styles et des liens de navigation associés.
+- Retrait des anciennes notifications liées à cette discussion.
+- Les notifications pédagogiques relatives aux ressources et à l'emploi du temps sont conservées.
+
+### À savoir
+
+Le retrait de l'ancienne discussion concerne son interface et ses fonctionnalités côté site. Il ne signifie pas que toutes les tables, tous les fichiers ou tous les services Supabase associés ont nécessairement été supprimés.
 
 ---
 
 ## [3.11.0] - 2026-10-19
 
 ### Modifié
-- **Connexion uniquement avec Google.** Le bouton « Se connecter » ouvre une fenêtre qui ne propose plus que « Continuer avec Google » : plus de formulaire d'inscription, plus d'adresse e-mail ni de mot de passe à saisir. Le compte est créé automatiquement à la première connexion. La fenêtre est construite par `auth.js`, donc même une page HTML restée à l'ancienne version affiche seulement le bouton Google.
-- Un conseil s'affiche dans la fenêtre : si Google refuse la connexion depuis le navigateur intégré d'une application, ouvrir GL HUB dans Chrome ou Safari.
-- Page Profil : le texte de liaison Google explique que Google est désormais la seule façon de se connecter.
+
+- **Connexion uniquement avec Google.** Le bouton de connexion ne propose plus que « Continuer avec Google ».
+- Suppression du formulaire d'inscription classique et de la saisie manuelle du mot de passe dans le parcours normal.
+- Création automatique du compte lors de la première connexion Google.
+- Construction de la fenêtre de connexion par `auth.js`, afin d'éviter l'affichage de l'ancien formulaire sur une page HTML qui n'aurait pas encore été actualisée.
+- Ajout d'un conseil invitant les utilisateurs à ouvrir le site dans Chrome ou Safari lorsque Google refuse la connexion depuis le navigateur intégré d'une application.
 
 ### Supprimé
-- Le formulaire d'inscription, la connexion par e-mail et mot de passe, le « mot de passe oublié » et la confirmation d'adresse e-mail.
-- La **génération automatique de l'adresse institutionnelle** (`prenom.nom@gl.com`) et la fenêtre qui l'annonçait.
+
+- Formulaire d'inscription classique.
+- Connexion par e-mail et mot de passe dans le parcours normal.
+- Fonctionnalité classique de mot de passe oublié.
+- Génération automatique d'une adresse institutionnelle `prenom.nom@gl.com`.
 
 ### Ajouté
-- `connexion-ancien-compte.html` : page **non liée dans le site**, pour les étudiants qui avaient un ancien compte (adresse `@gl.com` et mot de passe). Ils s'y connectent une dernière fois, puis lient leur compte Google depuis leur Profil afin de garder leur progression. Aucune inscription n'y est possible.
 
-### À savoir
-- Un ancien compte qui n'a **pas** été lié à Google ne peut plus se connecter par le site : un étudiant qui se connecterait avec Google obtiendrait un compte neuf, sans progression. L'administrateur doit lier son propre compte Google **avant** le déploiement.
+- Procédure de liaison d'un ancien compte à Google afin de conserver les informations et les droits associés au compte existant.
+
+---
 
 ## [3.10.0] - 2026-10-19
 
 ### Modifié
-- **Publication directe dans l'espace L2.** Le responsable de classe et l'administrateur publient désormais les ressources tout de suite pour toute la classe, sans validation : l'espace ne dépend plus de la disponibilité de l'administrateur.
-- Le responsable peut corriger une erreur lui-même : il voit, supprime (fichier compris) et, pour un ancien dépôt resté en attente, publie les ressources de sa classe. Il ne peut ni déplacer une ressource dans une autre classe ni changer son auteur.
-- La page responsable affiche les ressources de toute la classe (avec « par toi » ou « par un autre membre ») ; le bouton devient « Publier la ressource » et la case « Publier tout de suite » disparaît.
+
+- **Publication directe dans l'espace L2.** Le responsable de classe et l'administrateur peuvent publier les ressources de leur classe sans attendre une validation systématique.
+- Le responsable peut consulter les ressources de sa classe, corriger une erreur et supprimer les ressources concernées.
+- Les permissions empêchent un responsable d'agir dans une autre classe ou de modifier les informations qui ne relèvent pas de ses droits.
 
 ### Ajouté
-- Migration `20261019_publication_directe_l2.sql` (relançable) pour les bases qui ont déjà exécuté l'ancienne version ; `20261013_espace_l2.sql` contient maintenant les mêmes règles.
 
-### Inchangé
-- Les étudiants ne voient que ce qui est publié dans leur classe, et un utilisateur ne peut rien faire dans une classe dont il n'est ni membre ni responsable. Vérifié sur PostgreSQL, y compris entre deux classes.
+- Migration `20261019_publication_directe_l2.sql` pour mettre à niveau les bases existantes.
+- Mise à jour des règles de publication dans `20261013_espace_l2.sql`.
+
+---
 
 ## [3.9.0] - 2026-10-18
 
 ### Modifié
-- **Page d'accueil** : le texte « Bienvenue sur GL HUB » présente désormais les deux classes (L1 et L2) et les fonctionnalités de la plateforme (cours, TD, examens, emploi du temps, discussion). Les statistiques passent de trois à quatre (2 classes, 5 matières en L1, 57 fichiers en L1, 70 % au quiz), rangées en 2 x 2 sur téléphone.
-- Le choix de la classe est placé juste après le texte de bienvenue. La carte L1 liste les cinq matières ; la carte L2 présente ses trois fonctions (ressources, emploi du temps, discussion).
+
+- Refonte de la page d'accueil.
+- Présentation des espaces L1 et L2.
+- Amélioration de la navigation entre les classes et les matières.
 
 ### Ajouté
-- `DOCUMENTATION.md` : l'histoire du projet, ses étapes, les difficultés rencontrées et un guide pour créer un projet du même genre, avec les remerciements.
-- Mise à jour complète du `README.md` (classes, espace L2, installation, guide administrateur et responsable).
-- `SECURITY.md` rédigé pour ce projet (le modèle par défaut de GitHub n'avait jamais été rempli).
+
+- `DOCUMENTATION.md` : histoire du projet, choix techniques, difficultés rencontrées et guide de création d'un projet similaire.
+- Mise à jour du `README.md`.
+- Création de `SECURITY.md` pour présenter les informations relatives à la sécurité du projet.
+
+---
 
 ## [3.8.1] - 2026-10-18
 
 ### Corrigé
-- **Vocaux illisibles sur les iPad et iPhone anciens.** Deux causes : Safari ancien ne lit pas le WebM, et il refuse de lancer un son après une attente réseau. L'enregistrement se fait désormais en MP4 (AAC) quand le navigateur le permet, les adresses d'écoute sont préparées avant le clic (`play()` est appelé directement dans le clic), et un vocal dans un format illisible est signalé clairement au lieu d'échouer.
-- **Un vocal supprimé continuait de jouer.** Le son est maintenant coupé dès la suppression (par l'auteur, par un modérateur ou à la réception de l'événement temps réel), et le fichier est libéré. La liste n'est plus redessinée de façon à orpheliner un vocal en cours de lecture. Les suppressions faites ailleurs sont aussi synchronisées si la connexion temps réel est coupée.
+
+- Amélioration de la compatibilité des anciens appareils Apple avec les vocaux de l'ancienne discussion L2.
+- Adaptation des formats audio lorsque le navigateur le permet.
+- Préparation des éléments nécessaires à la lecture avant l'interaction utilisateur.
+- Arrêt et libération des lecteurs audio lors de la suppression d'un message.
+
+---
 
 ## [3.8.0] - 2026-10-17
 
 ### Ajouté
-- **Menu « Classes »** dans la barre de navigation, à la place de « Espace L2 » et « Matières » : L1 ouvre le panneau des matières, L2 mène à la connexion, à l'espace de la classe ou à la demande d'accès selon la situation de l'utilisateur. Après une connexion depuis ce menu, l'utilisateur est dirigé tout seul vers la L2.
-- **Emploi du temps de la L2** : vue par semaine, prochain cours, résumé des changements. Seuls l'administrateur et le responsable peuvent le modifier (ajout avec répétition hebdomadaire, modification, annulation et rétablissement, suppression, copie de la semaine précédente). Un changement d'horaire, de salle ou d'enseignant marque automatiquement la séance « Modifié », une annulation la marque « Annulé », et les étudiants voient le changement en direct.
-- Onglets **Ressources / Emploi du temps / Discussion** en haut de l'espace L2.
-- **Modération de la discussion** : l'administrateur et le responsable suppriment n'importe quel message, écrit ou vocal ; chaque étudiant supprime les siens.
-- L'administrateur entre dans l'espace L2 directement, sans formulaire ni numéro de téléphone.
-- `verifier-nav.py` : vérifie que toutes les barres de navigation sont identiques avant un commit.
+
+- **Menu « Classes ».** Remplacement des anciens liens directs par un menu centralisant l'accès aux espaces pédagogiques.
+- **Emploi du temps L2.** Consultation par semaine, affichage du prochain cours et résumé des changements.
+- Gestion des séances par les personnes autorisées : ajout, modification, annulation, rétablissement et suppression.
+- Mise à jour des changements d'emploi du temps en temps réel.
+- Outil `verifier-nav.py` pour vérifier la cohérence des barres de navigation.
 
 ### Modifié
-- La barre de navigation est identique sur toutes les pages publiques ; les trois pages d'administration partagent le même menu, avec la page courante mise en évidence.
-- Qualité des vocaux : voix en mono avec suppression d'écho et de bruit, 48 kbit/s en Opus et 64 kbit/s en AAC (au lieu de 24 kbit/s).
+
+- Harmonisation de la navigation entre les pages publiques et les pages d'administration.
+- Amélioration de la qualité audio de l'ancien module de discussion.
 
 ### Corrigé
-- Plantage de `acces-l2.js` quand la page HTML correspondante était plus ancienne que le script (élément introuvable).
-- Les onglets de l'espace L2 restaient collés en haut de la page à cause de la règle CSS globale appliquée à `nav`.
+
+- Correction de problèmes d'affichage des onglets de l'espace L2.
+- Correction d'erreurs JavaScript liées aux différences entre les anciennes pages HTML et les nouveaux scripts.
+
+---
 
 ## [3.7.0] - 2026-10-16
 
 ### Ajouté
-- **Discussion de la classe L2** : messages écrits (1000 caractères maximum) et vocaux (2 minutes maximum), en temps réel, avec un rafraîchissement de secours toutes les 30 secondes.
-- **Fenêtre glissante de 7 jours** : un message de plus de 7 jours n'est plus visible (règle RLS), et une fonction de nettoyage nocturne (`l2-chat-purge`, planifiée avec `pg_cron`) supprime réellement les messages et leurs fichiers audio.
-- Anti-spam (20 messages par minute), bucket privé `chat-l2`, et migration `20261014_chat_l2.sql`.
+
+- **Ancienne discussion de classe L2.** Messages écrits et vocaux avec actualisation en temps réel.
+- Fenêtre de conservation de sept jours pour les messages.
+- Nettoyage planifié des anciens messages et de leurs fichiers audio.
+- Protection contre le spam.
+- Stockage privé des fichiers audio de cette ancienne fonctionnalité.
 
 ### Corrigé
-- Migration de l'espace L2 : elle contient maintenant un bloc de mise à niveau, car `create table if not exists` ne modifie pas une table existante. Cela corrige l'échec de l'envoi d'une demande d'accès et l'erreur « colonne nom_affiche inexistante » sur les bases créées avec une version précédente.
-- Le responsable peut supprimer ses propres fichiers (règle de lecture manquante côté Storage), et la structure des tables est rechargée par l'API après la migration.
+
+- Mise à niveau des migrations SQL pour prendre en charge les bases déjà créées.
+- Correction de problèmes de permissions liés à la suppression des fichiers du responsable.
+
+### Historique
+
+Cette discussion entre étudiants a été retirée de l'interface dans la version 3.12.0. Elle n'est pas disponible dans la version actuelle de GL HUB.
+
+---
 
 ## [3.6.0] - 2026-10-14
 
 ### Ajouté
-- **Deux classes** : L1 Génie Logiciel et L2 Génie Logiciel, avec un choix de la classe sur la page d'accueil.
-- **Espace L2 réservé à la classe** : demande d'accès avec le numéro WhatsApp (normalisé, unique par classe), validée par l'administrateur qui le compare avec le groupe de la classe. Trois rôles : étudiant, responsable, administrateur.
-- **Page responsable** : dépôt de cours, TD, examens, liens et autres fichiers (50 Mo maximum), avec suivi de l'état de chaque dépôt.
-- **Page administrateur de la L2** : demandes d'accès, dépôts à valider, matières de la classe, membres, ressources publiées.
-- **Page de consultation** : recherche, filtres par matière et par catégorie, badge « Nouveau », lecture ou téléchargement des fichiers. Les liens YouTube affichent leur miniature et se lisent directement sur le site.
-- Sécurité : règles RLS et triggers sur toutes les tables, bucket privé `ressources-l2`, Edge Function `l2-resource-access` (aucun lien partageable), migration `20261013_espace_l2.sql`.
+
+- **Premiers espaces de classe L1 et L2.**
+- Espace L2 réservé aux membres de la classe.
+- Demande d'accès à la classe avec vérification par l'administrateur.
+- Rôles étudiant, responsable et administrateur.
+- Interface responsable pour déposer des cours, TD, examens, liens et autres documents.
+- Interface administrateur pour gérer les demandes, les membres, les matières et les ressources.
+- Consultation des ressources avec recherche et filtres.
+- Intégration de liens YouTube avec miniature et lecteur.
+- Règles RLS, triggers et stockage privé pour les ressources L2.
+- Edge Function `l2-resource-access`.
+
+---
 
 ## [3.5.0] - 2026-09-22
 
 ### Ajouté
-- Liaison d'un compte Google à un compte institutionnel existant, depuis la page Profil, pour éviter la création de comptes en double.
-- Réécriture complète du README (architecture, installation, guide administrateur).
+
+- Liaison d'un compte Google à un compte institutionnel existant depuis le profil.
+- Réorganisation de la documentation du projet.
+
+---
 
 ## [3.4.0] - 2026-09-22
 
 ### Ajouté
-- Connexion avec Google, en plus de l'adresse institutionnelle classique.
+
+- Connexion avec Google en complément de l'authentification classique de l'époque.
+
+---
 
 ## [3.3.1] - 2026-09-20
 
 ### Corrigé
-- Rapprochement plus souple entre les fichiers déclarés dans les pages et les ressources de la base, pour tolérer de petites différences d'écriture dans les chemins.
-- Les fichiers Word et PowerPoint sont téléchargés (au lieu d'échouer à s'ouvrir dans le navigateur) quand l'étudiant clique sur « Lire ».
+
+- Rapprochement plus souple entre les chemins des fichiers déclarés dans les pages et ceux enregistrés en base.
+- Téléchargement des fichiers Word et PowerPoint lorsque leur lecture directe dans le navigateur n'est pas prise en charge.
+
+---
 
 ## [3.3.0] - 2026-09-19
 
 ### Sécurité
-- Les fichiers ne sont plus livrés par un lien signé (copiable et partageable), mais par l'Edge Function `resource-access`, qui vérifie l'accès et renvoie le fichier lui-même.
+
+- Livraison des fichiers par l'Edge Function `resource-access`.
+- Vérification des droits avant la fourniture du fichier.
+- Abandon de la livraison par simple lien signé pour le flux concerné.
+
+---
 
 ## [3.2.0] - 2026-09-19
 
 ### Modifié
-- Les quiz ne concernent plus que les **cours** : les TD, TP et le projet d'examen sont désormais libres pour tout le monde (étudiants et admins).
+
+- Les quiz concernent uniquement les cours dans le modèle de déblocage de cette version.
+- Les TD, TP et le projet d'examen deviennent libres dans ce modèle historique.
 
 ### Ajouté
-- Messages d'erreur détaillés pour les Edge Functions, pour diagnostiquer plus vite un problème de déploiement ou de stockage.
+
+- Messages d'erreur détaillés pour faciliter le diagnostic des Edge Functions.
+
+---
 
 ## [3.1.1] - 2026-09-19
 
 ### Corrigé
-- La barre de recherche est isolée du formulaire de connexion, pour empêcher les navigateurs de la confondre avec le champ e-mail.
-- Détection automatique du bucket de stockage, et suppression du délai d'attente entre deux quiz pour un compte administrateur.
+
+- Séparation de la barre de recherche et du formulaire d'authentification pour éviter les erreurs de remplissage automatique.
+- Détection automatique du bucket de stockage.
+- Correction du délai d'attente entre deux quiz pour un compte administrateur.
+
+---
 
 ## [3.1.0] - 2026-09-19
 
 ### Ajouté
-- Page **Admin → Quiz** : formulaire d'ajout de question, modification, désactivation, suppression, et import de plusieurs questions à la fois via un fichier JSON.
-- Recherche de cours ouverte à tous les visiteurs, sans connexion requise (vue `catalogue_public`, sécurisée en `security_invoker`).
+
+- Interface d'administration des quiz.
+- Ajout, modification, désactivation et suppression des questions.
+- Import de questions à partir d'un fichier JSON.
+- Recherche publique des cours avec une vue dédiée sécurisée.
+
+---
 
 ## [3.0.0] - 2026-09-19
 
 ### Modifié
-- **Changement de modèle** : le paiement à l'unité (500 FCFA par ressource) est remplacé par un déblocage progressif via quiz.
-- Le premier cours de chaque matière est libre ; chaque cours suivant se débloque en réussissant un quiz (70 % minimum, questions tirées au hasard) sur le cours précédent.
-- Les étudiants ayant déjà payé sous l'ancien système gardent l'accès à leurs ressources.
+
+- **Évolution du modèle d'accès :** remplacement du paiement à l'unité par ressource par un système de déblocage progressif à l'aide de quiz.
+- Premier cours libre dans chaque matière.
+- Déblocage des cours suivants après réussite d'un quiz avec un score minimal de 70 %.
 
 ### Ajouté
-- Lecture en ligne et téléchargement de chaque ressource.
-- Historique personnel des dernières ressources lues et téléchargées, sur la page Profil.
-- Ordre pédagogique des ressources par matière (Chapitre 1 avant Chapitre 2, etc.).
+
+- Lecture en ligne et téléchargement des ressources.
+- Historique personnel des ressources consultées et téléchargées.
+- Organisation pédagogique des ressources par matière.
+
+### Historique
+
+Le système de quiz a ensuite été abandonné dans une version ultérieure.
 
 ---
 
-## [2.1.0] - 2026-08-23 → 2026-09-03
+## [2.1.0] - 2026-08-23 au 2026-09-03
 
 ### Ajouté
-- Page profil : changer son nom, son mot de passe, consulter son historique de téléchargements, supprimer son compte.
-- Mot de passe oublié, avec flux de réinitialisation complet.
-- Barre de recherche de cours.
-- Adresses institutionnelles `@gl.com`, générées automatiquement après confirmation d'e-mail.
-- Suivi de présence en temps réel et liste des étudiants dans l'espace admin.
-- Menu hamburger mobile, identité visuelle unifiée sur tout le site, favicon, référencement (SEO / Open Graph).
+
+- Page Profil.
+- Modification des informations personnelles.
+- Historique des téléchargements.
+- Suppression de compte.
+- Mot de passe oublié.
+- Barre de recherche des cours.
+- Génération d'adresses institutionnelles `@gl.com`.
+- Suivi de présence en temps réel.
+- Liste des étudiants dans l'espace d'administration.
+- Menu hamburger mobile.
+- Identité visuelle unifiée.
+- Favicon et améliorations SEO / Open Graph.
 
 ### Corrigé
-- Plusieurs correctifs de sécurité (règles RLS sur les paiements, échappement des noms affichés) et de robustesse (chemins de fichiers désynchronisés, doublons de compte par e-mail personnel).
+
+- Plusieurs problèmes de sécurité liés aux règles RLS.
+- Amélioration de l'affichage des noms.
+- Corrections de chemins de fichiers et de doublons de comptes.
+
+---
 
 ## [2.0.0] - 2026-08-22
 
 ### Ajouté
-- **Premier système de comptes** : authentification Supabase (inscription, connexion).
-- **Premier modèle économique** : paiement à l'unité par ressource (500 FCFA), intégration PayDunya (Wave / Orange Money), téléchargement par lien temporaire signé.
+
+- Première version avec authentification Supabase.
+- Inscription et connexion des utilisateurs.
+- Premier système de paiement par ressource.
+- Intégration PayDunya pour les paiements Wave et Orange Money.
+- Livraison des fichiers par lien temporaire signé.
 - Espace administrateur pour la gestion des paiements.
+
+### Historique
+
+Ce système de paiement appartient aux premières versions du projet et n'est plus le fonctionnement actuel.
+
+---
 
 ## [1.2.0] - 2026-07-05
 
 ### Ajouté
-- Thème clair et sombre, avec variables CSS partagées et bouton de bascule.
-- Refonte de la page contact.
+
+- Thème clair et sombre.
+- Variables CSS partagées.
+- Bouton de changement de thème.
+- Refonte de la page Contact.
+
+---
 
 ## [1.1.0] - 2026-05-08
 
 ### Modifié
-- Renommage du projet en « GL HUB » et changement du logo.
-- Premières versions du README et de la licence MIT.
+
+- Adoption du nom « GL HUB ».
+- Changement du logo et de l'identité du projet.
+
+### Ajouté
+
+- Premières versions du README.
+- Licence MIT.
+
+---
 
 ## [1.0.0] - 2026-03-05
 
 ### Ajouté
-- **Version initiale** : catalogue statique des 5 matières du premier semestre (Algorithmique, Langage C, Base de Données, Systèmes d'Exploitation, Technologies Web), sans compte utilisateur. Née comme projet d'examen de la matière Technologies Web.
+
+- Première version du projet.
+- Catalogue statique des cinq matières du premier semestre :
+  - Algorithmique ;
+  - Langage C ;
+  - Base de Données ;
+  - Systèmes d'Exploitation ;
+  - Technologies Web.
+- Réalisation dans le cadre d'un projet d'examen de Technologies Web.
 
 ---
 
+[Unreleased]: https://github.com/mhdev-x/GL-HUB/compare
+[3.12.0]: https://github.com/mhdev-x/GL-HUB
 [3.11.0]: https://github.com/mhdev-x/GL-HUB
 [3.10.0]: https://github.com/mhdev-x/GL-HUB
 [3.9.0]: https://github.com/mhdev-x/GL-HUB
