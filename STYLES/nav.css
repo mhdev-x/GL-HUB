@@ -522,8 +522,17 @@ nav.nav-gl-bas,
     }
 
     nav.nav-gl .nav-gl-logo {
+        order: 1;
         margin-right: auto;
         font-size: 1.2rem;
+    }
+
+    /* Les boutons (cloche, thème, avatar) restent sur la 1re ligne, à droite, même quand
+       la recherche est ouverte : sinon ils tombent à gauche sous le champ et le menu de
+       l'avatar sort de l'écran. */
+    nav.nav-gl .nav-actions {
+        order: 2;
+        margin-left: auto;
     }
 
     nav.nav-gl .nav-gl-menu {
