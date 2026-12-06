@@ -1,0 +1,496 @@
+/* ==========================================================================
+   ADMIN-NAV.CSS : navigation des pages admin (ordinateur + téléphone)
+
+   - Variables de theme.css UNIQUEMENT (clair et sombre), aucune couleur écrite en dur.
+   - À charger EN DERNIER dans le <head> de admin.html, admin-messages.html et
+     admin-l2.html : admin.css contient encore d'anciennes règles "nav", ".menu",
+     ".nav-interieur" que celle-ci doit battre (sélecteurs volontairement précis).
+   - Point de rupture : 768px (le même que dans admin-nav.js).
+   - Cibles tactiles : 44px minimum sur téléphone.
+   ========================================================================== */
+
+:root {
+    --adm-largeur: 250px;               /* barre latérale dépliée */
+    --adm-largeur-replie: 76px;         /* barre latérale repliée (icônes seules) */
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   1. BARRE DU HAUT : titre de la section, cloche, thème
+   ========================================================================== */
+nav.nav-adm-haut {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background-color: var(--color-nav-bg);
+    border-bottom: 1px solid var(--color-nav-border);
+}
+
+nav.nav-adm-haut .adm-haut-interieur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 14px;
+    max-width: none;
+    min-height: 64px;
+    margin: 0;
+    padding: 8px 24px;
+}
+
+nav.nav-adm-haut .adm-titre {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+nav.nav-adm-haut .adm-titre i {
+    color: var(--color-accent);
+}
+
+nav.nav-adm-haut .adm-titre span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+nav.nav-adm-haut .nav-actions {
+    position: relative;                 /* la cloche (notifications-l2.js) y accroche son panneau */
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+nav.nav-adm-haut .theme-toggle {
+    order: 0;                           /* annule le "order: 3" de admin.css sur téléphone */
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   2. BARRE LATÉRALE (ordinateur)
+   ========================================================================== */
+body.adm-actif {
+    padding-left: var(--adm-largeur);
+    transition: padding-left 0.25s ease;
+}
+
+body.adm-actif.adm-replie {
+    padding-left: var(--adm-largeur-replie);
+}
+
+.adm-barre {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    width: var(--adm-largeur);
+    padding: 14px 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: var(--color-nav-bg);
+    border-right: 1px solid var(--color-nav-border);
+    transition: width 0.25s ease;
+}
+
+body.adm-replie .adm-barre {
+    width: var(--adm-largeur-replie);
+}
+
+.adm-barre-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    margin-bottom: 12px;
+    padding: 0 4px;
+}
+
+.adm-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.adm-logo i {
+    flex-shrink: 0;
+    width: 24px;
+    color: var(--color-accent);
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.adm-replier,
+.adm-rond {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: var(--color-nav-link);
+    background: none;
+    border: 1px solid var(--color-nav-border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.adm-replier:hover,
+.adm-rond:hover {
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-hover-bg);
+    border-color: var(--color-accent);
+}
+
+.adm-replier i {
+    transition: transform 0.25s ease;
+}
+
+body.adm-replie .adm-replier i {
+    transform: rotate(180deg);
+}
+
+.adm-liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.adm-liste li + li {
+    margin-top: 4px;
+}
+
+/* Le groupe du bas (Retour au site, Se déconnecter) est séparé et collé en bas */
+.adm-liste-bas {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-nav-border);
+}
+
+.adm-barre .adm-lien {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    color: var(--color-nav-link);
+    background: none;
+    border: none;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-barre .adm-lien i {
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+}
+
+.adm-barre .adm-lien:hover {
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-hover-bg);
+}
+
+.adm-barre .adm-lien[aria-current] {
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-active-bg);
+}
+
+/* Pastille de messages (la classe .badge-messages existe déjà) */
+.adm-barre .adm-lien .badge-messages {
+    margin: 0 0 0 auto;
+}
+
+/* ----- Barre repliée : icônes seules (le texte reste lisible par les lecteurs d'écran) ----- */
+body.adm-replie .adm-barre .adm-texte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+body.adm-replie .adm-barre-entete {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+body.adm-replie .adm-barre .adm-lien {
+    justify-content: center;
+    padding: 0;
+}
+
+body.adm-replie .adm-barre .adm-lien .badge-messages {
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    min-width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0 4px;
+    font-size: 0.62rem;
+    line-height: 14px;
+    border: 2px solid var(--color-nav-bg);
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   3. FOCUS VISIBLE (clavier)
+   ========================================================================== */
+.adm-barre a:focus-visible,
+.adm-barre button:focus-visible,
+.adm-bas a:focus-visible,
+.adm-bas button:focus-visible,
+.adm-feuille a:focus-visible,
+.adm-feuille button:focus-visible,
+nav.nav-adm-haut button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   4. TÉLÉPHONE : barre fine en haut + onglets en bas + feuille « Plus »
+   ========================================================================== */
+
+/* Cachés sur ordinateur */
+.adm-bas,
+.adm-feuille,
+#admVoile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    /* La barre latérale disparaît, la page reprend toute la largeur */
+    .adm-barre {
+        display: none;
+    }
+
+    body.adm-actif,
+    body.adm-actif.adm-replie {
+        padding-left: 0;
+        /* La barre du bas ne doit pas cacher le contenu ; zone sûre des iPhone */
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ----- Barre fine du haut ----- */
+    nav.nav-adm-haut .adm-haut-interieur {
+        min-height: 56px;
+        padding: 6px 12px;
+    }
+
+    nav.nav-adm-haut .adm-titre {
+        font-size: 1.1rem;
+    }
+
+    nav.nav-adm-haut .nav-actions {
+        gap: 6px;
+    }
+
+    /* Cibles tactiles de 44px */
+    nav.nav-adm-haut .theme-toggle,
+    nav.nav-adm-haut .cloche-bouton {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* ----- Barre d'onglets fixe en bas ----- */
+    .adm-bas {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 250;                   /* sous le fond assombri (300) et la feuille (303) */
+        display: block;
+        padding-bottom: env(safe-area-inset-bottom, 0px);   /* zone sûre des iPhone */
+        background-color: var(--color-nav-bg);
+        border-top: 1px solid var(--color-nav-border);
+    }
+
+    .adm-bas ul {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2px;
+        margin: 0;
+        padding: 4px 6px;
+        list-style: none;
+    }
+
+    .adm-bas .adm-onglet {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+        min-height: 56px;
+        padding: 6px 4px;
+        color: var(--color-nav-link);
+        background: none;
+        border: none;
+        border-radius: 12px;
+        font: inherit;
+        font-size: 0.74rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .adm-bas .adm-onglet-icone {
+        position: relative;
+        display: inline-flex;
+        font-size: 1.2rem;
+    }
+
+    .adm-bas .adm-onglet[aria-current],
+    .adm-bas .adm-onglet[aria-expanded="true"] {
+        color: var(--color-accent);
+        background-color: var(--color-nav-link-active-bg);
+    }
+
+    /* Pastille posée sur l'icône de l'onglet Messages */
+    .adm-bas .adm-pastille-onglet {
+        position: absolute;
+        top: -8px;
+        left: 55%;
+        min-width: 20px;
+        height: 20px;
+        margin: 0;
+        padding: 0 5px;
+        border: 2px solid var(--color-nav-bg);
+        box-sizing: border-box;
+        font-size: 0.66rem;
+        line-height: 16px;
+    }
+
+    /* ----- Fond assombri + feuille qui monte du bas ----- */
+    #admVoile.visible {
+        display: block;
+    }
+
+    .adm-feuille {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 303;
+        display: block;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        background-color: var(--color-card-bg);
+        border: 1px solid var(--color-card-border);
+        border-bottom: none;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -10px 30px var(--shadow-medium);
+        transform: translateY(100%);
+        transition: transform 0.28s ease;
+    }
+
+    .adm-feuille.ouverte {
+        transform: translateY(0);
+    }
+
+    .adm-feuille-entete {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .adm-feuille-entete h2 {
+        margin: 0;
+        color: var(--color-text);
+        font-size: 1.15rem;
+    }
+
+    .adm-feuille .adm-rond {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+    }
+
+    .adm-feuille-liste ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .adm-feuille-liste a,
+    .adm-feuille-liste button {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-height: 56px;
+        padding: 10px 12px;
+        color: var(--color-text);
+        background: none;
+        border: none;
+        border-radius: 12px;
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .adm-feuille-liste a:hover,
+    .adm-feuille-liste button:hover {
+        background-color: var(--color-nav-link-hover-bg);
+    }
+
+    .adm-feuille-liste i {
+        width: 22px;
+        flex-shrink: 0;
+        color: var(--color-accent);
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.adm-actif,
+    .adm-barre,
+    .adm-replier i,
+    .adm-feuille {
+        transition: none;
+    }
+}

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="robots" content="noindex">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="STYLES/admin.css">
     <link rel="stylesheet" href="STYLES/theme.css">
@@ -42,38 +42,13 @@
     <link rel="stylesheet" href="STYLES/classes-nav.css">
     <script src="notifications.js" defer></script>
     <script src="notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/admin-nav.css">
 </head>
 <body>
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
-    <nav>
-        <div class="nav-interieur">
-            <button id="boutonMenuMobile" class="bouton-menu-mobile" aria-label="Menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
-            <a href="index.html" class="nav-logo">
-                <i class="fa-solid fa-user-shield"></i>GL HUB — Admin
-            </a>
-
-            <ul class="menu">
-                <li><a href="index.html"><i class="fa-solid fa-house fa-bounce" style="color: rgb(4, 51, 131);"></i>Accueil du site</a></li>
-                <li><a href="admin.html" class="lien-menu-bouton"><i class="fa-solid fa-users"></i>Étudiants</a></li>
-                <li><a href="admin-l2.html" class="lien-menu-bouton" aria-current="page"><i class="fa-solid fa-graduation-cap"></i>Espace L2</a></li>
-                <li><a href="apropos.html"><i class="fa-solid fa-circle-info"></i>À propos</a></li>
-                <li><a href="profil.html" class="lien-menu-bouton"><i class="fa-solid fa-user"></i>Mon profil</a></li>
-                <li><button id="boutonDeconnexionAdmin" class="lien-menu-bouton"><i class="fa-solid fa-right-from-bracket"></i>Se déconnecter</button></li>
-
-
-
-
-            </ul>
-
-            <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
-                <i class="fa-solid fa-moon"></i>
-            </button>
-        </div>
-    </nav>
+    <nav id="navAdmin" class="nav-adm-haut" aria-label="Barre d'administration"></nav>
+    <script src="admin-nav.js"></script>
 
     <!-- ===================== HEADER SITE ===================== -->
     <header class="site-header">

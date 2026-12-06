@@ -12,8 +12,8 @@
 #  - viewport-fit=cover dans la meta viewport ;
 #  - aucun ancien identifiant de nav ecrit en dur dans la page (zoneAuthNav, boutonMenuMobile...).
 #
-# Pages d'administration (admin*.html) : tant qu'elles n'ont pas migre vers admin-nav.js,
-# memes liens, dans le meme ordre. Apres migration : admin-nav.js present.
+# Pages d'administration (admin*.html) : meme controle avec <nav id="navAdmin">, admin-nav.js
+# (place avant les scripts de la page), STYLES/admin-nav.css en derniere feuille et viewport-fit=cover.
 #
 # Code de sortie : 0 si tout est bon, 1 sinon (pratique avant un commit).
 # Aucune modification n'est faite : le script ne fait que lire les fichiers.
@@ -30,14 +30,6 @@ ANCIENS_IDS = ["zoneAuthNav", "boutonMenuMobile", "declencheurClasses", "sousMen
 def lire(chemin):
     with open(chemin, encoding="utf-8") as fichier:
         return fichier.read()
-
-
-def liens_menu(html):
-    nav = re.search(r"<nav\b.*?</nav>", html, re.S)
-    menu = re.search(r'<ul class="menu">(.*?)(?=<li class="item-recherche">|</ul>)', nav.group(0) if nav else "", re.S)
-    if not menu:
-        return []
-    return re.findall(r'<(?:a|button)\b[^>]*?(?:href="([^"]+)"|id="([^"]+)")', menu.group(1))
 
 
 erreurs = 0
@@ -82,19 +74,38 @@ for chemin in sorted(glob.glob(os.path.join(DOSSIER, "*.html"))):
         print(f"  [ok]         {nom}")
 
 print("\nPages d'administration")
-modele = None
 for chemin in sorted(glob.glob(os.path.join(DOSSIER, "admin*.html"))):
     nom = os.path.basename(chemin)
     html = lire(chemin)
-    if "admin-nav.js" in html:
-        print(f"  [ok]         {nom} (admin-nav.js)")
-        continue
-    liens = liens_menu(html)
-    if modele is None:
-        modele = (nom, liens)
-    if liens != modele[1]:
+
+    problemes = []
+    if 'id="navAdmin"' not in html:
+        problemes.append('conteneur <nav id="navAdmin"> absent')
+    position_nav = html.find("admin-nav.js")
+    if position_nav == -1:
+        problemes.append("script admin-nav.js absent")
+    else:
+        # admin-nav.js doit passer avant les scripts de la page, qui cherchent #boutonDeconnexionAdmin
+        for autre in re.findall(r'<script src="(admin[a-z0-9-]*\.js)"', html):
+            if autre != "admin-nav.js" and html.find(autre) < position_nav:
+                problemes.append(f"admin-nav.js doit etre place avant {autre}")
+    tete = html.split("</head>")[0]
+    feuilles = re.findall(r'<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"', tete)
+    if "STYLES/admin-nav.css" not in feuilles:
+        problemes.append("STYLES/admin-nav.css absent du <head>")
+    elif not feuilles[-1].endswith("STYLES/admin-nav.css"):
+        problemes.append(f"admin-nav.css doit etre la derniere feuille de style (derniere : {feuilles[-1]})")
+    if "viewport-fit=cover" not in html:
+        problemes.append("viewport-fit=cover absent de la meta viewport")
+    anciens = [i for i in ("boutonDeconnexionAdmin", "badgeMessagesAdmin", "boutonMenuMobile") if f'id="{i}"' in html]
+    if anciens:
+        problemes.append("identifiants ecrits en dur (ils sont maintenant crees par admin-nav.js) : " + ", ".join(anciens))
+
+    if problemes:
         erreurs += 1
-        print(f"  [A CORRIGER] {nom} : liens {[l[0] or l[1] for l in liens]} au lieu de {[l[0] or l[1] for l in modele[1]]}")
+        print(f"  [A CORRIGER] {nom}")
+        for p in problemes:
+            print(f"       - {p}")
     else:
         print(f"  [ok]         {nom}")
 
