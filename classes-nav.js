@@ -99,6 +99,10 @@
             icone: "fa-box-archive",
             annee: "2025-2026",
             archive: true,
+
+            // Clé gardée par niveau.js pour mémoriser « ton dernier choix » sur la page d'accueil
+            // (même valeur qu'avant la refonte : les choix déjà mémorisés continuent de marcher).
+            cleMemoire: "archive-l1-2025-2026",
             espaceMigre: false,          // TEMPORAIRE : voir le commentaire plus haut
 
             emploiDuTemps: false,
@@ -306,7 +310,11 @@
 
         ouvrirClasse: ouvrirClasse,
 
-        ouvrirArchive: ouvrirArchive
+        ouvrirArchive: ouvrirArchive,
+
+        // Même comportement que dans les menus : classe normale ou archive (espaceMigre: false).
+        // (fonction fléchée : ouvrirEntree est définie plus bas dans le fichier)
+        ouvrirEntree: (config, evenement) => ouvrirEntree(config, evenement)
 
     });
 
