@@ -4,9 +4,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>GL HUB — Plateforme éducative</title>
+    <title>GL HUB - Plateforme éducative</title>
 
     <link rel="canonical" href="https://www.glhub.app/">
 
@@ -69,6 +69,7 @@
     <script src="pwa.js" defer></script>
     <script src="notifications.js" defer></script>
     <script src="notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/nav.css">
 </head>
 
 <body>
@@ -77,145 +78,8 @@
          NAVIGATION PRINCIPALE
     ====================================================== -->
 
-    <nav>
-        <div class="nav-interieur">
-
-            <button
-                id="boutonMenuMobile"
-                class="bouton-menu-mobile"
-                type="button"
-                aria-label="Ouvrir le menu"
-                aria-expanded="false">
-
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
-            <a href="index.html" class="nav-logo">
-                <i class="fa-solid fa-user-graduate"></i>
-                GL HUB
-            </a>
-
-            <ul class="menu">
-
-                <li>
-                    <a href="index.html" aria-current="page">
-                        <i class="fa-solid fa-house"></i>
-                        Accueil
-                    </a>
-                </li>
-
-
-
-                <li>
-                    <a href="contact.html">
-                        <i class="fa-solid fa-envelope"></i>
-                        Contact
-                    </a>
-                </li>
-
-                <li class="menu-classes">
-
-                    <div
-                        id="declencheurClasses"
-                        class="menu-classes-declencheur lien-menu-bouton"
-                        role="button"
-                        tabindex="0"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        aria-controls="sousMenuClasses">
-
-                        <i class="fa-solid fa-people-group"></i>
-                        Classes
-                        <i class="fa-solid fa-chevron-down icone-chevron"></i>
-                    </div>
-
-                    <ul
-                        id="sousMenuClasses"
-                        class="sous-menu-classes"
-                        hidden>
-
-                        <li>
-                            <button type="button" id="choixL1">
-                                <i class="fa-solid fa-book-open"></i>
-                                L1 Génie Logiciel
-                            </button>
-                        </li>
-
-                        <li>
-                            <a href="acces-l2.html" id="choixL2">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                                L2 Génie Logiciel
-                            </a>
-                        </li>
-
-                    </ul>
-                </li>
-
-                <!-- Conservé pour le fonctionnement de niveau.js -->
-                <li hidden>
-                    <button
-                        id="boutonMatieres"
-                        class="lien-menu-bouton"
-                        type="button">
-
-                        <i class="fa-solid fa-book"></i>
-                        Matières
-                    </button>
-                </li>
-
-                <li><a href="apropos.html"><i class="fa-solid fa-circle-info"></i>À propos</a></li>
-                <li id="zoneAuthNav">
-                    <button
-                        id="boutonAuth"
-                        class="lien-menu-bouton"
-                        type="button">
-
-                        <i class="fa-solid fa-user"></i>
-                        Se connecter
-                    </button>
-                </li>
-
-                <li class="item-recherche">
-
-                    <form
-                        class="barre-recherche"
-                        role="search"
-                        autocomplete="off"
-                        onsubmit="return false;">
-
-                        <i class="fa-solid fa-magnifying-glass"></i>
-
-                        <input
-                            type="text"
-                            name="q"
-                            id="rechercheCours"
-                            placeholder="Rechercher un cours..."
-                            autocomplete="off">
-
-                    </form>
-
-                    <div
-                        id="resultatsRecherche"
-                        class="resultats-recherche">
-                    </div>
-
-                </li>
-
-
-
-            </ul>
-
-            <button
-                id="themeToggle"
-                class="theme-toggle"
-                type="button"
-                aria-label="Changer de thème">
-
-                <i class="fa-solid fa-moon"></i>
-            </button>
-
-        </div>
-    </nav>
+    <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
+    <script src="nav-etudiant.js"></script>
 
 
     <!-- =====================================================

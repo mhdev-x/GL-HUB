@@ -1,0 +1,750 @@
+/* ==========================================================================
+   NAV.CSS : barre de navigation étudiant (ordinateur + téléphone)
+
+   - Utilise UNIQUEMENT les variables de theme.css (clair et sombre).
+   - À charger EN DERNIER dans le <head> de chaque page : chaque feuille de style
+     de page contient encore d'anciennes règles "nav", ".menu", ".nav-interieur"
+     et celle-ci doit gagner. Les sélecteurs sont donc volontairement précis
+     (nav.nav-gl ...).
+   - Point de rupture : 768px (le même que dans nav-etudiant.js).
+   - Cibles tactiles : 44px minimum sur téléphone.
+   ========================================================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   1. BARRE DU HAUT
+   ========================================================================== */
+nav.nav-gl {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background-color: var(--color-nav-bg);
+    border-bottom: 1px solid var(--color-nav-border);
+}
+
+nav.nav-gl .nav-gl-interieur {
+    position: relative;                 /* le grand panneau Classes se place par rapport à cette zone */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 14px;
+    max-width: 1300px;
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 8px 20px;
+}
+
+/* ---- Logo ---- */
+nav.nav-gl .nav-gl-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    order: 0;
+    gap: 10px;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+nav.nav-gl .nav-gl-logo i {
+    color: var(--color-accent);
+}
+
+/* ---- Menu du centre ---- */
+nav.nav-gl .nav-gl-menu {
+    display: flex;
+    flex: 1;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav.nav-gl .menu-classes {
+    position: static;                   /* le panneau se place par rapport à .nav-gl-interieur */
+}
+
+nav.nav-gl .nav-gl-menu > li > a,
+nav.nav-gl .nav-gl-lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 14px;
+    color: var(--color-nav-link);
+    background: none;
+    border: none;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav.nav-gl .nav-gl-menu > li > a:hover,
+nav.nav-gl .nav-gl-lien:hover {
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-hover-bg);
+}
+
+/* Page active (aria-current) et menu Classes ouvert */
+nav.nav-gl .nav-gl-menu > li > a[aria-current],
+nav.nav-gl .nav-gl-lien[aria-current],
+nav.nav-gl .nav-gl-lien[aria-expanded="true"] {
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-active-bg);
+}
+
+nav.nav-gl .nav-gl-lien .icone-chevron {
+    font-size: 0.7rem;
+    transition: transform 0.2s ease;
+}
+
+nav.nav-gl .nav-gl-lien[aria-expanded="true"] .icone-chevron {
+    transform: rotate(180deg);
+}
+
+/* ---- Panneau large « Classes » (3 colonnes) ---- */
+nav.nav-gl .nav-gl-panneau {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    z-index: 1500;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    width: min(780px, calc(100vw - 24px));
+    padding: 16px 8px;
+    transform: translateX(-50%);
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 16px;
+    box-shadow: 0 14px 36px var(--shadow-medium);
+}
+
+nav.nav-gl .nav-gl-colonne {
+    min-width: 0;
+    padding: 0 8px;
+}
+
+nav.nav-gl .nav-gl-colonne + .nav-gl-colonne {
+    border-left: 1px solid var(--color-card-border);
+}
+
+nav.nav-gl .nav-gl-colonne h3 {
+    margin: 0 0 8px;
+    padding: 0 12px;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+nav.nav-gl .nav-gl-colonne ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav.nav-gl .nav-gl-colonne a, nav.nav-gl .nav-gl-colonne button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    color: var(--color-text);
+    background: none;
+    border: none;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.93rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav.nav-gl .nav-gl-colonne a:hover, nav.nav-gl .nav-gl-colonne button:hover {
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-hover-bg);
+}
+
+nav.nav-gl .nav-gl-colonne a[aria-current], nav.nav-gl .nav-gl-colonne button[aria-current] {
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-active-bg);
+}
+
+nav.nav-gl .nav-gl-colonne i {
+    width: 18px;
+    flex-shrink: 0;
+    color: var(--color-accent);
+    text-align: center;
+}
+
+/* Phrase explicative sous un titre de colonne (ex. : « Cours de la L1 Génie Logiciel 2025-2026 ») */
+nav.nav-gl .nav-gl-colonne .nav-gl-colonne-note {
+    margin: -4px 0 8px;
+    padding: 0 12px;
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* L'étiquette « Gratuit » se place à droite de la ligne de la classe */
+nav.nav-gl .nav-gl-colonne a .nav-gl-etiquette {
+    margin-left: auto;
+}
+
+/* Une année et ses classes (colonne « Année académique ») */
+nav.nav-gl .nav-gl-annee + .nav-gl-annee {
+    margin-top: 8px;
+}
+
+nav.nav-gl .nav-gl-annee-titre {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 12px 2px;
+    color: var(--color-text);
+    font-size: 0.93rem;
+    font-weight: 700;
+}
+
+nav.nav-gl .nav-gl-annee ul a {
+    min-height: 38px;
+    padding-left: 22px;
+    font-weight: 500;
+}
+
+/* Petite étiquette « Gratuit » */
+.nav-gl-etiquette {
+    display: inline-block;
+    padding: 2px 8px;
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-active-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   2. BOUTONS RONDS (recherche, thème, fermer)
+   ========================================================================== */
+nav.nav-gl .nav-gl-rond,
+.nav-gl-feuille .nav-gl-rond {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    color: var(--color-text);
+    background-color: var(--color-nav-bg);
+    border: 1px solid var(--color-nav-border);
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+nav.nav-gl .nav-gl-rond:hover,
+.nav-gl-feuille .nav-gl-rond:hover {
+    transform: scale(1.08);
+    border-color: var(--color-accent);
+    background-color: var(--color-nav-link-hover-bg);
+}
+
+nav.nav-gl .nav-gl-rond[aria-expanded="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-nav-link-active-bg);
+}
+
+/* Le bouton de thème existant (.theme-toggle) garde son apparence, on fixe seulement sa taille ici */
+nav.nav-gl .theme-toggle {
+    order: 0;                           /* annule le "order: 3" de certaines feuilles de page sur téléphone */
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   3. RECHERCHE
+   ========================================================================== */
+nav.nav-gl .nav-gl-recherche {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+/* Ordinateur : le champ n'apparaît que lorsque la recherche est ouverte */
+nav.nav-gl .nav-gl-champ {
+    display: none;
+    width: 250px;
+    margin: 0;
+    padding: 9px 16px;
+}
+
+nav.nav-gl .nav-gl-recherche.ouvert .nav-gl-champ {
+    display: flex;
+}
+
+nav.nav-gl .nav-gl-champ input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+nav.nav-gl .nav-gl-recherche .resultats-recherche {
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+}
+
+/* ==========================================================================
+   4. ZONE DE DROITE : cloche, thème, compte
+   ========================================================================== */
+nav.nav-gl .nav-actions {
+    position: relative;                 /* la cloche (notifications-l2.js) y accroche son panneau */
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+/* On annule les anciennes règles auth.css qui empilaient #zoneAuthNav en colonne sur téléphone */
+nav.nav-gl #zoneAuthNav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: auto;
+}
+
+nav.nav-gl .nav-gl-connexion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    color: var(--color-accent-text);
+    background-color: var(--color-button-bg);
+    border: none;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+nav.nav-gl .nav-gl-connexion:hover {
+    background-color: var(--color-button-hover);
+}
+
+/* ---- Avatar (initiales) ---- */
+nav.nav-gl .nav-gl-compte {
+    position: relative;
+}
+
+nav.nav-gl .nav-gl-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    color: var(--color-accent-text);
+    background-color: var(--color-accent);
+    border: none;
+    border-radius: 50%;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+nav.nav-gl .nav-gl-avatar:hover {
+    transform: scale(1.06);
+}
+
+/* Pastille de messages non lus : posée sur l'avatar (la classe .badge-messages existe déjà) */
+nav.nav-gl .nav-gl-avatar .badge-messages {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    box-sizing: border-box;
+    min-width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0 5px;
+    border: 2px solid var(--color-nav-bg);
+    font-size: 0.7rem;
+    line-height: 18px;
+}
+
+/* ---- Petit menu de l'avatar ---- */
+nav.nav-gl .nav-gl-menu-avatar {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1500;
+    min-width: 270px;
+    max-width: calc(100vw - 24px);
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px var(--shadow-medium);
+}
+
+nav.nav-gl .nav-gl-menu-entete {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 6px;
+    padding: 10px 12px 12px;
+    border-bottom: 1px solid var(--color-card-border);
+}
+
+nav.nav-gl .nav-gl-menu-entete strong {
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+nav.nav-gl .nav-gl-menu-entete span {
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+nav.nav-gl .nav-gl-menu-avatar a,
+nav.nav-gl .nav-gl-menu-avatar button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: var(--color-text);
+    background: none;
+    border: none;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav.nav-gl .nav-gl-menu-avatar a:hover,
+nav.nav-gl .nav-gl-menu-avatar button:hover {
+    color: var(--color-accent);
+    background-color: var(--color-nav-link-hover-bg);
+}
+
+nav.nav-gl .nav-gl-menu-avatar i {
+    width: 18px;
+    flex-shrink: 0;
+    color: var(--color-accent);
+    text-align: center;
+}
+
+/* ==========================================================================
+   5. FOCUS VISIBLE (clavier)
+   ========================================================================== */
+nav.nav-gl a:focus-visible,
+nav.nav-gl button:focus-visible,
+nav.nav-gl-bas a:focus-visible,
+nav.nav-gl-bas button:focus-visible,
+.nav-gl-feuille a:focus-visible,
+.nav-gl-feuille button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Dans le champ de recherche, le contour est déjà dessiné par .barre-recherche:focus-within */
+nav.nav-gl .nav-gl-champ input:focus-visible {
+    outline: none;
+}
+
+/* ==========================================================================
+   6. TÉLÉPHONE : barre fine en haut + onglets en bas + feuille Classes
+   ========================================================================== */
+
+/* Cachés sur ordinateur */
+nav.nav-gl-bas,
+.nav-gl-feuille,
+#voileFeuille {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    /* ----- Barre du haut : logo, cloche, thème, avatar ----- */
+    nav.nav-gl .nav-gl-interieur {
+        flex-wrap: wrap;
+        gap: 8px;
+        min-height: 56px;
+        padding: 6px 12px;
+    }
+
+    nav.nav-gl .nav-gl-logo {
+        margin-right: auto;
+        font-size: 1.2rem;
+    }
+
+    nav.nav-gl .nav-gl-menu {
+        display: none;                  /* le menu du centre est remplacé par les onglets du bas */
+    }
+
+    nav.nav-gl .nav-actions {
+        gap: 6px;
+    }
+
+    /* Cibles tactiles de 44px */
+    nav.nav-gl .theme-toggle,
+    nav.nav-gl .nav-gl-avatar,
+    nav.nav-gl .cloche-bouton {
+        width: 44px;
+        height: 44px;
+    }
+
+    nav.nav-gl .nav-gl-connexion {
+        min-height: 44px;
+    }
+
+    /* ----- Recherche : une ligne sous la barre, ouverte par l'onglet « Recherche » ----- */
+    nav.nav-gl .nav-gl-recherche {
+        display: none;
+        order: 3;
+        flex-basis: 100%;
+        width: 100%;
+        padding-bottom: 6px;
+    }
+
+    nav.nav-gl.nav-gl--recherche .nav-gl-recherche {
+        display: flex;
+    }
+
+    nav.nav-gl .nav-gl-recherche > .nav-gl-rond {
+        display: none;                  /* l'icône du haut est remplacée par l'onglet du bas */
+    }
+
+    nav.nav-gl .nav-gl-champ {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: 44px;
+    }
+
+    nav.nav-gl .nav-gl-recherche .resultats-recherche {
+        right: 0;
+        left: 0;
+        width: auto;
+        max-width: none;
+    }
+
+    /* ----- Barre d'onglets fixe en bas ----- */
+    nav.nav-gl-bas {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 250;                   /* sous le fond assombri (300) et la feuille (303) */
+        display: block;
+        width: 100%;
+        padding-bottom: env(safe-area-inset-bottom, 0px);   /* zone sûre des iPhone */
+        background-color: var(--color-nav-bg);
+        border-top: 1px solid var(--color-nav-border);
+        border-bottom: none;
+    }
+
+    nav.nav-gl-bas ul {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2px;
+        margin: 0;
+        padding: 4px 6px;
+        list-style: none;
+    }
+
+    nav.nav-gl-bas .nav-gl-onglet {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+        min-height: 56px;
+        padding: 6px 4px;
+        color: var(--color-nav-link);
+        background: none;
+        border: none;
+        border-radius: 12px;
+        font: inherit;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    nav.nav-gl-bas .nav-gl-onglet i {
+        font-size: 1.2rem;
+    }
+
+    nav.nav-gl-bas .nav-gl-onglet[aria-current],
+    nav.nav-gl-bas .nav-gl-onglet[aria-expanded="true"] {
+        color: var(--color-accent);
+        background-color: var(--color-nav-link-active-bg);
+    }
+
+    /* Le contenu de la page ne doit pas passer sous la barre du bas */
+    body.nav-gl-bas-actif {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ----- Fond assombri + feuille qui monte du bas ----- */
+    #voileFeuille.visible {
+        display: block;
+    }
+
+    .nav-gl-feuille {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 303;
+        display: block;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        background-color: var(--color-card-bg);
+        border: 1px solid var(--color-card-border);
+        border-bottom: none;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -10px 30px var(--shadow-medium);
+        transform: translateY(100%);
+        transition: transform 0.28s ease;
+    }
+
+    .nav-gl-feuille.ouverte {
+        transform: translateY(0);
+    }
+
+    .nav-gl-feuille-entete {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .nav-gl-feuille-entete h2 {
+        margin: 0;
+        color: var(--color-text);
+        font-size: 1.15rem;
+    }
+
+    .nav-gl-feuille-liste ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .nav-gl-feuille-liste a,
+    .nav-gl-feuille-liste button {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-height: 56px;
+        padding: 10px 12px;
+        color: var(--color-text);
+        background: none;
+        border: none;
+        border-radius: 12px;
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .nav-gl-feuille-liste a:hover,
+    .nav-gl-feuille-liste button:hover {
+        background-color: var(--color-nav-link-hover-bg);
+    }
+
+    .nav-gl-feuille-liste a[aria-current] {
+        color: var(--color-accent);
+        background-color: var(--color-nav-link-active-bg);
+    }
+
+    .nav-gl-feuille-liste i {
+        width: 22px;
+        flex-shrink: 0;
+        color: var(--color-accent);
+        text-align: center;
+    }
+
+    .nav-gl-feuille-texte {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .nav-gl-feuille-sous {
+        color: var(--color-text-secondary);
+        font-size: 0.82rem;
+        font-weight: 500;
+    }
+
+    /* Le petit menu de l'avatar ne doit pas dépasser de l'écran */
+    nav.nav-gl .nav-gl-menu-avatar {
+        right: -4px;
+        min-width: min(280px, calc(100vw - 24px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-gl-feuille,
+    nav.nav-gl .nav-gl-rond,
+    nav.nav-gl .nav-gl-avatar {
+        transition: none;
+    }
+}

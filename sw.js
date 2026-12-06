@@ -20,7 +20,7 @@
 // « Nouvelle version disponible ». Sans changement dans ce fichier, rien n'est signalé
 // (les pages et scripts, eux, sont toujours rechargés depuis le réseau).
 // =====================================================================
-const VERSION = "glhub-v4";
+const VERSION = "glhub-v5";
 const PREFIXE = "glhub-";
 const CACHE_FIXE = `${VERSION}-fixe`;        // installé une fois : page hors connexion, icônes
 const CACHE_PAGES = `${VERSION}-pages`;      // pages, scripts, styles visités (réseau d'abord)

@@ -24,6 +24,26 @@ document.addEventListener("DOMContentLoaded", () => {
         return m.nom || m.full_name || m.name || "";
     };
 
+    // Initiales affichées dans l'avatar rond : "Mohamed Bathily" donne "MB", "mohamed" donne "MO".
+    // Si on n'a pas de nom, on part de l'e-mail (la partie avant le @).
+    let initialesDe = (texte) => {
+        let mots = String(texte || "")
+            .split("@")[0]
+            .replace(/[._-]+/g, " ")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+
+        if (mots.length === 0) return "?";
+
+        let premiere = Array.from(mots[0])[0] || "";
+        let seconde = mots.length > 1
+            ? (Array.from(mots[mots.length - 1])[0] || "")
+            : (Array.from(mots[0])[1] || "");
+
+        return (premiere + seconde).toUpperCase();
+    };
+
     let profilGoogleVerifie = false;
 
     let completerProfilGoogle = async (utilisateur) => {
@@ -188,7 +208,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let attacherBoutonAuth = () => {
         let boutonAuth = document.querySelector("#boutonAuth");
 
-        if (boutonAuth) {
+        // Le bouton « Se connecter » est maintenant créé une seule fois par nav-etudiant.js :
+        // on évite d'attacher l'écouteur deux fois.
+        if (boutonAuth && boutonAuth.dataset.attache !== "1") {
+            boutonAuth.dataset.attache = "1";
             boutonAuth.addEventListener("click", ouvrirModaleAuth);
         }
     };
@@ -318,6 +341,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!boutonDeconnexion) return;
 
+        // Le bouton existe en permanence (créé par nav-etudiant.js) : un seul écouteur suffit.
+        if (boutonDeconnexion.dataset.attache === "1") return;
+        boutonDeconnexion.dataset.attache = "1";
+
         boutonDeconnexion.addEventListener("click", async (e) => {
             e.preventDefault();
 
@@ -390,33 +417,31 @@ document.addEventListener("DOMContentLoaded", () => {
         utilisateurAfficheId = utilisateur.id;
         utilisateurEnCoursId = null;
 
-        let lienAdmin = admin
-            ? `<a href="admin.html" class="lien-menu-bouton"><i class="fa-solid fa-user-shield"></i>Admin</a>`
-            : "";
+        // La zone du compte est créée une fois pour toutes par nav-etudiant.js :
+        // ici on se contente de l'afficher et de la remplir (avec textContent, jamais innerHTML).
+        let compteNav = zoneAuthNav?.querySelector("#compteNav");
+        let boutonAvatar = zoneAuthNav?.querySelector("#boutonAvatar");
 
-        if (zoneAuthNav) {
+        if (zoneAuthNav && compteNav && boutonAvatar) {
             let nom = nomDe(utilisateur) || utilisateur.email || "";
 
-            zoneAuthNav.innerHTML = `
-                ${lienAdmin}
-                <a href="profil.html" class="lien-menu-bouton" id="lienProfil">
-                    <i class="fa-solid fa-user"></i>
-                </a>
-                <button
-                    id="boutonDeconnexion"
-                    class="lien-menu-bouton"
-                    title="Se déconnecter"
-                    type="button"
-                >
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </button>
-            `;
+            // On cache « Se connecter », on montre l'avatar.
+            let boutonAuthVisible = zoneAuthNav.querySelector("#boutonAuth");
+            if (boutonAuthVisible) boutonAuthVisible.hidden = true;
+            compteNav.hidden = false;
 
-            let lienProfil = zoneAuthNav.querySelector("#lienProfil");
+            // Initiales, nom et e-mail
+            zoneAuthNav.querySelector("#initialesAvatar").textContent = initialesDe(nom || utilisateur.email);
+            zoneAuthNav.querySelector("#nomAvatar").textContent = nom || utilisateur.email || "";
+            zoneAuthNav.querySelector("#emailAvatar").textContent = nom ? (utilisateur.email || "") : "";
+            boutonAvatar.setAttribute("aria-label", "Menu du compte de " + (nom || utilisateur.email || ""));
 
-            if (lienProfil) {
-                lienProfil.append(nom);
-            }
+            // Le lien Admin n'apparaît que pour un administrateur.
+            // « Contacter l'administrateur » n'a pas de sens pour un administrateur : on le cache.
+            let itemAdmin = zoneAuthNav.querySelector("#itemAdmin");
+            let itemMessagerie = zoneAuthNav.querySelector("#itemMessagerie");
+            if (itemAdmin) itemAdmin.hidden = !admin;
+            if (itemMessagerie) itemMessagerie.hidden = !!admin;
 
             // L'écouteur de déconnexion est installé avant les opérations Realtime.
             // Une erreur de messagerie ne peut donc plus bloquer le bouton.
@@ -424,9 +449,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             // ---------- Pastille : messages non lus ----------
-            let lienPastille = admin
-                ? zoneAuthNav.querySelector('a[href="admin.html"]')
-                : lienProfil;
+            // Elle se place maintenant sur l'avatar (pour un étudiant comme pour un admin).
+            let lienPastille = boutonAvatar;
+
+            // Si on se reconnecte sans recharger la page, on enlève l'ancienne pastille.
+            let anciennePastille = lienPastille.querySelector(".badge-messages");
+            if (anciennePastille) anciennePastille.remove();
 
             if (lienPastille) {
                 let pastille = document.createElement("span");
@@ -563,12 +591,23 @@ document.addEventListener("DOMContentLoaded", () => {
             listeMatieres.style.display = "block";
         }
 
+        // On remet simplement la zone du compte à l'état « déconnecté » (rien n'est reconstruit).
         if (zoneAuthNav) {
-            zoneAuthNav.innerHTML = `
-                <button id="boutonAuth" class="lien-menu-bouton" type="button">
-                    <i class="fa-solid fa-user"></i>Se connecter
-                </button>
-            `;
+            let boutonAuthVisible = zoneAuthNav.querySelector("#boutonAuth");
+            let compteNav = zoneAuthNav.querySelector("#compteNav");
+
+            if (boutonAuthVisible) boutonAuthVisible.hidden = false;
+
+            if (compteNav) {
+                compteNav.hidden = true;
+
+                let anciennePastille = compteNav.querySelector(".badge-messages");
+                if (anciennePastille) anciennePastille.remove();
+
+                if (window.GLNav && window.GLNav.fermerMenuAvatar) {
+                    window.GLNav.fermerMenuAvatar();
+                }
+            }
 
             attacherBoutonAuth();
         }

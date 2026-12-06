@@ -388,14 +388,14 @@
     }
 
     .cloche-bouton {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         font-size: 1rem;
     }
 
     .cloche-panneau {
         position: fixed;
-        top: 72px;
+        top: 64px;
         right: 8px;
         left: 8px;
         width: auto;
@@ -407,7 +407,7 @@
     }
 
     .cloche-bandeau {
-        top: 72px;
+        top: 64px;
         right: 8px;
         left: 8px;
         width: auto;

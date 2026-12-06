@@ -380,7 +380,16 @@
 
         if (document.getElementById("pwaInstaller")) return;
 
-        const menu = document.querySelector("ul.menu");
+        // Sur téléphone il n'y a plus de menu au centre : le bouton va dans la feuille « Plus »
+        // (#menuPlus, créée par nav-etudiant.js), accessible même sans être connecté.
+        // Sur ordinateur, il reste dans le menu du centre (ul.menu).
+        const surTelephone = window.matchMedia("(max-width: 768px)").matches;
+
+        const menuPlus = document.getElementById("menuPlus");
+
+        const menu = (surTelephone && menuPlus)
+            ? menuPlus
+            : document.querySelector("ul.menu");
 
         if (!menu) return;
 
