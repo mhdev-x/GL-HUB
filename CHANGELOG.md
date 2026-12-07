@@ -19,6 +19,7 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 - **Nouvelle barre de navigation étudiant.** Construite par `nav-etudiant.js` et `STYLES/nav.css` (variables de `theme.css` uniquement). Sur ordinateur : logo, menu centré, recherche, cloche, thème et avatar à initiales avec son petit menu. Sur téléphone : barre fine en haut, cinq onglets fixes en bas (Accueil, Classes, Recherche, Profil, Plus) et feuilles « Classes » et « Plus » qui montent du bas.
 - **Panneau « Classes » à trois colonnes** : « Par niveau », « Année académique » (avec l'étiquette « Gratuit » sur l'archive) et « Par matière », avec une phrase précisant que les matières concernent la L1 Génie Logiciel 2025–2026. Les classes sont lues dans la table Supabase `classes`, avec repli sur la liste du fichier `classes-nav.js`.
 - **Nouvelle navigation d'administration.** `admin-nav.js` et `STYLES/admin-nav.css` : barre latérale repliable (état mémorisé), titre de la section, cloche et thème en haut, onglets Étudiants, Messages, L2 et Plus sur téléphone.
+- **Hook Git `outils/pre-commit`** : lance `verifier-nav.py` avant chaque commit et annule le commit si une page est mal branchée (contournable avec `--no-verify`).
 - **Outils** : `outils/migrer-nav.py`, `outils/migrer-admin-nav.py` et `outils/verifier-nav.py` (migration et vérification des pages), ainsi que deux diagnostics SQL en lecture seule dans `outils/sql/`.
 
 ### Modifié
@@ -51,10 +52,12 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 - Les fonctionnalités de tarification par matière ne sont plus présentées comme des fonctionnalités actives.
 - Les anciennes références au domaine Vercel comme adresse officielle sont remplacées par `www.glhub.app`.
 - **Menu burger du téléphone** : remplacé par la barre d'onglets du bas. Le menu du centre n'apparaît plus qu'à partir de 768 px.
+- Code du menu hamburger dans `theme.js` (devenu inutile avec la barre d'onglets du bas).
 - « Mon profil » et « À propos » ne figurent plus dans la navigation de l'administration sur ordinateur.
 
 ### Corrigé
 
+- **Dépassement horizontal de `admin-l2.html` sur téléphone** : le slogan du bandeau ne pouvait pas passer à la ligne (`white-space: nowrap`), ce qui élargissait la page de 14 px sur un écran de 390 px.
 - Fiabilisation de la déconnexion.
 - Amélioration de la gestion des canaux Realtime afin d'éviter les initialisations et abonnements incorrects.
 - Amélioration de la mise à jour du badge de messages non lus.

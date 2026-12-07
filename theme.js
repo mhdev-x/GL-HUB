@@ -43,28 +43,4 @@ document.addEventListener("DOMContentLoaded", () => {
             elementNav.classList.toggle("nav-scrolled", window.scrollY > 20);
         });
     }
-
-    // ---------- Menu hamburger général (mobile) ----------
-    let boutonMenuMobile = document.querySelector("#boutonMenuMobile");
-    let menuNav = document.querySelector("nav .menu");
-    
-    if (boutonMenuMobile && menuNav) {
-        boutonMenuMobile.addEventListener("click", () => {
-            let estOuvert = menuNav.classList.toggle("menu-mobile-ouvert");
-            
-            // RENDU ROBUSTE : Change l'icône de burger (bars) en croix (xmark) à l'ouverture
-            boutonMenuMobile.innerHTML = estOuvert 
-                ? '<i class="fa-solid fa-xmark"></i>' 
-                : '<i class="fa-solid fa-bars"></i>';
-        });
-
-        // RENDU ROBUSTE : Ferme automatiquement le menu mobile lorsqu'un utilisateur clique sur un lien ou bouton du menu
-        let elementsMenu = menuNav.querySelectorAll("a, button");
-        elementsMenu.forEach(item => {
-            item.addEventListener("click", () => {
-                menuNav.classList.remove("menu-mobile-ouvert");
-                boutonMenuMobile.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            });
-        });
-    }
 });

@@ -1,0 +1,31 @@
+#!/bin/sh
+# ==========================================================================
+# Hook Git "pre-commit" de GL HUB : verifie la navigation avant chaque commit.
+#
+# Installation (une seule fois, depuis la racine du depot) :
+#     cp outils/pre-commit .git/hooks/pre-commit
+#     chmod +x .git/hooks/pre-commit
+#
+# A chaque "git commit", le script outils/verifier-nav.py controle que chaque page est
+# correctement branchee (conteneur de navigation, script avant auth.js, nav.css en
+# derniere feuille de style, viewport-fit=cover...). S'il trouve un probleme, le commit
+# est annule et la liste des pages a corriger s'affiche.
+#
+# Pour forcer un commit malgre tout (a eviter) :  git commit --no-verify
+# Pour desinstaller :                              rm .git/hooks/pre-commit
+# ==========================================================================
+
+# On se place a la racine du depot, ou que l'on lance la commande.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# Si l'outil n'existe pas (ancienne branche, par exemple), on ne bloque rien.
+[ -f outils/verifier-nav.py ] || exit 0
+
+if ! sortie=$(python3 outils/verifier-nav.py 2>&1); then
+    echo "$sortie"
+    echo ""
+    echo "Commit annule : corrige les pages ci-dessus, ou utilise --no-verify pour forcer."
+    exit 1
+fi
+
+exit 0

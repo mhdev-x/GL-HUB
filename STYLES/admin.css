@@ -425,6 +425,12 @@ footer p {
         font-size: 0.95rem;
     }
 
+    /* Une phrase longue doit pouvoir passer à la ligne : avec nowrap, la page
+       dépassait de l'écran (ex. : le slogan de admin-l2.html sur 390 px). */
+    .slogan-hero span {
+        white-space: normal;
+    }
+
     /* --- ACTIONS ADMIN ET CARTES MOBILE --- */
     .carte-paiement, .carte-etudiant {
         flex-direction: column;

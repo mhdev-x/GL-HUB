@@ -185,6 +185,7 @@ Depuis décembre 2026, la navigation n'est plus recopiée dans chaque page : ell
 | `notifications-l2.js` | Ajoute la cloche dans `.nav-actions` pour les personnes concernées |
 | `outils/migrer-nav.py`, `outils/migrer-admin-nav.py` | Migrent les pages vers la navigation construite par script |
 | `outils/verifier-nav.py` | Vérifie que chaque page est correctement branchée |
+| `outils/pre-commit` | Hook Git qui lance `verifier-nav.py` avant chaque commit |
 
 ### Ce que contient une page
 
@@ -240,6 +241,15 @@ python3 outils/verifier-nav.py
 ```
 
 Le script contrôle chaque page : conteneur de navigation, script placé avant `auth.js` et les autres, feuille de style en dernière position, `viewport-fit=cover` et absence des anciens identifiants écrits en dur. Il ne modifie aucun fichier.
+
+Pour ne jamais oublier cette vérification, un hook Git peut la lancer avant chaque commit et annuler le commit si une page est mal branchée :
+
+```bash
+cp outils/pre-commit .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+```
+
+Pour forcer un commit malgré tout : `git commit --no-verify`. Pour désinstaller le hook : `rm .git/hooks/pre-commit`.
 
 ---
 
