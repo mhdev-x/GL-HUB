@@ -91,7 +91,7 @@ GL HUB distingue les archives pédagogiques des espaces de classe actifs.
 
 | Espace | Période | Statut | Description |
 |---|---|---|---|
-| Archive L1 Génie Logiciel | 2025–2026 | Archive | Ressources de l'ancienne promotion |
+| Archive L1 Génie Logiciel | 2025–2026 | Archive (gratuite) | Ressources de l'ancienne promotion, accessibles avec un compte connecté |
 | L1 Génie Logiciel | 2026–2027 | Actif | Espace pédagogique de la promotion actuelle |
 | L2 Génie Logiciel | 2026–2027 | Actif | Espace pédagogique de la promotion actuelle |
 
@@ -177,6 +177,19 @@ GL HUB
     ├── GitHub
     └── Vercel
 ```
+
+### Navigation
+
+La navigation est construite par script et non recopiée dans chaque page :
+
+| Fichier | Rôle |
+|---|---|
+| `nav-etudiant.js` et `STYLES/nav.css` | Barre étudiant (ordinateur et téléphone) |
+| `admin-nav.js` et `STYLES/admin-nav.css` | Navigation de l'administration |
+| `classes-nav.js` | Liste des classes et panneau « Classes » |
+| `outils/verifier-nav.py` | Vérifie le branchement de la navigation sur chaque page |
+
+Pour ajouter une classe, voir la section « La navigation » de `DOCUMENTATION.md`.
 
 ### Identité visuelle
 

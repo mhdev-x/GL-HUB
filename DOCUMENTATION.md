@@ -27,13 +27,14 @@ Les documents du projet se complètent :
 2. [Comment le projet est né](#comment-le-projet-est-né)
 3. [Les grandes étapes](#les-grandes-étapes)
 4. [Comment GL HUB est construit](#comment-gl-hub-est-construit)
-5. [Les espaces de classe](#les-espaces-de-classe)
-6. [La messagerie actuelle](#la-messagerie-actuelle)
-7. [Les difficultés rencontrées](#les-difficultés-rencontrées)
-8. [Guide : créer un projet du même genre](#guide--créer-un-projet-du-même-genre)
-9. [Pistes pour la suite](#pistes-pour-la-suite)
-10. [Remerciements](#remerciements)
-11. [Outils et services utilisés](#outils-et-services-utilisés)
+5. [La navigation](#la-navigation)
+6. [Les espaces de classe](#les-espaces-de-classe)
+7. [La messagerie actuelle](#la-messagerie-actuelle)
+8. [Les difficultés rencontrées](#les-difficultés-rencontrées)
+9. [Guide : créer un projet du même genre](#guide--créer-un-projet-du-même-genre)
+10. [Pistes pour la suite](#pistes-pour-la-suite)
+11. [Remerciements](#remerciements)
+12. [Outils et services utilisés](#outils-et-services-utilisés)
 
 ---
 
@@ -167,6 +168,81 @@ Le déploiement reste hébergé sur Vercel, avec le dépôt GitHub comme source 
 
 ---
 
+## La navigation
+
+Depuis décembre 2026, la navigation n'est plus recopiée dans chaque page : elle est construite par un script. Une modification se fait donc à un seul endroit, et toutes les pages restent identiques.
+
+### Les fichiers
+
+| Fichier | Rôle |
+| --- | --- |
+| `nav-etudiant.js` | Construit la barre étudiant : barre du haut, barre d'onglets du bas (téléphone), feuilles « Classes » et « Plus » |
+| `STYLES/nav.css` | Style de la barre étudiant, uniquement avec les variables de `theme.css` |
+| `admin-nav.js` | Construit la navigation de l'administration : barre latérale repliable, onglets du bas, feuille « Plus » |
+| `STYLES/admin-nav.css` | Style de la navigation admin |
+| `classes-nav.js` | Liste des classes, contenu du panneau « Classes », ouverture d'une classe et reprise après connexion |
+| `auth.js` | Remplit l'avatar (initiales), son petit menu et la pastille de messages non lus |
+| `notifications-l2.js` | Ajoute la cloche dans `.nav-actions` pour les personnes concernées |
+| `outils/migrer-nav.py`, `outils/migrer-admin-nav.py` | Migrent les pages vers la navigation construite par script |
+| `outils/verifier-nav.py` | Vérifie que chaque page est correctement branchée |
+
+### Ce que contient une page
+
+Chaque page publique ne garde que ces deux lignes à la place de l'ancien bloc `<nav>` :
+
+```html
+<nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
+<script src="nav-etudiant.js"></script>
+```
+
+Les pages d'administration utilisent `<nav id="navAdmin" class="nav-adm-haut">` et `admin-nav.js`.
+
+Deux règles à respecter :
+
+1. Le script de navigation se place juste après la balise `<nav>`, donc **avant** `auth.js`, `classes-nav.js` et les scripts admin, qui cherchent les éléments qu'il crée.
+2. `STYLES/nav.css` (ou `admin-nav.css`) est la **dernière** feuille de style du `<head>`, car les feuilles de page contiennent encore d'anciennes règles `nav` et `.menu` qu'elle doit battre. La balise `viewport` contient aussi `viewport-fit=cover`, nécessaire à la zone sûre des iPhone.
+
+### Ce que voit l'utilisateur
+
+- **Sur ordinateur (étudiant) :** logo, menu centré (Accueil, Classes, Contact, À propos), recherche, cloche, thème et avatar. Le menu « Classes » ouvre un panneau à trois colonnes : « Par niveau », « Année académique » et « Par matière ». L'avatar ouvre un petit menu (profil, contact avec l'administrateur, accès admin si autorisé, déconnexion) et porte la pastille des messages non lus.
+- **Sur téléphone (étudiant) :** une barre fine en haut (logo, cloche, thème, avatar) et cinq onglets fixes en bas : Accueil, Classes, Recherche, Profil et Plus. « Classes » et « Plus » ouvrent une feuille qui monte du bas, avec un fond assombri. « Plus » donne accès à Contact, À propos et à l'installation de l'application.
+- **Administration sur ordinateur :** une barre latérale à gauche (Étudiants, Messages avec pastille, Espace L2), repliable en icônes seules, avec « Retour au site » et « Se déconnecter » séparés en bas. Le haut de page ne garde que le titre de la section, la cloche et le thème.
+- **Administration sur téléphone :** onglets Étudiants, Messages, L2 et Plus. « Plus » contient Retour au site, Mon profil et Se déconnecter.
+
+Le point de rupture est de **768 px**. Les cibles tactiles font au moins 44 px, et tous les menus sont accessibles au clavier (`aria-expanded`, `aria-current`, fermeture avec Échap).
+
+### Les identifiants à ne pas renommer
+
+D'autres scripts s'en servent : `declencheurClasses`, `sousMenuClasses`, `choixL1`, `zoneAuthNav`, `lienProfil`, `boutonDeconnexion`, `boutonAuth`, `themeToggle`, `boutonMatieres` (bouton caché qui ouvre le panneau des matières), `rechercheCours`, `resultatsRecherche`, `boutonDeconnexionAdmin` et `badgeMessagesAdmin`.
+
+Un identifiant ne peut exister qu'une seule fois par page. Pour l'administration sur téléphone, les éléments équivalents sont donc des copies qui renvoient vers les originaux : le bouton « Se déconnecter » de la feuille « Plus » clique sur `#boutonDeconnexionAdmin`, et la pastille des onglets recopie `#badgeMessagesAdmin`.
+
+### Ajouter une classe
+
+1. Ajouter une entrée dans la liste `CLASSES` de `classes-nav.js` (slug, libellé, année, icône, options).
+2. Ajouter la ligne correspondante dans la table Supabase `classes` (nom, slug, année académique, ordre).
+
+Le menu, la feuille mobile et les cartes de la page d'accueil se construisent ensuite à partir de cette liste. La table Supabase complète l'année affichée et l'ordre ; si sa lecture échoue, le menu garde la liste du fichier.
+
+Le champ `espaceMigre` indique où se trouvent les cours d'une classe :
+
+- `true` : la classe a son propre espace (page d'accès, ressources, membres) ;
+- `false` : ses cours sont encore dans les pages de matières. C'est le cas de l'archive L1 2025–2026 : son clic ouvre le panneau des matières.
+
+### À propos de l'étiquette « Gratuit » et de `archive_gratuite`
+
+L'étiquette « Gratuit » n'est affichée que sur une classe marquée comme archive dans `classes-nav.js`. La colonne `classes.archive_gratuite` est un reste de l'ancien système payant : elle n'est lue par aucun script de l'interface. **Elle ne doit jamais servir dans une règle d'accès** tant qu'elle est vraie sur une classe active, sous peine de rendre son contenu lisible par tous.
+
+### Vérifier la navigation
+
+```bash
+python3 outils/verifier-nav.py
+```
+
+Le script contrôle chaque page : conteneur de navigation, script placé avant `auth.js` et les autres, feuille de style en dernière position, `viewport-fit=cover` et absence des anciens identifiants écrits en dur. Il ne modifie aucun fichier.
+
+---
+
 ## Les espaces de classe
 
 GL HUB distingue trois espaces pédagogiques.
@@ -204,6 +280,8 @@ L'archive conserve les ressources des cinq matières du premier semestre :
 - Technologies Web.
 
 Son fonctionnement est distinct des espaces actifs. Les ressources concernées sont accessibles aux utilisateurs authentifiés, sans paiement requis. Les contrôles d'accès restent appliqués côté serveur.
+
+Dans la navigation et sur la page d'accueil, l'archive est présentée comme les autres classes : même carte, même bouton « Accéder à cet espace », même entrée dans les menus, avec l'étiquette « Gratuit ». Ses cours restent toutefois dans les anciennes tables (`matieres` et `ressources`) et les pages de matières, et non dans le système des classes (`depots`, `matieres_classe`). Ce choix évite de modifier les règles d'accès tant qu'une migration n'est pas nécessaire.
 
 ### Gestion des ressources
 
@@ -354,6 +432,7 @@ Cette difficulté est également liée à l'ancien module de discussion.
 - **Problème :** les menus présents dans de nombreuses pages pouvaient diverger au fil des modifications.
 - **Solution :** utiliser une barre de référence et un script de vérification, notamment `verifier-nav.py`.
 - **Leçon :** éviter la duplication ou vérifier automatiquement les éléments répétés.
+- **Mise à jour (décembre 2026) :** la barre n'est plus recopiée du tout. Elle est construite par `nav-etudiant.js` et `admin-nav.js`, et `verifier-nav.py` contrôle que chaque page est correctement branchée.
 
 ### 14. Une règle CSS trop générale
 
@@ -396,6 +475,12 @@ Cette difficulté est également liée à l'ancien module de discussion.
 - **Problème :** les anciens contrôles d'accès aux ressources pouvaient encore dépendre de mécanismes de paiement qui n'étaient plus adaptés au fonctionnement souhaité.
 - **Solution :** retirer l'exigence de paiement du flux d'accès concerné, tout en conservant les contrôles d'authentification et de sécurité côté serveur.
 - **Leçon :** supprimer une condition fonctionnelle ne signifie pas supprimer les contrôles de sécurité.
+
+### 21. Une navigation construite par script : ordre, doublons et anciennes règles
+
+- **Problème :** en construisant la navigation par JavaScript, plusieurs pièges sont apparus. Les scripts qui cherchent un élément au chargement plantaient s'il n'existait pas encore. Un identifiant ne peut pas exister deux fois (barre latérale et onglets du téléphone). D'anciennes règles CSS `nav` et `.menu`, restées dans chaque feuille de page, écrasaient les nouveaux styles. Sur iPhone, la zone sûre du bas valait 0 sans `viewport-fit=cover`. Enfin, sur téléphone, l'ouverture de la recherche faisait passer les boutons de droite sur une 3e ligne, et le menu de l'avatar sortait de l'écran (deux éléments avaient le même `order` dans la barre).
+- **Solution :** placer le script de navigation juste après la balise `<nav>`, garder les identifiants sur un seul exemplaire et faire renvoyer les copies vers l'original (`.click()`, `MutationObserver`), charger la feuille de style de navigation en dernier avec des sélecteurs précis, ajouter `viewport-fit=cover`, et fixer explicitement `order` et `margin-left: auto` sur la zone des boutons.
+- **Leçon :** tester l'interface dans chaque état (recherche ouverte, menu ouvert, thème sombre, petit écran) et pas seulement à l'ouverture de la page.
 
 ---
 
@@ -472,7 +557,7 @@ Ne jamais exposer une clé secrète dans le code du navigateur.
 
 - Utiliser des styles partagés.
 - Prévoir les thèmes clair et sombre.
-- Concevoir une navigation cohérente.
+- Concevoir une navigation cohérente, construite par un seul script plutôt que recopiée dans chaque page.
 - Adapter les pages aux téléphones.
 - Prévoir des messages d'erreur compréhensibles.
 - Respecter les besoins d'accessibilité.
@@ -517,6 +602,8 @@ Ces pistes sont des idées et non des engagements de développement :
 - export de l'emploi du temps vers un agenda ;
 - statistiques anonymisées sur l'utilisation des ressources ;
 - ajout de nouvelles classes et filières ;
+- migration de l'archive L1 2025–2026 vers le système des classes, pour que toutes les classes aient le même type d'espace (cela demande de revoir les règles d'accès et la fonction serveur de lecture des fichiers) ;
+- nettoyage de l'ancien système de paiement resté dans le schéma (tables `paiements` et `modules`, colonnes `prix`) lorsque plus aucune fonction n'en dépend ;
 - amélioration des outils de contribution pédagogique ;
 - exploration d'ISI HUB comme environnement numérique pouvant accueillir plusieurs filières de l'ISI Keur Massar.
 
