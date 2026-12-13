@@ -434,7 +434,12 @@ document.addEventListener("DOMContentLoaded", () => {
             zoneAuthNav.querySelector("#initialesAvatar").textContent = initialesDe(nom || utilisateur.email);
             zoneAuthNav.querySelector("#nomAvatar").textContent = nom || utilisateur.email || "";
             zoneAuthNav.querySelector("#emailAvatar").textContent = nom ? (utilisateur.email || "") : "";
-            boutonAvatar.setAttribute("aria-label", "Menu du compte de " + (nom || utilisateur.email || ""));
+            // Le nom accessible commence par les initiales visibles (règle WCAG « étiquette dans le nom »),
+            // ce qui permet aussi de dire « clique MB » à la commande vocale.
+            boutonAvatar.setAttribute(
+                "aria-label",
+                initialesDe(nom || utilisateur.email) + ", menu du compte de " + (nom || utilisateur.email || "")
+            );
 
             // Le lien Admin n'apparaît que pour un administrateur.
             // « Contacter l'administrateur » n'a pas de sens pour un administrateur : on le cache.
@@ -450,7 +455,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // ---------- Pastille : messages non lus ----------
             // Elle se place maintenant sur l'avatar (pour un étudiant comme pour un admin).
-            let lienPastille = boutonAvatar;
+            // La pastille est posée À CÔTÉ du bouton (dans #compteNav) et non dedans : ainsi le
+            // texte visible du bouton reste « MB » et correspond à son nom accessible.
+            let lienPastille = compteNav;
 
             // Si on se reconnecte sans recharger la page, on enlève l'ancienne pastille.
             let anciennePastille = lienPastille.querySelector(".badge-messages");
@@ -462,6 +469,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 pastille.className = "badge-messages";
                 pastille.hidden = true;
                 pastille.title = "Messages non lus";
+                pastille.setAttribute("role", "status");
 
                 lienPastille.appendChild(pastille);
 
@@ -480,6 +488,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         if (total > 0) {
                             pastille.textContent = total > 99 ? "99+" : String(total);
+                            pastille.setAttribute(
+                                "aria-label",
+                                total + (total > 1 ? " messages non lus" : " message non lu")
+                            );
                             pastille.hidden = false;
                         } else {
                             pastille.hidden = true;

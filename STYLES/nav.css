@@ -392,8 +392,8 @@ nav.nav-gl .nav-gl-avatar:hover {
     transform: scale(1.06);
 }
 
-/* Pastille de messages non lus : posée sur l'avatar (la classe .badge-messages existe déjà) */
-nav.nav-gl .nav-gl-avatar .badge-messages {
+/* Pastille de messages non lus : posée sur l'angle de l'avatar (la classe .badge-messages existe déjà) */
+nav.nav-gl .nav-gl-compte > .badge-messages {
     position: absolute;
     top: -8px;
     right: -8px;

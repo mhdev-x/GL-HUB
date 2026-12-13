@@ -684,7 +684,7 @@ span.hero3 {
     margin-bottom: 14px;
     padding: 5px 11px;
 
-    color: var(--color-text-secondary);
+    color: var(--color-text);
     background: var(--color-nav-link-active-bg);
     border-radius: 999px;
 
