@@ -1,7 +1,10 @@
 // ========================================================
 // ASSISTANT IA - GL HUB
 //
-// Bouton flottant + fenêtre de questions, sur les pages dont le <body> porte data-matiere.
+// Bouton flottant + fenêtre de questions, sur les pages dont le <body> porte :
+//  - data-matiere="algo" : une seule matière (page de cours) ;
+//  - data-assistant="classe" : espace de classe, l'étudiant choisit la matière dans la liste
+//    envoyée par le serveur (vide s'il n'est pas membre de la classe).
 // Rien ne s'affiche tant que le serveur (Edge Function « assistant ») ne répond pas que
 // l'assistant est disponible pour cet utilisateur. Les limites et le budget sont contrôlés
 // côté serveur ; ici on ne fait qu'afficher.
@@ -9,8 +12,9 @@
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
 
-    let matiere = document.body.dataset.matiere;
-    if (!matiere || typeof supabaseClient === "undefined" || !window.HTMLDialogElement) return;
+    let matiere = document.body.dataset.matiere || "";
+    let classe = document.body.dataset.assistant === "classe" && window.GLClasse ? window.GLClasse.slug : undefined;
+    if (!(matiere || classe) || typeof supabaseClient === "undefined" || !window.HTMLDialogElement) return;
 
     const MAX_QUESTION = 500;
     let utilisateur = null;
@@ -43,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "apikey": SUPABASE_ANON_KEY,
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ matiere, ...corps }),
+            body: JSON.stringify({ classe, matiere: matiere || undefined, ...corps }),
             signal: AbortSignal.timeout(60000)
         });
         return { statut: reponse.status, corps: await reponse.json() };
@@ -72,10 +76,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let envoyer = async () => {
         let question = ui.champ.value.trim();
         if (enCours || !question) return;
+        if (!matiere) { ui.choix.reportValidity(); return; }
 
         let pour = utilisateur;
         enCours = true;
         ui.envoyer.disabled = true;
+        if (ui.choix) ui.choix.disabled = true;      // la réponse doit rester sous sa matière
         ui.accueil.hidden = true;
         ui.champ.value = "";
         ajouterMessage("assistant-question", question);
@@ -92,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
         enCours = false;
         if (pour !== utilisateur || !ui) return;      // déconnexion ou changement de compte entre-temps
         ui.envoyer.disabled = false;
+        if (ui.choix) ui.choix.disabled = false;
         attente.remove();
 
         let { statut, corps } = resultat;
@@ -111,8 +118,31 @@ document.addEventListener("DOMContentLoaded", () => {
         afficherRestantes(corps.restantes);
     };
 
+    // ---------- Choix de la matière (espaces de classe) ----------
+    let choisirMatiere = (slug, nom) => {
+        if (slug === matiere) return;
+        matiere = slug;
+        historique = [];      // une question de Python ne doit pas influencer une réponse d'UML
+        if (ui.fil.querySelector(".assistant-message")) ajouterMessage("assistant-separation", `Matière : ${nom}`);
+    };
+
+    let construireChoix = (matieres) => {
+        let choix = el("select", "", new Option("Choisis une matière", ""), ...matieres.map((m) => new Option(m.nom, m.slug)));
+        choix.id = "matiereAssistant";
+        choix.required = true;
+        choix.options[0].disabled = true;
+        let etiquette = el("label", "", "Matière");
+        etiquette.htmlFor = choix.id;
+        choix.addEventListener("change", () => {
+            choisirMatiere(choix.value, choix.selectedOptions[0].text);
+            ui.champ.focus();
+        });
+        return { choix, bloc: el("div", "assistant-matiere", etiquette, choix) };
+    };
+
     // ---------- Fenêtre ----------
-    let construire = () => {
+    // matieres : liste reçue du serveur dans un espace de classe, sinon undefined
+    let construire = (matieres) => {
         let ouvrir = el("button", "assistant-ouvrir", icone("fa-solid fa-comments"), el("span", "", "Poser une question"));
         ouvrir.type = "button";
 
@@ -127,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
         champ.id = "questionAssistant";
         champ.rows = 2;
         champ.maxLength = MAX_QUESTION;
-        champ.placeholder = "Ex. : quelle différence entre une fonction et une procédure ?";
+        champ.placeholder = matieres && matieres.length > 1 ? "Ex. : explique-moi la partie du cours sur…" : "Ex. : quelle différence entre une fonction et une procédure ?";
 
         let etiquette = el("label", "", "Ta question");
         etiquette.htmlFor = champ.id;
@@ -138,7 +168,12 @@ document.addEventListener("DOMContentLoaded", () => {
         let restantes = el("span", "assistant-restantes");
         let formulaire = el("form", "assistant-formulaire", etiquette, champ, el("div", "assistant-actions", restantes, boutonEnvoyer));
 
-        let accueil = el("p", "assistant-accueil", "Pose une question sur le cours ou les TD de cette matière. L'assistant répond à partir des documents de GL HUB et indique les pages utilisées.");
+        let liste = matieres && matieres.length > 1 ? construireChoix(matieres) : null;
+        if (matieres && !liste) matiere = matieres[0].slug;
+        let sujet = liste ? "Choisis une matière, puis pose une question sur son cours ou ses TD."
+            : matieres ? `Pose une question sur le cours ou les TD de la matière ${matieres[0].nom}, la seule disponible ici pour l'instant.`
+            : "Pose une question sur le cours ou les TD de cette matière.";
+        let accueil = el("p", "assistant-accueil", `${sujet} L'assistant répond à partir des documents de GL HUB et indique les pages utilisées.`);
         let fil = el("div", "assistant-fil", accueil);
         fil.setAttribute("role", "log");
         fil.tabIndex = 0;
@@ -146,10 +181,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let note = el("p", "assistant-note", "L'IA peut se tromper : vérifie dans le cours. Ta question est envoyée à Cloudflare, qui fait tourner l'IA ; n'écris rien de personnel.");
 
-        let fenetre = el("dialog", "assistant-fenetre", el("div", "assistant-entete", titre, fermer), fil, formulaire, note);
+        let fenetre = el("dialog", "assistant-fenetre", el("div", "assistant-entete", titre, fermer), ...(liste ? [liste.bloc] : []), fil, formulaire, note);
         fenetre.setAttribute("aria-labelledby", titre.id);
 
-        ouvrir.addEventListener("click", () => { fenetre.showModal(); champ.focus(); });
+        ouvrir.addEventListener("click", () => { fenetre.showModal(); (liste && !matiere ? liste.choix : champ).focus(); });
         fermer.addEventListener("click", () => fenetre.close());
         fenetre.addEventListener("click", (e) => { if (e.target === fenetre) fenetre.close(); });
         formulaire.addEventListener("submit", (e) => { e.preventDefault(); envoyer(); });
@@ -158,13 +193,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         document.body.append(ouvrir, fenetre);
-        ui = { ouvrir, fenetre, fil, accueil, champ, restantes, envoyer: boutonEnvoyer };
+        ui = { ouvrir, fenetre, fil, accueil, champ, restantes, envoyer: boutonEnvoyer, choix: liste && liste.choix };
     };
 
     let retirer = () => {
         if (ui) { ui.ouvrir.remove(); ui.fenetre.remove(); }
         ui = null;
         historique = [];
+        if (classe) matiere = "";
     };
 
     // Le client Supabase ne doit pas être rappelé depuis l'intérieur de cet écouteur : d'où le setTimeout.
@@ -178,7 +214,8 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 let { statut, corps } = await appeler({ action: "etat" });
                 if (statut !== 200 || !corps.disponible || utilisateur !== id || ui) return;
-                construire();
+                if (classe && !(corps.matieres && corps.matieres.length)) return;      // serveur pas encore à jour
+                construire(classe ? corps.matieres : undefined);
                 afficherRestantes(corps.restantes);
             } catch (_) { /* assistant pas en service : la page reste comme avant */ }
         });
