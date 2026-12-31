@@ -5,7 +5,7 @@
 // qui était recopié dans chaque page. Dans chaque page, il ne reste que :
 //
 //     <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
-//     <script src="nav-etudiant.js"></script>
+//     <script src="JS/navigation/nav-etudiant.js"></script>
 //
 // Ce que le script fabrique :
 //  1. en haut : logo, menu (Accueil, Classes, Contact, À propos), recherche,
@@ -37,7 +37,7 @@
 
     // ---------- Réglages ----------
     // Au-dessous de cette largeur (en pixels), on passe en mode téléphone.
-    // C'est le même point de rupture que dans STYLES/nav.css.
+    // C'est le même point de rupture que dans STYLES/navigation/nav.css.
     const LARGEUR_TELEPHONE = 768;
     const mobile = window.matchMedia("(max-width: " + LARGEUR_TELEPHONE + "px)");
 

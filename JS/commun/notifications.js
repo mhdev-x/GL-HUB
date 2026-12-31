@@ -3,8 +3,8 @@
 //
 // À charger AVANT notifications-l2.js (la cloche), qui l'utilise pour proposer
 // l'activation des notifications dans son panneau :
-//   <script src="notifications.js" defer></script>
-//   <script src="notifications-l2.js" defer></script>
+//   <script src="JS/commun/notifications.js" defer></script>
+//   <script src="JS/pwa/notifications-l2.js" defer></script>
 //
 // Utilisation directe possible (sans la cloche) :
 //   GLHubPush.init({ supabase: supabaseClient, clePublique: "TA_CLE_VAPID_PUBLIQUE", espace: "l2" });

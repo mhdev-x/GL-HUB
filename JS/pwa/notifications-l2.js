@@ -2,8 +2,8 @@
 // GL HUB : cloche de notifications de l'espace L2
 //
 // A charger sur TOUTES les pages (après supabaseClient.js, avec defer) :
-//   <script src="notifications.js" defer></script>
-//   <script src="notifications-l2.js" defer></script>
+//   <script src="JS/commun/notifications.js" defer></script>
+//   <script src="JS/pwa/notifications-l2.js" defer></script>
 //
 // Ce que fait ce fichier, sur n'importe quelle page :
 //  1. vérifie que la personne connectée est concernée (admin, membre de la
@@ -46,7 +46,7 @@
     };
 
     const script = document.currentScript;
-    const base = script && script.src ? new URL("./", script.src) : new URL("./", location.href);
+    const base = script && script.src ? new URL("../../", script.src) : new URL("./", location.href);
 
     const etat = {
         userId: null,
@@ -118,7 +118,7 @@
     // Charge la feuille de style (sans attendre plus d'1,5 seconde)
     function chargerStyles() {
         return new Promise(function (resolu) {
-            const href = new URL("STYLES/notifications-l2.css", base).href;
+            const href = new URL("STYLES/pages/notifications-l2.css", base).href;
             if (document.querySelector('link[href="' + href + '"]')) {
                 resolu();
                 return;

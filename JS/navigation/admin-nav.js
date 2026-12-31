@@ -5,7 +5,7 @@
 // (admin.html, admin-messages.html, admin-l2.html). Dans chaque page, il ne reste que :
 //
 //     <nav id="navAdmin" class="nav-adm-haut" aria-label="Barre d'administration"></nav>
-//     <script src="admin-nav.js"></script>
+//     <script src="JS/navigation/admin-nav.js"></script>
 //
 // Ce que le script fabrique :
 //  - ordinateur : une barre latérale à gauche (largeur fixe, repliable en icônes
@@ -13,7 +13,7 @@
 //    « Retour au site » et « Se déconnecter » ;
 //    et en haut : le titre de la section, la cloche et le bouton de thème ;
 //  - téléphone : barre fine en haut + barre d'onglets fixe en bas
-//    (Étudiants, Messages avec pastille, L2, Plus). « Plus » ouvre une feuille :
+//    (Étudiants, Messages avec pastille, L1, L2, Plus). « Plus » ouvre une feuille :
 //    Retour au site, Mon profil, Se déconnecter.
 //
 // À CONSERVER (les scripts admin.js, admin-messages.js et admin-l2.js s'en servent) :
@@ -37,14 +37,18 @@
     if (!racine) return;
     if (window.GLAdminNav) return;               // évite un double chargement
 
-    // Même point de rupture que STYLES/admin-nav.css
+    // Même point de rupture que STYLES/navigation/admin-nav.css
     const mobile = window.matchMedia("(max-width: 768px)");
 
     // Les trois sections de l'administration
+    // fichier : nom de la page (sans .html). Une page par espace de classe.
+    // Pour ajouter l'espace d'une nouvelle classe : une page admin-lX.html (copie de admin-l2.html
+    // avec son data-classe), une ligne ici et une ligne dans CLASSES_ADMIN de admin-l2.js.
     const SECTIONS = [
-        { href: "admin.html",          icone: "fa-users",          texte: "Étudiants", court: "Étudiants" },
-        { href: "admin-messages.html", icone: "fa-comments",       texte: "Messages",  court: "Messages", pastille: true },
-        { href: "admin-l2.html",       icone: "fa-graduation-cap", texte: "Espace L2", court: "L2" }
+        { fichier: "admin",          href: "admin.html",          icone: "fa-users",          texte: "Étudiants", court: "Étudiants" },
+        { fichier: "admin-messages", href: "admin-messages.html", icone: "fa-comments",       texte: "Messages",  court: "Messages", pastille: true },
+        { fichier: "admin-l1",       href: "admin-l1.html",       icone: "fa-book-open",      texte: "Espace L1", court: "L1" },
+        { fichier: "admin-l2",       href: "admin-l2.html",       icone: "fa-graduation-cap", texte: "Espace L2", court: "L2" }
     ];
 
     // Clé utilisée pour retenir « barre latérale repliée » d'une page à l'autre
@@ -69,11 +73,11 @@
     const dernier = window.location.pathname.split("/").pop() || "admin";
     const page = dernier.replace(/\.html$/, "") || "admin";
 
-    function estPageCourante(href) {
-        return href.replace(/\.html$/, "") === page;
+    function estSectionCourante(section) {
+        return section.fichier === page;
     }
 
-    const sectionCourante = SECTIONS.find(function (s) { return estPageCourante(s.href); }) || SECTIONS[0];
+    const sectionCourante = SECTIONS.find(estSectionCourante) || SECTIONS[0];
 
     // =================================================================
     // 1. BARRE DU HAUT : titre de la section, cloche, thème
@@ -139,7 +143,7 @@
     SECTIONS.forEach(function (section) {
         const ligne = ligneBarre("a", section.icone, section.texte);
         ligne.element.href = section.href;
-        if (estPageCourante(section.href)) ligne.element.setAttribute("aria-current", "page");
+        if (estSectionCourante(section)) ligne.element.setAttribute("aria-current", "page");
 
         if (section.pastille) {
             // Cette pastille garde l'identifiant que les scripts admin utilisent.
@@ -191,7 +195,7 @@
         const o = onglet("a", section.icone, section.court);
         o.element.href = section.href;
         o.element.setAttribute("aria-label", section.texte);
-        if (estPageCourante(section.href)) o.element.setAttribute("aria-current", "page");
+        if (estSectionCourante(section)) o.element.setAttribute("aria-current", "page");
 
         if (section.pastille) {
             // Copie de la pastille de la barre latérale (pas d'identifiant : il est déjà pris).
