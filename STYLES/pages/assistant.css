@@ -221,9 +221,6 @@
 }
 
 @media (max-width: 768px) {
-    /* Au-dessus de la barre d'onglets du bas */
-    .assistant-ouvrir { right: 14px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
-
     .assistant-fenetre {
         inset: auto 0 0 0;
         width: 100%;

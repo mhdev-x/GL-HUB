@@ -331,15 +331,6 @@
     .resultats-recherche a .contenu-resultat span:first-child {
         white-space: normal;
     }
-    .toast-notification {
-        left: 12px;
-        right: 12px;
-        transform: none;
-        max-width: none;
-    }
-    .toast-notification.toast-visible {
-        top: 12px;
-    }
 }
 
 /* ========================================================
@@ -399,6 +390,7 @@
     gap: 12px;
     font-weight: 600;
     z-index: 500;
+    width: max-content;      /* sinon left: 50% le réduit à la moitié de l'écran */
     max-width: 90%;
     transition: top 0.4s ease;
 }
@@ -410,6 +402,19 @@
 
 .toast-notification.toast-visible {
     top: 20px;
+}
+
+@media (max-width: 768px) {
+    .toast-notification {
+        left: 12px;
+        right: 12px;
+        transform: none;
+        width: auto;
+        max-width: none;
+    }
+    .toast-notification.toast-visible {
+        top: 12px;
+    }
 }
 
 /* ========================================================

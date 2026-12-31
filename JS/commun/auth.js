@@ -602,10 +602,17 @@ document.addEventListener("DOMContentLoaded", () => {
             "Redirection vers Google..."
         );
 
+        // Google revient sur la vraie page (seules adresses autorisées dans Supabase) ;
+        // classes-nav.js retrouve ensuite la classe notée ici.
+        let pageRetour = window.location.pathname.replace(/[^/]*$/, (nom) => window.GLNav ? window.GLNav.pageReelle(nom) : nom);
+        try {
+            if (window.GLClasse) sessionStorage.setItem("glhubRetourClasse", window.GLClasse.slug);
+        } catch (_) { /* stockage bloqué */ }
+
         let { error } = await supabaseClient.auth.signInWithOAuth({
             provider: "google",
             options: {
-                redirectTo: window.location.origin + window.location.pathname,
+                redirectTo: window.location.origin + pageRetour,
                 queryParams: {
                     prompt: "select_account"
                 }

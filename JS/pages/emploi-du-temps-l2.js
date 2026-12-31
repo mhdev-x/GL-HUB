@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 faites: annonces.faites,
                 matieres: new Map(matieres.data.map(m => [m.id, m])),
                 idUtilisateur: etat.utilisateur.id,
-                adresse: (m) => `${window.GLClasse.url("espace-l2.html")}${window.GLClasse.parDefaut ? "?" : "&"}matiere=${encodeURIComponent(m.slug)}`,
+                adresse: (m) => `${window.GLClasse.url("espace-l2.html")}?matiere=${encodeURIComponent(m.slug)}`,
                 apres: () => afficherSemaine()
             };
             afficherSemaine();

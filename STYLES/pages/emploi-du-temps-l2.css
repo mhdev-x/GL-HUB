@@ -53,7 +53,7 @@
 /* ---- Une séance ---- */
 .edt-seance { padding: 11px 12px; border-radius: 6px; background: var(--matiere); color: var(--matiere-texte); }
 .edt-heures { font-size: 0.86rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.edt-seance h4 { margin: 1px 0 6px; font-size: 1rem; line-height: 1.28; overflow-wrap: anywhere; }
+.edt-seance h4 { margin: 1px 0 6px; font-size: 1rem; line-height: 1.28; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 .edt-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
 .edt-etiquette { padding: 0 8px; border: 1px solid currentColor; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
 .edt-type-examen .edt-etiquette:first-child { border-color: var(--matiere-texte); background: var(--matiere-texte); color: var(--matiere); }
