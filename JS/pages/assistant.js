@@ -70,6 +70,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return message;
     };
 
+    // Exemple de question affiché dans le champ vide, selon la page de cours
+    const EXEMPLES = {
+        algo: "Ex. : quelle différence entre une fonction et une procédure ?",
+        langageC: "Ex. : à quoi sert le & dans scanf ?",
+        technologieWeb: "Ex. : quelle différence entre margin et padding ?",
+        systemedExploitation: "Ex. : comment créer un utilisateur local ?",
+        basedeDonnees: "Ex. : quelle différence entre une entité et une association ?"
+    };
     let restantesCommunes;
     let afficherRestantes = (nombre) => {
         if (typeof nombre !== "number") return;
@@ -183,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
         champ.id = "questionAssistant";
         champ.rows = 2;
         champ.maxLength = MAX_QUESTION;
-        champ.placeholder = matieres && matieres.length > 1 ? "Ex. : explique-moi la partie du cours sur…" : "Ex. : quelle différence entre une fonction et une procédure ?";
+        champ.placeholder = matieres && matieres.length > 1 ? "Ex. : explique-moi la partie du cours sur…" : EXEMPLES[matiere] || EXEMPLES.algo;
 
         let etiquette = el("label", "", "Ta question");
         etiquette.htmlFor = champ.id;
