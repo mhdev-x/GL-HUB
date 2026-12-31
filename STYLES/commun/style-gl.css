@@ -257,6 +257,7 @@ body.style-gl .bouton-lien, body.style-gl .bouton-pleine-largeur { display: flex
 
 /* ---- Champs de formulaire ---- */
 body.style-gl .carte-profil input,
+body.style-gl .ligne-cle input,
 body.style-gl .formulaire-auth input,
 body.style-gl .formulaire-auth select,
 body.style-gl .formulaire-auth textarea {
