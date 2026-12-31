@@ -323,12 +323,21 @@ L'emploi du temps permet de consulter les séances de la classe et de suivre les
 
 Les séances peuvent notamment être modifiées ou annulées par les personnes autorisées. Les étudiants peuvent voir les changements sans devoir rechercher une nouvelle version dans un groupe de discussion.
 
-### Devoirs, examens et informations
+### Devoirs, TD à rendre, examens et informations
 
 Le responsable et l'administrateur publient depuis `annoncer.html` ; la classe lit dans `infos.html`, sur l'accueil, au-dessus des jours de l'emploi du temps et dans chaque matière. `JS/commun/annonces.js` charge et affiche les annonces partout de la même façon.
 
+Quatre types d'annonce :
+
+- `devoir` : épreuve en classe, surveillée, à une date et une heure. Il n'y a rien à rendre ;
+- `td` : TD donné par le professeur, à rendre avant une date limite. C'est le seul type avec la case « Fait » ;
+- `examen` ;
+- `info`.
+
+Les tables :
+
 - `annonces_classe` : une ligne par annonce. Passée ou annulée, elle devient l'historique daté de la classe. Seul l'administrateur peut la supprimer définitivement ; elle disparaît alors aussi des notifications reçues.
-- `annonces_faites` : la case « Fait », visible par l'étudiant seul.
+- `annonces_faites` : la case « Fait » d'un TD à rendre, visible par l'étudiant seul.
 - `preferences_notifications` : ce que chacun veut recevoir.
 
 La base envoie elle-même la notification à chaque ajout, changement ou annulation, puis les rappels (une semaine avant, la veille à 18 h, le matin à 7 h, heure de Dakar). Les droits sont vérifiés en base, pas seulement dans la page.

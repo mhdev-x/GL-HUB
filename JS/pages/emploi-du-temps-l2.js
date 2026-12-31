@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    // Devoirs, examens et informations de la classe : rappelés au-dessus de leur jour
+    // Devoirs, TD à rendre, examens et informations de la classe : rappelés au-dessus de leur jour
     let chargerAnnonces = async () => {
         try {
             let [annonces, matieres] = await Promise.all([
@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .filter(a => a.statut !== "annule" && memeJour(window.GLAnnonces.quand(a), jour))
             .forEach(a => {
                 let texte = document.createElement("span");
-                texte.textContent = a.titre;
+                texte.textContent = window.GLAnnonces.intitule(a);
                 let bouton = window.GLAnnonces.bouton("rappel-annonce", window.GLAnnonces.icone(window.GLAnnonces.TYPES[a.type].icone), texte);
                 bouton.setAttribute("aria-label", `${window.GLAnnonces.TYPES[a.type].nom} : ${a.titre}`);
                 bouton.addEventListener("click", () => window.GLAnnonces.ouvrirFiche(a, etat.optionsAnnonces));

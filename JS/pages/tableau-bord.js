@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const echeance = echeanceDe(seance);
             if (echeance) {
                 const rappel = A.bouton("rappel-annonce", A.icone(A.TYPES[echeance.type].icone),
-                    el("span", "", `${echeance.type === "devoir" ? "À rendre à ce cours : " : ""}${echeance.titre}`));
+                    el("span", "", `${{ devoir: "Devoir pendant ce cours : ", td: "À rendre à ce cours : " }[echeance.type] || ""}${echeance.titre}`));
                 rappel.addEventListener("click", () => A.ouvrirFiche(echeance, d.options));
                 gauche.append(rappel);
             }
