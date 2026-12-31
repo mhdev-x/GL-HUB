@@ -19,12 +19,12 @@ hr {
     border-radius: 5px;
     margin: 40px auto;
     width: 80%;
-}    
+}
 
 /* --- SITE HEADER (Bandeau unifié 21:9 - comme index.css) --- */
 .site-header {
     background-image: linear-gradient(90deg, rgba(11,32,76,0.85) 0%, rgba(11,32,76,0.4) 45%, rgba(11,32,76,0) 80%),
-                       url("../MEDIAS/hero-banner-1600.webp");
+                       url("../../MEDIAS/hero-banner-1600.webp");
     background-size: cover;
     background-position: left center;
     min-height: 320px;
@@ -67,13 +67,6 @@ hr {
 
 .slogan-hero span {
     white-space: nowrap;
-}
-
-/* Génération automatique des barres "|" uniquement sur grand écran */
-.slogan-hero span:not(:last-child)::after {
-    content: "|";
-    margin-left: 15px;
-    color: rgba(255, 255, 255, 0.5);
 }
 
 /* --- NAVIGATION GENERALE --- */
@@ -154,89 +147,186 @@ ul {
 .container {
     flex: 1;
     width: 100%;
-    max-width: 1100px;
+    max-width: 1000px;
     margin: 40px auto;
     padding: 0 20px;
 }
 
 .section-title {
-    margin-top: 40px;
-    margin-bottom: 25px;
+    margin: 30px 0 20px;
     color: var(--color-text);
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 1.8rem;
+    gap: 10px;
+    font-size: 1.5rem;
     font-weight: 700;
 }
 
-/* --- GRILLE DES CARTES DE RESSOURCES --- */
-.resources-grid {
+/* --- STATISTIQUES --- */
+.stats-admin {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 25px;
-    margin-bottom: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
 }
 
-.card {
+.stat-card {
     background: var(--color-card-bg);
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px var(--shadow-light);
     border: 1px solid var(--color-card-border);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    margin-bottom: 8px;
+}
+
+/* --- LISTES ET CARTES PAIEMENTS --- */
+.liste-paiements {
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    gap: 15px;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-card-hover-border);
+.message-chargement {
+    color: var(--color-text-secondary);
+    font-style: italic;
 }
 
-.card-icon {
-    font-size: 2rem;
+.carte-paiement {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.infos-paiement h4 {
+    color: var(--color-text-tertiary);
+    margin-bottom: 4px;
+}
+
+.infos-paiement p {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.infos-paiement .montant {
+    font-weight: 700;
     color: var(--color-accent);
-    margin-bottom: 15px;
+}
+
+.actions-paiement {
+    display: flex;
+    gap: 10px;
+}
+
+.bouton-valider, .bouton-refuser {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
     display: flex;
     align-items: center;
+    gap: 6px;
+    transition: background-color 0.25s ease;
 }
 
-.card h4 {
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-    color: var(--color-text-tertiary);
+.bouton-valider {
+    background-color: #16a34a;
+    color: white;
+}
+
+.bouton-valider:hover {
+    background-color: #15803d;
+}
+
+.bouton-refuser {
+    background-color: #dc2626;
+    color: white;
+}
+
+.bouton-refuser:hover {
+    background-color: #b91c1c;
+}
+
+.badge-statut {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
     font-weight: 700;
-    line-height: 1.4;
 }
 
-.card p {
-    color: var(--color-text-secondary);
-    font-size: 0.95rem;
-    margin-bottom: 20px;
-    flex-grow: 1;
-    line-height: 1.5;
+.badge-valide {
+    background-color: #dcfce7;
+    color: #16a34a;
 }
 
-/* --- BOUTONS DE TELECHARGEMENT --- */
-.bouton-download {
-    display: inline-flex;
+.badge-echoue {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* --- LISTES ET CARTES ETUDIANTS (En ligne & inscrits) --- */
+.liste-etudiants {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.carte-etudiant {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background-color: var(--color-button-bg);
-    color: var(--color-accent-text);
-    border: none;
-    padding: 12px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-    transition: background-color 0.3s;             
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-.bouton-download:hover {
-    background-color: var(--color-button-hover);
+.carte-etudiant strong {
+    color: var(--color-text-tertiary);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.carte-etudiant p {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+}
+
+.montant-total-etudiant {
+    font-weight: 700;
+    color: var(--color-accent);
+    white-space: nowrap;
+}
+
+.carte-en-ligne {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.puce-en-ligne {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    flex-shrink: 0;
 }
 
 /* --- FOOTER --- */
@@ -262,11 +352,6 @@ footer p {
         align-items: flex-start;
         gap: 8px;
     }
-
-    /* Suppression des barres de séparation "|" générées */
-    .slogan-hero span::after {
-        display: none !important;
-    }
 }
 
 /* ==========================================================================
@@ -274,7 +359,7 @@ footer p {
    ========================================================================== */
 @media (max-width: 768px) {
     
-    /* NAV : Alignement sans chevauchement */
+    /* NAV : Alignement sans superposition */
     .nav-interieur {
         padding: 8px 15px;
         flex-wrap: wrap;
@@ -292,17 +377,30 @@ footer p {
         cursor: pointer;
         width: 42px;
         height: 42px;
-        order: 1;              /* Menu tout à gauche */
+        order: 1;              /* Menu burger tout à gauche */
     }
 
     .nav-logo {
         order: 2;              /* Logo au milieu */
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         margin: 0 auto;        /* Centrage parfait */
     }
 
     .theme-toggle {
-        order: 3;              /* Thème tout à droite */
+        order: 3;              /* Bouton Thème à droite */
+    }
+
+    /* Le menu se collapse verticalement */
+    .menu {
+        flex-direction: column;
+        width: 100%;
+        order: 4;
+    }
+
+    .menu li a, .lien-menu-bouton {
+        text-align: center;
+        justify-content: center;
+        padding: 12px;
     }
 
     /* --- SITE HEADER MOBILE --- */
@@ -312,7 +410,7 @@ footer p {
         padding: 30px 20px;
         background-position: left center;
         background-image: linear-gradient(90deg, rgba(11,32,76,0.92) 0%, rgba(11,32,76,0.65) 100%),
-                           url("../MEDIAS/hero-banner-800.webp");
+                           url("../../MEDIAS/hero-banner-800.webp");
     }
 
     .hero-overlay-texte {
@@ -327,141 +425,33 @@ footer p {
         font-size: 0.95rem;
     }
 
-    .section-title {
-        font-size: 1.5rem;
-        margin-top: 30px;
+    /* Une phrase longue doit pouvoir passer à la ligne : avec nowrap, la page
+       dépassait de l'écran (ex. : le slogan de admin-l2.html sur 390 px). */
+    .slogan-hero span {
+        white-space: normal;
     }
 
-    .resources-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+    /* --- ACTIONS ADMIN ET CARTES MOBILE --- */
+    .carte-paiement, .carte-etudiant {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px;
     }
 
-    .card {
-        padding: 24px;
+    .actions-paiement {
+        width: 100%;
+        justify-content: flex-start;
     }
 }
 
 /* --- TRÈS PETITS SMARTPHONES (< 400px) --- */
 @media (max-width: 400px) {
     .nav-logo {
-        font-size: 1.05rem; 
+        font-size: 1.02rem; 
     }
 
     .logo-text-hero {
         font-size: 1.5rem;
     }
-    
-    .slogan-hero {
-        font-size: 0.85rem;
-        gap: 6px;
-    }
-}
-
-/* ==========================================================================
-   ESPACE L2 : carte de demande d'accès
-   (utilise les variables de theme.css : fonctionne en clair et en sombre)
-   ========================================================================== */
-[hidden] {
-    display: none !important;
-}
-
-.carte-acces-l2 {
-    max-width: 560px;
-    margin: 0 auto;
-}
-
-.carte-acces-l2:hover {
-    transform: none;
-}
-
-.carte-acces-l2 p strong {
-    color: var(--color-text-tertiary);
-}
-
-.message-chargement {
-    color: var(--color-text-secondary);
-    font-style: italic;
-    margin-bottom: 0;
-}
-
-.bouton-lien {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-}
-
-.bouton-clair {
-    background-color: transparent;
-    color: var(--color-accent);
-    border: 2px solid var(--color-accent);
-}
-
-.bouton-clair:hover {
-    background-color: var(--color-nav-link-active-bg);
-}
-
-.badge-etat {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-}
-
-.badge-etat-ok {
-    background-color: #dcfce7;
-    color: #15803d;
-}
-
-.badge-etat-attente {
-    background-color: #fef3c7;
-    color: #92400e;
-}
-
-body.dark-theme .badge-etat-ok {
-    background-color: #12332a;
-    color: #4ade80;
-}
-
-body.dark-theme .badge-etat-attente {
-    background-color: #3a2c0f;
-    color: #fbbf24;
-}
-
-.bandeau-refus {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 14px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    color: #92400e;
-    background-color: #fef3c7;
-}
-
-body.dark-theme .bandeau-refus {
-    color: #fbbf24;
-    background-color: #3a2c0f;
-}
-
-.carte-acces-l2 .aide-champ {
-    margin: 6px 0 0;
-    font-size: 0.85rem;
-    color: var(--color-text-secondary);
-    flex-grow: 0;
-}
-
-.titre-acces-l2 {
-    justify-content: center;
-    text-align: center;
-}
-
-.lien-secondaire {
-    margin-top: 12px;
 }

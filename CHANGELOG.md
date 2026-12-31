@@ -20,6 +20,7 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 - **Panneau « Classes » à trois colonnes** : « Par niveau », « Année académique » (avec l'étiquette « Gratuit » sur l'archive) et « Par matière », avec une phrase précisant que les matières concernent la L1 Génie Logiciel 2025–2026. Les classes sont lues dans la table Supabase `classes`, avec repli sur la liste du fichier `classes-nav.js`.
 - **Nouvelle navigation d'administration.** `admin-nav.js` et `STYLES/admin-nav.css` : barre latérale repliable (état mémorisé), titre de la section, cloche et thème en haut, onglets Étudiants, Messages, L2 et Plus sur téléphone.
 - **Hook Git `outils/pre-commit`** : lance `verifier-nav.py` avant chaque commit et annule le commit si une page est mal branchée (contournable avec `--no-verify`).
+- **Page `admin-l1.html`.** Espace d'administration de L1, identique à celui de L2 : dépôts à valider, demandes en attente, matières, membres, ressources publiées et historique. Les deux pages partagent `JS/administration/admin-l2.js` (la classe vient de `<body data-classe>`), et la barre admin affiche « Espace L1 » et « Espace L2 ».
 - **Outils** : `outils/migrer-nav.py`, `outils/migrer-admin-nav.py` et `outils/verifier-nav.py` (migration et vérification des pages), ainsi que deux diagnostics SQL en lecture seule dans `outils/sql/`.
 
 ### Modifié
@@ -31,6 +32,7 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 - Ajout de `sitemap.xml` et de `robots.txt`.
 - Mise à jour des titres et métadonnées de la page de présentation et des pages concernées.
 - Adaptation des espaces L1 et L2 : les deux espaces actifs disposent des mêmes fonctionnalités générales.
+- **Lien « Administration » de l'espace d'une classe** : il mène à la page d'administration de la classe (`pageAdmin` dans `JS/navigation/classes-nav.js`, donc `admin-l1.html` pour L1) au lieu de la page de gestion réduite `gestion-classe.html` (qui reste utilisée par les responsables).
 - **Page d'accueil :** les trois cartes (L1 et L2 2026–2027, archive L1 2025–2026) utilisent le même constructeur. Même mise en page, même bouton « Accéder à cet espace » et même comportement que le menu « Classes ».
 - **Archive L1 2025–2026 :** elle est présentée comme les autres classes dans les menus et sur la page d'accueil, avec l'étiquette « Gratuit ». Ses cours restent dans les pages de matières (`espaceMigre: false` dans `classes-nav.js`).
 - **Bouton « Installer l'application » :** sur téléphone, il se trouve dans la feuille « Plus ».

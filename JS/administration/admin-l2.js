@@ -1,5 +1,5 @@
 // ========================================================
-// ADMIN — ESPACE L2 : demandes d'accès, membres, historique
+// ADMIN — ESPACE DE CLASSE (admin-l2.html pour la L2, admin-l1.html pour la L1) : demandes d'accès, membres, historique
 //
 // - Accepter / refuser passe par les fonctions SQL accepter_demande et
 //   refuser_demande (elles vérifient côté serveur que tu es admin).
@@ -10,7 +10,36 @@
 // ========================================================
 document.addEventListener("DOMContentLoaded", async () => {
 
-    let SLUG_CLASSE_L2 = "l2-gl-2026-2027";
+    // La classe vient de la page : <body data-classe="l1-gl-2026-2027"> dans admin-l1.html,
+    // <body data-classe="l2-gl-2026-2027"> dans admin-l2.html (L2 par défaut).
+    // Seules les classes de cette liste sont acceptées. Pour en ajouter une : une page
+    // admin-lX.html, une ligne ici, une ligne dans SECTIONS de admin-nav.js et dans CLASSES
+    // de classes-nav.js. La vraie protection reste en base : l'accès admin est vérifié côté
+    // serveur (RLS).
+    let CLASSES_ADMIN = {
+        "l2-gl-2026-2027": { court: "L2" },
+        "l1-gl-2026-2027": { court: "L1" }
+    };
+    let SLUG_PAR_DEFAUT = "l2-gl-2026-2027";
+    let slugDemande = document.body.dataset.classe;
+    let SLUG_CLASSE_L2 = Object.prototype.hasOwnProperty.call(CLASSES_ADMIN, slugDemande)
+        ? slugDemande
+        : SLUG_PAR_DEFAUT;
+    let COURT = CLASSES_ADMIN[SLUG_CLASSE_L2].court;   // "L1" ou "L2" : utilisé dans les textes
+
+    // Les textes écrits en dur dans la page parlent de la L2 : on les adapte à la classe affichée.
+    let adapterTextesDeLaPage = () => {
+        if (COURT === "L2") return;
+        document.title = document.title.replace(/\bL2\b/g, COURT);
+        document.querySelectorAll(".site-header span, h2.section-title").forEach(element => {
+            element.childNodes.forEach(noeud => {
+                if (noeud.nodeType === Node.TEXT_NODE) {
+                    noeud.textContent = noeud.textContent.replace(/\bL2\b/g, COURT);
+                }
+            });
+        });
+    };
+    adapterTextesDeLaPage();
 
     let listeDemandes = document.querySelector("#listeDemandes");
     let listeMembres = document.querySelector("#listeMembres");
@@ -140,7 +169,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     let retirerMembre = (membre, nomMembre, boutons) => {
-        if (!confirm(`Retirer ${nomMembre} de l'espace L2 ?\nIl perdra l'accès et devra refaire une demande.`)) return;
+        if (!confirm(`Retirer ${nomMembre} de l'espace ${COURT} ?\nIl perdra l'accès et devra refaire une demande.`)) return;
         executerAction(
             boutons,
             async () => {
@@ -158,7 +187,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     .eq("user_id", membre.user_id)
                     .eq("statut", "accepte");
             },
-            `${nomMembre} a été retiré de l'espace L2.`
+            `${nomMembre} a été retiré de l'espace ${COURT}.`
         );
     };
 
@@ -590,7 +619,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     .maybeSingle();
                 if (erreurClasse) throw erreurClasse;
                 if (!classe) {
-                    listeDemandes.replaceChildren(messageVide("La classe L2 est introuvable : vérifie que la migration SQL a bien été exécutée."));
+                    listeDemandes.replaceChildren(messageVide(`La classe ${COURT} est introuvable : vérifie qu'elle existe dans la table classes.`));
                     [listeDepots, listeMatieresL2, listeMembres, listePublieesL2, listeHistoriqueL2]
                         .forEach(zone => zone.replaceChildren(messageVide("—")));
                     return;

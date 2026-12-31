@@ -176,13 +176,13 @@ Depuis décembre 2026, la navigation n'est plus recopiée dans chaque page : ell
 
 | Fichier | Rôle |
 | --- | --- |
-| `nav-etudiant.js` | Construit la barre étudiant : barre du haut, barre d'onglets du bas (téléphone), feuilles « Classes » et « Plus » |
-| `STYLES/nav.css` | Style de la barre étudiant, uniquement avec les variables de `theme.css` |
-| `admin-nav.js` | Construit la navigation de l'administration : barre latérale repliable, onglets du bas, feuille « Plus » |
-| `STYLES/admin-nav.css` | Style de la navigation admin |
-| `classes-nav.js` | Liste des classes, contenu du panneau « Classes », ouverture d'une classe et reprise après connexion |
-| `auth.js` | Remplit l'avatar (initiales), son petit menu et la pastille de messages non lus |
-| `notifications-l2.js` | Ajoute la cloche dans `.nav-actions` pour les personnes concernées |
+| `JS/navigation/nav-etudiant.js` | Construit la barre étudiant : barre du haut, barre d'onglets du bas (téléphone), feuilles « Classes » et « Plus » |
+| `STYLES/navigation/nav.css` | Style de la barre étudiant, uniquement avec les variables de `STYLES/commun/theme.css` |
+| `JS/navigation/admin-nav.js` | Construit la navigation de l'administration : barre latérale repliable, onglets du bas, feuille « Plus » |
+| `STYLES/navigation/admin-nav.css` | Style de la navigation admin |
+| `JS/navigation/classes-nav.js` | Liste des classes, contenu du panneau « Classes », ouverture d'une classe et reprise après connexion |
+| `JS/commun/auth.js` | Remplit l'avatar (initiales), son petit menu et la pastille de messages non lus |
+| `JS/pwa/notifications-l2.js` | Ajoute la cloche dans `.nav-actions` pour les personnes concernées |
 | `outils/migrer-nav.py`, `outils/migrer-admin-nav.py` | Migrent les pages vers la navigation construite par script |
 | `outils/verifier-nav.py` | Vérifie que chaque page est correctement branchée |
 | `outils/pre-commit` | Hook Git qui lance `verifier-nav.py` avant chaque commit |
@@ -193,22 +193,24 @@ Chaque page publique ne garde que ces deux lignes à la place de l'ancien bloc `
 
 ```html
 <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
-<script src="nav-etudiant.js"></script>
+<script src="JS/navigation/nav-etudiant.js"></script>
 ```
 
-Les pages d'administration utilisent `<nav id="navAdmin" class="nav-adm-haut">` et `admin-nav.js`.
+Les pages d'administration utilisent `<nav id="navAdmin" class="nav-adm-haut">` et `JS/navigation/admin-nav.js`.
+
+Chaque classe a sa page d'administration (`admin-l1.html`, `admin-l2.html`). Les deux pages sont identiques et partagent `JS/administration/admin-l2.js` : la classe vient de l'attribut `<body data-classe="...">`. Seules les classes listées dans `CLASSES_ADMIN` sont acceptées, et la vraie protection reste côté serveur (règles d'accès réservées à l'administrateur).
 
 Deux règles à respecter :
 
-1. Le script de navigation se place juste après la balise `<nav>`, donc **avant** `auth.js`, `classes-nav.js` et les scripts admin, qui cherchent les éléments qu'il crée.
-2. `STYLES/nav.css` (ou `admin-nav.css`) est la **dernière** feuille de style du `<head>`, car les feuilles de page contiennent encore d'anciennes règles `nav` et `.menu` qu'elle doit battre. La balise `viewport` contient aussi `viewport-fit=cover`, nécessaire à la zone sûre des iPhone.
+1. Le script de navigation se place juste après la balise `<nav>`, donc **avant** `JS/commun/auth.js`, `JS/navigation/classes-nav.js` et les scripts admin, qui cherchent les éléments qu'il crée.
+2. `STYLES/navigation/nav.css` (ou `STYLES/navigation/admin-nav.css`) est la **dernière** feuille de style du `<head>`, car les feuilles de page contiennent encore d'anciennes règles `nav` et `.menu` qu'elle doit battre. La balise `viewport` contient aussi `viewport-fit=cover`, nécessaire à la zone sûre des iPhone.
 
 ### Ce que voit l'utilisateur
 
 - **Sur ordinateur (étudiant) :** logo, menu centré (Accueil, Classes, Contact, À propos), recherche, cloche, thème et avatar. Le menu « Classes » ouvre un panneau à trois colonnes : « Par niveau », « Année académique » et « Par matière ». L'avatar ouvre un petit menu (profil, contact avec l'administrateur, accès admin si autorisé, déconnexion) et porte la pastille des messages non lus.
 - **Sur téléphone (étudiant) :** une barre fine en haut (logo, cloche, thème, avatar) et cinq onglets fixes en bas : Accueil, Classes, Recherche, Profil et Plus. « Classes » et « Plus » ouvrent une feuille qui monte du bas, avec un fond assombri. « Plus » donne accès à Contact, À propos et à l'installation de l'application.
-- **Administration sur ordinateur :** une barre latérale à gauche (Étudiants, Messages avec pastille, Espace L2), repliable en icônes seules, avec « Retour au site » et « Se déconnecter » séparés en bas. Le haut de page ne garde que le titre de la section, la cloche et le thème.
-- **Administration sur téléphone :** onglets Étudiants, Messages, L2 et Plus. « Plus » contient Retour au site, Mon profil et Se déconnecter.
+- **Administration sur ordinateur :** une barre latérale à gauche (Étudiants, Messages avec pastille, Espace L1, Espace L2), repliable en icônes seules, avec « Retour au site » et « Se déconnecter » séparés en bas. Le haut de page ne garde que le titre de la section, la cloche et le thème.
+- **Administration sur téléphone :** onglets Étudiants, Messages, L1, L2 et Plus. « Plus » contient Retour au site, Mon profil et Se déconnecter.
 
 Le point de rupture est de **768 px**. Les cibles tactiles font au moins 44 px, et tous les menus sont accessibles au clavier (`aria-expanded`, `aria-current`, fermeture avec Échap).
 
@@ -220,8 +222,9 @@ Un identifiant ne peut exister qu'une seule fois par page. Pour l'administration
 
 ### Ajouter une classe
 
-1. Ajouter une entrée dans la liste `CLASSES` de `classes-nav.js` (slug, libellé, année, icône, options).
+1. Ajouter une entrée dans la liste `CLASSES` de `JS/navigation/classes-nav.js` (slug, libellé, année, icône, options).
 2. Ajouter la ligne correspondante dans la table Supabase `classes` (nom, slug, année académique, ordre).
+3. Pour qu'elle ait aussi son espace d'administration : une page `admin-lX.html` (copie de `admin-l2.html` avec son `data-classe`), une ligne dans `CLASSES_ADMIN` de `JS/administration/admin-l2.js`, une ligne dans `SECTIONS` de `JS/navigation/admin-nav.js` et `pageAdmin` dans sa configuration de `JS/navigation/classes-nav.js`.
 
 Le menu, la feuille mobile et les cartes de la page d'accueil se construisent ensuite à partir de cette liste. La table Supabase complète l'année affichée et l'ordre ; si sa lecture échoue, le menu garde la liste du fichier.
 
@@ -232,7 +235,7 @@ Le champ `espaceMigre` indique où se trouvent les cours d'une classe :
 
 ### À propos de l'étiquette « Gratuit » et de `archive_gratuite`
 
-L'étiquette « Gratuit » n'est affichée que sur une classe marquée comme archive dans `classes-nav.js`. La colonne `classes.archive_gratuite` est un reste de l'ancien système payant : elle n'est lue par aucun script de l'interface. **Elle ne doit jamais servir dans une règle d'accès** tant qu'elle est vraie sur une classe active, sous peine de rendre son contenu lisible par tous.
+L'étiquette « Gratuit » n'est affichée que sur une classe marquée comme archive dans `JS/navigation/classes-nav.js`. La colonne `classes.archive_gratuite` est un reste de l'ancien système payant : elle n'est lue par aucun script de l'interface. **Elle ne doit jamais servir dans une règle d'accès** tant qu'elle est vraie sur une classe active, sous peine de rendre son contenu lisible par tous.
 
 ### Vérifier la navigation
 
@@ -240,7 +243,7 @@ L'étiquette « Gratuit » n'est affichée que sur une classe marquée comme arc
 python3 outils/verifier-nav.py
 ```
 
-Le script contrôle chaque page : conteneur de navigation, script placé avant `auth.js` et les autres, feuille de style en dernière position, `viewport-fit=cover` et absence des anciens identifiants écrits en dur. Il ne modifie aucun fichier.
+Le script contrôle chaque page : conteneur de navigation, script placé avant `JS/commun/auth.js` et les autres, feuille de style en dernière position, `viewport-fit=cover` et absence des anciens identifiants écrits en dur. Il ne modifie aucun fichier.
 
 Pour ne jamais oublier cette vérification, un hook Git peut la lancer avant chaque commit et annuler le commit si une page est mal branchée :
 
@@ -442,7 +445,7 @@ Cette difficulté est également liée à l'ancien module de discussion.
 - **Problème :** les menus présents dans de nombreuses pages pouvaient diverger au fil des modifications.
 - **Solution :** utiliser une barre de référence et un script de vérification, notamment `verifier-nav.py`.
 - **Leçon :** éviter la duplication ou vérifier automatiquement les éléments répétés.
-- **Mise à jour (décembre 2026) :** la barre n'est plus recopiée du tout. Elle est construite par `nav-etudiant.js` et `admin-nav.js`, et `verifier-nav.py` contrôle que chaque page est correctement branchée.
+- **Mise à jour (décembre 2026) :** la barre n'est plus recopiée du tout. Elle est construite par `JS/navigation/nav-etudiant.js` et `JS/navigation/admin-nav.js`, et `verifier-nav.py` contrôle que chaque page est correctement branchée.
 
 ### 14. Une règle CSS trop générale
 

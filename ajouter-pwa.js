@@ -38,7 +38,7 @@ function blocHead(contenu) {
     if (!/rel=["']manifest["']/i.test(contenu)) lignes.push('<link rel="manifest" href="manifest.json">');
     if (!/name=["']theme-color["']/i.test(contenu)) lignes.push('<meta name="theme-color" content="#0B204C">');
     if (!/rel=["']apple-touch-icon["']/i.test(contenu)) lignes.push('<link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">');
-    if (!/src=["'][^"']*pwa\.js["']/i.test(contenu)) lignes.push('<script src="pwa.js" defer></script>');
+    if (!/src=["'][^"']*pwa\.js["']/i.test(contenu)) lignes.push('<script src="JS/pwa/pwa.js" defer></script>');
     return lignes;
 }
 
@@ -52,7 +52,7 @@ function blocNotifications(avecBouton) {
             'cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)"></button>'
         );
     }
-    lignes.push('<script src="notifications.js"></script>');
+    lignes.push('<script src="JS/commun/notifications.js"></script>');
     lignes.push("<script>");
     lignes.push('    window.addEventListener("load", function () {');
     lignes.push('        if (typeof supabaseClient === "undefined") return;');

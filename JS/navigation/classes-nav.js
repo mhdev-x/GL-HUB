@@ -68,6 +68,7 @@
             long: "Licence 1",
             icone: "fa-book-open",
             idHistorique: "choixL1",
+            pageAdmin: "admin-l1.html",      // page d'administration de cette classe (lien « Administration »)
             annee: "2026-2027",
             archive: false,
             espaceMigre: true,
@@ -83,6 +84,7 @@
             long: "Licence 2",
             icone: "fa-graduation-cap",
             idHistorique: "choixL2",
+            pageAdmin: "admin-l2.html",
             annee: "2026-2027",
             archive: false,
             espaceMigre: true,
@@ -973,12 +975,12 @@
 
             } else if (href === "admin-l2.html") {
 
-                // La gestion des autres classes passe
-                // par la page de gestion centralisée.
+                // Le lien « Administration » mène à la page d'administration de CETTE classe
+                // (pageAdmin dans CLASSES). Sans pageAdmin, on garde la page de gestion réduite.
 
                 lien.setAttribute(
                     "href",
-                    url(PAGE_GESTION)
+                    configCourante.pageAdmin || url(PAGE_GESTION)
                 );
             }
         });

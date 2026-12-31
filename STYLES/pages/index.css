@@ -2,7 +2,7 @@
 /* =========================================================
    GL HUB — FEUILLE DE STYLE PRINCIPALE
    Identité visuelle : bleu marine #0B204C et or #FFB800
-   Compatible avec STYLES/theme.css
+   Compatible avec STYLES/commun/theme.css
 ========================================================= */
 
 
@@ -96,7 +96,7 @@ a {
             rgba(11, 32, 76, 0.4) 45%,
             rgba(11, 32, 76, 0) 80%
         ),
-        url("../MEDIAS/hero-banner-1600.webp");
+        url("../../MEDIAS/hero-banner-1600.webp");
 
     background-size: cover;
     background-position: left center;
@@ -1384,7 +1384,7 @@ footer p {
                 rgba(11, 32, 76, 0.92) 0%,
                 rgba(11, 32, 76, 0.65) 100%
             ),
-            url("../MEDIAS/hero-banner-800.webp");
+            url("../../MEDIAS/hero-banner-800.webp");
 
         background-position: left center;
     }

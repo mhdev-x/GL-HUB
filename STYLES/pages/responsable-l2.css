@@ -6,7 +6,7 @@
 
 body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--color-body-bg, #ffffff);
+    background-color: var(--color-body-bg, #f8fafc);
     color: var(--color-text);
     line-height: 1.6;
     display: flex;
@@ -24,7 +24,7 @@ hr {
 /* --- SITE HEADER (Bandeau unifié 21:9 - comme index.css) --- */
 .site-header {
     background-image: linear-gradient(90deg, rgba(11,32,76,0.85) 0%, rgba(11,32,76,0.4) 45%, rgba(11,32,76,0) 80%),
-                       url("../MEDIAS/hero-banner-1600.webp");
+                       url("../../MEDIAS/hero-banner-1600.webp");
     background-size: cover;
     background-position: left center;
     min-height: 320px;
@@ -312,7 +312,7 @@ footer p {
         padding: 30px 20px;
         background-position: left center;
         background-image: linear-gradient(90deg, rgba(11,32,76,0.92) 0%, rgba(11,32,76,0.65) 100%),
-                           url("../MEDIAS/hero-banner-800.webp");
+                           url("../../MEDIAS/hero-banner-800.webp");
     }
 
     .hero-overlay-texte {
@@ -356,4 +356,369 @@ footer p {
         font-size: 0.85rem;
         gap: 6px;
     }
+}
+
+/* ==========================================================================
+   ESPACE L2 : carte de demande d'accès
+   (utilise les variables de theme.css : fonctionne en clair et en sombre)
+   ========================================================================== */
+[hidden] {
+    display: none !important;
+}
+
+.carte-acces-l2 {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.carte-acces-l2:hover {
+    transform: none;
+}
+
+.carte-acces-l2 p strong {
+    color: var(--color-text-tertiary);
+}
+
+.message-chargement {
+    color: var(--color-text-secondary);
+    font-style: italic;
+    margin-bottom: 0;
+}
+
+.bouton-lien {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.bouton-clair {
+    background-color: transparent;
+    color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+}
+
+.bouton-clair:hover {
+    background-color: var(--color-nav-link-active-bg);
+}
+
+.badge-etat {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.badge-etat-ok {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge-etat-attente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+body.dark-theme .badge-etat-ok {
+    background-color: #12332a;
+    color: #4ade80;
+}
+
+body.dark-theme .badge-etat-attente {
+    background-color: #3a2c0f;
+    color: #fbbf24;
+}
+
+.bandeau-refus {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #92400e;
+    background-color: #fef3c7;
+}
+
+body.dark-theme .bandeau-refus {
+    color: #fbbf24;
+    background-color: #3a2c0f;
+}
+
+.carte-acces-l2 .aide-champ {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    flex-grow: 0;
+}
+
+.titre-acces-l2 {
+    justify-content: center;
+    text-align: center;
+}
+
+
+/* ==========================================================================
+   ESPACE RESPONSABLE L2 : formulaire de dépôt et liste des dépôts
+   ========================================================================== */
+.carte-depot {
+    max-width: 760px;
+    margin: 0 auto 40px;
+}
+
+.carte-depot:hover {
+    transform: none;
+}
+
+.bandeau-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #92400e;
+    background-color: #fef3c7;
+}
+
+body.dark-theme .bandeau-info {
+    color: #fbbf24;
+    background-color: #3a2c0f;
+}
+
+.ligne-champs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.groupe-champ {
+    display: flex;
+    flex-direction: column;
+}
+
+.formulaire-depot select,
+.formulaire-depot textarea {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--color-card-border);
+    background-color: var(--color-body-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.formulaire-depot textarea {
+    resize: vertical;
+}
+
+.formulaire-depot select:focus,
+.formulaire-depot textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+/* Les blocs fichier et lien enveloppent label + champ : on leur redonne la colonne du formulaire */
+.formulaire-depot #blocFichier,
+.formulaire-depot #blocLien {
+    display: flex;
+    flex-direction: column;
+}
+
+.formulaire-depot input[type="file"] {
+    padding: 10px;
+}
+
+.case-a-cocher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.case-a-cocher input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-accent);
+}
+
+.apercu-youtube {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.apercu-youtube img {
+    width: 160px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--color-card-border);
+}
+
+.apercu-youtube i {
+    color: #dc2626;
+    margin-right: 6px;
+}
+
+/* ---- Liste des dépôts du responsable ---- */
+.liste-depots {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.carte-depot-liste {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.carte-depot-liste h5 {
+    font-size: 1.05rem;
+    color: var(--color-text-tertiary);
+    margin-bottom: 4px;
+}
+
+.carte-depot-liste p {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+.etiquette {
+    display: inline-block;
+    padding: 4px 11px;
+    margin-right: 6px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background-color: var(--color-nav-link-active-bg);
+    color: var(--color-accent);
+}
+
+.etiquette-attente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.etiquette-publie {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.etiquette-refuse {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+body.dark-theme .etiquette-attente {
+    background-color: #3a2c0f;
+    color: #fbbf24;
+}
+
+body.dark-theme .etiquette-publie {
+    background-color: #12332a;
+    color: #4ade80;
+}
+
+body.dark-theme .etiquette-refuse {
+    background-color: #3b1717;
+    color: #f87171;
+}
+
+.bouton-supprimer-depot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #b91c1c;
+    background: transparent;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.bouton-supprimer-depot:hover {
+    background-color: #fee2e2;
+}
+
+body.dark-theme .bouton-supprimer-depot {
+    color: #f87171;
+    border-color: #7f1d1d;
+}
+
+body.dark-theme .bouton-supprimer-depot:hover {
+    background-color: #3b1717;
+}
+
+@media (max-width: 600px) {
+    .ligne-champs {
+        grid-template-columns: 1fr;
+    }
+
+    .apercu-youtube {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.lien-secondaire {
+    margin-top: 12px;
+}
+
+/* ---- Actions sur une ressource (publier un ancien dépôt, supprimer) ---- */
+.actions-depot {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bouton-publier-depot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #15803d;
+    background: transparent;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.bouton-publier-depot:hover {
+    background-color: #dcfce7;
+}
+
+body.dark-theme .bouton-publier-depot {
+    color: #4ade80;
+    border-color: #166534;
+}
+
+body.dark-theme .bouton-publier-depot:hover {
+    background-color: #12332a;
 }
