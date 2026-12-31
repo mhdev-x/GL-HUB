@@ -184,9 +184,9 @@ La navigation est construite par script et non recopiée dans chaque page :
 
 | Fichier | Rôle |
 |---|---|
-| `nav-etudiant.js` et `STYLES/nav.css` | Barre étudiant (ordinateur et téléphone) |
-| `admin-nav.js` et `STYLES/admin-nav.css` | Navigation de l'administration |
-| `classes-nav.js` | Liste des classes et panneau « Classes » |
+| `JS/navigation/nav-etudiant.js` et `STYLES/navigation/nav.css` | Barre étudiant (ordinateur et téléphone) |
+| `JS/navigation/admin-nav.js` et `STYLES/navigation/admin-nav.css` | Navigation de l'administration |
+| `JS/navigation/classes-nav.js` | Liste des classes et panneau « Classes » |
 | `outils/verifier-nav.py` | Vérifie le branchement de la navigation sur chaque page |
 
 Pour ajouter une classe, voir la section « La navigation » de `DOCUMENTATION.md`.

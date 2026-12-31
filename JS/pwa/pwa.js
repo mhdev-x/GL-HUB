@@ -3,7 +3,7 @@
 // GL HUB : APPLICATION INSTALLABLE (PWA)
 //
 // À charger sur toutes les pages :
-// <script src="pwa.js" defer></script>
+// <script src="JS/pwa/pwa.js" defer></script>
 //
 // Fonctionnalités :
 // 1. Enregistrement du service worker.
@@ -19,7 +19,7 @@
     const script = document.currentScript;
 
     const base = script && script.src
-        ? new URL("./", script.src)
+        ? new URL("../../", script.src)
         : new URL("./", location.href);
 
     const VERIF_MISE_A_JOUR_MS = 30 * 60 * 1000;

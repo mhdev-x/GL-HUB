@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # ==========================================================================
-# Migre les pages admin de GL HUB vers la nouvelle navigation (admin-nav.js).
+# Migre les pages admin de GL HUB vers la nouvelle navigation (JS/navigation/admin-nav.js).
 #
 # Pour chacune des pages admin*.html, le script :
 #   1. remplace l'ancien bloc <nav> ... </nav> par deux lignes :
 #          <nav id="navAdmin" class="nav-adm-haut" aria-label="Barre d'administration"></nav>
-#          <script src="admin-nav.js"></script>
-#   2. ajoute <link rel="stylesheet" href="STYLES/admin-nav.css"> juste avant </head>
+#          <script src="JS/navigation/admin-nav.js"></script>
+#   2. ajoute <link rel="stylesheet" href="STYLES/navigation/admin-nav.css"> juste avant </head>
 #      (admin-nav.css doit etre la DERNIERE feuille de style de la page) ;
 #   3. ajoute viewport-fit=cover dans la balise meta viewport.
 #
@@ -30,9 +30,9 @@ SIMULATION = "--simulation" in sys.argv
 
 BLOC_NAV = (
     '<nav id="navAdmin" class="nav-adm-haut" aria-label="Barre d\'administration"></nav>\n'
-    '    <script src="admin-nav.js"></script>'
+    '    <script src="JS/navigation/admin-nav.js"></script>'
 )
-LIEN_CSS = '    <link rel="stylesheet" href="STYLES/admin-nav.css">\n'
+LIEN_CSS = '    <link rel="stylesheet" href="STYLES/navigation/admin-nav.css">\n'
 
 total = 0
 for chemin in sorted(glob.glob(os.path.join(DOSSIER, "admin*.html"))):
@@ -53,7 +53,7 @@ for chemin in sorted(glob.glob(os.path.join(DOSSIER, "admin*.html"))):
     actions = ["nav remplacee"]
     nouveau = html[:nav.start()] + BLOC_NAV + html[nav.end():]
 
-    if "STYLES/admin-nav.css" not in nouveau:
+    if "STYLES/navigation/admin-nav.css" not in nouveau:
         nouveau, n = re.subn(r"(?<!\S)(</head>)", lambda m: LIEN_CSS + m.group(1), nouveau, count=1)
         actions.append("admin-nav.css ajoute" if n else "ATTENTION : </head> introuvable, ajoute admin-nav.css a la main")
 

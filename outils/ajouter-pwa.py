@@ -22,7 +22,7 @@ BLOC = """    <!-- PWA : application installable (manifeste, couleur, icônes, s
     <meta name="apple-mobile-web-app-title" content="GL HUB">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="apple-touch-icon" href="MEDIAS/icons/apple-touch-icon.png">
-    <script src="pwa.js" defer></script>
+    <script src="JS/pwa/pwa.js" defer></script>
 """
 
 verifier_seulement = "--verifier" in sys.argv

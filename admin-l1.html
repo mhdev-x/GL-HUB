@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="STYLES/administration/admin.css">
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/administration/admin-l2.css">
+    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
+    <title>GL HUB - Admin : Espace L2</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0B204C">
+    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
+    <script src="JS/pwa/pwa.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/commun/supabaseClient.js"></script>
+    <script>
+        // GARDE D'ACCÈS ADMIN — connecté ET présent dans la table "admins"
+        document.documentElement.style.visibility = "hidden";
+        (async () => {
+            let { data: sessionData } = await supabaseClient.auth.getSession();
+            if (!sessionData.session) {
+                window.location.replace("index.html");
+                return;
+            }
+            let { data: admin } = await supabaseClient
+                .from("admins")
+                .select("user_id")
+                .eq("user_id", sessionData.session.user.id)
+                .maybeSingle();
+
+            if (!admin) {
+                window.location.replace("index.html");
+            } else {
+                document.documentElement.style.visibility = "visible";
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <script src="JS/commun/notifications.js" defer></script>
+    <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/navigation/admin-nav.css">
+</head>
+<body data-classe="l1-gl-2026-2027">
+
+    <!-- ===================== BARRE DE NAVIGATION ===================== -->
+    <nav id="navAdmin" class="nav-adm-haut" aria-label="Barre d'administration"></nav>
+    <script src="JS/navigation/admin-nav.js"></script>
+
+    <!-- ===================== HEADER SITE ===================== -->
+    <header class="site-header">
+        <div class="hero-overlay-texte">
+            <div class="logo-text-hero">GL HUB - Admin</div>
+            <p class="slogan-hero">
+                <span>Espace L2 : demandes, dépôts, matières et membres</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- ===================== CONTENU PRINCIPAL ===================== -->
+    <main class="container">
+
+        <p id="messageAdminL2" class="message-admin-l2" role="status" aria-live="polite" hidden></p>
+
+        <div class="stats-admin">
+            <div class="stat-card">
+                <span class="stat-number" id="statDepotsL2">–</span>
+                Dépôts à valider
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="statEnAttenteL2">–</span>
+                Demandes en attente
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="statMembresL2">–</span>
+                Membres de la classe
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="statResponsablesL2">–</span>
+                Responsable(s)
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-inbox"></i>Dépôts à valider</h2>
+        <p class="aide-admin">Le responsable et toi publiez directement : cette liste ne contient que d'éventuels anciens dépôts restés en attente. Ouvre chaque fichier ou lien avant de le publier.</p>
+        <div id="listeDepots" class="liste-paiements">
+            <p class="message-chargement">Chargement...</p>
+        </div>
+
+        <hr>
+
+        <div class="entete-liste">
+            <h2 class="section-title"><i class="fa-solid fa-hourglass-half"></i>Demandes en attente</h2>
+            <button type="button" id="boutonActualiserL2" class="bouton-mini"><i class="fa-solid fa-rotate"></i>Actualiser</button>
+        </div>
+        <p class="aide-admin">Compare le numéro avec celui du groupe WhatsApp de la classe : accepte s'il correspond, refuse sinon.</p>
+        <div id="listeDemandes" class="liste-paiements">
+            <p class="message-chargement">Chargement...</p>
+        </div>
+
+        <hr>
+
+        <h2 class="section-title"><i class="fa-solid fa-book"></i>Matières de la L2</h2>
+        <form id="formMatiere" class="form-matiere" novalidate>
+            <label for="nomMatiere" class="libelle-cache">Nom de la nouvelle matière</label>
+            <input type="text" id="nomMatiere" maxlength="100" placeholder="Ex : Algorithmique avancée" required>
+            <button type="submit" id="boutonAjouterMatiere" class="bouton-valider"><i class="fa-solid fa-plus"></i>Ajouter la matière</button>
+        </form>
+        <div id="listeMatieresL2" class="liste-paiements">
+            <p class="message-chargement">Chargement...</p>
+        </div>
+
+        <hr>
+
+        <h2 class="section-title"><i class="fa-solid fa-users"></i>Membres de la classe</h2>
+        <div id="listeMembres" class="liste-paiements">
+            <p class="message-chargement">Chargement...</p>
+        </div>
+
+        <hr>
+
+        <h2 class="section-title"><i class="fa-solid fa-folder-open"></i>Ressources publiées</h2>
+        <div id="listePublieesL2" class="liste-paiements">
+            <p class="message-chargement">Chargement...</p>
+        </div>
+
+        <hr>
+
+        <h2 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i>Historique des demandes</h2>
+        <div id="listeHistoriqueL2" class="liste-paiements">
+            <p class="message-chargement">Chargement...</p>
+        </div>
+
+    </main>
+
+    <footer>
+
+        <p>
+            &copy; 2026 GL HUB.
+            Projet personnel développé dans un cadre académique.
+        </p>
+
+        <p>
+            Une initiative indépendante, sans représentation
+            institutionnelle officielle.
+        </p>
+
+        <p>
+            <a href="apropos.html">À propos du projet</a>
+            <span aria-hidden="true"> · </span>
+            <a href="contact.html">Contact</a>
+        </p>
+
+    </footer>
+
+    <script src="JS/commun/theme.js"></script>
+    <script src="JS/commun/l2-outils.js"></script>
+    <script src="JS/administration/admin-l2.js"></script>
+</body>
+</html>

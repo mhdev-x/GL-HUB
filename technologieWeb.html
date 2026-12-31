@@ -2,14 +2,14 @@
 <html lang="fr">
 <head>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabaseClient.js"></script>
+    <script src="JS/commun/supabaseClient.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="STYLES/technologieWeb.css">
-    <link rel="stylesheet" href="STYLES/theme.css">
-    <link rel="stylesheet" href="STYLES/auth.css">
-    <link rel="stylesheet" href="STYLES/acces.css">
+    <link rel="stylesheet" href="STYLES/pages/technologieWeb.css">
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/commun/acces.css">
     <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
     <title>GL HUB - Technologies Web</title>
 
@@ -29,20 +29,20 @@
     <meta name="twitter:title" content="GL HUB - Technologies Web">
     <meta name="twitter:description" content="Espace Technologies Web sur GL HUB : cours, TD et examens réservés aux étudiants connectés.">
     <meta name="twitter:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
-    <link rel="stylesheet" href="STYLES/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0B204C">
     <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
-    <script src="pwa.js" defer></script>
-    <script src="notifications.js" defer></script>
-    <script src="notifications-l2.js" defer></script>
-    <link rel="stylesheet" href="STYLES/nav.css">
+    <script src="JS/pwa/pwa.js" defer></script>
+    <script src="JS/commun/notifications.js" defer></script>
+    <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/navigation/nav.css">
 </head>
 <body data-matiere="technologieWeb">
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
-    <script src="nav-etudiant.js"></script>
+    <script src="JS/navigation/nav-etudiant.js"></script>
 
     <!-- ===================== HEADER SITE (Bandeau unifié 21:9) ===================== -->
     <header class="site-header">
@@ -243,9 +243,9 @@
 
     </footer>
 
-    <script src="theme.js"></script>
-    <script src="auth.js"></script>
-    <script src="classes-nav.js"></script>
-    <script src="acces.js"></script>
+    <script src="JS/commun/theme.js"></script>
+    <script src="JS/commun/auth.js"></script>
+    <script src="JS/navigation/classes-nav.js"></script>
+    <script src="JS/pages/acces.js"></script>
 </body>
 </html>

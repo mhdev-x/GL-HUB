@@ -5,8 +5,8 @@
 # Pour chaque page publique (pas les pages admin*, google*, offline) le script :
 #   1. remplace l'ancien gros bloc <nav> ... </nav> par deux lignes :
 #          <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
-#          <script src="nav-etudiant.js"></script>
-#   2. ajoute <link rel="stylesheet" href="STYLES/nav.css"> juste avant </head>
+#          <script src="JS/navigation/nav-etudiant.js"></script>
+#   2. ajoute <link rel="stylesheet" href="STYLES/navigation/nav.css"> juste avant </head>
 #      (nav.css doit etre la DERNIERE feuille de style de la page) ;
 #   3. ajoute viewport-fit=cover dans la balise meta viewport
 #      (sans cela, env(safe-area-inset-bottom) vaut 0 sur iPhone).
@@ -29,9 +29,9 @@ SIMULATION = "--simulation" in sys.argv
 
 BLOC_NAV = (
     '<nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>\n'
-    '    <script src="nav-etudiant.js"></script>'
+    '    <script src="JS/navigation/nav-etudiant.js"></script>'
 )
-LIEN_CSS = '    <link rel="stylesheet" href="STYLES/nav.css">\n'
+LIEN_CSS = '    <link rel="stylesheet" href="STYLES/navigation/nav.css">\n'
 
 total = 0
 for chemin in sorted(glob.glob(os.path.join(DOSSIER, "*.html"))):
@@ -54,7 +54,7 @@ for chemin in sorted(glob.glob(os.path.join(DOSSIER, "*.html"))):
     actions = ["nav remplacee"]
     nouveau = html[:nav.start()] + BLOC_NAV + html[nav.end():]
 
-    if "STYLES/nav.css" not in nouveau:
+    if "STYLES/navigation/nav.css" not in nouveau:
         nouveau, n = re.subn(r"(?<!\S)(</head>)", lambda m: LIEN_CSS + m.group(1), nouveau, count=1)
         if n:
             actions.append("nav.css ajoute")
