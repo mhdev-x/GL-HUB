@@ -311,9 +311,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (error) throw error;
 
-                // Clés d'IA personnelles (cles-ia.js) : rien ne reste sur l'appareil
-                Object.keys(localStorage).filter((cle) => cle.startsWith("glhubClesIA:")).forEach((cle) => localStorage.removeItem(cle));
-
                 window.location.href = "index.html";
 
             } catch (error) {
