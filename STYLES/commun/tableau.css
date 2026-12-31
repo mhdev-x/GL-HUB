@@ -1,0 +1,150 @@
+/* ========================================================
+   TABLEAUX DE BORD : administration et gestion de classe
+   À charger après style-gl.css. Comportement : JS/commun/tableau.js
+   ======================================================== */
+
+/* ---- Titre ---- */
+/* (bandeau : style-gl.css) */
+.tete-tableau .actions-tete { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---- Chiffres clés : le premier est celui qui demande une action ---- */
+.chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 44px; }
+.chiffres-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chiffre {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 14px 0 0;
+    border: 0;
+    border-top: 3px solid var(--gl-trait);
+    border-radius: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+}
+button.chiffre { cursor: pointer; }
+a.chiffre:hover, button.chiffre:hover { border-color: var(--color-card-hover-border); }
+.chiffre-nom { font-size: 0.94rem; font-weight: 600; }
+.chiffre-valeur { margin: 6px 0 2px; font-size: 3rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.03em; }
+.chiffre-detail { color: var(--color-text-secondary); font-size: 0.88rem; }
+.chiffre-principal, a.chiffre-principal:hover, button.chiffre-principal:hover { border-color: var(--gl-plein); }
+.chiffre-principal .chiffre-valeur { color: var(--gl-plein); }
+a.chiffre-principal:hover .chiffre-nom, button.chiffre-principal:hover .chiffre-nom { text-decoration: underline; }
+
+/* ---- Panneaux côte à côte ---- */
+.grille-tableau { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 44px 64px; margin-bottom: 44px; }
+.panneau-tableau { min-width: 0; margin-bottom: 44px; }
+.grille-tableau > .panneau-tableau { margin-bottom: 0; }
+/* Ouverture par un lien : la barre du haut et les onglets restent visibles */
+.panneau-tableau { scroll-margin-top: 80px; }
+[role="tabpanel"] { scroll-margin-top: 150px; }
+.entete-panneau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.entete-panneau > div { flex: 1 1 240px; min-width: 0; }
+.panneau-tableau h2 { font-size: 1.75rem; font-weight: 800; line-height: 1.12; }
+.sous-titre { max-width: 75ch; color: var(--color-text-secondary); font-size: 0.92rem; }
+.panneau-tableau + .panneau-tableau { margin-top: 14px; }
+.grille-tableau > .panneau-tableau + .panneau-tableau { margin-top: 0; }
+
+.champ-filtre {
+    flex: 0 1 280px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 16px;
+    border: 1px solid var(--color-text-secondary);
+    border-radius: 6px;
+    background: var(--color-body-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;
+}
+
+/* ---- Barres par semaine : une seule série, donc une seule couleur ---- */
+.barres-semaines { display: flex; align-items: stretch; height: 210px; list-style: none; }
+.barres-semaines li { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; border-radius: 8px; }
+.barres-semaines .zone-barre { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%; border-bottom: 1px solid var(--color-card-border); }
+.barres-semaines .barre { width: calc(100% - 8px); max-width: 34px; border-radius: 4px 4px 0 0; background: var(--color-accent); }
+.barres-semaines .valeur { margin-bottom: 4px; font-size: 0.9rem; font-weight: 700; }
+.barres-semaines .semaine { padding-top: 7px; color: var(--color-text-secondary); font-size: 0.8rem; white-space: nowrap; }
+.barres-semaines .bulle {
+    position: absolute;
+    bottom: calc(100% - 24px);
+    left: 0;
+    z-index: 2;
+    display: none;
+    width: 150px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: var(--color-text);
+    color: var(--color-body-bg);
+    font-size: 0.84rem;
+    line-height: 1.35;
+}
+.barres-semaines li:nth-child(n + 5) .bulle { right: 0; left: auto; }
+.barres-semaines li:hover .bulle, .barres-semaines li:focus .bulle { display: block; }
+.barres-semaines li:hover .barre { background: var(--color-button-hover); }
+
+/* ---- Classes ---- */
+.ligne-classe { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--color-card-border); color: inherit; text-decoration: none; }
+.ligne-classe:hover strong { text-decoration: underline; }
+.ligne-classe strong, .ligne-classe span { display: block; }
+.ligne-classe .detail { color: var(--color-text-secondary); font-size: 0.9rem; }
+.ligne-classe .etat { flex-shrink: 0; padding: 3px 11px; border-radius: 9px; background: var(--matiere); color: var(--matiere-texte); font-size: 0.86rem; font-weight: 600; }
+.ligne-classe .etat.a-faire { background: var(--color-button-bg); color: var(--color-accent-text); }
+
+/* ---- Personnes ---- */
+.avatar-gl { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; background: var(--matiere); color: var(--matiere-texte); font-size: 0.88rem; font-weight: 700; }
+.personnes-en-ligne { display: flex; flex-wrap: wrap; gap: 8px; }
+.personne-en-ligne { display: flex; align-items: center; gap: 10px; max-width: 100%; padding: 6px 16px 6px 6px; border-radius: 6px; background: var(--gl-fond-doux); line-height: 1.3; }
+.dark-theme .personne-en-ligne { background: var(--color-body-bg); }
+.personne-en-ligne > div { min-width: 0; }
+.personne-en-ligne strong, .personne-en-ligne p { font-size: 0.92rem; overflow-wrap: anywhere; }
+.personne-en-ligne p { color: var(--color-text-secondary); font-size: 0.82rem; }
+
+/* ---- Onglets ---- */
+.onglets-tableau { position: relative; display: flex; gap: 6px; margin-bottom: 16px; padding-bottom: 2px; overflow-x: auto; scrollbar-width: none; }
+.onglets-tableau::-webkit-scrollbar { display: none; }
+.onglets-tableau [role="tab"] {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.onglets-tableau [role="tab"]:hover { background: var(--gl-fond-doux); color: var(--color-text); }
+.onglets-tableau [role="tab"][aria-selected="true"] { background: var(--color-button-bg); color: var(--color-accent-text); }
+.onglets-tableau [role="tab"]:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; }
+.onglets-tableau [aria-selected="true"]:focus-visible { outline-color: var(--color-accent-text); }
+.onglet-nombre { min-width: 24px; padding: 0 7px; border-radius: 6px; background: var(--matiere); color: var(--matiere-texte); font-size: 0.82rem; line-height: 24px; text-align: center; }
+
+/* ---- Documents par matière ---- */
+.part-matiere { display: flex; align-items: center; gap: 12px; max-width: 420px; margin-top: 6px; color: var(--color-text-secondary); font-size: 0.88rem; }
+.part-matiere .piste { flex: 1; height: 8px; border-radius: 4px; background: var(--matiere); overflow: hidden; }
+.part-matiere .remplie { display: block; height: 100%; border-radius: 4px; background: var(--color-accent); }
+.part-matiere .texte { flex: 0 0 118px; }
+
+@media (max-width: 900px) {
+    .chiffres:not(.chiffres-3) { grid-template-columns: 1fr 1fr; }
+    .grille-tableau { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    .chiffres { gap: 18px 14px; margin-bottom: 18px; }
+    .chiffre-valeur { font-size: 1.9rem; }
+    .chiffres-3 .chiffre-nom { font-size: 0.86rem; }
+    .champ-filtre { flex: 1 1 100%; }
+    /* Les initiales restent à côté du nom */
+    .avatar-gl + div { flex-basis: calc(100% - 60px); }
+    .barres-semaines { height: 180px; }
+    .barres-semaines .semaine { font-size: 0.72rem; }
+}

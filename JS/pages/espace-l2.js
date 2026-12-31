@@ -4,7 +4,7 @@
 // Réservé aux membres de la classe (et à l'admin). Les ressources sont
 // publiées par l'administrateur après dépôt par le responsable.
 //
-//  - filtres par matière et par catégorie, recherche par titre
+//  - matières en colonne (menu sur téléphone), filtre par catégorie, recherche par titre
 //  - fichiers : lecture dans l'onglet (PDF, images, texte) ou téléchargement,
 //    via l'Edge Function l2-resource-access (aucun lien partageable)
 //  - liens YouTube : miniature, puis lecteur intégré au clic
@@ -17,6 +17,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     let SLUG_CLASSE_L2 = window.GLClasse.slug;
+    let parametres = new URLSearchParams(window.location.search);
     let SEPT_JOURS = 7 * 24 * 60 * 60 * 1000;
 
     let vues = {
@@ -29,9 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let messageErreurL2 = document.querySelector("#messageErreurL2");
     let champRecherche = document.querySelector("#rechercheL2");
+    let lienPrevenir = document.querySelector("#lienPrevenir");
     let lienDeposer = document.querySelector("#lienDeposer");
     let lienGerer = document.querySelector("#lienGerer");
     let filtresMatieres = document.querySelector("#filtresMatieres");
+    let choixMatiere = document.querySelector("#choixMatiere");
+    let surtitreEspace = document.querySelector("#surtitreEspace");
+    let titreEspace = document.querySelector("#titreEspace");
+    let boutonInterroger = document.querySelector("#boutonInterroger");
     let filtresCategories = document.querySelector("#filtresCategories");
     let compteurResultats = document.querySelector("#compteurResultats");
     let grilleRessources = document.querySelector("#grilleRessources");
@@ -70,11 +76,15 @@ document.addEventListener("DOMContentLoaded", () => {
         matieres: [],
         filtreMatiere: "toutes",
         filtreCategorie: "toutes",
-        recherche: ""
+        recherche: "",
+        annonces: { liste: [], faites: new Set() },
+        optionsAnnonces: null
     };
+    let annoncesMatiere = document.querySelector("#annoncesMatiere");
 
     // ---------- Petits utilitaires ----------
     let montrerVue = (nom) => {
+        if (nom !== "espace") habillerTete(null);
         Object.keys(vues).forEach(cle => { vues[cle].hidden = cle !== nom; });
     };
 
@@ -105,7 +115,25 @@ document.addEventListener("DOMContentLoaded", () => {
         return Date.now() - date < SEPT_JOURS;
     };
 
-    let nomDeLaMatiere = (ressource) => (ressource.matieres_classe && ressource.matieres_classe.nom) || "Matière";
+    let nomDeLaMatiere = (ressource) => window.GLMatieres.nom(ressource.matieres_classe && ressource.matieres_classe.nom);
+
+
+    // En-tête : la classe, ou la matière choisie
+    let habillerTete = (matiere) => {
+        let config = window.GLClasse.config;
+        let annee = config.annee.replace("-", "–");
+        surtitreEspace.textContent = matiere ? `${config.libelle}, ${annee}` : annee;
+        titreEspace.textContent = matiere ? window.GLMatieres.nom(matiere.nom) : config.libelle;
+        if (!matiere) compteurResultats.textContent = "";
+        actualiserBoutonAssistant();
+    };
+
+    // « Interroger ce cours » : seulement si l'assistant connaît la matière choisie
+    let matiereChoisie = () => etat.matieres.find(m => m.id === etat.filtreMatiere);
+    let actualiserBoutonAssistant = () => {
+        let matiere = matiereChoisie();
+        boutonInterroger.hidden = vues.espace.hidden || !matiere || !window.GLAssistant || !window.GLAssistant.connait(matiere.slug);
+    };
 
     // Identifiant YouTube validé : jamais utilisé tel quel s'il n'a pas le bon format
     let idVideoDe = (ressource) => {
@@ -194,11 +222,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // ---------- Carte d'une ressource ----------
     let creerCarte = (ressource) => {
         let carte = document.createElement("article");
-        carte.className = "carte-ressource-l2";
+        carte.className = "ligne-ressource";
 
         let idVideo = idVideoDe(ressource);
         let corps = document.createElement("div");
-        corps.className = "corps-ressource-l2";
+        corps.className = "corps-ressource";
 
         // Miniature cliquable pour les vidéos YouTube
         if (idVideo) {
@@ -210,8 +238,8 @@ document.addEventListener("DOMContentLoaded", () => {
             image.src = window.L2Outils.urlMiniatureYoutube(idVideo, "mqdefault");
             image.alt = "";
             image.loading = "lazy";
-            image.width = 320;
-            image.height = 180;
+            image.width = 96;
+            image.height = 54;
             let lecture = document.createElement("span");
             lecture.className = "bouton-lecture-l2";
             lecture.appendChild(icone("fa-solid fa-play"));
@@ -224,10 +252,10 @@ document.addEventListener("DOMContentLoaded", () => {
             let blocIcone = document.createElement("div");
             blocIcone.className = "icone-fichier-l2";
             blocIcone.appendChild(icone(`fa-solid ${classeIcone}`));
-            corps.appendChild(blocIcone);
+            carte.appendChild(blocIcone);
         }
 
-        let titre = document.createElement("h4");
+        let titre = document.createElement("h2");
         titre.textContent = ressource.titre;
         corps.appendChild(titre);
 
@@ -239,6 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
         etiquette.textContent = LIBELLES_CATEGORIE[ressource.categorie] || ressource.categorie;
         let matiere = document.createElement("span");
         matiere.textContent = nomDeLaMatiere(ressource);
+        matiere.hidden = etat.filtreMatiere !== "toutes"; // déjà écrit dans l'en-tête
         let date = document.createElement("span");
         date.textContent = formaterDate(ressource.publie_le || ressource.cree_le);
         meta.append(etiquette, matiere, date);
@@ -293,8 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
             actions.appendChild(boutonTelecharger);
         }
 
-        corps.appendChild(actions);
-        carte.appendChild(corps);
+        carte.append(corps, actions);
         return carte;
     };
 
@@ -324,27 +352,41 @@ document.addEventListener("DOMContentLoaded", () => {
         return puce;
     };
 
+    // Remplace les boutons d'un filtre sans perdre la position au clavier
+    let remplacerPuces = (zone, puces) => {
+        let avaitLeFocus = zone.contains(document.activeElement);
+        zone.replaceChildren(...puces);
+        if (avaitLeFocus) zone.querySelector("[aria-pressed='true']").focus();
+    };
+
+    let choisirMatiere = (id) => {
+        etat.filtreMatiere = id;
+        afficher();
+    };
+
     let afficher = () => {
         // Puces de matières : le nombre tient compte de la catégorie et de la recherche en cours
         let totalMatieres = etat.ressources.filter(r => correspond(r, { ignorerMatiere: true })).length;
-        let puces = [creerPuceFiltre("Toutes les matières", totalMatieres, etat.filtreMatiere === "toutes", () => {
-            etat.filtreMatiere = "toutes";
-            afficher();
-        })];
+        let puces = [creerPuceFiltre("Toutes les matières", totalMatieres, etat.filtreMatiere === "toutes", () => choisirMatiere("toutes"))];
+        let options = [new Option(`Toutes les matières (${totalMatieres})`, "toutes")];
         etat.matieres.forEach(matiere => {
+            let nom = window.GLMatieres.nom(matiere.nom);
             let nombre = etat.ressources.filter(r => r.matiere_id === matiere.id && correspond(r, { ignorerMatiere: true })).length;
-            puces.push(creerPuceFiltre(matiere.nom, nombre, etat.filtreMatiere === matiere.id, () => {
-                etat.filtreMatiere = matiere.id;
-                afficher();
-            }));
+            puces.push(creerPuceFiltre(nom, nombre, etat.filtreMatiere === matiere.id, () => choisirMatiere(matiere.id)));
+            options.push(new Option(`${nom} (${nombre})`, matiere.id));
         });
-        filtresMatieres.replaceChildren(...puces);
+        remplacerPuces(filtresMatieres, puces);
+        afficherAnnonces();
+        choixMatiere.replaceChildren(...options);
+        choixMatiere.value = etat.filtreMatiere;
+        habillerTete(matiereChoisie());
 
         // Puces de catégories : le nombre tient compte de la matière et de la recherche en cours
-        filtresCategories.replaceChildren(...CATEGORIES.map(categorie => {
+        remplacerPuces(filtresCategories, CATEGORIES.flatMap(categorie => {
             let nombre = etat.ressources.filter(r =>
                 correspond(r, { ignorerCategorie: true }) && (categorie.valeur === "toutes" || r.categorie === categorie.valeur)
             ).length;
+            if (nombre === 0 && categorie.valeur !== "toutes" && categorie.valeur !== etat.filtreCategorie) return []; // rien à montrer
             return creerPuceFiltre(categorie.libelle, nombre, etat.filtreCategorie === categorie.valeur, () => {
                 etat.filtreCategorie = categorie.valeur;
                 afficher();
@@ -355,12 +397,49 @@ document.addEventListener("DOMContentLoaded", () => {
         grilleRessources.replaceChildren(...visibles.map(creerCarte));
         aucuneRessource.hidden = visibles.length > 0;
         aucuneRessource.textContent = etat.ressources.length === 0
-            ? "Aucune ressource n'a encore été publiée. Reviens bientôt !"
-            : "Aucune ressource ne correspond à ta recherche.";
+            ? "Aucun document n'a encore été publié. Reviens bientôt !"
+            : etat.recherche || etat.filtreCategorie !== "toutes"
+                ? "Aucun document ne correspond à ta recherche."
+                : "Pas encore de document dans cette matière.";
         compteurResultats.textContent = visibles.length === 0
-            ? ""
-            : `${visibles.length} ressource${visibles.length > 1 ? "s" : ""}`;
+            ? "Aucun document"
+            : `${visibles.length} document${visibles.length > 1 ? "s" : ""}`;
     };
+
+    // ---------- Devoirs et examens de la matière choisie ----------
+    let afficherAnnonces = () => {
+        let matiere = matiereChoisie();
+        let liste = matiere ? window.GLAnnonces.aVenir(etat.annonces.liste).filter(a => a.matiere_id === matiere.id) : [];
+        annoncesMatiere.hidden = liste.length === 0;
+        annoncesMatiere.replaceChildren();
+        if (liste.length === 0) return;
+        let titre = document.createElement("h2");
+        titre.className = "titre-section";
+        titre.textContent = "À venir";
+        annoncesMatiere.append(titre, window.GLAnnonces.creerListe(liste, etat.optionsAnnonces));
+    };
+
+    choixMatiere.addEventListener("change", () => choisirMatiere(choixMatiere.value));
+
+    boutonInterroger.addEventListener("click", () => window.GLAssistant.ouvrir(matiereChoisie().slug));
+
+    // assistant.js prévient quand l'assistant devient disponible, ou ne l'est plus.
+    // Le lien « Poser une question » de l'accueil (?assistant=1) l'ouvre une seule fois.
+    let ouvrirAssistant = parametres.get("assistant") === "1";
+    document.addEventListener("assistant-change", () => {
+        actualiserBoutonAssistant();
+        if (ouvrirAssistant && window.GLAssistant) {
+            ouvrirAssistant = false;
+            let question = null;
+            try {
+                question = sessionStorage.getItem("glhubQuestion");
+                sessionStorage.removeItem("glhubQuestion");
+            } catch (_) { /* stockage bloqué */ }
+            history.replaceState(history.state, "", window.GLClasse.url("espace-l2.html")); // recharger ne renvoie pas la question
+            if (question) window.GLAssistant.demander(parametres.get("matiere"), question);
+            else window.GLAssistant.ouvrir(parametres.get("matiere"));
+        }
+    });
 
     let minuteurRecherche = null;
     champRecherche.addEventListener("input", () => {
@@ -413,9 +492,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             lienDeposer.hidden = !(estResponsable || estAdmin);
+            lienPrevenir.hidden = lienDeposer.hidden;
             lienGerer.hidden = !estAdmin;
 
-            let [reponseRessources, reponseMatieres] = await Promise.all([
+            let [reponseRessources, reponseMatieres, annonces] = await Promise.all([
                 supabaseClient
                     .from("depots")
                     .select("id, matiere_id, titre, description, categorie, type_fichier, chemin_fichier, url, youtube_id, cree_le, publie_le, matieres_classe ( nom, ordre )")
@@ -424,17 +504,33 @@ document.addEventListener("DOMContentLoaded", () => {
                     .order("publie_le", { ascending: false }),
                 supabaseClient
                     .from("matieres_classe")
-                    .select("id, nom, ordre")
+                    .select("id, nom, slug, ordre")
                     .eq("classe_id", classe.id)
                     .order("ordre", { ascending: true })
-                    .order("nom", { ascending: true })
+                    .order("nom", { ascending: true }),
+                window.GLAnnonces.charger(classe.id, utilisateur.id).catch(e => {
+                    console.error("Annonces :", e); // les documents s'affichent quand même
+                    return { liste: [], faites: new Set() };
+                })
             ]);
             if (reponseRessources.error) throw reponseRessources.error;
             if (reponseMatieres.error) throw reponseMatieres.error;
 
             etat.ressources = reponseRessources.data || [];
+            // Sans date de publication, un document est classé à sa date de dépôt (Supabase le met en tête)
+            let dateDe = (r) => new Date(r.publie_le || r.cree_le);
+            etat.ressources.sort((a, b) => dateDe(b) - dateDe(a));
             etat.matieres = reponseMatieres.data || [];
-            etat.filtreMatiere = "toutes";
+            etat.annonces = annonces;
+            etat.optionsAnnonces = {
+                faites: annonces.faites,
+                matieres: new Map(etat.matieres.map(m => [m.id, m])),
+                idUtilisateur: utilisateur.id,
+                adresse: (m) => `${window.GLClasse.url("espace-l2.html")}${window.GLClasse.parDefaut ? "?" : "&"}matiere=${encodeURIComponent(m.slug)}`,
+                apres: afficherAnnonces
+            };
+            let demandee = etat.matieres.find(m => m.slug === parametres.get("matiere")); // lien venant de l'accueil
+            etat.filtreMatiere = demandee ? demandee.id : "toutes";
             etat.filtreCategorie = "toutes";
             etat.recherche = "";
             champRecherche.value = "";

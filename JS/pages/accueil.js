@@ -65,28 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ? String(config.annee).replace("-", "–")
             : anneeDepuisSlug(config.slug);
 
-    // Ajoute une fonctionnalité dans la liste d'une carte.
-    const ajouterFonction = (liste, icone, titre, description = "") => {
-
-        const item = document.createElement("li");
-
-        item.append(creerIcone(icone));
-
-        const texte = document.createElement("span");
-
-        texte.append(creer("strong", "", titre));
-
-        if (description) {
-            texte.append(
-                document.createTextNode(` : ${description}`)
-            );
-        }
-
-        item.append(texte);
-        liste.append(item);
-    };
-
-
     // ====================================================
     // CARTE D'UNE CLASSE (active ou archive)
     // ====================================================
@@ -96,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const estArchive = config.archive === true;
 
         // Archive dont les cours sont encore dans les pages de matières
-        // (espaceMigre: false) : on affiche la liste des matières à la place des fonctionnalités.
+        // (espaceMigre: false) : on affiche en plus la liste des matières.
         const coursDansLesMatieres = config.espaceMigre === false;
 
         const carte = creer(
@@ -133,14 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // Icône de la classe.
-        const icone = creer("div", "icone-niveau");
-
-        icone.append(creerIcone(config.icone));
-
-        carte.append(icone);
-
-
         // Année académique et nom de la classe.
         carte.append(
             creer("p", "etiquette-promotion", anneeAffichee(config))
@@ -159,19 +129,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 "p",
                 "description-espace-classe",
                 estArchive
-                    ? "Consulte les supports de l'ancienne promotion de L1. Les ressources sont gratuites pour tout compte connecté."
-                    : "Retrouve l'espace de ta promotion et les services mis à disposition de ses membres. L'accès est soumis aux modalités de validation de cette classe."
+                    ? "Les cours de l'ancienne promotion, ouverts à tout compte connecté."
+                    : "Cours, TD et emploi du temps. L'accès se fait sur demande."
             )
         );
 
 
         if (coursDansLesMatieres) {
 
-            // Récupération des matières depuis le panneau principal.
-            // Cela évite de maintenir deux listes différentes.
-            const matieres = Array.from(
-                document.querySelectorAll("#listeMatieres a[href]")
-            );
+            // Même liste que le menu Classes : une seule source, classes-nav.js.
+            const matieres = window.GLClasses ? window.GLClasses.matieresArchive() : [];
 
             if (matieres.length > 0) {
 
@@ -189,10 +156,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     const lien = creer(
                         "a",
                         "",
-                        source.textContent.trim()
+                        source.nom
                     );
 
-                    lien.href = source.getAttribute("href");
+                    lien.href = source.page;
 
                     item.append(lien);
                     liste.append(item);
@@ -201,39 +168,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 contenu.append(liste);
             }
 
-        } else {
-
-            const liste = creer("ul", "fonctions-classe");
-
-            // Fonctionnalité commune à toutes les classes.
-            ajouterFonction(
-                liste,
-                "fa-folder-open",
-                "Ressources pédagogiques",
-                "supports organisés pour la classe"
-            );
-
-            // Emploi du temps (propriété emploiDuTemps de la configuration).
-            if (config.emploiDuTemps || config.court === "l2") {
-                ajouterFonction(
-                    liste,
-                    "fa-calendar-days",
-                    "Emploi du temps",
-                    "informations et changements de cours"
-                );
-            }
-
-            // Accès encadré par un responsable.
-            if (config.gestionParResponsable) {
-                ajouterFonction(
-                    liste,
-                    "fa-user-check",
-                    "Accès encadré",
-                    "demandes et membres gérés par le responsable"
-                );
-            }
-
-            contenu.append(liste);
         }
 
         carte.append(contenu);
@@ -242,8 +176,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // Bouton d'accès : même texte et même comportement pour toutes les classes.
         const bouton = creer(
             "button",
-            "bouton-accent bouton-niveau",
-            "Accéder à cet espace"
+            "bouton-gl bouton-niveau",
+            estArchive ? "Voir les cours" : `Ouvrir la ${config.court}`
         );
 
         bouton.type = "button";
@@ -258,13 +192,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else if (coursDansLesMatieres) {
 
-                // Repli : ouvrir le panneau des matières.
-                const boutonMatieres =
-                    document.querySelector("#boutonMatieres");
-
-                if (boutonMatieres) {
-                    boutonMatieres.click();
-                }
+                // Repli : la page des matières.
+                window.location.href = "l1-2025-2026.html";
 
             } else {
 
@@ -309,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
         conteneur.append(
             creer(
                 "p",
-                "message-classes-indisponibles",
+                "message-chargement",
                 "Les espaces de classe ne sont pas disponibles pour le moment. Réessaie ultérieurement."
             )
         );
@@ -321,22 +250,4 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-
-    // ====================================================
-    // MISE À JOUR DES STATISTIQUES
-    // ====================================================
-
-    const statClasses =
-        document.querySelector("#statClasses");
-
-    if (statClasses) {
-        statClasses.textContent = String(classesActives.length);
-    }
-
-    const statArchives =
-        document.querySelector("#statArchives");
-
-    if (statArchives) {
-        statArchives.textContent = String(classesArchives.length);
-    }
 });

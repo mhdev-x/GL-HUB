@@ -11,7 +11,7 @@
     <meta name="description"
         content="Découvre l'histoire de GL HUB, ses objectifs pédagogiques, ses fonctionnalités et son ambition d'évolution vers ISI HUB.">
 
-    <meta name="theme-color" content="#0B204C">
+    <meta name="theme-color" content="#1f43d6">
 
     <meta property="og:title" content="À propos de GL HUB">
     <meta property="og:description"
@@ -40,11 +40,6 @@
         referrerpolicy="no-referrer">
 
     <!-- Feuilles de style -->
-    <link rel="stylesheet" href="STYLES/pages/index.css">
-    <link rel="stylesheet" href="STYLES/commun/theme.css">
-    <link rel="stylesheet" href="STYLES/commun/auth.css">
-    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
-    <link rel="stylesheet" href="STYLES/pages/apropos.css">
 
     <!-- Favicon et PWA -->
     <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
@@ -55,10 +50,16 @@
     <script src="JS/pwa/pwa.js" defer></script>
     <script src="JS/commun/notifications.js" defer></script>
     <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/pages/apropos.css">
     <link rel="stylesheet" href="STYLES/navigation/nav.css">
 </head>
 
-<body>
+<body class="style-gl">
 
     <!-- =====================================================
          NAVIGATION PRINCIPALE
@@ -68,819 +69,141 @@
     <script src="JS/navigation/nav-etudiant.js"></script>
 
 
-    <!-- =====================================================
-         INTRODUCTION
-    ====================================================== -->
+    <main class="container">
 
-    <header class="apropos-hero">
-
-        <div class="apropos-hero-contenu">
-
-            <span class="apropos-surtitre">
-                <i class="fa-solid fa-circle-info"></i>
-                À propos du projet
-            </span>
-
-            <h1>
-                Comprendre GL HUB,
-                <span>son histoire et son ambition.</span>
-            </h1>
-
-            <p>
-                Une initiative pédagogique née d'un besoin concret :
-                rendre les ressources universitaires plus accessibles,
-                mieux organisées et plus faciles à retrouver.
-            </p>
-
-            <div class="apropos-hero-actions">
-
-                <a href="#histoire" class="apropos-bouton-principal">
-                    Découvrir le projet
-                    <i class="fa-solid fa-arrow-down"></i>
-                </a>
-
-                <a href="#fonctionnalites" class="apropos-bouton-secondaire">
-                    Explorer les fonctionnalités
-                </a>
-
+        <header class="tete-espace tete-apropos">
+            <div>
+                <p>À propos du projet</p>
+                <h1>GL HUB, son histoire et son ambition</h1>
+                <p>Une initiative née d'un besoin concret : rendre les ressources universitaires plus accessibles, mieux organisées et plus faciles à retrouver.</p>
             </div>
+        </header>
 
-        </div>
-
-        <div class="apropos-hero-decoration" aria-hidden="true">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-
-    </header>
-
-
-    <main class="apropos-container">
-
-        <!-- =================================================
-             1. ORIGINE ET HISTOIRE
-        ================================================== -->
-
-        <section
-            class="histoire-glhub"
-            id="histoire"
-            aria-labelledby="titreHistoire">
-
-            <div class="histoire-contenu">
-
-                <span class="histoire-surtitre">
-                    <i class="fa-solid fa-book-open"></i>
-                    L'origine du projet
-                </span>
-
-                <h2 id="titreHistoire">
-                    Une initiative construite autour des besoins des étudiants
-                </h2>
-
-                <p>
-                    GL HUB est une initiative personnelle développée
-                    dans un cadre académique autour d'une idée simple :
-                    faciliter l'accès aux ressources pédagogiques
-                    et améliorer leur organisation pour les étudiants
-                    en Génie Logiciel.
-                </p>
-
-                <p>
-                    Au fil du parcours universitaire, les supports
-                    de cours, les travaux dirigés, les examens et les
-                    informations relatives aux enseignements peuvent
-                    être dispersés entre différents espaces et supports.
-                    Retrouver rapidement une ressource ou une information
-                    devient alors parfois difficile.
-                </p>
-
-                <p>
-                    GL HUB a été pensé pour répondre à ce besoin en
-                    proposant un espace numérique centralisé, organisé
-                    autour des promotions et de leurs ressources.
-                    Le projet évolue progressivement en fonction des
-                    besoins identifiés et des compétences acquises
-                    lors de son développement.
-                </p>
-
-                <blockquote class="histoire-citation">
-                    <i class="fa-solid fa-quote-left"></i>
-
-                    L'objectif n'est pas seulement de stocker des
-                    documents, mais de construire un environnement
-                    qui facilite l'apprentissage et l'organisation
-                    du parcours universitaire.
-                </blockquote>
-
-                <div class="histoire-signature">
-                    <span class="histoire-ligne"></span>
-                    Une initiative indépendante portée par un étudiant
-                    en Génie Logiciel.
-                </div>
-
+        <!-- 1. Origine -->
+        <section id="histoire" class="deux-colonnes" aria-labelledby="titreHistoire">
+            <h2 id="titreHistoire">Construit autour des besoins des étudiants</h2>
+            <div class="texte-apropos">
+                <p>Au fil du parcours universitaire, les supports de cours, les travaux dirigés, les examens et les informations sur les enseignements se dispersent entre différents espaces. Retrouver rapidement un document devient difficile.</p>
+                <p>GL HUB répond à ce besoin avec un espace centralisé, organisé autour des promotions et de leurs ressources. C'est une initiative personnelle et indépendante, portée par un étudiant en Génie Logiciel et développée dans un cadre académique. Le projet évolue avec les besoins identifiés et les compétences acquises.</p>
+                <blockquote>L'objectif n'est pas seulement de stocker des documents, mais de construire un environnement qui facilite l'apprentissage et l'organisation du parcours universitaire.</blockquote>
             </div>
-
-            <div class="histoire-reperes">
-
-                <article class="histoire-repere">
-                    <div class="repere-icone">
-                        <i class="fa-solid fa-lightbulb"></i>
-                    </div>
-
-                    <div>
-                        <span class="repere-date">Le besoin initial</span>
-                        <h3>Centraliser les ressources</h3>
-                        <p>
-                            Rassembler les supports pédagogiques
-                            dans un espace plus accessible.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="histoire-repere">
-                    <div class="repere-icone">
-                        <i class="fa-solid fa-code"></i>
-                    </div>
-
-                    <div>
-                        <span class="repere-date">Le développement</span>
-                        <h3>Construire progressivement</h3>
-                        <p>
-                            Développer les fonctionnalités et améliorer
-                            la plateforme à partir des besoins réels.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="histoire-repere histoire-repere-actuel">
-                    <div class="repere-icone">
-                        <i class="fa-solid fa-people-group"></i>
-                    </div>
-
-                    <div>
-                        <span class="repere-date">Aujourd'hui</span>
-                        <h3>Accompagner plusieurs promotions</h3>
-                        <p>
-                            Organiser les espaces pédagogiques
-                            de L1 et L2 Génie Logiciel, avec une
-                            archive dédiée à une ancienne promotion.
-                        </p>
-                    </div>
-                </article>
-
-            </div>
-
         </section>
 
-
-        <!-- =================================================
-             2. MISSION ET OBJECTIFS
-        ================================================== -->
-
-        <section
-            class="apropos-section"
-            aria-labelledby="titreMission">
-
-            <div class="section-entete">
-
-                <span class="section-surtitre">
-                    <i class="fa-solid fa-bullseye"></i>
-                    Notre mission
-                </span>
-
-                <h2 id="titreMission">
-                    Pourquoi GL HUB existe ?
-                </h2>
-
-                <p>
-                    Mettre le numérique au service de l'organisation
-                    pédagogique et de la progression des étudiants.
-                </p>
-
-            </div>
-
-            <div class="mission-grille">
-
-                <article class="mission-carte">
-                    <div class="mission-icone">
-                        <i class="fa-solid fa-folder-open"></i>
-                    </div>
-
-                    <h3>Centraliser</h3>
-
-                    <p>
-                        Regrouper les cours, TD, examens et autres
-                        supports pédagogiques dans des espaces
-                        organisés par promotion.
-                    </p>
-                </article>
-
-                <article class="mission-carte">
-                    <div class="mission-icone">
-                        <i class="fa-solid fa-clock"></i>
-                    </div>
-
-                    <h3>Faciliter l'organisation</h3>
-
-                    <p>
-                        Permettre aux étudiants de retrouver plus
-                        facilement leur emploi du temps et les
-                        informations utiles à leur classe.
-                    </p>
-                </article>
-
-                <article class="mission-carte">
-                    <div class="mission-icone">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-
-                    <h3>Accompagner l'apprentissage</h3>
-
-                    <p>
-                        Mettre à disposition un environnement
-                        pédagogique qui encourage la consultation
-                        des supports et le travail personnel.
-                    </p>
-                </article>
-
-                <article class="mission-carte">
-                    <div class="mission-icone">
-                        <i class="fa-solid fa-mobile-screen-button"></i>
-                    </div>
-
-                    <h3>Rendre accessible</h3>
-
-                    <p>
-                        Proposer une plateforme utilisable sur
-                        ordinateur, tablette et téléphone,
-                        avec une possibilité d'installation.
-                    </p>
-                </article>
-
-            </div>
-
+        <!-- 2. Fonctionnalités -->
+        <section id="fonctionnalites" aria-labelledby="titreFonctionnalites">
+            <h2 id="titreFonctionnalites">Ce que GL HUB propose aujourd'hui</h2>
+            <ul class="grille-fonctions">
+                <li>
+                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                    <h3>Espaces de classe</h3>
+                    <p>Un espace pour la L1 et un pour la L2 Génie Logiciel, plus l'archive L1 2025-2026.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <h3>Cours, TD et examens</h3>
+                    <p>Les documents de chaque matière, à lire en ligne ou à télécharger.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                    <h3>Assistant de cours</h3>
+                    <p>Une IA gratuite qui répond à partir des documents de la matière et indique les pages utilisées.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                    <h3>Emploi du temps</h3>
+                    <p>Le planning de la semaine, avec les cours modifiés ou annulés.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-bell" aria-hidden="true"></i>
+                    <h3>Notifications</h3>
+                    <p>Une alerte pour les nouveaux documents et les changements d'horaire.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                    <h3>Application installable</h3>
+                    <p>GL HUB s'ajoute à l'écran d'accueil du téléphone ou de l'ordinateur.</p>
+                </li>
+            </ul>
         </section>
 
-
-        <!-- =================================================
-             3. FONCTIONNALITÉS DISPONIBLES
-        ================================================== -->
-
-        <section
-            class="apropos-section fonctionnalites-section"
-            id="fonctionnalites"
-            aria-labelledby="titreFonctionnalites">
-
-            <div class="section-entete">
-
-                <span class="section-surtitre">
-                    <i class="fa-solid fa-layer-group"></i>
-                    La plateforme aujourd'hui
-                </span>
-
-                <h2 id="titreFonctionnalites">
-                    Ce que GL HUB propose actuellement
-                </h2>
-
-                <p>
-                    Les fonctionnalités présentées ci-dessous
-                    correspondent aux espaces et services intégrés
-                    à la plateforme.
-                </p>
-
-            </div>
-
-            <div class="fonctionnalites-grille">
-
-                <article class="fonctionnalite-carte">
-                    <div class="fonctionnalite-icone">
-                        <i class="fa-solid fa-people-group"></i>
-                    </div>
-
-                    <div class="fonctionnalite-contenu">
-                        <span class="fonctionnalite-categorie">
-                            Organisation
-                        </span>
-
-                        <h3>Espaces de classe</h3>
-
-                        <p>
-                            Des espaces organisés par promotion
-                            pour retrouver les services et les
-                            ressources correspondant à son niveau.
-                        </p>
-
-                        <ul>
-                            <li>L1 Génie Logiciel</li>
-                            <li>L2 Génie Logiciel</li>
-                            <li>Archive L1 2025-2026</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="fonctionnalite-carte">
-                    <div class="fonctionnalite-icone">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-
-                    <div class="fonctionnalite-contenu">
-                        <span class="fonctionnalite-categorie">
-                            Apprentissage
-                        </span>
-
-                        <h3>Ressources pédagogiques</h3>
-
-                        <p>
-                            Un espace destiné à regrouper les documents
-                            utiles aux enseignements et aux révisions.
-                        </p>
-
-                        <ul>
-                            <li>Cours</li>
-                            <li>Travaux dirigés (TD)</li>
-                            <li>Examens et supports de révision</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="fonctionnalite-carte">
-                    <div class="fonctionnalite-icone">
-                        <i class="fa-solid fa-calendar-days"></i>
-                    </div>
-
-                    <div class="fonctionnalite-contenu">
-                        <span class="fonctionnalite-categorie">
-                            Organisation
-                        </span>
-
-                        <h3>Emploi du temps</h3>
-
-                        <p>
-                            Retrouver les informations relatives
-                            à l'organisation des enseignements
-                            dans l'espace de sa promotion.
-                        </p>
-
-                        <ul>
-                            <li>Consultation du planning</li>
-                            <li>Suivi des modifications</li>
-                            <li>Mise à jour des informations</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="fonctionnalite-carte">
-                    <div class="fonctionnalite-icone">
-                        <i class="fa-solid fa-bell"></i>
-                    </div>
-
-                    <div class="fonctionnalite-contenu">
-                        <span class="fonctionnalite-categorie">
-                            Information
-                        </span>
-
-                        <h3>Notifications</h3>
-
-                        <p>
-                            Des notifications peuvent informer
-                            les utilisateurs de certains changements
-                            et nouveautés disponibles sur la plateforme.
-                        </p>
-
-                        <ul>
-                            <li>Nouvelles ressources</li>
-                            <li>Modifications de l'emploi du temps</li>
-                            <li>Informations liées à l'espace de classe</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="fonctionnalite-carte">
-                    <div class="fonctionnalite-icone">
-                        <i class="fa-solid fa-mobile-screen"></i>
-                    </div>
-
-                    <div class="fonctionnalite-contenu">
-                        <span class="fonctionnalite-categorie">
-                            Accessibilité
-                        </span>
-
-                        <h3>Application installable</h3>
-
-                        <p>
-                            GL HUB est une Progressive Web App (PWA).
-                            Sur les appareils et navigateurs compatibles,
-                            elle peut être installée pour un accès
-                            plus direct.
-                        </p>
-
-                        <ul>
-                            <li>Accès depuis l'écran d'accueil</li>
-                            <li>Interface adaptée aux mobiles</li>
-                            <li>Expérience proche d'une application</li>
-                        </ul>
-                    </div>
-                </article>
-
-            </div>
-
+        <!-- 3. Vision : ISI HUB -->
+        <section id="vision" aria-labelledby="titreVision">
+            <h2 id="titreVision">De GL HUB vers ISI HUB</h2>
+            <p class="intro-apropos">GL HUB est le point de départ d'une idée plus large : un environnement numérique capable d'accompagner, à terme, les étudiants de plusieurs filières de l'ISI Keur Massar. ISI HUB est une vision, pas une fonctionnalité disponible.</p>
+            <ol class="etapes-vision">
+                <li>
+                    <strong>GL HUB</strong>
+                    <span class="badge-etat etat-ok">Projet existant</span>
+                    <p>Développer et améliorer les espaces pédagogiques dédiés au Génie Logiciel.</p>
+                </li>
+                <li>
+                    <strong>Consolidation</strong>
+                    <span class="badge-etat">Perspective d'évolution</span>
+                    <p>Renforcer les fonctionnalités, améliorer l'expérience et structurer l'architecture du projet.</p>
+                </li>
+                <li>
+                    <strong>ISI HUB</strong>
+                    <span class="badge-etat">Vision future</span>
+                    <p>Étudier une ouverture à d'autres filières, avec des espaces adaptés à leurs besoins.</p>
+                </li>
+            </ol>
+            <p class="precision-apropos">ISI HUB est une ambition indépendante. GL HUB n'est pas une plateforme institutionnelle officielle de l'ISI Keur Massar.</p>
         </section>
 
-
-        <!-- =================================================
-             4. VISION FUTURE : ISI HUB
-        ================================================== -->
-
-        <section
-            class="ambition-etablissement"
-            id="vision"
-            aria-labelledby="titreVision">
-
-            <div class="ambition-entete">
-
-                <span class="ambition-surtitre">
-                    <i class="fa-solid fa-rocket"></i>
-                    Voir plus loin
-                </span>
-
-                <h2 id="titreVision">
-                    De GL HUB vers ISI HUB : une ambition plus large
-                </h2>
-
-                <p>
-                    GL HUB constitue le point de départ d'une réflexion
-                    plus ambitieuse : imaginer, à terme, un environnement
-                    numérique capable d'accompagner les étudiants
-                    de plusieurs filières de l'ISI Keur Massar.
-                </p>
-
-                <p>
-                    Cette perspective porte le nom de
-                    <strong>ISI HUB</strong>. Elle représente une vision
-                    d'évolution et non une fonctionnalité actuellement
-                    disponible.
-                </p>
-
+        <!-- 4. Installation -->
+        <section id="installation" class="deux-colonnes" aria-labelledby="titreInstallation">
+            <div>
+                <h2 id="titreInstallation">Installe GL HUB sur ton appareil</h2>
+                <p class="intro-apropos">GL HUB est une application web progressive (PWA) : elle s'ouvre dans le navigateur et peut aussi s'installer, pour la retrouver sans chercher son adresse.</p>
+                <p class="intro-apropos">Utilise un navigateur récent et l'adresse officielle, pas le navigateur intégré d'une messagerie. Une connexion Internet reste nécessaire pour les données en ligne.</p>
             </div>
-
-            <div class="ambition-etapes">
-
-                <article class="ambition-etape ambition-etape-actuelle">
-
-                    <div class="ambition-numero">
-                        <i class="fa-solid fa-check"></i>
-                    </div>
-
-                    <div>
-                        <h3>GL HUB</h3>
-
-                        <p>
-                            Développer et améliorer les espaces
-                            pédagogiques dédiés au Génie Logiciel.
-                        </p>
-
-                        <span class="ambition-statut">
-                            Projet existant
-                        </span>
-                    </div>
-
-                </article>
-
-                <article class="ambition-etape">
-
-                    <div class="ambition-numero">
-                        <i class="fa-solid fa-code-branch"></i>
-                    </div>
-
-                    <div>
-                        <h3>Consolidation</h3>
-
-                        <p>
-                            Renforcer les fonctionnalités, améliorer
-                            l'expérience utilisateur et structurer
-                            progressivement l'architecture du projet.
-                        </p>
-
-                        <span class="ambition-statut">
-                            Perspective d'évolution
-                        </span>
-                    </div>
-
-                </article>
-
-                <article class="ambition-etape">
-
-                    <div class="ambition-numero">
-                        <i class="fa-solid fa-building-columns"></i>
-                    </div>
-
-                    <div>
-                        <h3>ISI HUB</h3>
-
-                        <p>
-                            Étudier une ouverture à d'autres filières
-                            et proposer, à terme, des espaces adaptés
-                            à leurs besoins pédagogiques.
-                        </p>
-
-                        <span class="ambition-statut">
-                            Vision future
-                        </span>
-                    </div>
-
-                </article>
-
-            </div>
-
-            <p class="ambition-precision">
-                ISI HUB est une ambition de développement indépendante.
-                GL HUB ne constitue pas une plateforme institutionnelle
-                officielle de l'ISI Keur Massar.
-            </p>
-
-            <p class="ambition-conclusion">
-                Commencer à une échelle maîtrisable, apprendre,
-                améliorer et construire progressivement.
-            </p>
-
-        </section>
-
-
-        <!-- =================================================
-             5. INSTALLATION DE GL HUB
-        ================================================== -->
-
-        <section
-            class="installation-section"
-            id="installation"
-            aria-labelledby="titreInstallation">
-
-            <div class="section-entete">
-
-                <span class="section-surtitre">
-                    <i class="fa-solid fa-download"></i>
-                    Toujours à portée de main
-                </span>
-
-                <h2 id="titreInstallation">
-                    Installe GL HUB sur ton appareil
-                </h2>
-
-                <p>
-                    GL HUB peut être installé comme une application
-                    web progressive (PWA) sur les appareils compatibles.
-                    Tu peux ainsi retrouver la plateforme depuis
-                    ton écran d'accueil ou ton bureau.
-                </p>
-
-            </div>
-
-            <div class="installation-introduction">
-
-                <div class="installation-intro-icone">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                </div>
-
-                <div>
-                    <h3>Qu'est-ce qu'une PWA ?</h3>
-
-                    <p>
-                        Une Progressive Web App est une application
-                        accessible depuis un navigateur, qui peut
-                        également être installée sur certains appareils.
-                        Elle permet d'accéder à GL HUB sans devoir
-                        rechercher son adresse à chaque utilisation.
-                    </p>
-                </div>
-
-            </div>
-
-
-            <div class="installation-appareils">
-
-                <!-- ANDROID -->
-
-                <article class="installation-carte">
-
-                    <div class="installation-carte-entete">
-                        <div class="installation-appareil-icone">
-                            <i class="fa-brands fa-android"></i>
-                        </div>
-
-                        <div>
-                            <span>Smartphone et tablette</span>
-                            <h3>Android</h3>
-                        </div>
-                    </div>
-
-                    <p>
-                        Avec Google Chrome, ouvre GL HUB puis :
-                    </p>
-
+            <div>
+                <details class="guide-appareil">
+                    <summary><i class="fa-brands fa-android" aria-hidden="true"></i>Android</summary>
                     <ol>
+                        <li>Ouvre GL HUB dans Google Chrome.</li>
                         <li>Appuie sur le menu à trois points.</li>
-                        <li>
-                            Sélectionne
-                            <strong>Installer l'application</strong>
-                            ou <strong>Ajouter à l'écran d'accueil</strong>,
-                            selon ce que propose le navigateur.
-                        </li>
-                        <li>Confirme l'installation si nécessaire.</li>
-                        <li>Retrouve GL HUB depuis ton écran d'accueil.</li>
+                        <li>Choisis <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</li>
+                        <li>Confirme : GL HUB apparaît sur ton écran d'accueil.</li>
                     </ol>
-
-                    <p class="installation-note">
-                        <i class="fa-solid fa-circle-info"></i>
-                        Le libellé peut varier selon le navigateur
-                        et le modèle du téléphone.
-                    </p>
-
-                </article>
-
-
-                <!-- IPHONE / IPAD -->
-
-                <article class="installation-carte">
-
-                    <div class="installation-carte-entete">
-                        <div class="installation-appareil-icone">
-                            <i class="fa-brands fa-apple"></i>
-                        </div>
-
-                        <div>
-                            <span>iPhone et iPad</span>
-                            <h3>iOS / iPadOS</h3>
-                        </div>
-                    </div>
-
-                    <p>
-                        Avec Safari, ouvre GL HUB puis :
-                    </p>
-
+                    <p>Le libellé peut varier selon le navigateur et le modèle du téléphone.</p>
+                </details>
+                <details class="guide-appareil">
+                    <summary><i class="fa-brands fa-apple" aria-hidden="true"></i>iPhone et iPad</summary>
                     <ol>
+                        <li>Ouvre GL HUB dans Safari.</li>
                         <li>Appuie sur le bouton de partage.</li>
-                        <li>
-                            Fais défiler les options et choisis
-                            <strong>Sur l'écran d'accueil</strong>.
-                        </li>
-                        <li>Vérifie le nom proposé pour l'application.</li>
-                        <li>Appuie sur <strong>Ajouter</strong>.</li>
+                        <li>Choisis <strong>Sur l'écran d'accueil</strong>.</li>
+                        <li>Vérifie le nom, puis appuie sur <strong>Ajouter</strong>.</li>
                     </ol>
-
-                    <p class="installation-note">
-                        <i class="fa-solid fa-circle-info"></i>
-                        Sur iPhone et iPad, privilégie Safari
-                        pour effectuer cette installation.
-                    </p>
-
-                </article>
-
-
-                <!-- WINDOWS -->
-
-                <article class="installation-carte">
-
-                    <div class="installation-carte-entete">
-                        <div class="installation-appareil-icone">
-                            <i class="fa-brands fa-windows"></i>
-                        </div>
-
-                        <div>
-                            <span>Ordinateur</span>
-                            <h3>Windows</h3>
-                        </div>
-                    </div>
-
-                    <p>
-                        Avec Google Chrome ou Microsoft Edge :
-                    </p>
-
+                    <p>Sur iPhone et iPad, privilégie Safari pour cette installation.</p>
+                </details>
+                <details class="guide-appareil">
+                    <summary><i class="fa-brands fa-windows" aria-hidden="true"></i>Windows</summary>
                     <ol>
-                        <li>Ouvre GL HUB dans le navigateur.</li>
-                        <li>
-                            Recherche l'icône d'installation
-                            dans la barre d'adresse.
-                        </li>
-                        <li>
-                            Tu peux également consulter le menu
-                            du navigateur et rechercher
-                            <strong>Installer GL HUB</strong>.
-                        </li>
+                        <li>Ouvre GL HUB dans Google Chrome ou Microsoft Edge.</li>
+                        <li>Clique sur l'icône d'installation dans la barre d'adresse.</li>
+                        <li>Si tu ne la vois pas, cherche <strong>Installer GL HUB</strong> dans le menu du navigateur.</li>
                         <li>Confirme l'installation.</li>
                     </ol>
-
-                    <p class="installation-note">
-                        <i class="fa-solid fa-circle-info"></i>
-                        L'option apparaît lorsque le navigateur
-                        reconnaît les critères d'installation de la PWA.
-                    </p>
-
-                </article>
-
-
-                <!-- MACOS -->
-
-                <article class="installation-carte">
-
-                    <div class="installation-carte-entete">
-                        <div class="installation-appareil-icone">
-                            <i class="fa-solid fa-laptop"></i>
-                        </div>
-
-                        <div>
-                            <span>Ordinateur Apple</span>
-                            <h3>macOS</h3>
-                        </div>
-                    </div>
-
-                    <p>
-                        Selon le navigateur utilisé :
-                    </p>
-
+                    <p>L'option apparaît quand le navigateur reconnaît que GL HUB est installable.</p>
+                </details>
+                <details class="guide-appareil">
+                    <summary><i class="fa-solid fa-laptop" aria-hidden="true"></i>Mac</summary>
                     <ol>
-                        <li>Ouvre GL HUB dans Chrome ou Edge.</li>
-                        <li>
-                            Recherche l'option d'installation
-                            dans la barre d'adresse ou le menu.
-                        </li>
-                        <li>
-                            Avec Safari sur macOS Sonoma 14 ou une version ultérieure,
-                            tu peux utiliser
-                            <strong>Fichier &gt; Ajouter au Dock</strong>.
-                        </li>
+                        <li>Avec Chrome ou Edge : cherche l'option d'installation dans la barre d'adresse ou le menu.</li>
+                        <li>Avec Safari (macOS Sonoma 14 ou plus récent) : <strong>Fichier &gt; Ajouter au Dock</strong>.</li>
                         <li>Confirme l'ajout de l'application.</li>
                     </ol>
-
-                    <p class="installation-note">
-                        <i class="fa-solid fa-circle-info"></i>
-                        Les possibilités dépendent de la version
-                        de macOS et du navigateur.
-                    </p>
-
-                </article>
-
+                    <p>Les possibilités dépendent de la version de macOS et du navigateur.</p>
+                </details>
             </div>
-
-
-            <div class="installation-conseil">
-
-                <i class="fa-solid fa-lightbulb"></i>
-
-                <div>
-                    <h3>Quelques conseils avant l'installation</h3>
-
-                    <ul>
-                        <li>
-                            Utilise une version récente de ton navigateur.
-                        </li>
-                        <li>
-                            Accède à GL HUB depuis son adresse officielle
-                            et non depuis le navigateur intégré d'une
-                            application de messagerie.
-                        </li>
-                        <li>
-                            Si l'option d'installation n'apparaît pas,
-                            vérifie la compatibilité du navigateur
-                            et les conditions d'installation.
-                        </li>
-                        <li>
-                            L'installation ne remplace pas une connexion
-                            Internet pour les fonctionnalités qui
-                            nécessitent des données en ligne.
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-
         </section>
 
-
-        <!-- =================================================
-             6. CONCLUSION ET RETOUR
-        ================================================== -->
-
-        <section class="apropos-conclusion">
-
-            <div class="conclusion-icone">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div>
-
-            <h2>
-                GL HUB évolue avec ses utilisateurs.
-            </h2>
-
-            <p>
-                Chaque amélioration est une occasion de rendre
-                la plateforme plus utile, plus accessible
-                et mieux adaptée aux besoins pédagogiques.
-            </p>
-
-            <a href="index.html" class="conclusion-bouton">
-                <i class="fa-solid fa-arrow-left"></i>
-                Retour à l'accueil
-            </a>
-
-        </section>
+        <div class="fin-apropos">
+            <a href="index.html" class="bouton-gl">Retour à l'accueil</a>
+            <a href="contact.html" class="bouton-accent bouton-clair">Me contacter</a>
+        </div>
 
     </main>
 
@@ -900,7 +223,7 @@
          PIED DE PAGE
     ====================================================== -->
 
-    <footer class="apropos-footer">
+    <footer>
 
         <p>
             &copy; 2026 GL HUB.

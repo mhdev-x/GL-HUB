@@ -242,6 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
         badge.textContent = estResponsable ? "Responsable" : "Étudiant";
         ligneRole.append(badge, ` Membre depuis le ${formaterDate(membre.date_ajout)}`);
         infos.append(titre, ligneRole);
+        carte.appendChild(window.GLTableau.avatar(nom));
 
         let actions = document.createElement("div");
         actions.className = "gc-actions";
@@ -421,6 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
             let traitees = demandes.filter(d => d.statut !== "en_attente").slice(0, 20);
 
             statDemandes.textContent = enAttente.length;
+            window.GLTableau.compter("demandes", enAttente.length);
             statMembres.textContent = membres.length;
             statMatieres.textContent = etat.matieres.length;
 

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/commun/supabaseClient.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
+    <title>GL HUB - L1 Génie Logiciel 2025-2026</title>
+
+    <meta name="description" content="Les cinq matières de la L1 Génie Logiciel 2025-2026 : cours et TD en accès gratuit pour les étudiants connectés.">
+    <link rel="canonical" href="https://www.glhub.app/l1-2025-2026.html">
+
+    <meta property="og:title" content="GL HUB - L1 Génie Logiciel 2025-2026">
+    <meta property="og:description" content="Les cinq matières de la L1 Génie Logiciel 2025-2026 : cours et TD en accès gratuit pour les étudiants connectés.">
+    <meta property="og:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
+    <meta property="og:image:alt" content="GL HUB, plateforme éducative pour les étudiants en Génie Logiciel">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.glhub.app/l1-2025-2026.html">
+    <meta property="og:site_name" content="GL HUB">
+    <meta property="og:locale" content="fr_FR">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GL HUB - L1 Génie Logiciel 2025-2026">
+    <meta name="twitter:description" content="Les cinq matières de la L1 Génie Logiciel 2025-2026 : cours et TD en accès gratuit pour les étudiants connectés.">
+    <meta name="twitter:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f43d6">
+    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
+    <script src="JS/pwa/pwa.js" defer></script>
+    <script src="JS/commun/notifications.js" defer></script>
+    <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/pages/matiere.css">
+    <link rel="stylesheet" href="STYLES/navigation/nav.css">
+</head>
+<body class="style-gl">
+
+    <!-- ===================== BARRE DE NAVIGATION ===================== -->
+    <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
+    <script src="JS/navigation/nav-etudiant.js"></script>
+
+    <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
+    <div id="voileAuth" class="voile"></div>
+    <div id="modaleAuth" class="modale">
+            <!-- Contenu construit par auth.js : un seul bouton, "Continuer avec Google" -->
+        </div>
+
+    <!-- ===================== CONTENU PRINCIPAL ===================== -->
+    <main class="container">
+
+        <div class="tete-espace">
+            <div>
+                <p>Année 2025-2026, accès gratuit</p>
+                <h1>L1 Génie Logiciel</h1>
+                <p>Choisis une matière pour voir ses cours et ses TD. Il suffit d'être connecté pour les ouvrir.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Matières</h2>
+        <ul class="choix-matieres">
+            <li>
+                <a href="langageC.html">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-bug"></i></span>
+                    <span class="nom-matiere">Langage C</span>
+                    <span class="nombre-documents">7 cours, 7 TD</span>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a href="systemedExploitation.html">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-brands fa-windows"></i></span>
+                    <span class="nom-matiere">Système d'exploitation</span>
+                    <span class="nombre-documents">6 cours, 3 TD</span>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a href="technologieWeb.html">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
+                    <span class="nom-matiere">Technologies web</span>
+                    <span class="nombre-documents">12 cours, 4 TD</span>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a href="basedeDonnees.html">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
+                    <span class="nom-matiere">Base de données</span>
+                    <span class="nombre-documents">4 cours, 2 TD</span>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a href="algo.html">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+                    <span class="nom-matiere">Algorithmique</span>
+                    <span class="nombre-documents">7 cours, 5 TD</span>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+
+    </main>
+
+    <!-- ===================== PIED DE PAGE ===================== -->
+    <footer>
+
+        <p>
+            &copy; 2026 GL HUB.
+            Projet personnel développé dans un cadre académique.
+        </p>
+
+        <p>
+            Une initiative indépendante, sans représentation
+            institutionnelle officielle.
+        </p>
+
+        <p>
+            <a href="apropos.html">À propos du projet</a>
+            <span aria-hidden="true"> · </span>
+            <a href="contact.html">Contact</a>
+        </p>
+
+    </footer>
+
+    <script src="JS/commun/theme.js"></script>
+    <script src="JS/commun/auth.js"></script>
+    <script src="JS/navigation/classes-nav.js"></script>
+</body>
+</html>

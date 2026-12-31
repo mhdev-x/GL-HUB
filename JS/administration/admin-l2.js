@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let adapterTextesDeLaPage = () => {
         if (COURT === "L2") return;
         document.title = document.title.replace(/\bL2\b/g, COURT);
-        document.querySelectorAll(".site-header span, h2.section-title").forEach(element => {
+        document.querySelectorAll(".panneau-tableau h2").forEach(element => {
             element.childNodes.forEach(noeud => {
                 if (noeud.nodeType === Node.TEXT_NODE) {
                     noeud.textContent = noeud.textContent.replace(/\bL2\b/g, COURT);
@@ -44,13 +44,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     let listeDemandes = document.querySelector("#listeDemandes");
     let listeMembres = document.querySelector("#listeMembres");
     let listeHistoriqueL2 = document.querySelector("#listeHistoriqueL2");
-    let statEnAttenteL2 = document.querySelector("#statEnAttenteL2");
+    let blocDepots = document.querySelector("#blocDepots");
     let statMembresL2 = document.querySelector("#statMembresL2");
-    let statResponsablesL2 = document.querySelector("#statResponsablesL2");
     let messageAdminL2 = document.querySelector("#messageAdminL2");
     let boutonActualiserL2 = document.querySelector("#boutonActualiserL2");
     let boutonDeconnexionAdmin = document.querySelector("#boutonDeconnexionAdmin");
-    let statDepotsL2 = document.querySelector("#statDepotsL2");
     let listeDepots = document.querySelector("#listeDepots");
     let listePublieesL2 = document.querySelector("#listePublieesL2");
     let listeMatieresL2 = document.querySelector("#listeMatieresL2");
@@ -290,7 +288,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
     };
 
-    let creerCarteMatiere = (matiere) => {
+    let creerCarteMatiere = (matiere, nombre, maximum) => {
         let carte = document.createElement("div");
         carte.className = "carte-paiement";
 
@@ -298,7 +296,21 @@ document.addEventListener("DOMContentLoaded", async () => {
         blocInfos.className = "infos-paiement";
         let titre = document.createElement("h4");
         titre.textContent = matiere.nom;
-        blocInfos.appendChild(titre);
+
+        // Barre : part de la matière la mieux fournie
+        let part = document.createElement("div");
+        part.className = "part-matiere";
+        let texte = document.createElement("span");
+        texte.className = "texte";
+        texte.textContent = nombre === 0 ? "Aucun document" : `${nombre} document${nombre > 1 ? "s" : ""}`;
+        let piste = document.createElement("span");
+        piste.className = "piste";
+        let remplie = document.createElement("span");
+        remplie.className = "remplie";
+        remplie.style.width = `${Math.round(nombre / maximum * 100)}%`;
+        piste.appendChild(remplie);
+        part.append(texte, piste);
+        blocInfos.append(titre, part);
 
         let boutonSupprimer = creerBouton("bouton-mini bouton-mini-danger", "fa-solid fa-trash", "Supprimer", () => {
             supprimerMatiere(matiere, [boutonSupprimer]);
@@ -572,7 +584,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
 
         actions.append(boutonRole, boutonRetirer);
-        carte.append(blocInfos, actions);
+        carte.append(window.GLTableau.avatar(nomMembre), blocInfos, actions);
         return carte;
     };
 
@@ -640,7 +652,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     .order("ajoute_le", { ascending: true }),
                 supabaseClient
                     .from("depots")
-                    .select("id, depose_par, titre, description, categorie, type_fichier, chemin_fichier, url, youtube_id, statut, cree_le, matieres_classe ( nom )")
+                    .select("id, matiere_id, depose_par, titre, description, categorie, type_fichier, chemin_fichier, url, youtube_id, statut, cree_le, matieres_classe ( nom )")
                     .eq("classe_id", classeL2.id)
                     .in("statut", ["en_attente", "publie"])
                     .order("cree_le", { ascending: false }),
@@ -680,12 +692,30 @@ document.addEventListener("DOMContentLoaded", async () => {
             let enAttente = demandes.filter(d => d.statut === "en_attente");
             let traitees = demandes.filter(d => d.statut !== "en_attente").slice(0, 30);
             let depotsAValider = depots.filter(d => d.statut === "en_attente");
-            let ressourcesPubliees = depots.filter(d => d.statut === "publie").slice(0, 50);
+            let ressourcesPubliees = depots.filter(d => d.statut === "publie");
 
-            statEnAttenteL2.textContent = enAttente.length;
-            statDepotsL2.textContent = depotsAValider.length;
+            let documentsParMatiere = {};
+            ressourcesPubliees.forEach(d => { documentsParMatiere[d.matiere_id] = (documentsParMatiere[d.matiere_id] || 0) + 1; });
+            let plusGrandNombre = Math.max(1, ...Object.values(documentsParMatiere));
+
+            // Chiffres clés
+            let ecrire = (id, texte) => { document.querySelector(id).textContent = texte; };
+            let accorder = (nombre, mot) => `${nombre} ${mot}${nombre > 1 ? "s" : ""}`;
+            let responsables = membres.filter(m => m.role === "responsable").length;
+            let sansDocument = matieres.filter(m => !documentsParMatiere[m.id]).length;
+            let aTraiter = enAttente.length + depotsAValider.length;
+            ecrire("#statATraiterL2", aTraiter);
+            ecrire("#detailATraiterL2", aTraiter === 0
+                ? "Tout est à jour"
+                : `${accorder(enAttente.length, "demande")}, ${accorder(depotsAValider.length, "dépôt")}`);
             statMembresL2.textContent = membres.length;
-            statResponsablesL2.textContent = membres.filter(m => m.role === "responsable").length;
+            ecrire("#detailMembresL2", responsables === 0 ? "Aucun responsable" : `Dont ${accorder(responsables, "responsable")}`);
+            ecrire("#statDocumentsL2", ressourcesPubliees.length);
+            ecrire("#detailDocumentsL2", ressourcesPubliees.length === 0 ? "Aucun pour le moment" : `Dernier le ${new Date(ressourcesPubliees[0].cree_le).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}`);
+            ecrire("#statMatieresL2", matieres.length);
+            ecrire("#detailMatieresL2", sansDocument === 0 ? "Toutes ont un document" : `${sansDocument} sans document`);
+            window.GLTableau.compter("a-traiter", aTraiter);
+            blocDepots.hidden = depotsAValider.length === 0;   // anciens dépôts seulement : souvent vide
 
             // Dépôts à valider (les plus anciens d'abord)
             if (depotsAValider.length === 0) {
@@ -706,7 +736,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (matieres.length === 0) {
                 listeMatieresL2.replaceChildren(messageVide("Aucune matière pour le moment : ajoute la première ci-dessus."));
             } else {
-                listeMatieresL2.replaceChildren(...matieres.map(creerCarteMatiere));
+                listeMatieresL2.replaceChildren(...matieres.map(m => creerCarteMatiere(m, documentsParMatiere[m.id] || 0, plusGrandNombre)));
             }
 
             if (membres.length === 0) {

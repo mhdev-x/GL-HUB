@@ -29,6 +29,7 @@
     const PAGE_ACCES = "acces-l2.html";
     const PAGE_ESPACE = "espace-l2.html";
     const PAGE_GESTION = "gestion-classe.html";
+    const PAGE_ARCHIVE = "l1-2025-2026.html";   // matières de la L1 2025-2026
 
     // Pages dont les liens dépendent de la classe sélectionnée.
 
@@ -37,7 +38,9 @@
         "espace-l2.html",
         "responsable-l2.html",
         "emploi-du-temps-l2.html",
-        "gestion-classe.html"
+        "gestion-classe.html",
+        "infos.html",
+        "annoncer.html"
     ];
 
 
@@ -149,7 +152,71 @@
     // API GLOBALE DES CLASSES
     // ====================================================
 
+    // ----- La classe de l'étudiant -----
+    // Les pages de classe la connaissent par leur adresse. Ailleurs (accueil, profil...),
+    // on garde la dernière ouverte sur cet appareil, vérifiée avec ses vraies classes.
+
+    const CLE_MA_CLASSE = "glhubMaClasse";
+
+    const lireMaClasse = () => {
+        try {
+            return localStorage.getItem(CLE_MA_CLASSE);
+        } catch (_) {
+            return null;                       // stockage bloqué
+        }
+    };
+
+    const retenirMaClasse = (slug) => {
+        try {
+            if (slug) localStorage.setItem(CLE_MA_CLASSE, slug);
+            else localStorage.removeItem(CLE_MA_CLASSE);
+        } catch (_) { /* pas grave : elle sera cherchée à nouveau */ }
+        if (window.GLNav) {
+            window.GLNav.lierClasse((page) => url(page, slug || configCourante.slug));
+        }
+    };
+
+    // Les classes dont il est membre (toutes pour l'administrateur) ; s'il y en a plusieurs,
+    // la dernière ouverte. Donne { ...config, id, role } ou null s'il n'a pas de classe.
+    // La protection reste en base (RLS) : ici on choisit seulement quoi afficher.
+    const trouverMaClasse = async (idUtilisateur, slugVoulu) => {
+        const [membre, admin, classes] = await Promise.all([
+            supabaseClient.from("membres_classe").select("classe_id, role").eq("user_id", idUtilisateur),
+            supabaseClient.from("admins").select("user_id").eq("user_id", idUtilisateur).maybeSingle(),
+            supabaseClient.from("classes").select("id, slug")
+        ]);
+        const erreur = membre.error || admin.error || classes.error;
+        if (erreur) throw erreur;
+
+        const roles = new Map(membre.data.map((m) => [m.classe_id, m.role]));
+        const possibles = CLASSES
+            .filter((config) => !config.archive)
+            .map((config) => ({ config, ligne: classes.data.find((c) => c.slug === config.slug) }))
+            .filter(({ ligne }) => ligne && (admin.data || roles.has(ligne.id)));
+
+        let choisie;
+        if (slugVoulu) {
+            choisie = possibles.find(({ config }) => config.slug === slugVoulu);
+        } else {
+            const derniere = lireMaClasse();
+            choisie = possibles.find(({ config }) => config.slug === derniere)
+                || possibles.find(({ ligne }) => roles.has(ligne.id))
+                || possibles.find(({ config }) => config.slug === SLUG_PAR_DEFAUT)
+                || possibles[0];
+            retenirMaClasse(choisie ? choisie.config.slug : null);
+        }
+        if (!choisie) return null;
+        return {
+            ...choisie.config,
+            id: choisie.ligne.id,
+            estAdmin: Boolean(admin.data),
+            peutGerer: Boolean(admin.data) || roles.get(choisie.ligne.id) === "responsable"
+        };
+    };
+
     window.GLClasse = Object.freeze({
+
+        trouver: trouverMaClasse,
 
         slug: configCourante.slug,
         config: configCourante,
@@ -286,13 +353,7 @@
     // ====================================================
 
     const ouvrirArchive = () => {
-
-        const boutonMatieres =
-            document.querySelector("#boutonMatieres");
-
-        if (boutonMatieres) {
-            boutonMatieres.click();
-        }
+        window.location.href = PAGE_ARCHIVE;
     };
 
 
@@ -313,6 +374,9 @@
         ouvrirClasse: ouvrirClasse,
 
         ouvrirArchive: ouvrirArchive,
+
+        // Matières de l'archive (nom, page, icone), pour la carte de l'accueil.
+        matieresArchive: () => MATIERES,
 
         // Même comportement que dans les menus : classe normale ou archive (espaceMigre: false).
         // (fonction fléchée : ouvrirEntree est définie plus bas dans le fichier)
@@ -358,7 +422,7 @@
         document.querySelector("#feuilleClassesListe");
 
 
-    // Les 5 matières (mêmes pages que le panneau latéral des matières).
+    // Les 5 matières (mêmes pages que dans l1-2025-2026.html).
 
     const MATIERES = [
         { nom: "Langage C",              page: "langageC.html",        icone: "fa-solid fa-bug" },
@@ -456,7 +520,7 @@
 
         // Le href sert au clic droit / ouverture dans un nouvel onglet.
         lien.href = entree.config.espaceMigre === false
-            ? "#"
+            ? PAGE_ARCHIVE
             : url(PAGE_ACCES, entree.config.slug);
 
         lien.addEventListener("click", (evenement) => {
@@ -468,8 +532,10 @@
 
         // Mise en valeur de la classe dont on est en train de regarder la page.
         if (
-            PAGES_CLASSE.includes(pageCourante()) &&
-            entree.config.slug === configCourante.slug
+            entree.config.espaceMigre === false
+                ? pageCourante() === PAGE_ARCHIVE
+                : PAGES_CLASSE.includes(pageCourante()) &&
+                  entree.config.slug === configCourante.slug
         ) {
             lien.setAttribute("aria-current", "page");
         }
@@ -839,7 +905,7 @@
 
 
         // Classe dont les cours sont encore dans les pages de matières :
-        // on ouvre simplement le panneau des matières.
+        // on ouvre la page qui les présente.
 
         const configReprise = CLASSES.find(config => config.slug === slug);
 
@@ -886,6 +952,22 @@
 
     const page = pageCourante();
 
+    // Liens du menu : la classe de la page, sinon la dernière ouverte
+    if (PAGES_CLASSE.includes(page) && page !== PAGE_ACCES) {
+        retenirMaClasse(configCourante.slug);
+    } else {
+        retenirMaClasse(CLASSES.some((c) => c.slug === lireMaClasse()) ? lireMaClasse() : null);
+
+        // Première visite sur cet appareil : on cherche sa classe une fois (l'accueil le fait déjà)
+        supabaseClient.auth.onAuthStateChange((evenement, session) => {
+            if (evenement === "SIGNED_OUT") {
+                retenirMaClasse(null);
+            } else if (session && !lireMaClasse() && !document.querySelector("#tableauBord")) {
+                setTimeout(() => trouverMaClasse(session.user.id).catch((e) => console.warn("Menu :", e)), 0);
+            }
+        });
+    }
+
     const estPageClasse =
         PAGES_CLASSE.includes(page);
 
@@ -924,6 +1006,11 @@
 
     const SAUF_TEXTES = [
         "#grilleRessources",
+        "#annoncesMatiere",
+        "#zoneInfos",
+        "#prochainExamen",
+        "#listePubliees",
+        "#apercuAnnonce",
         "#grilleSemaine",
         "#listeMesDepots",
         "#filtresMatieres",

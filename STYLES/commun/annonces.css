@@ -1,0 +1,60 @@
+/* ========================================================
+   ANNONCES DE CLASSE : devoirs, examens, informations
+   Avec style-gl.css. Comportement : JS/commun/annonces.js
+   ======================================================== */
+
+/* ---- Une annonce par ligne : date, contenu, état ---- */
+.liste-annonces { list-style: none; }
+.annonce { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 12px 0; border-top: 1px solid var(--gl-trait); }
+.annonce:last-child { border-bottom: 1px solid var(--gl-trait); }
+.date-annonce { display: grid; padding: 8px 0; border-radius: 6px; background: var(--gl-teinte); font-size: 0.84rem; line-height: 1.2; text-align: center; }
+.date-annonce b { font-size: 1.5rem; font-weight: 850; line-height: 1; }
+.date-annonce.proche { background: var(--gl-plein); color: var(--gl-sur-plein); }
+
+.ouvrir-annonce { min-width: 0; min-height: 46px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ouvrir-annonce strong { display: block; font-size: 1.12rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.ouvrir-annonce:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.ouvrir-annonce span { color: var(--gl-doux); font-size: 0.92rem; }
+.ouvrir-annonce i { margin-right: 7px; }
+
+.annonce-dans { font-weight: 650; white-space: nowrap; }
+.annonce-fait { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px; border: 1.5px solid var(--gl-trait-fort); border-radius: 23px; background: none; color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.annonce-fait i { opacity: 0.4; }
+.annonce-fait[aria-pressed="true"] { border-color: var(--gl-plein); background: var(--gl-plein); color: var(--gl-sur-plein); }
+.annonce-fait[aria-pressed="true"] i { opacity: 1; }
+.annonce-faite strong { color: var(--gl-doux); text-decoration: line-through; }
+
+/* ---- Bande jaune : une échéance liée à un cours ou à un jour ---- */
+.rappel-annonce { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--gl-rappel); color: var(--gl-sur-rappel); font: inherit; font-weight: 700; line-height: 1.25; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.rappel-annonce:hover { text-decoration: underline; }
+
+/* ---- Boutons de choix (À venir / Historique, types) ---- */
+.choix-gl { display: flex; flex-wrap: wrap; gap: 6px; }
+.choix-gl button, .choix-gl a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1.5px solid var(--gl-trait-fort); border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.choix-gl button[aria-pressed="true"] { border-color: var(--gl-encre); background: var(--gl-encre); color: var(--gl-fond); }
+
+/* ---- Fiche ---- */
+.fiche-annonce { width: min(560px, calc(100vw - 24px)); max-height: 88vh; margin: auto; padding: 18px 26px 28px; border: 0; border-radius: 12px; background: var(--gl-fond); color: var(--gl-encre); overflow-y: auto; }
+.fiche-annonce::backdrop { background: rgba(5, 10, 28, 0.8); }
+.entete-fiche { display: flex; align-items: center; justify-content: space-between; font-weight: 650; }
+.entete-fiche i { margin-right: 8px; }
+.bouton-fermer-fiche { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 1.2rem; cursor: pointer; }
+.bouton-fermer-fiche i { margin: 0; }
+.bouton-fermer-fiche:hover { background: var(--gl-teinte); }
+.fiche-annonce h2 { margin: 6px 0 18px; font-size: 1.8rem; font-weight: 850; line-height: 1.1; overflow-wrap: anywhere; }
+.quand-fiche { padding: 16px 18px; border-radius: 6px; background: var(--gl-champ); color: #fff; }
+.quand-fiche b { display: block; font-size: 1.55rem; line-height: 1.15; letter-spacing: -0.02em; }
+.fiche-annonce dl { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px 14px; margin: 20px 0; }
+.fiche-annonce dt { color: var(--gl-doux); }
+.fiche-annonce dd { overflow-wrap: anywhere; }
+.details-fiche { white-space: pre-line; overflow-wrap: anywhere; }
+.actions-fiche { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.actions-fiche .bouton-mini-l2 { min-height: 46px; }
+body.style-gl .bouton-supprimer-annonce { border-color: var(--gl-danger); color: var(--gl-danger); }
+body.style-gl .bouton-supprimer-annonce:hover { background: var(--gl-danger); color: var(--gl-danger-texte); }
+
+@media (max-width: 640px) {
+    .annonce { grid-template-columns: 54px minmax(0, 1fr); gap: 4px 14px; }
+    .annonce-fait, .annonce-dans { grid-column: 2; justify-self: start; }
+    .fiche-annonce { padding: 12px 18px 22px; }
+}

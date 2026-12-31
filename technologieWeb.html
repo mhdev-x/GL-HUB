@@ -6,10 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="STYLES/pages/technologieWeb.css">
-    <link rel="stylesheet" href="STYLES/commun/theme.css">
-    <link rel="stylesheet" href="STYLES/commun/auth.css">
-    <link rel="stylesheet" href="STYLES/commun/acces.css">
     <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
     <title>GL HUB - Technologies Web</title>
 
@@ -29,53 +25,25 @@
     <meta name="twitter:title" content="GL HUB - Technologies Web">
     <meta name="twitter:description" content="Espace Technologies Web sur GL HUB : cours, TD et examens réservés aux étudiants connectés.">
     <meta name="twitter:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
-    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B204C">
+    <meta name="theme-color" content="#1f43d6">
     <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
     <script src="JS/pwa/pwa.js" defer></script>
     <script src="JS/commun/notifications.js" defer></script>
     <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/pages/matiere.css">
     <link rel="stylesheet" href="STYLES/navigation/nav.css">
 </head>
-<body data-matiere="technologieWeb">
+<body class="style-gl" data-matiere="technologieWeb">
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
     <script src="JS/navigation/nav-etudiant.js"></script>
-
-    <!-- ===================== HEADER SITE (Bandeau unifié 21:9) ===================== -->
-    <header class="site-header">
-        <div class="hero-overlay-texte">
-            <div class="logo-text-hero">GL HUB</div>
-            <p class="slogan-hero">
-                <span>Un Hub</span>
-                <span>Une Communauté</span>
-                <span>Une Progression</span>
-            </p>
-        </div>
-    </header>
-
-    <!-- ===================== PANNEAU BURGER : MATIÈRES ===================== -->
-    <div id="voileMatieres" class="voile"></div>
-    <aside id="panneauMatieres" class="panneau-lateral">
-        <div class="panneau-entete">
-            <h3><i class="fa-solid fa-book"></i>Espace Matières</h3>
-            <button id="fermerPanneauMatieres" class="bouton-fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="matieresVerrouillees" class="panneau-message">
-            <i class="fa-solid fa-lock fa-2x"></i>
-            <p>Connecte-toi pour accéder aux cours, TD et examens de chaque matière.</p>
-            <button id="boutonConnexionDepuisPanneau" class="bouton-accent">Se connecter</button>
-        </div>
-        <ul id="listeMatieres" class="liste-matieres" style="display: none;">
-            <li><a href="langageC.html"><i class="fa-solid fa-bug" style="color: rgb(4, 51, 131);"></i>Langage C</a></li>
-            <li><a href="systemedExploitation.html"><i class="fa-brands fa-windows" style="color: rgb(6, 58, 147);"></i>Système d'Exploitation</a></li>
-            <li><a href="technologieWeb.html"><i class="fa-solid fa-laptop-code" style="color: rgb(6, 58, 147);"></i>Technologie Web</a></li>
-            <li><a href="basedeDonnees.html"><i class="fa-solid fa-database" style="color: rgb(6, 78, 146);"></i>Base de Données</a></li>
-            <li><a href="algo.html"><i class="fa-solid fa-brain" style="color: rgb(4, 51, 131);"></i>Algorithme</a></li>
-        </ul>
-    </aside>
 
     <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
     <div id="voileAuth" class="voile"></div>
@@ -86,139 +54,159 @@
     <!-- ===================== CONTENU PRINCIPAL ===================== -->
     <main class="container">
 
-        <h2 class="section-title"><i class="fa-solid fa-laptop-code fa-beat" style="color: rgb(6, 58, 147);"></i>Cours de Technologies Web</h2>
-
-        <section class="resources-grid">
-            <!-- Carte Cours 1 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-file-code"></i></div>
-                <h4>Chapitre 1 : Développement WEB</h4>
-                <p>Introduction aux technologies web</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.1-Developpement-WEB.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+        <div class="tete-espace">
+            <div>
+                <p><a href="l1-2025-2026.html" class="retour-matieres"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>L1 Génie Logiciel 2025-2026</a></p>
+                <h1>Technologies web</h1>
+                <p>12 cours, 4 TD, en accès gratuit</p>
             </div>
+        </div>
 
-            <!-- Carte Cours 2 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-photo-film"></i></div>
-                <h4>Chapitre 2 : Insertion de médias</h4>
-                <p>Insertion et gestion des médias dans les pages web</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.2-Insertion-de-medias.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
+        <nav class="autres-matieres" aria-label="Matières de l'archive L1">
+            <a href="langageC.html">Langage C</a>
+            <a href="systemedExploitation.html">Système d'exploitation</a>
+            <a href="technologieWeb.html" aria-current="page">Technologies web</a>
+            <a href="basedeDonnees.html">Base de données</a>
+            <a href="algo.html">Algorithmique</a>
+        </nav>
 
-            <!-- Carte Cours 3 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-list-ol"></i></div>
-                <h4>Chapitre 3 : Les Listes</h4>
-                <p>Présentation et utilisation des listes dans les pages web</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.3-Les-Listes.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
+        <div class="documents-matiere">
+            <section aria-labelledby="titreCours">
+                <h2 id="titreCours" class="section-title">Cours</h2>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-file-code"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Chapitre 1 : Développement WEB</h3>
+                        <p class="description-ressource-l2">Introduction aux technologies web</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.1-Developpement-WEB.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-photo-film"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Chapitre 2 : Insertion de médias</h3>
+                        <p class="description-ressource-l2">Insertion et gestion des médias dans les pages web</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.2-Insertion-de-medias.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-list-ol"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Chapitre 3 : Les Listes</h3>
+                        <p class="description-ressource-l2">Présentation et utilisation des listes dans les pages web</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.3-Les-Listes.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-link"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Chapitre 4 : Les Liens</h3>
+                        <p class="description-ressource-l2">Présentation et utilisation des liens dans les pages web</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.4-Les-Liens.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-align-justify"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Chapitre 5 : Les Formulaires</h3>
+                        <p class="description-ressource-l2">Présentation et utilisation des formulaires dans les pages web</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.5-Les-Formulaires.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-brands fa-css3-alt"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Chapitre 6 : Le Langage CSS</h3>
+                        <p class="description-ressource-l2">Introduction au langage CSS et ses principes de base</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.6-Le-Langage-CSS.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Chapitre 7 : Margin &amp; Padding</h3>
+                        <p class="description-ressource-l2">Présentation des propriétés margin et padding dans CSS</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.7-Margin_Padding.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Utilitaire: Liste des propriétés CSS</h3>
+                        <p class="description-ressource-l2">Liste complète des propriétés CSS avec leurs descriptions et exemples</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Liste-des-proprietes-CSS-Support-PDF-Pierre-Giraud.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-brands fa-js"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Les Structures Conditionnelles en JavaScript</h3>
+                        <p class="description-ressource-l2">Un guide pratique pour maîtriser les structures conditionnelles et les opérateurs en JavaScript</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Support_Cours_JS_Conditions_ISI.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-sitemap"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Le DOM en JavaScript</h3>
+                        <p class="description-ressource-l2">Une introduction essentielle au DOM en JavaScript, expliquant le cycle : sélectionner, modifier et écouter</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Le-DOM-en-JavaScript-Essentiel L1GL.pptx"><i class="fas fa-download"></i>Télécharger PPTX</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
+                    <div class="corps-ressource">
+                        <h3>JavaScript : Web Storage &amp; classList</h3>
+                        <p class="description-ressource-l2">Un guide pratique pour maîtriser le stockage Web et la manipulation dynamique des classes CSS</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Support_Cours_JS_WebStorage_classList.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-table-list"></i></span>
+                    <div class="corps-ressource">
+                        <h3>JavaScript : Stockage de Tableaux dans localStorage</h3>
+                        <p class="description-ressource-l2">Un guide pour apprendre à sérialiser et désérialiser des tableaux grâce à JSON.stringify et JSON.parse</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Support_Cours_LocalStorage_Tableaux.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+            </section>
 
-            <!-- Carte Cours 4 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-link"></i></div>
-                <h4>Chapitre 4 : Les Liens</h4>
-                <p>Présentation et utilisation des liens dans les pages web</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.4-Les-Liens.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-
-            <!-- Carte Cours 5 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-align-justify"></i></div>
-                <h4>Chapitre 5 : Les Formulaires</h4>
-                <p>Présentation et utilisation des formulaires dans les pages web</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.5-Les-Formulaires.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-
-            <!-- Carte Cours 6 -->
-            <div class="card">
-                <div class="card-icon"><i class="fab fa-css3-alt"></i></div>
-                <h4>Chapitre 6 : Le Langage CSS</h4>
-                <p>Introduction au langage CSS et ses principes de base</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.6-Le-Langage-CSS.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-
-            <!-- Carte Cours 7 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-expand"></i></div>
-                <h4>Chapitre 7 : Margin & Padding</h4>
-                <p>Présentation des propriétés margin et padding dans CSS</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Chapitre.7-Margin_Padding.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-
-            <!-- Carte Cours 8 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-book-open"></i></div>
-                <h4>Utilitaire: Liste des propriétés CSS</h4>
-                <p>Liste complète des propriétés CSS avec leurs descriptions et exemples</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Liste-des-proprietes-CSS-Support-PDF-Pierre-Giraud.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-
-            <!-- Carte Cours 9 -->
-            <div class="card">
-                <div class="card-icon"><i class="fab fa-js"></i></div>
-                <h4>Les Structures Conditionnelles en JavaScript</h4>
-                <p>Un guide pratique pour maîtriser les structures conditionnelles et les opérateurs en JavaScript</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Support_Cours_JS_Conditions_ISI.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-
-            <!-- Carte Cours 10 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-sitemap"></i></div>
-                <h4>Le DOM en JavaScript</h4>
-                <p>Une introduction essentielle au DOM en JavaScript, expliquant le cycle : sélectionner, modifier et écouter</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Le-DOM-en-JavaScript-Essentiel L1GL.pptx"><i class="fas fa-download"></i>Télécharger PPTX</button>
-            </div>
-
-            <!-- Carte Cours 11 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-database"></i></div>
-                <h4>JavaScript : Web Storage & classList</h4>
-                <p>Un guide pratique pour maîtriser le stockage Web et la manipulation dynamique des classes CSS</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Support_Cours_JS_WebStorage_classList.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-
-            <!-- Carte Cours 12 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-table-list"></i></div>
-                <h4>JavaScript : Stockage de Tableaux dans localStorage</h4>
-                <p>Un guide pour apprendre à sérialiser et désérialiser des tableaux grâce à JSON.stringify et JSON.parse</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/TechnologieWeb/Support_Cours_LocalStorage_Tableaux.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-        </section>
-
-        <hr>
-
-        <h2 class="section-title"><i class="fa-solid fa-pen-to-square fa-shake" style="color: rgb(30, 41, 59);"></i>Travaux Dirigés (TD)</h2>
-
-        <section class="resources-grid">
-            <!-- Carte TD 1 -->
-            <div class="card">
-                <h4>TD 1 : Liste</h4>
-                <p>Les listes dans le langage HTML</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-TW/TD-LISTE.png"><i class="fas fa-download"></i>Télécharger Image</button>
-            </div>
-
-            <!-- Carte TD 2 -->
-            <div class="card">
-                <h4>TD 2 : Liste & insertion de Médias</h4>
-                <p>Insertion et gestion des médias dans les pages web</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-TW/TD-Liste-&-insertion-de-Medias.png"><i class="fas fa-download"></i>Télécharger Image</button>
-            </div>
-
-            <!-- Carte TD 3 -->
-            <div class="card">
-                <h4>TD 3 : Tableaux</h4>
-                <p>Production de tableaux HTML</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-TW/TP-TABLEAU.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
-            </div>
-
-            <!-- Carte TD 4 -->
-            <div class="card">
-                <h4>TD 4 : Tableau & Formulaire</h4>
-                <p>Production de tableaux HTML et de formulaires</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-TW/TD-Tableau-&-Formulaire.jpg"><i class="fas fa-download"></i>Télécharger Image</button>
-            </div>
-        </section>
+            <section aria-labelledby="titreTd">
+                <h2 id="titreTd" class="section-title">Travaux dirigés (TD)</h2>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <div class="corps-ressource">
+                        <h3>TD 1 : Liste</h3>
+                        <p class="description-ressource-l2">Les listes dans le langage HTML</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-TW/TD-LISTE.png"><i class="fas fa-download"></i>Télécharger Image</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <div class="corps-ressource">
+                        <h3>TD 2 : Liste &amp; insertion de Médias</h3>
+                        <p class="description-ressource-l2">Insertion et gestion des médias dans les pages web</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-TW/TD-Liste-&-insertion-de-Medias.png"><i class="fas fa-download"></i>Télécharger Image</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <div class="corps-ressource">
+                        <h3>TD 3 : Tableaux</h3>
+                        <p class="description-ressource-l2">Production de tableaux HTML</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-TW/TP-TABLEAU.pdf"><i class="fas fa-download"></i>Télécharger PDF</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <div class="corps-ressource">
+                        <h3>TD 4 : Tableau &amp; Formulaire</h3>
+                        <p class="description-ressource-l2">Production de tableaux HTML et de formulaires</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-TW/TD-Tableau-&-Formulaire.jpg"><i class="fas fa-download"></i>Télécharger Image</button>
+                </article>
+            </section>
+        </div>
 
     </main>
 

@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ---------- Visiteur : tout est visible, mais il faut se connecter ----------
     let afficherModeVisiteur = () => {
         cartes.forEach(({ zone }) => {
-            let bouton = creerBouton("bouton-download bouton-verrouille", "fa-solid fa-lock", "Se connecter pour accéder");
+            let bouton = creerBouton("bouton-download bouton-verrouille", "fa-solid fa-lock", "Se connecter");
             bouton.addEventListener("click", () => {
                 if (window.ouvrirModaleAuth) window.ouvrirModaleAuth();
                 else notifier("Connecte-toi pour accéder aux ressources.", "fa-solid fa-lock");

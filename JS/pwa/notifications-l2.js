@@ -42,7 +42,11 @@
         seance: "fa-calendar-days",
         ressource: "fa-folder-open",
         demande: "fa-user-plus",
-        acces: "fa-circle-check"
+        acces: "fa-circle-check",
+        devoir: "fa-file-pen",
+        examen: "fa-stopwatch",
+        info: "fa-bullhorn",
+        rappel: "fa-clock"
     };
 
     const script = document.currentScript;

@@ -45,7 +45,7 @@
     // Pour ajouter l'espace d'une nouvelle classe : une page admin-lX.html (copie de admin-l2.html
     // avec son data-classe), une ligne ici et une ligne dans CLASSES_ADMIN de admin-l2.js.
     const SECTIONS = [
-        { fichier: "admin",          href: "admin.html",          icone: "fa-users",          texte: "Étudiants", court: "Étudiants" },
+        { fichier: "admin",          href: "admin.html",          icone: "fa-chart-simple",   texte: "Tableau de bord", court: "Tableau" },
         { fichier: "admin-messages", href: "admin-messages.html", icone: "fa-comments",       texte: "Messages",  court: "Messages", pastille: true },
         { fichier: "admin-l1",       href: "admin-l1.html",       icone: "fa-book-open",      texte: "Espace L1", court: "L1" },
         { fichier: "admin-l2",       href: "admin-l2.html",       icone: "fa-graduation-cap", texte: "Espace L2", court: "L2" }
@@ -85,7 +85,7 @@
     // .nav-interieur et .nav-actions : la cloche (notifications-l2.js) cherche ces noms.
     const interieur = creer("div", "nav-interieur adm-haut-interieur");
 
-    const titre = creer("h1", "adm-titre");
+    const titre = creer("p", "adm-titre");
     titre.append(icone(sectionCourante.icone), creer("span", null, sectionCourante.texte));
 
     const actions = creer("div", "nav-actions");
