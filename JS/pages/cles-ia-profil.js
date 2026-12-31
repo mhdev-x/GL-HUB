@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             envoyer.textContent = ajoutee ? "Remplacer la clé" : "Vérifier et ajouter";
         };
 
-        const lien = el("a", "", "Créer ma clé");
+        const lien = el("a", "", `Ouvre la page des clés ${ia.nom}`);
         lien.href = ia.lien;
         lien.target = "_blank";
         lien.rel = "noopener noreferrer";
@@ -64,7 +64,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         const retirer = el("button", "bouton-mini-l2", "Supprimer ma clé");
         retirer.type = "button";
 
-        const formulaire = el("form", "", el("p", "", `${ia.texte} `, lien), ...(compte ? [compte.etiquette] : []), cle.etiquette, message,
+        const guide = el("ol", "guide-cle",
+            el("li", "", lien, ", puis connecte-toi ou crée un compte."),
+            ...[...ia.etapes, `Reviens ici, colle ${ia.compte ? "l'identifiant et la clé" : "la clé"} ci-dessous, puis appuie sur « Vérifier et ajouter ».`]
+                .map((etape) => el("li", "", etape.replace(/« /g, "«\u00a0").replace(/ ([»:;$])/g, "\u00a0$1"))));      // pas de guillemet seul en fin de ligne
+
+        const formulaire = el("form", "", el("p", "", ia.texte), guide, ...(compte ? [compte.etiquette] : []), cle.etiquette, message,
             el("div", "boutons-cle", envoyer, retirer));
 
         formulaire.addEventListener("submit", async (e) => {

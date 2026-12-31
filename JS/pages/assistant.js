@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let origine = [texteAvis(corps.avis), corps.ia ? `Réponse de ${corps.ia}, avec ta clé.` : corps.avis && "Réponse de l'assistant commun."].filter(Boolean).join(" ");
         if (origine) message.append(el("p", "assistant-origine", origine));
         message.scrollIntoView({ block: "start" });      // on lit une réponse depuis son début
-        historique = [...historique, { question, reponse: corps.reponse }].slice(-2);
+        if (!corps.politesse) historique = [...historique, { question, reponse: corps.reponse }].slice(-2);
         afficherRestantes(corps.restantes);
     };
 
