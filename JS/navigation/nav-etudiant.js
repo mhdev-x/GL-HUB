@@ -56,7 +56,7 @@
         { page: "index.html", texte: "Ma journée", icone: "fa-sun", pages: ["index"] },
         { page: "infos.html", texte: "Infos", icone: "fa-bullhorn", pages: ["infos", "annoncer"] },
         { page: "emploi-du-temps-l2.html", texte: "Semaine", icone: "fa-calendar-days", pages: ["emploi-du-temps-l2"] },
-        { page: "espace-l2.html", texte: "Matières", icone: "fa-folder-open", pages: ["espace-l2", "responsable-l2"] }
+        { page: "espace-l2.html", texte: "Matières", icone: "fa-folder-open", pages: ["espace-l2", "responsable-l2", "fiches-l2"] }
     ];
 
     // Raccourcis du bas (téléphone). « suite » choisit le filtre de la page ; le robot est au milieu.
