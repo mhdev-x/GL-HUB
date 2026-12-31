@@ -1,5 +1,7 @@
 // ========================================================
-// ANNONCES DE CLASSE - GL HUB : devoirs, examens et informations
+// ANNONCES DE CLASSE - GL HUB : devoirs, TD à rendre, examens et informations
+//  - devoir : épreuve en classe, surveillée, à une date et une heure. Rien à rendre.
+//  - td     : travail donné par le professeur, à rendre avant une date (case « Fait »).
 // Utilisé par l'accueil, Infos, Semaine, Matières et Prévenir la classe
 // (styles : STYLES/commun/annonces.css).
 //
@@ -13,7 +15,8 @@
 window.GLAnnonces = (() => {
 
     const TYPES = {
-        devoir: { nom: "Devoir", pluriel: "Devoirs", icone: "fa-file-pen" },
+        devoir: { nom: "Devoir", pluriel: "Devoirs", icone: "fa-file-pen", forme: "En classe, avec surveillance" },
+        td: { nom: "TD à rendre", pluriel: "TD à rendre", icone: "fa-file-arrow-up" },
         examen: { nom: "Examen", pluriel: "Examens", icone: "fa-stopwatch" },
         info: { nom: "Information", pluriel: "Informations", icone: "fa-bullhorn" }
     };
@@ -58,6 +61,11 @@ window.GLAnnonces = (() => {
         return n > 0 ? `Dans ${n} jours` : `Il y a ${-n} jours`;
     };
     const quand = (a) => new Date(a.echeance);
+    // Titre court avec sa nature, là où le type n'est pas écrit : « Devoir : Arbres », « À rendre : TD 4 »
+    const intitule = (a) => {
+        const nature = a.type === "devoir" ? "Devoir" : a.type === "td" ? "À rendre" : "";
+        return nature && !simplifier(a.titre).startsWith(simplifier(nature)) ? `${nature} : ${a.titre}` : a.titre;
+    };
     const estPassee = (a) => a.statut === "annule" || quand(a) < new Date();
 
     // ---------- Données ----------
@@ -120,7 +128,7 @@ window.GLAnnonces = (() => {
         const ligne = el("li", fait && !passee ? "annonce annonce-faite" : "annonce", pave, ouvrir);
         ligne.dataset.annonce = a.id;
         if (passee) return ligne;
-        if (a.type === "devoir") {
+        if (a.type === "td") {
             const cocher = bouton("annonce-fait", icone("fa-check"), fait ? "Fait" : "À faire");
             cocher.setAttribute("aria-pressed", String(fait));
             cocher.setAttribute("aria-label", `${fait ? "Fait" : "À faire"} : ${a.titre}`);
@@ -187,6 +195,7 @@ window.GLAnnonces = (() => {
         const infos = el("dl", "");
         const ajouter = (nom, valeur) => { if (valeur) infos.append(el("dt", "", nom), el("dd", "", valeur)); };
         ajouter(matiere ? "Matière" : "Pour", matiere || "Toute la classe");
+        ajouter("Forme", TYPES[a.type].forme);
         ajouter("Lieu", a.lieu);
         const moment = (iso) => `${jour(new Date(iso))} à ${heure(new Date(iso))}`;
         ajouter("Publié", moment(a.cree_le));
@@ -194,7 +203,7 @@ window.GLAnnonces = (() => {
 
         const actions = el("div", "actions-fiche");
         if (!estPassee(a)) {
-            if (a.type === "devoir") {
+            if (a.type === "td") {
                 const cocher = bouton("bouton-gl", options.faites.has(a.id) ? "Remettre à faire" : "Marquer comme fait");
                 cocher.addEventListener("click", async () => {
                     cocher.disabled = true;
@@ -227,7 +236,8 @@ window.GLAnnonces = (() => {
 
         fenetre.append(
             el("div", "entete-fiche", el("span", "", icone(TYPES[a.type].icone), TYPES[a.type].nom), fermer), titre,
-            el("p", "quand-fiche", el("b", "", a.statut === "annule" ? "Annulé" : dans(date)), `${jour(date, true)} à ${heure(date)}`),
+            el("p", "quand-fiche", el("b", "", a.statut === "annule" ? "Annulé" : dans(date)),
+                `${a.type === "td" ? "À rendre " : ""}${jour(date, true)} à ${heure(date)}`),
             infos, ...(a.details ? [el("p", "details-fiche", a.details)] : []), actions);
         fenetre.addEventListener("click", (e) => { if (e.target === fenetre) fenetre.close(); });
         fenetre.addEventListener("close", () => fenetre.remove());
@@ -237,6 +247,6 @@ window.GLAnnonces = (() => {
 
     return Object.freeze({
         TYPES, charger, aVenir, passees, estPassee, quand, dans, ecart, heure, jour,
-        creerListe, ouvrirFiche, supprimer, nomMatiere, simplifier, el, icone, bouton, prevenir
+        creerListe, ouvrirFiche, supprimer, intitule, nomMatiere, simplifier, el, icone, bouton, prevenir
     });
 })();

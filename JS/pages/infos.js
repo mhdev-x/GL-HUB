@@ -3,7 +3,7 @@
 //
 // Adresse : infos-l1-gl-2026-2027.html       à venir (une adresse par classe, voir classes-nav.js)
 //           ...#historique                    tout ce qui est passé ou annulé
-//           ...#devoirs                       à venir, un seul type (ou #examens)
+//           ...#devoirs                       à venir, un seul type (ou #td, #examens)
 //           infos.html?classe=...&annonce=id  ouvre cette annonce (lien des notifications)
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const config = window.GLClasse.config;
 
     // Ce que dit l'adresse : la vue et le type d'annonces
-    const TYPES_ADRESSE = { "#devoirs": "devoir", "#examens": "examen" };
+    const TYPES_ADRESSE = { "#devoirs": "devoir", "#td": "td", "#examens": "examen" };
     const lireAdresse = () => ({ vue: location.hash === "#historique" ? "passe" : "avenir", type: TYPES_ADRESSE[location.hash] || "tout" });
     const ecrireAdresse = () => {
         const suite = etat.vue === "passe" ? "#historique" : Object.keys(TYPES_ADRESSE).find((c) => TYPES_ADRESSE[c] === etat.type) || "";
@@ -67,14 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
             groupes.set(nom, [...(groupes.get(nom) || []), a]);
         });
 
-        const RIEN = { devoir: "Aucun devoir", examen: "Aucun examen", info: "Aucune information" };
+        const RIEN = { devoir: "Aucun devoir", td: "Aucun TD à rendre", examen: "Aucun examen", info: "Aucune information" };
         const contenu = [...groupes].map(([nom, annonces]) =>
             el("section", "groupe-infos", el("h2", "", nom), A.creerListe(annonces, etat.options)));
         if (!contenu.length) {
             contenu.push(el("p", "message-chargement", cherche ? "Rien ne correspond à ta recherche."
                 : RIEN[etat.type] ? `${RIEN[etat.type]} ${passe ? "dans l'historique" : "à venir pour l'instant"}.`
                 : passe ? "L'historique est vide pour l'instant. Chaque annonce y restera, avec sa date."
-                : "Rien de prévu pour l'instant. Les devoirs, les examens et les informations de ta classe s'afficheront ici."));
+                : "Rien de prévu pour l'instant. Les devoirs, les TD à rendre, les examens et les informations de ta classe s'afficheront ici."));
         } else if (passe) {
             contenu.unshift(el("p", "message-chargement", "Tout ce qui a été annoncé à ta classe reste ici, avec sa date."));
         }
@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
         examen.hidden = true;
         surtitre.textContent = `${config.libelle}, ${config.annee.replace("-", "–")}`;
         if (!session) {
-            zone.replaceChildren(carte("Connecte-toi pour continuer", "Les devoirs, les examens et les informations sont réservés aux étudiants de la classe.", connexion()));
+            zone.replaceChildren(carte("Connecte-toi pour continuer", "Les devoirs, les TD à rendre, les examens et les informations sont réservés aux étudiants de la classe.", connexion()));
             return;
         }
         zone.replaceChildren(el("p", "message-chargement", "Chargement des informations…"));
@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (matieres.error) throw matieres.error;
             if (!estActuel()) return;
             if (!donnees.disponible) {
-                zone.replaceChildren(carte("Bientôt disponible", "Les devoirs, les examens et les informations de ta classe arrivent ici très prochainement."));
+                zone.replaceChildren(carte("Bientôt disponible", "Les devoirs, les TD à rendre, les examens et les informations de ta classe arrivent ici très prochainement."));
                 return;
             }
             etat.donnees = donnees;

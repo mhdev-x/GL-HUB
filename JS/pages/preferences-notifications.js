@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const bloc = document.querySelector("#blocNotifications");
     const liste = document.querySelector("#listePreferences");
     const CHOIX = [
-        ["devoirs", "Nouveaux devoirs", true],
+        ["devoirs", "Devoirs et TD à rendre", true],
         ["examens", "Dates d'examen", true],
         ["infos", "Informations de la classe", true],
         ["ressources", "Nouveaux documents", true],

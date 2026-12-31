@@ -54,10 +54,12 @@
                 <h2 id="titreFormulaire">Nouvelle annonce</h2>
                 <div class="choix-gl" role="group" aria-label="Que veux-tu publier ?">
                     <button type="button" data-type="devoir" aria-pressed="true">Devoir</button>
+                    <button type="button" data-type="td" aria-pressed="false">TD à rendre</button>
                     <button type="button" data-type="examen" aria-pressed="false">Examen</button>
                     <button type="button" data-type="info" aria-pressed="false">Information</button>
                     <a href="responsable-l2.html">Document</a>
                 </div>
+                <p id="aideType" class="aide-type">Épreuve en classe, surveillée. Rien à rendre.</p>
                 <form id="formAnnonce" class="form-annonce" novalidate>
                     <label class="champ"><span>Matière</span>
                         <select id="annonce-matiere"><option value="">Choisir une matière</option></select>
@@ -66,10 +68,10 @@
                         <input type="text" id="annonce-titre" maxlength="100" required>
                     </label>
                     <div class="deux-champs">
-                        <label class="champ"><span id="libelleDate">À rendre le</span><input type="date" id="annonce-date" required></label>
-                        <label class="champ"><span>Heure</span><input type="time" id="annonce-heure" required></label>
+                        <label class="champ"><span id="libelleDate">Date</span><input type="date" id="annonce-date" required></label>
+                        <label class="champ"><span id="libelleHeure">Heure de début</span><input type="time" id="annonce-heure" required></label>
                     </div>
-                    <label class="champ"><span>Salle ou lieu (facultatif)</span>
+                    <label class="champ"><span id="libelleLieu">Salle (facultatif)</span>
                         <input type="text" id="annonce-lieu" maxlength="60">
                     </label>
                     <label class="champ"><span>Consignes ou détails (facultatif)</span>
