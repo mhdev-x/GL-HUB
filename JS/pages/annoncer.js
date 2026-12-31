@@ -1,5 +1,5 @@
 // ========================================================
-// PRÉVENIR LA CLASSE : publier un devoir, un examen ou une information
+// PRÉVENIR LA CLASSE : publier un devoir, un TD à rendre, un examen ou une information
 //
 // Réservé au responsable de la classe et à l'administrateur (vérifié aussi en base, RLS).
 // La base prévient la classe elle-même à chaque ajout, changement ou annulation, et
@@ -22,7 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const listePubliees = document.querySelector("#listePubliees");
     const config = window.GLClasse.config;
 
-    const EXEMPLES = { devoir: "TD 4 : arbres binaires", examen: "Examen de Python", info: "Cours déplacé en salle A1" };
+    // Ce qui change dans le formulaire selon le type
+    const FORMES = {
+        devoir: { nouveau: "Nouveau devoir", exemple: "Chapitres 1 à 3", date: "Date", heure: "Heure de début", lieu: "Salle (facultatif)", aide: "Épreuve en classe, surveillée. Rien à rendre." },
+        td: { nouveau: "Nouveau TD à rendre", exemple: "TD 4 : arbres binaires", date: "À rendre le", heure: "Heure limite", lieu: "Où le rendre (facultatif)", aide: "Travail donné par le professeur, à rendre avant cette date." },
+        examen: { nouveau: "Nouvel examen", exemple: "Examen de Python", date: "Date", heure: "Heure de début", lieu: "Salle (facultatif)", aide: "Examen de la session, avec sa date et son heure." },
+        info: { nouveau: "Information", exemple: "Cours déplacé en salle A1", date: "Date", heure: "Heure", lieu: "Salle ou lieu (facultatif)", aide: "Tout autre message utile à la classe." }
+    };
     const etat = { type: "devoir", classe: null, matieres: [], donnees: null, modifiee: null };
     const deux = (n) => String(n).padStart(2, "0");
     const cleDuJour = (d) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
@@ -37,10 +43,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const date = echeanceSaisie();
         // Mêmes textes que la notification écrite par la base (notifier_annonce_classe)
         const titre = champs.titre.value.trim() || "Titre";
-        const quand = date ? `${etat.type === "devoir" ? "à rendre " : ""}${A.jour(date)} à ${A.heure(date)}` : "";
+        const quand = date ? `${etat.type === "td" ? "à rendre " : ""}${A.jour(date)} à ${A.heure(date)}` : "";
         const corps = [matiere && window.GLMatieres.nom(matiere.nom), quand, champs.lieu.value.trim()].filter(Boolean).join(", ");
         apercu.replaceChildren(
-            el("strong", "", `${etat.type === "devoir" ? "Nouveau devoir" : etat.type === "examen" ? "Nouvel examen" : "Information"} : ${titre}`),
+            el("strong", "", `${FORMES[etat.type].nouveau} : ${titre}`),
             el("span", "", corps.charAt(0).toUpperCase() + corps.slice(1)));
     };
 
@@ -49,9 +55,12 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll("[data-type]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === type)));
         champs.matiere.required = type !== "info";
         champs.matiere.options[0].textContent = type === "info" ? "Toute la classe" : "Choisir une matière";
-        champs.titre.placeholder = `Ex. : ${EXEMPLES[type]}`;
-        document.querySelector("#libelleDate").textContent = type === "devoir" ? "À rendre le" : "Date";
-        if (!etat.modifiee) champs.semaine.checked = type === "examen";
+        champs.titre.placeholder = `Ex. : ${FORMES[type].exemple}`;
+        document.querySelector("#libelleDate").textContent = FORMES[type].date;
+        document.querySelector("#libelleHeure").textContent = FORMES[type].heure;
+        document.querySelector("#libelleLieu").textContent = FORMES[type].lieu;
+        document.querySelector("#aideType").textContent = FORMES[type].aide;
+        if (!etat.modifiee) champs.semaine.checked = type === "examen" || type === "devoir";      // à réviser à l'avance
         afficherApercu();
     };
 
@@ -214,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (matieres.error) throw matieres.error;
             if (!estActuel()) return;
             if (!donnees.disponible) {
-                return montrerEtat("Bientôt disponible", "La publication des devoirs, des examens et des informations n'est pas encore activée.");
+                return montrerEtat("Bientôt disponible", "La publication des devoirs, des TD à rendre, des examens et des informations n'est pas encore activée.");
             }
             etat.classe = classe;
             etat.matieres = matieres.data;

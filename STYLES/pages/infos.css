@@ -18,6 +18,7 @@
 /* ---- Prévenir la classe ---- */
 #espaceAnnoncer { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px 64px; align-items: start; }
 #espaceAnnoncer h2 { margin-bottom: 16px; font-size: 1.75rem; font-weight: 800; line-height: 1.12; }
+.aide-type { margin-top: 12px; color: var(--gl-doux); }
 .form-annonce { display: grid; gap: 18px; max-width: 620px; margin-top: 22px; }
 .form-annonce label.champ { display: grid; gap: 6px; font-weight: 600; }
 .form-annonce label.champ > * { width: 100%; min-width: 0; min-height: 50px; padding: 10px 14px; border: 1.5px solid var(--gl-trait-fort); border-radius: 6px; background: var(--gl-fond); color: var(--gl-encre); font: inherit; font-weight: 450; }

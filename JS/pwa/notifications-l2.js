@@ -44,6 +44,7 @@
         demande: "fa-user-plus",
         acces: "fa-circle-check",
         devoir: "fa-file-pen",
+        td: "fa-file-arrow-up",
         examen: "fa-stopwatch",
         info: "fa-bullhorn",
         rappel: "fa-clock"
