@@ -71,6 +71,8 @@ document.addEventListener("DOMContentLoaded", () => {
         modeEdition: false,
         lundi: null,          // premier jour de la semaine affichée
         seances: [],
+        annonces: { liste: [], faites: new Set() },
+        optionsAnnonces: null,
         intitulesConnus: [],
         seanceEnEdition: null,
         canal: null,
@@ -171,6 +173,50 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
+    // Devoirs, examens et informations de la classe : rappelés au-dessus de leur jour
+    let chargerAnnonces = async () => {
+        try {
+            let [annonces, matieres] = await Promise.all([
+                window.GLAnnonces.charger(etat.classe.id, etat.utilisateur.id),
+                supabaseClient.from("matieres_classe").select("id, nom, slug").eq("classe_id", etat.classe.id)
+            ]);
+            if (matieres.error) throw matieres.error;
+            etat.annonces = annonces;
+            etat.optionsAnnonces = {
+                faites: annonces.faites,
+                matieres: new Map(matieres.data.map(m => [m.id, m])),
+                idUtilisateur: etat.utilisateur.id,
+                adresse: (m) => `${window.GLClasse.url("espace-l2.html")}${window.GLClasse.parDefaut ? "?" : "&"}matiere=${encodeURIComponent(m.slug)}`,
+                apres: () => afficherSemaine()
+            };
+            afficherSemaine();
+        } catch (e) {
+            console.error("Annonces :", e); // l'emploi du temps reste affiché
+        }
+    };
+
+    let creerEcheances = (jour) => {
+        let zone = document.createElement("div");
+        zone.className = "edt-echeances";
+        etat.annonces.liste
+            .filter(a => a.statut !== "annule" && memeJour(window.GLAnnonces.quand(a), jour))
+            .forEach(a => {
+                let texte = document.createElement("span");
+                texte.textContent = a.titre;
+                let bouton = window.GLAnnonces.bouton("rappel-annonce", window.GLAnnonces.icone(window.GLAnnonces.TYPES[a.type].icone), texte);
+                bouton.setAttribute("aria-label", `${window.GLAnnonces.TYPES[a.type].nom} : ${a.titre}`);
+                bouton.addEventListener("click", () => window.GLAnnonces.ouvrirFiche(a, etat.optionsAnnonces));
+                zone.appendChild(bouton);
+            });
+        return zone;
+    };
+
+    // Grand écran, hors modification : chaque séance est placée à son heure
+    let grandEcran = window.matchMedia("(min-width: 1001px)");
+    let enHeures = (texte) => Number(texte.slice(0, 2)) + Number(texte.slice(3, 5)) / 60;
+    let seChevauchent = () => etat.seances.some(a => etat.seances.some(b =>
+        a !== b && a.date_seance === b.date_seance && a.heure_debut < b.heure_fin && b.heure_debut < a.heure_fin));
+
     // ---------- Affichage ----------
     let creerCarteSeance = (seance, maintenant) => {
         let carte = document.createElement("article");
@@ -187,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
         heures.textContent = `${formaterHeure(seance.heure_debut)} - ${formaterHeure(seance.heure_fin)}`;
 
         let titre = document.createElement("h4");
-        titre.textContent = seance.intitule;
+        titre.textContent = window.GLMatieres.nom(seance.intitule);
 
         let meta = document.createElement("div");
         meta.className = "edt-meta";
@@ -285,7 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 : depuisCle(prochain.date_seance).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
             let detail = `${quand}, de ${formaterHeure(prochain.heure_debut)} à ${formaterHeure(prochain.heure_fin)}`;
             if (prochain.salle) detail += `, salle ${prochain.salle}`;
-            bandeauProchain.textContent = `${enCours ? "En cours" : "Prochain cours"} : ${prochain.intitule} (${detail})`;
+            bandeauProchain.textContent = `${enCours ? "En cours" : "Prochain cours"} : ${window.GLMatieres.nom(prochain.intitule)} (${detail})`;
             bandeauProchain.hidden = false;
         } else {
             bandeauProchain.hidden = true;
@@ -303,6 +349,14 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             resumeChangements.hidden = true;
         }
+
+        // À l'échelle seulement si rien ne se superpose et si aucune séance n'est trop courte pour son texte
+        let aEchelle = grandEcran.matches && !etat.modeEdition && etat.seances.length > 0 && !seChevauchent()
+            && etat.seances.every(s => enHeures(s.heure_fin) - enHeures(s.heure_debut) >= 1);
+        let premiere = Math.min(8, ...etat.seances.map(s => Math.floor(enHeures(s.heure_debut))));
+        let derniere = Math.max(18, ...etat.seances.map(s => Math.ceil(enHeures(s.heure_fin))));
+        grilleSemaine.classList.toggle("edt-echelle", aEchelle);
+        grilleSemaine.style.setProperty("--heures", derniere - premiere);
 
         // Colonnes : du lundi au samedi, le dimanche seulement s'il y a une séance (ou en mode édition)
         let colonnes = [];
@@ -330,8 +384,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 entete.appendChild(badge);
             }
             colonne.appendChild(entete);
+            colonne.appendChild(creerEcheances(jour));
 
-            if (seancesDuJour.length === 0) {
+            if (aEchelle) {
+                let plage = document.createElement("div");
+                plage.className = "edt-plage";
+                seancesDuJour.forEach(s => {
+                    let carte = creerCarteSeance(s, maintenant);
+                    carte.style.setProperty("--debut", enHeures(s.heure_debut) - premiere);
+                    carte.style.setProperty("--duree", enHeures(s.heure_fin) - enHeures(s.heure_debut));
+                    carte.tabIndex = 0; // survol ou focus : la séance s'ouvre en entier
+                    plage.appendChild(carte);
+                });
+                if (seancesDuJour.length === 0) {
+                    let vide = document.createElement("p");
+                    vide.className = "edt-jour-vide";
+                    vide.textContent = "Pas de séance";
+                    plage.appendChild(vide);
+                }
+                colonne.appendChild(plage);
+            } else if (seancesDuJour.length === 0) {
                 let vide = document.createElement("p");
                 vide.className = "edt-jour-vide";
                 vide.textContent = "Pas de séance";
@@ -351,9 +423,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
             colonnes.push(colonne);
         }
+        if (aEchelle) {
+            let reperes = document.createElement("div");
+            reperes.className = "edt-reperes";
+            reperes.setAttribute("aria-hidden", "true");
+            for (let h = premiere; h < derniere; h++) {
+                let repere = document.createElement("span");
+                repere.textContent = `${h} h`;
+                repere.style.setProperty("--debut", h - premiere);
+                reperes.appendChild(repere);
+            }
+            colonnes.unshift(reperes);
+        }
+        grilleSemaine.style.setProperty("--jours", colonnes.length - (aEchelle ? 1 : 0));
         grilleSemaine.replaceChildren(...colonnes);
         semaineVide.hidden = etat.seances.length > 0 || etat.modeEdition;
     };
+
+    grandEcran.addEventListener("change", () => { if (etat.lundi) afficherSemaine(); });
 
     // ---------- Navigation entre les semaines ----------
     let allerALaSemaine = async (lundi) => {
@@ -698,6 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
             etat.lundi = lundiDe(new Date());
             montrerVue("edt");
             await chargerSemaine();
+            chargerAnnonces();
             demarrerTempsReel();
 
             // Sur téléphone, la grille est en colonne : on amène la journée d'aujourd'hui à l'écran

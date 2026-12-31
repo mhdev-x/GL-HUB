@@ -4,6 +4,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let boutonTheme = document.querySelector("#themeToggle");
 
     let mettreAJourIcone = (theme) => {
+        // Barre du navigateur : même couleur que le bandeau de la page (--gl-champ)
+        let couleurNavigateur = document.querySelector('meta[name="theme-color"]');
+        if (couleurNavigateur) couleurNavigateur.content = theme === "dark" ? "#121b3a" : "#1f43d6";
+
         if (boutonTheme) {
             let estSombre = theme === "dark";
 

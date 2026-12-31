@@ -7,58 +7,26 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="STYLES/pages/acces-l2.css">
-    <link rel="stylesheet" href="STYLES/commun/theme.css">
-    <link rel="stylesheet" href="STYLES/commun/auth.css">
     <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
     <title>GL HUB - Espace L2</title>
-    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B204C">
+    <meta name="theme-color" content="#1f43d6">
     <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
     <script src="JS/pwa/pwa.js" defer></script>
     <script src="JS/commun/notifications.js" defer></script>
     <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <link rel="stylesheet" href="STYLES/navigation/nav.css">
 </head>
-<body>
+<body class="style-gl">
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
     <script src="JS/navigation/nav-etudiant.js"></script>
-
-    <!-- ===================== HEADER SITE (Bandeau unifié 21:9) ===================== -->
-    <header class="site-header">
-        <div class="hero-overlay-texte">
-            <div class="logo-text-hero">GL HUB</div>
-            <p class="slogan-hero">
-                <span>Un Hub</span>
-                <span>Une Communauté</span>
-                <span>Une Progression</span>
-            </p>
-        </div>
-    </header>
-
-    <!-- ===================== PANNEAU BURGER : MATIÈRES ===================== -->
-    <div id="voileMatieres" class="voile"></div>
-    <aside id="panneauMatieres" class="panneau-lateral">
-        <div class="panneau-entete">
-            <h3><i class="fa-solid fa-book"></i>Espace Matières</h3>
-            <button id="fermerPanneauMatieres" class="bouton-fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="matieresVerrouillees" class="panneau-message">
-            <i class="fa-solid fa-lock fa-2x"></i>
-            <p>Connecte-toi pour accéder aux cours, TD et examens de chaque matière.</p>
-            <button id="boutonConnexionDepuisPanneau" class="bouton-accent">Se connecter</button>
-        </div>
-        <ul id="listeMatieres" class="liste-matieres" style="display: none;">
-            <li><a href="langageC.html"><i class="fa-solid fa-bug" style="color: rgb(4, 51, 131);"></i>Langage C</a></li>
-            <li><a href="systemedExploitation.html"><i class="fa-brands fa-windows" style="color: rgb(6, 58, 147);"></i>Système d'Exploitation</a></li>
-            <li><a href="technologieWeb.html"><i class="fa-solid fa-laptop-code" style="color: rgb(6, 58, 147);"></i>Technologie Web</a></li>
-            <li><a href="basedeDonnees.html"><i class="fa-solid fa-database" style="color: rgb(6, 78, 146);"></i>Base de Données</a></li>
-            <li><a href="algo.html"><i class="fa-solid fa-brain" style="color: rgb(4, 51, 131);"></i>Algorithme</a></li>
-        </ul>
-    </aside>
 
     <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
     <div id="voileAuth" class="voile"></div>
@@ -69,9 +37,15 @@
     <!-- ===================== CONTENU PRINCIPAL ===================== -->
     <main class="container">
 
-        <h2 class="section-title titre-acces-l2"><i class="fa-solid fa-graduation-cap" style="color: rgb(4, 51, 131);"></i>Espace Licence 2 Génie Logiciel</h2>
+        <div class="tete-espace">
+            <div>
+                <p>Espace de classe</p>
+                <h1>L2 Génie Logiciel</h1>
+                <p>Les cours, les TD, l'emploi du temps et l'assistant de ta classe.</p>
+            </div>
+        </div>
 
-        <section class="card carte-acces-l2" aria-live="polite">
+        <section class="carte-acces-l2" aria-live="polite">
 
             <!-- 1. Chargement -->
             <div id="vueChargement">
@@ -81,15 +55,15 @@
             <!-- 2. Pas connecté -->
             <div id="vueConnexion" hidden>
                 <div class="card-icon"><i class="fa-solid fa-lock"></i></div>
-                <h4>Connecte-toi pour continuer</h4>
+                <h2>Connecte-toi pour continuer</h2>
                 <p>L'espace L2 est réservé aux camarades de la classe. Connecte-toi ou crée un compte, puis demande l'accès.</p>
                 <button type="button" id="boutonConnexionL2" class="bouton-accent">Se connecter</button>
             </div>
 
             <!-- 3. Accès déjà actif -->
             <div id="vueMembre" hidden>
-                <span class="badge-etat badge-etat-ok"><i class="fa-solid fa-circle-check"></i>Accès actif</span>
-                <h4 id="titreMembre">Tu fais partie de l'espace L2</h4>
+                <span class="badge-etat etat-ok"><i class="fa-solid fa-circle-check"></i>Accès actif</span>
+                <h2 id="titreMembre">Tu fais partie de l'espace L2</h2>
                 <p>Retrouve ici les cours, TD, examens et liens partagés par ton responsable de classe.</p>
                 <a href="espace-l2.html" class="bouton-accent bouton-lien">Entrer dans l'espace L2</a>
                 <a href="responsable-l2.html" id="lienResponsable" class="bouton-accent bouton-clair bouton-lien lien-secondaire" hidden>Espace responsable : déposer des ressources</a>
@@ -97,8 +71,8 @@
 
             <!-- 4. Demande en attente -->
             <div id="vueAttente" hidden>
-                <span class="badge-etat badge-etat-attente"><i class="fa-solid fa-hourglass-half"></i>Demande en attente</span>
-                <h4>Ta demande a bien été envoyée</h4>
+                <span class="badge-etat etat-attente"><i class="fa-solid fa-hourglass-half"></i>Demande en attente</span>
+                <h2>Ta demande a bien été envoyée</h2>
                 <p>L'administrateur compare ton numéro WhatsApp avec celui du groupe de la classe. Dès que ton accès est activé, tu pourras entrer dans l'espace.</p>
                 <button type="button" id="boutonActualiser" class="bouton-accent bouton-clair">Vérifier mon statut</button>
             </div>
@@ -106,10 +80,10 @@
             <!-- 5. Formulaire -->
             <div id="vueFormulaire" hidden>
                 <div class="card-icon"><i class="fa-solid fa-user-check"></i></div>
-                <h4>Demander l'accès à l'espace L2</h4>
+                <h2>Demander l'accès à l'espace L2</h2>
                 <p>Ta demande sera faite au nom de <strong id="nomDemandeur"></strong>. Il te suffit de donner ton numéro WhatsApp.</p>
 
-                <div id="bandeauRefus" class="bandeau-refus" role="status" hidden>
+                <div id="bandeauRefus" class="bandeau-gl etat-attente" role="status" hidden>
                     <i class="fa-solid fa-circle-info"></i><span id="texteRefus"></span>
                 </div>
 
@@ -125,7 +99,7 @@
             <!-- 6. Erreur -->
             <div id="vueErreur" hidden>
                 <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                <h4>Un problème est survenu</h4>
+                <h2>Un problème est survenu</h2>
                 <p id="messageErreurL2"></p>
                 <button type="button" id="boutonReessayer" class="bouton-accent bouton-clair">Réessayer</button>
             </div>

@@ -1,0 +1,388 @@
+/* ========================================================
+   STYLE-GL.CSS — nouvelle interface de GL HUB
+   Toutes les pages : leur <body> porte la classe "style-gl".
+   À charger juste après theme.css, dont il remplace les couleurs :
+     - thème clair  : fond blanc et bleus ;
+     - thème sombre : bleu nuit et jaune.
+   Peu de couleurs : vert, ambre et rouge sont réservés aux petits états
+   (publié, en attente, refusé) et aux actions définitives.
+   ======================================================== */
+
+/* Police du site, servie par GL HUB (licence libre : MEDIAS/polices/LICENCE-OFL.txt) */
+@font-face {
+    font-family: "Schibsted Grotesk";
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("../../MEDIAS/polices/schibsted-grotesk.woff2") format("woff2");
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body.style-gl {
+    /* Couleurs de base : tout le reste en découle */
+    --gl-fond: #ffffff;
+    --gl-encre: #0c1638;
+    --gl-doux: #56607d;
+    --gl-trait: #dde2ee;
+    --gl-trait-fort: #7d87a6;
+    --gl-plein: #1f43d6;             /* boutons, liens, états actifs */
+    --gl-sur-plein: #ffffff;
+    --gl-teinte: #e6ebfc;            /* fond discret */
+    --gl-champ: #1f43d6;             /* grand bandeau en haut de chaque page */
+    --gl-champ-doux: #d3dcff;        /* texte secondaire dans ce bandeau */
+    --gl-champ-bloc: #3558e6;
+    --gl-act: #ffffff;               /* élément mis en avant dans le bandeau */
+    --gl-sur-act: #0c1638;
+    --gl-rappel: #ffc72e;            /* échéances : la seule touche jaune en clair */
+    --gl-sur-rappel: #191300;
+
+    --color-button-hover: #1835ad;
+    --gl-fond-doux: #f3f5fc;
+    --gl-ok: #cdf3dc;                /* fond et texte des états */
+    --gl-ok-texte: #0a4a2a;
+    --gl-attente: #ffe7a3;
+    --gl-attente-texte: #4f3800;
+    --gl-refus: #ffdcd6;
+    --gl-refus-texte: #7a1a0c;
+    --gl-danger: #b42318;            /* texte ou bouton d'une action définitive */
+    --gl-danger-texte: #ffffff;
+
+    color-scheme: light;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+body.style-gl.dark-theme {
+    --gl-fond: #0a1024;
+    --gl-encre: #eef1fb;
+    --gl-doux: #a5afcc;
+    --gl-trait: #232d4d;
+    --gl-trait-fort: #66729a;
+    --gl-plein: #ffc72e;
+    --gl-sur-plein: #191300;
+    --gl-teinte: #1c2749;
+    --gl-champ: #121b3a;
+    --gl-champ-doux: #b3bfe6;
+    --gl-champ-bloc: #25325f;
+    --gl-act: #ffc72e;
+    --gl-sur-act: #191300;
+
+    --color-button-hover: #ffd76a;
+    --gl-fond-doux: #121b3a;
+    --gl-ok: #11452f;
+    --gl-ok-texte: #a5efc3;
+    --gl-attente: #4a3a08;
+    --gl-attente-texte: #ffdc7d;
+    --gl-refus: #57211c;
+    --gl-refus-texte: #ffc4ba;
+    --gl-danger: #ff9b8c;
+    --gl-danger-texte: #420d05;
+    color-scheme: dark;
+}
+
+/* Noms utilisés par les autres feuilles (theme.css, auth.css, nav.css...) */
+body.style-gl, body.style-gl.dark-theme {
+    --color-body-bg: var(--gl-fond);
+    --color-text: var(--gl-encre);
+    --color-text-secondary: var(--gl-doux);
+    --color-text-tertiary: var(--gl-encre);
+    --color-accent: var(--gl-plein);
+    --color-accent-text: var(--gl-sur-plein);
+    --color-button-bg: var(--gl-plein);
+    --color-card-bg: var(--gl-fond);
+    --color-card-border: var(--gl-trait);
+    --color-card-hover-border: var(--gl-plein);
+    --color-nav-bg: var(--gl-fond);
+    --color-nav-bg-transparent: var(--gl-fond);
+    --color-nav-border: var(--gl-trait);
+    --color-nav-link: var(--gl-doux);
+    --color-nav-link-hover-bg: var(--gl-teinte);
+    --color-nav-link-active-bg: var(--gl-teinte);
+    --color-header-bg: var(--gl-champ);
+    --color-footer-bg: var(--gl-fond);
+    --color-footer-text: var(--gl-doux);
+    --gl-bloc: var(--gl-plein);
+    --gl-bloc-texte: var(--gl-sur-plein);
+    --gl-bloc-doux: var(--gl-sur-plein);
+    --gl-soleil: var(--gl-teinte);
+    --gl-soleil-texte: var(--gl-encre);
+    --matiere: var(--gl-teinte);
+    --matiere-texte: var(--gl-encre);
+    background: var(--gl-fond);
+    color: var(--gl-encre);
+}
+
+body.style-gl :is(h1, h2, h3) { letter-spacing: -0.025em; text-wrap: balance; }
+
+/* ---- Éléments communs ---- */
+body.style-gl .container {
+    flex: 1;
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+}
+
+.titre-section { font-size: 1.75rem; font-weight: 800; line-height: 1.12; }
+
+.bouton-gl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--color-button-bg);
+    color: var(--color-accent-text);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.bouton-gl:hover { background: var(--color-button-hover); }
+
+body.style-gl a:focus-visible,
+body.style-gl button:focus-visible,
+body.style-gl select:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.message-chargement { color: var(--color-text-secondary); }
+
+/* ---- Bandeau de chaque page : il va d'un bord à l'autre et prolonge la barre du haut ---- */
+.tete-espace, .tete-tableau, .presentation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px 32px;
+    margin-bottom: 44px;
+    padding: 40px 0 34px;
+    background: var(--gl-champ);
+    color: #fff;
+    box-shadow: 0 0 0 100vmax var(--gl-champ);
+    clip-path: inset(0 -100vmax);
+}
+.tete-espace h1, .tete-tableau h1, .presentation h1 {
+    max-width: 18ch;
+    font-size: clamp(2.2rem, 5.4vw, 4rem);
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+.tete-espace p, .tete-tableau p, .presentation p { max-width: 62ch; color: var(--gl-champ-doux); font-size: 1.1rem; }
+.tete-espace h1 + p, .tete-tableau h1 + p { margin-top: 12px; }
+.tete-espace p:has(+ h1), .tete-tableau p:has(+ h1) { margin-bottom: 10px; }
+:is(.tete-espace, .tete-tableau, .presentation) :is(a, button):focus-visible { outline-color: #fff !important; }
+.tete-espace .bouton-gl, .tete-espace .bouton-gl:hover,
+.presentation .bouton-gl, .presentation .bouton-gl:hover { background: var(--gl-act); color: var(--gl-sur-act); }
+body.style-gl :is(.tete-espace, .tete-tableau) :is(.bouton-mini-l2, .bouton-mini, .bouton-accent) { border: 1px solid currentColor; background: transparent; color: #fff; }
+
+/* ---- Titres de partie ---- */
+body.style-gl .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 12px;
+    color: var(--color-text);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.12;
+}
+.section-title i { display: none; }
+.libelle-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Carte seule au milieu de la page : connexion, accès, erreur ---- */
+.carte-acces-l2 { max-width: 620px; margin: 0 0 28px; }
+.carte-acces-l2 h2 { margin-bottom: 10px; font-size: 1.75rem; font-weight: 800; line-height: 1.12; }
+.carte-acces-l2 p { margin-bottom: 16px; color: var(--color-text-secondary); }
+.carte-acces-l2 p strong { color: var(--color-text); }
+.carte-acces-l2 .message-chargement { margin: 0; }
+.card-icon { display: none; margin-bottom: 12px; font-size: 1.8rem; color: var(--color-accent); }
+
+/* ---- Boutons ---- */
+body.style-gl .bouton-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 8px 22px;
+    border: 2px solid var(--color-button-bg);
+    border-radius: 6px;
+    background: var(--color-button-bg);
+    color: var(--color-accent-text);
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+body.style-gl .bouton-accent:hover { border-color: var(--color-button-hover); background: var(--color-button-hover); }
+body.style-gl .bouton-accent:disabled { opacity: 0.6; cursor: not-allowed; }
+body.style-gl .bouton-clair { border-color: var(--color-accent); background: transparent; color: var(--color-accent); }
+body.style-gl .bouton-clair:hover { border-color: var(--color-accent); background: var(--color-nav-link-active-bg); }
+body.style-gl .bouton-lien, body.style-gl .bouton-pleine-largeur { display: flex; justify-content: center; width: 100%; text-align: center; }
+.lien-secondaire { margin-top: 12px; }
+
+/* Bouton discret, dans une liste ou une barre d'outils */
+.bouton-mini-l2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 16px;
+    border: 1px solid var(--color-accent);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-accent);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.bouton-mini-l2:hover { background: var(--color-nav-link-active-bg); }
+.bouton-mini-l2:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ---- Champs de formulaire ---- */
+body.style-gl .carte-profil input,
+body.style-gl .formulaire-auth input,
+body.style-gl .formulaire-auth select,
+body.style-gl .formulaire-auth textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-text-secondary);
+    border-radius: 6px;
+    background: var(--color-body-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;                    /* évite le zoom automatique sur iPhone */
+}
+body.style-gl textarea { resize: vertical; }
+body.style-gl .formulaire-auth label { margin: 14px 0 6px; color: var(--color-text); }
+body.style-gl input:focus-visible,
+body.style-gl textarea:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+body.style-gl ::placeholder { color: var(--color-text-secondary); opacity: 1; }
+body.style-gl .aide-champ { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 0.88rem; }
+body.style-gl .message-erreur { color: var(--gl-danger); font-size: 0.9rem; font-weight: 600; }
+
+/* ---- États : étiquettes et bandeaux ---- */
+.badge-etat {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 11px;
+    border-radius: 9px;
+    background: var(--color-nav-link-active-bg);
+    color: var(--color-text);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+.bandeau-gl {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--color-nav-link-active-bg);
+    color: var(--color-text);
+    font-weight: 600;
+}
+body.style-gl .etat-ok { background: var(--gl-ok); color: var(--gl-ok-texte); }
+body.style-gl .etat-attente { background: var(--gl-attente); color: var(--gl-attente-texte); }
+body.style-gl .etat-refus { background: var(--gl-refus); color: var(--gl-refus-texte); }
+
+/* ---- Un document par ligne ---- */
+.ligne-ressource {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 4px;
+    border-top: 1px solid var(--color-card-border);
+}
+.ligne-ressource:last-child { border-bottom: 1px solid var(--color-card-border); }
+.icone-fichier-l2 {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: var(--matiere);
+    color: var(--matiere-texte);
+    font-size: 1.3rem;
+}
+.corps-ressource { flex: 1; min-width: 0; }
+.corps-ressource h2, .corps-ressource h3 { font-size: 1.02rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.meta-ressource-l2 { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; color: var(--color-text-secondary); font-size: 0.86rem; }
+.etiquette-l2 { color: var(--color-text); font-weight: 600; }
+.etiquette-nouveau { padding: 1px 9px; border-radius: 7px; background: var(--gl-ok); color: var(--gl-ok-texte); }
+.description-ressource-l2 { margin-top: 4px; color: var(--color-text-secondary); font-size: 0.92rem; overflow-wrap: anywhere; }
+
+.actions-ressource-l2 { display: flex; flex-shrink: 0; gap: 8px; }
+.bouton-ressource-l2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-button-bg);
+    border-radius: 6px;
+    background: var(--color-button-bg);
+    color: var(--color-accent-text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.bouton-ressource-l2:hover { background: var(--color-button-hover); }
+.bouton-ressource-l2.secondaire { border-color: var(--color-text-secondary); background: transparent; color: var(--color-text); }
+.bouton-ressource-l2.secondaire:hover { background: var(--color-nav-link-active-bg); }
+.bouton-ressource-l2:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---- Fenêtres et petites notifications ---- */
+body.style-gl .modale { padding: 30px 28px; border-radius: 6px; }
+body.style-gl .bouton-google { min-height: 50px; border: 1px solid var(--color-text-secondary); border-radius: 6px; }
+body.style-gl .bouton-fermer { width: 44px; height: 44px; top: 10px; right: 10px; border-radius: 50%; }
+body.style-gl .toast-notification { border-radius: 6px; border-left-width: 1px; box-shadow: none; border-color: var(--color-text-secondary); }
+body.style-gl .toast-notification i { color: var(--color-accent); }
+
+@media (max-width: 640px) {
+    .tete-espace, .tete-tableau, .presentation { margin-bottom: 30px; padding: 24px 0 26px; }
+    .ligne-ressource { flex-wrap: wrap; gap: 10px 14px; }
+    .actions-ressource-l2 { flex-basis: 100%; }
+    .actions-ressource-l2 .bouton-ressource-l2 { flex: 1; }
+}
+
+body.style-gl footer {
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 22px 20px;
+    border-top: 1px solid var(--gl-trait);
+    background: var(--gl-fond);
+    color: var(--gl-doux);
+    font-size: 0.9rem;
+}
+body.style-gl footer a { display: inline-block; padding: 8px 0; }
+/* Téléphone : pas de pied de page (« À propos » et « Contact » sont dans la feuille « Plus ») */
+@media (max-width: 768px) { body.style-gl footer { display: none; } }
+
+@media (max-width: 768px) {
+    body.style-gl .container { padding: 0 18px 56px; }
+}

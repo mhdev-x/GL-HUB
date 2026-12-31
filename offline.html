@@ -4,65 +4,45 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#0B204C">
+    <meta name="theme-color" content="#1f43d6">
     <title>GL HUB - Hors connexion</title>
     <!-- Page autonome : elle doit s'afficher sans réseau, donc aucun fichier externe -->
     <style>
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; }
         body {
-            margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            color: #e8eefc; background: #0B204C; text-align: center;
+            min-height: 100dvh; display: grid; align-items: center; padding: clamp(24px, 8vw, 96px);
+            font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; line-height: 1.5;
+            color: #ffffff; background: #1f43d6;
         }
-        main { max-width: 440px; }
-        .icone { font-size: 3.2rem; margin-bottom: 8px; }
-        h1 { margin: 0 0 12px; font-size: 1.6rem; }
-        p { margin: 0 0 14px; line-height: 1.55; color: #c7d3f0; }
-        .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
-        button, a {
-            padding: 12px 20px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
-            border-radius: 10px; border: 2px solid #ffffff;
+        h1 { max-width: 12ch; margin-bottom: 20px; font-size: clamp(2.5rem, 9vw, 5.5rem); font-weight: 850; line-height: 0.96; letter-spacing: -0.045em; }
+        p { max-width: 46ch; margin-bottom: 10px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        button, a.accueil {
+            display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 1px solid #ffffff; border-radius: 6px;
+            font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; color: #ffffff; background: none;
         }
-        button { color: #0B204C; background: #ffffff; }
-        a { color: #ffffff; background: transparent; }
-        button:focus-visible, a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+        button { color: #0c1638; background: #ffffff; }
+        button:focus-visible, a.accueil:focus-visible { outline: 3px solid #ffc72e; outline-offset: 2px; }
+        body.dark-theme { background: #121b3a; }
+        body.dark-theme button { border-color: #ffc72e; color: #191300; background: #ffc72e; }
     </style>
 </head>
 <body>
     <main>
-        <div class="icone" aria-hidden="true">📡</div>
         <h1>Tu es hors connexion</h1>
         <p>GL HUB a besoin d'internet pour cette page. Vérifie ta connexion, puis réessaie.</p>
         <p>Les pages que tu as déjà ouvertes restent disponibles sans connexion.</p>
         <div class="actions">
             <button type="button" id="reessayer">Réessayer</button>
-            <a href="index.html">Accueil</a>
+            <a href="index.html" class="accueil">Accueil</a>
         </div>
     </main>
     <script>
+        // Même thème que le reste du site
+        try { if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark-theme"); } catch (_) { /* stockage bloqué */ }
         document.getElementById("reessayer").addEventListener("click", function () { window.location.reload(); });
         // Dès que la connexion revient, on recharge la page demandée
         window.addEventListener("online", function () { window.location.reload(); });
     </script>
-<footer>
-
-        <p>
-            &copy; 2026 GL HUB.
-            Projet personnel développé dans un cadre académique.
-        </p>
-
-        <p>
-            Une initiative indépendante, sans représentation
-            institutionnelle officielle.
-        </p>
-
-        <p>
-            <a href="apropos.html">À propos du projet</a>
-            <span aria-hidden="true"> · </span>
-            <a href="contact.html">Contact</a>
-        </p>
-
-    </footer>
-
 </body>
 </html>

@@ -1,0 +1,119 @@
+/* ========================================================
+   ACCUEIL — GL HUB (avec style-gl.css)
+   ======================================================== */
+
+/* Compte déjà connecté : on n'affiche pas la présentation avant le tableau de bord */
+.session-probable #accueilVisiteur { display: none; }
+
+/* ---- Visiteur (bandeau : style-gl.css) ---- */
+.presentation p { max-width: 40ch; margin: 18px 0 24px; font-size: 1.2rem; }
+.presentation .bouton-gl { min-height: 52px; font-size: 1.05rem; }
+
+/* ---- Bandeau « Ma journée » ---- */
+.bandeau-journee { margin-bottom: 44px; background: var(--gl-champ); color: #fff; box-shadow: 0 0 0 100vmax var(--gl-champ); clip-path: inset(0 -100vmax); }
+.bandeau-journee :focus-visible { outline-color: #fff !important; outline-offset: -3px !important; }
+.jours-semaine { display: grid; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+.jours-semaine button { min-height: 48px; padding: 0 4px 0 0; border: 0; background: none; color: var(--gl-champ-doux); font: inherit; font-weight: 550; text-align: left; white-space: nowrap; cursor: pointer; }
+.jours-semaine button:hover { color: #fff; }
+/* Aujourd'hui : un point, même quand un autre jour est affiché */
+.jours-semaine [aria-current="date"]::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--gl-rappel); vertical-align: middle; }
+.dark-theme .jours-semaine [aria-current="date"]::after { background: #fff; }
+@media (max-width: 768px) {
+    .jours-semaine [aria-current="date"] { position: relative; }
+    .jours-semaine [aria-current="date"]::after { position: absolute; top: 5px; left: 0; width: 6px; height: 6px; margin: 0; }
+}
+.jours-semaine [aria-pressed="true"] { color: #fff; font-weight: 800; box-shadow: inset 0 -4px currentColor; }
+
+.titre-journee { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 44px 0 30px; }
+/* --n : longueur du mot le plus long, pour qu'il tienne toujours sur la ligne */
+.titre-journee h1 { min-width: min-content; max-width: 12ch; font-size: min(clamp(2.5rem, 7.4vw, 6rem), calc(86vw / var(--n, 8) / 0.6)); font-weight: 850; line-height: 0.96; letter-spacing: -0.045em; }
+.titre-journee p { color: var(--gl-champ-doux); font-size: 1.2rem; }
+.titre-journee h1 + p { margin-top: 16px; }
+.titre-journee p b { display: block; color: #fff; font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.03em; }
+.titre-journee .rappel-annonce { margin-top: 20px; }
+body.style-gl .bandeau-journee .bouton-mini-l2 { border-color: #fff; color: #fff; }
+
+/* La journée, heure par heure */
+.regle-journee { position: relative; height: calc(44px + 104px * var(--rangees, 1)); }
+.regle-journee > i { position: absolute; top: 0; bottom: 0; padding-left: 6px; border-left: 1px solid rgba(255, 255, 255, 0.25); color: var(--gl-champ-doux); font-size: 0.84rem; font-style: normal; }
+.regle-journee button { position: absolute; top: calc(30px + 104px * var(--rangee, 0)); display: flex; flex-direction: column; justify-content: space-between; height: 98px; padding: 12px; border: 0; border-radius: 4px; background: var(--gl-champ-bloc); color: #fff; font: inherit; font-weight: 650; line-height: 1.15; text-align: left; overflow: hidden; cursor: pointer; }
+.regle-journee button span { overflow-wrap: anywhere; }
+.regle-journee small { font-size: 0.84rem; font-weight: 450; }
+.regle-journee :is(.finie, .annulee) { background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4); color: var(--gl-champ-doux); }
+.regle-journee .annulee span { text-decoration: line-through; }
+.regle-journee button[aria-pressed="true"] { background: var(--gl-act); color: var(--gl-sur-act); box-shadow: none; }
+.regle-journee button:hover span { text-decoration: underline; }
+.aiguille { position: absolute; top: 22px; z-index: 1; width: 5px; height: 14px; border-radius: 3px; background: var(--gl-rappel); translate: -50% 0; }
+.dark-theme .aiguille { background: #fff; }
+
+/* ---- Sous le bandeau ---- */
+.partie { margin-top: 48px; }
+.bandeau-journee + .partie { margin-top: 0; }
+.partie-entete { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.partie-entete a, .suite { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 650; text-underline-offset: 4px; }
+.suite { margin-top: 10px; }
+.deux-parties { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 44px 64px; margin-top: 52px; }
+.deux-parties.une-partie { grid-template-columns: minmax(0, 1fr); }
+.bandeau-journee + [hidden] + .deux-parties { margin-top: 0; }
+.deux-parties .titre-section { margin-bottom: 14px; }
+
+.ligne-recente { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; min-height: 56px; padding: 10px 0; border-top: 1px solid var(--gl-trait); color: inherit; text-decoration: none; }
+.ligne-recente:last-child { border-bottom: 1px solid var(--gl-trait); }
+.ligne-recente strong { flex: 1 1 200px; min-width: 0; font-weight: 650; overflow-wrap: anywhere; }
+.ligne-recente:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.ligne-recente :is(time, span) { color: var(--gl-doux); font-size: 0.9rem; }
+
+.question-cours { display: flex; gap: 8px; margin-top: 14px; padding: 6px 6px 6px 16px; border: 2px solid var(--gl-encre); border-radius: 8px; }
+.question-cours:focus-within { border-color: var(--gl-plein); box-shadow: 0 0 0 2px var(--gl-plein); }
+.question-cours input { flex: 1; min-width: 0; min-height: 46px; border: 0; outline: 0; background: none; color: inherit; font: inherit; }
+.question-cours button { width: 46px; border: 0; border-radius: 6px; background: var(--gl-plein); color: var(--gl-sur-plein); font-size: 1.05rem; cursor: pointer; }
+
+/* ---- Classes ---- */
+.cartes-niveau { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px 40px; }
+.carte-niveau {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 0 0;
+    border-top: 3px solid var(--gl-encre);
+}
+.carte-niveau h3 { font-size: 1.4rem; font-weight: 800; }
+.etiquette-promotion { color: var(--color-text-secondary); font-size: 0.92rem; }
+.badge-dernier-choix, .badge-archive {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    padding: 4px 11px;
+    border-radius: 8px;
+    background: var(--color-nav-link-active-bg);
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+.contenu-niveau { flex: 1; margin: 10px 0 18px; }
+.contenu-niveau p { font-size: 0.95rem; color: var(--color-text-secondary); }
+.liens-matieres-l1 { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; list-style: none; }
+.liens-matieres-l1 a { display: inline-flex; align-items: center; min-height: 40px; color: var(--color-accent); font-size: 0.92rem; font-weight: 600; }
+
+/* ---- Bas de page : installer, découvrir ---- */
+.a-savoir { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.a-savoir h2 { font-size: 1.1rem; }
+.a-savoir p { margin: 6px 0 10px; color: var(--color-text-secondary); }
+.a-savoir a { color: var(--color-accent); font-weight: 600; }
+
+@media (max-width: 900px) { .deux-parties { grid-template-columns: minmax(0, 1fr); } }
+
+/* Téléphone et petite tablette : les cours du jour les uns sous les autres */
+@media (max-width: 1000px) {
+    .jours-semaine span { display: none; }
+    .titre-journee { padding: 28px 0 22px; }
+    .regle-journee { display: grid; gap: 6px; height: auto; padding-bottom: 24px; }
+    .regle-journee > i, .aiguille { display: none; }
+    .regle-journee button { position: static; flex-direction: row; align-items: center; gap: 14px; width: auto !important; height: auto; min-height: 60px; }
+    .regle-journee small { flex: none; }
+}
+@media (max-width: 480px) { .jours-semaine button { font-size: 0.88rem; } }
+
+/* Liens seuls sur leur ligne : assez hauts pour le doigt */
+.style-gl main section p + a:not([class]) { display: inline-flex; align-items: center; min-height: 40px; }

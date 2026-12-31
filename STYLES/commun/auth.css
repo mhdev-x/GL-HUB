@@ -32,7 +32,7 @@
     background-color: var(--color-nav-link-hover-bg);
 }
 
-/* --- Voile sombre derrière la modale / le panneau --- */
+/* --- Voile sombre derrière la modale --- */
 .voile {
     display: none;
     position: fixed;
@@ -43,79 +43,6 @@
 
 .voile.visible {
     display: block;
-}
-
-/* ========================================================
-   PANNEAU LATÉRAL — MATIÈRES (menu burger)
-   ======================================================== */
-.panneau-lateral {
-    position: fixed;
-    top: 0;
-    right: -340px;
-    width: 320px;
-    height: 100%;
-    background-color: var(--color-card-bg);
-    box-shadow: -4px 0 20px var(--shadow-medium);
-    z-index: 301;
-    padding: 25px;
-    transition: right 0.35s ease;
-    overflow-y: auto;
-}
-
-.panneau-lateral.ouvert {
-    right: 0;
-}
-
-.panneau-entete {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--color-nav-border);
-}
-
-.panneau-entete h3 {
-    color: var(--color-text);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.panneau-message {
-    text-align: center;
-    padding: 30px 10px;
-    color: var(--color-text-secondary);
-}
-
-.panneau-message i {
-    color: var(--color-accent);
-    margin-bottom: 15px;
-    display: block;
-}
-
-.panneau-message p {
-    margin: 15px 0 20px;
-}
-
-.liste-matieres {
-    list-style: none;
-}
-
-.liste-matieres li a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 10px;
-    color: var(--color-text);
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: background 0.25s ease;
-}
-
-.liste-matieres li a:hover {
-    background-color: var(--color-nav-link-hover-bg);
 }
 
 /* ========================================================
@@ -130,7 +57,7 @@
     width: 90%;
     max-width: 420px;
     background-color: var(--color-card-bg);
-    border-radius: 16px;
+    border-radius: 6px;
     box-shadow: 0 15px 40px var(--shadow-medium);
     padding: 35px 30px;
     z-index: 302;
@@ -239,7 +166,7 @@
     gap: 10px;
     background-color: var(--color-body-bg);
     border: 1.5px solid var(--color-nav-border);
-    border-radius: 24px;
+    border-radius: 6px;
     padding: 9px 16px;
     margin: 8px;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -282,7 +209,7 @@
     right: 8px;
     background-color: var(--color-card-bg);
     border: 1px solid var(--color-card-border);
-    border-radius: 14px;
+    border-radius: 6px;
     box-shadow: 0 12px 30px var(--shadow-medium);
     z-index: 400;
     max-height: 340px;
@@ -301,7 +228,7 @@
     padding: 12px 14px;
     text-decoration: none;
     color: var(--color-text);
-    border-radius: 10px;
+    border-radius: 6px;
     transition: background 0.2s ease;
 }
 
@@ -368,10 +295,6 @@
 
 /* --- RESPONSIVE --- */
 @media (max-width: 768px) {
-    .panneau-lateral {
-        width: 85%;
-        right: -100%;
-    }
     .modale {
         padding: 25px 20px;
         width: 92%;
@@ -469,7 +392,7 @@
     border: 1px solid var(--color-card-border);
     border-left: 4px solid #16a34a;
     padding: 16px 24px;
-    border-radius: 10px;
+    border-radius: 6px;
     box-shadow: 0 8px 25px var(--shadow-medium);
     display: flex;
     align-items: center;

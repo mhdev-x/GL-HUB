@@ -6,10 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="STYLES/pages/basedeDonnees.css">
-    <link rel="stylesheet" href="STYLES/commun/theme.css">
-    <link rel="stylesheet" href="STYLES/commun/auth.css">
-    <link rel="stylesheet" href="STYLES/commun/acces.css">
     <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
     <title>GL HUB - Base de Données</title>
 
@@ -29,53 +25,25 @@
     <meta name="twitter:title" content="GL HUB - Base de Données">
     <meta name="twitter:description" content="Espace Base de Données sur GL HUB : cours, TD et examens réservés aux étudiants connectés.">
     <meta name="twitter:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
-    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B204C">
+    <meta name="theme-color" content="#1f43d6">
     <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
     <script src="JS/pwa/pwa.js" defer></script>
     <script src="JS/commun/notifications.js" defer></script>
     <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/pages/matiere.css">
     <link rel="stylesheet" href="STYLES/navigation/nav.css">
 </head>
-<body data-matiere="basedeDonnees">
+<body class="style-gl" data-matiere="basedeDonnees">
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
     <script src="JS/navigation/nav-etudiant.js"></script>
-
-    <!-- ===================== HEADER SITE (Bandeau unifié 21:9) ===================== -->
-    <header class="site-header">
-        <div class="hero-overlay-texte">
-            <div class="logo-text-hero">GL HUB</div>
-            <p class="slogan-hero">
-                <span>Un Hub</span>
-                <span>Une Communauté</span>
-                <span>Une Progression</span>
-            </p>
-        </div>
-    </header>
-
-    <!-- ===================== PANNEAU BURGER : MATIÈRES ===================== -->
-    <div id="voileMatieres" class="voile"></div>
-    <aside id="panneauMatieres" class="panneau-lateral">
-        <div class="panneau-entete">
-            <h3><i class="fa-solid fa-book"></i>Espace Matières</h3>
-            <button id="fermerPanneauMatieres" class="bouton-fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="matieresVerrouillees" class="panneau-message">
-            <i class="fa-solid fa-lock fa-2x"></i>
-            <p>Connecte-toi pour accéder aux cours, TD et examens de chaque matière.</p>
-            <button id="boutonConnexionDepuisPanneau" class="bouton-accent">Se connecter</button>
-        </div>
-        <ul id="listeMatieres" class="liste-matieres" style="display: none;">
-            <li><a href="langageC.html"><i class="fa-solid fa-bug" style="color: rgb(4, 51, 131);"></i>Langage C</a></li>
-            <li><a href="systemedExploitation.html"><i class="fa-brands fa-windows" style="color: rgb(6, 58, 147);"></i>Système d'Exploitation</a></li>
-            <li><a href="technologieWeb.html"><i class="fa-solid fa-laptop-code" style="color: rgb(6, 58, 147);"></i>Technologies Web</a></li>
-            <li><a href="basedeDonnees.html"><i class="fa-solid fa-database" style="color: rgb(6, 78, 146);"></i>Base de Données</a></li>
-            <li><a href="algo.html"><i class="fa-solid fa-brain" style="color: rgb(4, 51, 131);"></i>Algorithme</a></li>
-        </ul>
-    </aside>
 
     <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
     <div id="voileAuth" class="voile"></div>
@@ -86,61 +54,79 @@
     <!-- ===================== CONTENU PRINCIPAL ===================== -->
     <main class="container">
 
-        <h2 class="section-title"><i class="fa-solid fa-database fa-bounce" style="color: rgb(6, 78, 146);"></i>Cours de Base de Données</h2>
-
-        <section class="resources-grid">
-            <!-- Carte Cours 1 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-file-waveform"></i></div>
-                <h4>Support SI DD ET MCD</h4>
-                <p>Support de cours sur les Systèmes d'Information et les Modèles Conceptuels de Données (MCD)</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/BasedeDonnees/SUPPORT-SI-DD-ET-MCD.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
+        <div class="tete-espace">
+            <div>
+                <p><a href="l1-2025-2026.html" class="retour-matieres"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>L1 Génie Logiciel 2025-2026</a></p>
+                <h1>Base de données</h1>
+                <p>4 cours, 2 TD, en accès gratuit</p>
             </div>
+        </div>
 
-            <!-- Carte Cours 2 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-sitemap"></i></div>
-                <h4>Modèle Entité & Association</h4>
-                <p>Support de cours sur le Modèle Entité & Association (MEA)</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/BasedeDonnees/MODELE-ENTITE-ASSOCIATION.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
-            </div>
+        <nav class="autres-matieres" aria-label="Matières de l'archive L1">
+            <a href="langageC.html">Langage C</a>
+            <a href="systemedExploitation.html">Système d'exploitation</a>
+            <a href="technologieWeb.html">Technologies web</a>
+            <a href="basedeDonnees.html" aria-current="page">Base de données</a>
+            <a href="algo.html">Algorithmique</a>
+        </nav>
 
-            <!-- Carte Cours 3 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-server"></i></div>
-                <h4>SGBD</h4>
-                <p>Support de cours sur les Systèmes de Gestion de Bases de Données (SGBD)</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/BasedeDonnees/BDR.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
-            </div>
+        <div class="documents-matiere">
+            <section aria-labelledby="titreCours">
+                <h2 id="titreCours" class="section-title">Cours</h2>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-file-waveform"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Support SI DD ET MCD</h3>
+                        <p class="description-ressource-l2">Support de cours sur les Systèmes d'Information et les Modèles Conceptuels de Données (MCD)</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/BasedeDonnees/SUPPORT-SI-DD-ET-MCD.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-sitemap"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Modèle Entité &amp; Association</h3>
+                        <p class="description-ressource-l2">Support de cours sur le Modèle Entité &amp; Association (MEA)</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/BasedeDonnees/MODELE-ENTITE-ASSOCIATION.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-server"></i></span>
+                    <div class="corps-ressource">
+                        <h3>SGBD</h3>
+                        <p class="description-ressource-l2">Support de cours sur les Systèmes de Gestion de Bases de Données (SGBD)</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/BasedeDonnees/BDR.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+                    <div class="corps-ressource">
+                        <h3>Introduction au SQL</h3>
+                        <p class="description-ressource-l2">Un guide pratique pour apprendre à créer des bases de données et maîtriser les requêtes d'extraction avec l'ordre SELECT, les opérateurs de filtrage, les fonctions de groupe et les jointures.</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/BasedeDonnees/INTRODUCTION-AU-SQL.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
+                </article>
+            </section>
 
-            <!-- Carte Cours 4 -->
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-code"></i></div>
-                <h4>Introduction au SQL</h4>
-                <p>Un guide pratique pour apprendre à créer des bases de données et maîtriser les requêtes d'extraction avec l'ordre SELECT, les opérateurs de filtrage, les fonctions de groupe et les jointures.</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/COURS/BasedeDonnees/INTRODUCTION-AU-SQL.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
-            </div>
-        </section>
-
-        <hr>
-
-        <h2 class="section-title"><i class="fa-solid fa-pen-to-square fa-shake" style="color: rgb(30, 41, 59);"></i>Travaux Dirigés (TD)</h2>
-
-        <section class="resources-grid">
-            <!-- Carte TD 1 -->
-            <div class="card">
-                <h4>TD 1 : Mérise</h4>
-                <p>Série d'exercices sur la méthode de modélisation Mérise</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-BD/TD-MERISE-1.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
-            </div>
-
-            <!-- Carte TD 2 -->
-            <div class="card">
-                <h4>TD 2 : Mérise</h4>
-                <p>Série d'exercices sur la méthode de modélisation Mérise</p>
-                <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-BD/TD-MERISE-2.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
-            </div>
-        </section>
+            <section aria-labelledby="titreTd">
+                <h2 id="titreTd" class="section-title">Travaux dirigés (TD)</h2>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <div class="corps-ressource">
+                        <h3>TD 1 : Mérise</h3>
+                        <p class="description-ressource-l2">Série d'exercices sur la méthode de modélisation Mérise</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-BD/TD-MERISE-1.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
+                </article>
+                <article class="ligne-ressource">
+                    <span class="icone-fichier-l2" aria-hidden="true"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <div class="corps-ressource">
+                        <h3>TD 2 : Mérise</h3>
+                        <p class="description-ressource-l2">Série d'exercices sur la méthode de modélisation Mérise</p>
+                    </div>
+                    <button type="button" class="bouton-download" data-fichier="FICHIERS/TD/TD-BD/TD-MERISE-2.docx"><i class="fas fa-download"></i>Télécharger DOCX</button>
+                </article>
+            </section>
+        </div>
 
     </main>
 
