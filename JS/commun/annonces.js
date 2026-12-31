@@ -37,7 +37,7 @@ window.GLAnnonces = (() => {
         return b;
     };
     const simplifier = (texte) => String(texte || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const prevenir = (texte) => { if (window.afficherToast) window.afficherToast(texte); };
+    const prevenir = (texte, icone) => { if (window.afficherToast) window.afficherToast(texte, icone); };
 
     // ---------- Dates (heure de l'appareil) ----------
     const heure = (date) => {

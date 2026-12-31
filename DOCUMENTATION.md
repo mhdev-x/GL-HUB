@@ -176,7 +176,7 @@ Depuis décembre 2026, la navigation n'est plus recopiée dans chaque page : ell
 
 | Fichier | Rôle |
 | --- | --- |
-| `JS/navigation/nav-etudiant.js` | Construit la barre étudiant : barre du haut, barre d'onglets du bas (téléphone), feuilles « Classes » et « Plus » |
+| `JS/navigation/nav-etudiant.js` | Construit la navigation étudiant : barre latérale, barre du haut, raccourcis du bas (téléphone) |
 | `STYLES/commun/style-gl.css` | Interface commune à toutes les pages (`<body class="style-gl">`), chargée juste après `theme.css` : couleurs claires et sombres, en-têtes, boutons, champs, lignes de ressources |
 | `JS/commun/tableau.js`, `STYLES/commun/tableau.css` | Tableaux de bord (administration, gestion de classe) : chiffres clés, onglets, recherche dans une liste, graphique des inscriptions |
 | `STYLES/pages/matiere.css` | Style partagé par `l1-2025-2026.html` (choix de la matière) et les cinq pages de matières de l'archive L1 |
@@ -210,9 +210,9 @@ Deux règles à respecter :
 
 ### Ce que voit l'utilisateur
 
-- **Sur ordinateur (étudiant) :** logo, menu centré (Accueil, Classes, Contact, À propos), recherche, cloche, thème et avatar. Le menu « Classes » ouvre un panneau à trois colonnes : « Par niveau », « Année académique » et « Par matière ». L'avatar ouvre un petit menu (profil, contact avec l'administrateur, accès admin si autorisé, déconnexion) et porte la pastille des messages non lus.
+- **Barre latérale (étudiant) :** à gauche, le logo, la recherche, le menu et le compte (profil, contact avec l'administrateur, accès admin si autorisé, déconnexion, pastille des messages non lus). « Classes » déplie la liste des classes. En haut de la page, il ne reste que la cloche et le thème. Au-dessus de 1100 px, la barre pousse la page ; on peut la cacher, et ce choix est retenu sur l'appareil (`glhub-menu-cache`). Au-dessous, elle est cachée et glisse par-dessus la page.
 - **Étudiant connecté :** Ma journée, Infos, Semaine, Matières et Classes. Ces liens mènent à sa classe : `classes-nav.js` retient la dernière ouverte (`GLClasse.trouver`) et la vérifie avec ses vraies classes.
-- **Sur téléphone (étudiant) :** une barre fine en haut (logo, cloche, thème, avatar) et cinq onglets fixes en bas : Accueil, Classes, Recherche, Profil et Plus pour un visiteur ; Journée, Infos, Semaine, Matières et Plus pour un étudiant connecté. « Classes » et « Plus » ouvrent une feuille qui monte du bas, avec un fond assombri. « Plus » donne accès à Contact, À propos et à l'installation de l'application.
+- **Sur téléphone (étudiant) :** une barre fine en haut (bouton du menu, cloche, thème), la barre latérale qui glisse par-dessus la page, et en bas des raccourcis qui n'y sont pas : Devoirs, Examens, le robot de l'assistant, Cours et TD. Un visiteur y trouve les cours gratuits et la connexion. « À propos », « Contact » et l'installation de l'application sont dans la barre latérale.
 - **Administration sur ordinateur :** une barre latérale à gauche (Tableau de bord, Messages avec pastille, Espace L1, Espace L2), repliable en icônes seules, avec « Retour au site » et « Se déconnecter » séparés en bas. Le haut de page ne garde que le titre de la section, la cloche et le thème.
 - **Administration sur téléphone :** onglets Tableau, Messages, L1, L2 et Plus. « Plus » contient Retour au site, Mon profil et Se déconnecter.
 
@@ -220,9 +220,18 @@ Le point de rupture est de **768 px**. Les cibles tactiles font au moins 44 px, 
 
 ### Les identifiants à ne pas renommer
 
-D'autres scripts s'en servent : `declencheurClasses`, `sousMenuClasses`, `choixL1`, `zoneAuthNav`, `lienProfil`, `boutonDeconnexion`, `boutonAuth`, `themeToggle`, `rechercheCours`, `resultatsRecherche`, `boutonDeconnexionAdmin` et `badgeMessagesAdmin`.
+D'autres scripts s'en servent : `declencheurClasses`, `sousMenuClasses`, `zoneAuthNav`, `lienProfil`, `boutonDeconnexion`, `boutonAuth`, `themeToggle`, `rechercheCours`, `resultatsRecherche`, `boutonDeconnexionAdmin` et `badgeMessagesAdmin`.
 
 Un identifiant ne peut exister qu'une seule fois par page. Pour l'administration sur téléphone, les éléments équivalents sont donc des copies qui renvoient vers les originaux : le bouton « Se déconnecter » de la feuille « Plus » clique sur `#boutonDeconnexionAdmin`, et la pastille des onglets recopie `#badgeMessagesAdmin`.
+
+### Une adresse par classe
+
+Chaque page de classe a une adresse qui porte le nom de la classe : `espace-l1-gl-2026-2027.html`, `emploi-du-temps-l2-gl-2026-2027.html`, `infos-l1-gl-2026-2027.html`… Ces fichiers n'existent pas : un seul fichier (`espace-l2.html`, `infos.html`…) sert toutes les classes.
+
+- `vercel.json` (`rewrites`) envoie l'adresse vers le vrai fichier. Une nouvelle classe marche sans nouvelle règle, si son slug finit par l'année (`...-2027-2028`).
+- `GLClasse.url(page, slug)` (`classes-nav.js`) fabrique l'adresse ; `GLNav.pageReelle(nom)` (`nav-etudiant.js`) retrouve le vrai fichier.
+- Les anciens liens (`espace-l2.html`, `infos.html?classe=...`) restent valides : la nouvelle adresse s'affiche à l'ouverture.
+- En local, Live Server ne lit pas `vercel.json`. Il affiche `404.html` (réglage `liveServer.settings.file`), qui reconnaît une adresse de classe et ouvre le bon fichier. Après un changement de ce réglage, arrêter puis relancer Live Server.
 
 ### Ajouter une classe
 

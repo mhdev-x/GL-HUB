@@ -20,7 +20,7 @@
 // « Nouvelle version disponible ». Sans changement dans ce fichier, rien n'est signalé
 // (les pages et scripts, eux, sont toujours rechargés depuis le réseau).
 // =====================================================================
-const VERSION = "glhub-v8";
+const VERSION = "glhub-v9";
 const PREFIXE = "glhub-";
 const CACHE_FIXE = `${VERSION}-fixe`;        // installé une fois : page hors connexion, icônes
 const CACHE_PAGES = `${VERSION}-pages`;      // pages, scripts, styles visités (réseau d'abord)
@@ -39,7 +39,7 @@ const PRECACHE = [
 ];
 
 // Jamais mis en cache : pages d'administration, page des anciens comptes, ce fichier lui-même
-const JAMAIS_EN_CACHE = [/\/admin[^/]*\.html$/, /\/gestion-classe\.html$/, /\/connexion-ancien-compte\.html$/, /\/sw\.js$/];
+const JAMAIS_EN_CACHE = [/\/admin[^/]*\.html$/, /\/gestion-classe[^/]*\.html$/, /\/connexion-ancien-compte\.html$/, /\/sw\.js$/];
 
 const adresse = (chemin) => new URL(chemin, self.registration.scope).href;
 
@@ -94,6 +94,14 @@ const reseauDabord = async (requete) => {
     } catch (erreur) {
         const enCache = await cache.match(cle);
         if (enCache) return enCache;
+        // Page déjà vue sous son ancienne adresse (espace-l2.html, infos.html)
+        const ancienne = requete.mode === "navigate"
+            && /^(.*\/)(acces|espace|responsable|emploi-du-temps|infos|annoncer)-[a-z0-9-]+-\d{4}-\d{4}\.html$/.exec(url.pathname);
+        if (ancienne) {
+            const suffixe = /^(infos|annoncer)$/.test(ancienne[2]) ? "" : "-l2";
+            const page = await cache.match(url.origin + ancienne[1] + ancienne[2] + suffixe + ".html");
+            if (page) return page;
+        }
         if (requete.mode === "navigate") {
             const horsLigne = await caches.match(adresse(PAGE_HORS_LIGNE));
             if (horsLigne) return horsLigne;

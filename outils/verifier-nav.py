@@ -174,7 +174,7 @@ print("Pages publiques")
 for chemin in sorted(glob.glob(os.path.join(DOSSIER, "*.html"))):
     nom = os.path.basename(chemin)
 
-    if nom.startswith(("admin", "google", "offline")):
+    if nom.startswith(("admin", "google", "offline", "404")):
         continue
 
     analyseur = analyser(chemin)

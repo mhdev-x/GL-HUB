@@ -12,6 +12,12 @@ main section h2 { margin-bottom: 16px; font-size: clamp(1.45rem, 3vw, 1.9rem); l
 .texte-apropos p, .intro-apropos { max-width: 66ch; margin-bottom: 14px; color: var(--color-text-secondary); font-size: 1.03rem; line-height: 1.65; }
 .texte-apropos blockquote { max-width: 60ch; margin-top: 22px; padding: 20px 24px; border-radius: 6px; background: var(--gl-soleil); color: var(--gl-soleil-texte); font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
 
+/* ---- Auteur ---- */
+.auteur-projet { display: flex; align-items: center; gap: 20px; }
+.auteur-initiales { display: grid; flex: none; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--gl-plein); color: var(--gl-sur-plein); font-size: 1.5rem; font-weight: 750; }
+main .auteur-projet h2 { margin: 2px 0 4px; }
+.auteur-projet p { color: var(--color-text-secondary); }
+
 /* ---- Fonctionnalités : une couleur chacune ---- */
 .grille-fonctions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; }
 .grille-fonctions li { padding: 22px; border-radius: 6px; background: var(--matiere); color: var(--matiere-texte); }

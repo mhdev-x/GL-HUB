@@ -81,11 +81,12 @@
     }
 
     function nomDePage(adresse) {
-        return String(adresse || "").split(/[?#]/)[0].split("/").pop();
+        const nom = String(adresse || "").split(/[?#]/)[0].split("/").pop();
+        return window.GLNav ? window.GLNav.pageReelle(nom) : nom;       // une même page, quelle que soit la classe
     }
 
     function pageCourante() {
-        return location.pathname.split("/").pop() || "index.html";
+        return nomDePage(location.pathname) || "index.html";
     }
 
     // Ignore les anciennes notifications qui pointent vers la fonctionnalité retirée.
