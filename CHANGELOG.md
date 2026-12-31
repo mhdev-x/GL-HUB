@@ -19,7 +19,12 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 - **Devoirs, examens et informations de classe, en L1 et en L2.** Page `infos.html` (à venir, historique daté, recherche, ajout à l'agenda) et page `annoncer.html` pour le responsable et l'administrateur (publier, modifier, annuler). Une annonce annulée ou passée reste dans l'historique ; seul l'administrateur peut la supprimer. Code partagé : `JS/commun/annonces.js`. Nécessite les tables `annonces_classe`, `annonces_faites` et `preferences_notifications` ; sans elles, les pages affichent « Bientôt disponible ».
 - **Notifications et rappels** pour ces annonces, avec le choix de ce qui prévient dans le profil (`preferences-notifications.js`).
 - **Emploi du temps à l'échelle des heures** sur grand écran, avec les échéances au-dessus de chaque jour.
-- **Menu de l'étudiant connecté** : Ma journée, Infos, Semaine, Matières et Classes ; les mêmes entrées dans la barre du bas sur téléphone. Les liens mènent à sa classe.
+- **Menu de l'étudiant connecté** : Ma journée, Infos, Semaine, Matières et Classes. Les liens mènent à sa classe.
+- **Menu étudiant dans une barre latérale à gauche**, qu'on peut afficher ou cacher : logo, recherche, menu, classes et compte. En haut, il ne reste que la cloche et le thème. Elle remplace le menu du haut, le panneau « Classes » à trois colonnes et les feuilles « Classes » et « Plus » du téléphone.
+- **« À propos » et « Contact »** dans la barre latérale, sur tous les écrans ; la page « À propos » présente l'auteur du projet.
+- **Une adresse par classe** : `espace-l1-gl-2026-2027.html`, `espace-l2-gl-2026-2027.html`, et de même pour l'emploi du temps, les infos, l'accès et la gestion. Les anciens liens restent valides.
+- **Page `404.html`** pour une adresse introuvable ; elle fait aussi marcher les adresses de classe avec Live Server.
+- **Raccourcis en bas sur téléphone** : Devoirs, Examens, robot de l'assistant, Cours et TD, à la place des onglets qui répétaient le menu. Pour un visiteur : cours gratuits et connexion. Adresses directes : `infos.html#devoirs`, `infos.html#examens`, `espace-l2.html#cours`, `espace-l2.html#td`.
 - **Tableaux de bord de l'administration** : chiffres clés, inscriptions par semaine, état de chaque classe et recherche d'un étudiant ; onglets dans les espaces L1, L2 et la gestion de classe. Code partagé : `JS/commun/tableau.js` et `STYLES/commun/tableau.css`.
 - **Messagerie privée entre l'administrateur et les utilisateurs.** Mise en place d'un système de messages privés accessible depuis le profil utilisateur et d'une interface dédiée côté administration.
 - Gestion des messages non lus avec la fonction `support_non_lus`.
@@ -44,7 +49,7 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 - **Lien « Administration » de l'espace d'une classe** : il mène à la page d'administration de la classe (`pageAdmin` dans `JS/navigation/classes-nav.js`, donc `admin-l1.html` pour L1) au lieu de la page de gestion réduite `gestion-classe.html` (qui reste utilisée par les responsables).
 - **Page d'accueil :** les trois cartes (L1 et L2 2026–2027, archive L1 2025–2026) utilisent le même constructeur. Même mise en page, même bouton « Accéder à cet espace » et même comportement que le menu « Classes ».
 - **Archive L1 2025–2026 :** elle est présentée comme les autres classes dans les menus et sur la page d'accueil, avec l'étiquette « Gratuit ». Ses cours restent dans les pages de matières (`espaceMigre: false` dans `classes-nav.js`).
-- **Bouton « Installer l'application » :** sur téléphone, il se trouve dans la feuille « Plus ».
+- **Bouton « Installer l'application » :** il se trouve dans la barre latérale.
 - Le cache du service worker passe à `glhub-v6` pour déclencher le message « Nouvelle version disponible ».
 - Les pages incluent `viewport-fit=cover` pour gérer la zone sûre des iPhone sous la barre d'onglets.
 - **Accès aux ressources de l'archive :** retrait de l'exigence de paiement du flux `resource-access`. Les utilisateurs authentifiés peuvent accéder aux ressources concernées sans paiement. Les contrôles d'accès côté serveur restent appliqués.

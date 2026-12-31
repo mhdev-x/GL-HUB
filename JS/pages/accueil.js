@@ -198,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
 
                 window.location.href =
-                    `acces-l2.html?classe=${encodeURIComponent(config.slug)}`;
+                    window.GLClasse.url("acces-l2.html", config.slug);
             }
         });
 

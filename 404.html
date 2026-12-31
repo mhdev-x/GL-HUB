@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#1f43d6">
+    <title>GL HUB - Page introuvable</title>
+    <script>
+        // Adresse de classe (espace-l1-gl-2026-2027.html) sur un serveur qui ne lit pas vercel.json,
+        // comme Live Server : on ouvre le vrai fichier, et classes-nav.js réaffiche la belle adresse.
+        (function () {
+            var m = /^\/(acces|espace|responsable|emploi-du-temps|gestion-classe|infos|annoncer)-([a-z0-9-]+-\d{4}-\d{4})\.html$/.exec(location.pathname);
+            if (!m) return;
+            var fichier = m[1] + (/^(gestion-classe|infos|annoncer)$/.test(m[1]) ? "" : "-l2") + ".html";
+            location.replace("/" + fichier + "?classe=" + m[2] + location.search.replace("?", "&") + location.hash);
+        })();
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; }
+        body {
+            min-height: 100dvh; display: grid; align-items: center; padding: clamp(24px, 8vw, 96px);
+            font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; line-height: 1.5;
+            color: #ffffff; background: #1f43d6;
+        }
+        h1 { max-width: 12ch; margin-bottom: 20px; font-size: clamp(2.5rem, 9vw, 5.5rem); font-weight: 850; line-height: 0.96; letter-spacing: -0.045em; }
+        p { max-width: 46ch; margin-bottom: 10px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        button, a.accueil {
+            display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 1px solid #ffffff; border-radius: 6px;
+            font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; color: #ffffff; background: none;
+        }
+        button { color: #0c1638; background: #ffffff; }
+        button:focus-visible, a.accueil:focus-visible { outline: 3px solid #ffc72e; outline-offset: 2px; }
+        body.dark-theme { background: #121b3a; }
+        body.dark-theme button { border-color: #ffc72e; color: #191300; background: #ffc72e; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Page introuvable</h1>
+        <p>Cette adresse n'existe pas ou n'existe plus. Vérifie le lien, ou repars de l'accueil.</p>
+        <div class="actions">
+            <a href="/index.html" class="accueil">Accueil</a>
+        </div>
+    </main>
+    <script>
+        // Même thème que le reste du site
+        try { if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark-theme"); } catch (_) { /* stockage bloqué */ }
+    </script>
+</body>
+</html>

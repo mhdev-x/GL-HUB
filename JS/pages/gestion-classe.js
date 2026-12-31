@@ -2,7 +2,7 @@
 // GESTION DE LA CLASSE : demandes d'accès, membres, matières
 //
 // Réservée à l'administrateur et au responsable de CETTE classe.
-// La classe vient de l'adresse (?classe=l1-gl-2026-2027), voir classes-nav.js.
+// La classe vient de l'adresse (gestion-classe-l1-gl-2026-2027.html), voir classes-nav.js.
 //
 // Tout passe par des fonctions SQL ou des règles RLS qui vérifient les droits
 // côté serveur (accepter_demande, refuser_demande, retirer_membre,
