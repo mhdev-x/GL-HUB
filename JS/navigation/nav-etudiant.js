@@ -8,17 +8,20 @@
 //     <script src="JS/navigation/nav-etudiant.js"></script>
 //
 // Ce que le script fabrique :
-//  1. en haut : logo, menu, recherche, cloche, bouton de thème et zone du compte
+//  1. en haut : la cloche, le bouton de thème, et un bouton qui rouvre la barre latérale ;
+//  2. à gauche, la barre latérale : logo, recherche, menu et compte
 //     (bouton « Se connecter » ou avatar avec son petit menu) ;
 //     - étudiant connecté : Ma journée, Infos, Semaine, Matières, Classes ;
 //     - visiteur : Accueil, Classes, À propos, Contact ;
-//  2. en bas, sur téléphone seulement : la barre d'onglets, avec les mêmes entrées
-//     (le reste est dans la feuille « Plus ») ;
-//  3. la « feuille » Classes qui monte du bas sur téléphone.
+//     Grand écran : elle pousse la page, et son état (affichée ou cachée) est retenu.
+//     Petit écran : elle est cachée et glisse par-dessus la page ;
+//  3. en bas, sur téléphone seulement : des raccourcis qui ne sont pas dans la barre latérale
+//     (Devoirs, Examens, le robot de l'assistant, Cours et TD ; pour un visiteur :
+//     cours gratuits et connexion).
 //
 // Ce que ce fichier NE fait PAS (il le laisse aux autres fichiers) :
 //  - auth.js          : connexion, avatar (initiales), pastille de messages ;
-//  - classes-nav.js   : contenu du panneau Classes (3 colonnes) et de la feuille ;
+//  - classes-nav.js   : liste des classes ;
 //  - notifications-l2.js : la cloche (elle s'insère toute seule dans .nav-actions) ;
 //  - theme.js         : l'icône et le fonctionnement du bouton de thème.
 //
@@ -37,10 +40,9 @@
     if (window.GLNav) return;                  // évite un double chargement
 
     // ---------- Réglages ----------
-    // Au-dessous de cette largeur (en pixels), on passe en mode téléphone.
-    // C'est le même point de rupture que dans STYLES/navigation/nav.css.
-    const LARGEUR_TELEPHONE = 768;
-    const mobile = window.matchMedia("(max-width: " + LARGEUR_TELEPHONE + "px)");
+    // Au-dessous de cette largeur, la barre latérale passe par-dessus la page (même valeur dans nav.css).
+    const tiroir = window.matchMedia("(max-width: 1100px)");
+    const CLE_COTE = "glhub-menu-cache";        // « 1 » : barre latérale cachée sur grand écran
 
     // Pages qui appartiennent à la « zone Classes » : le bouton Classes est alors mis en valeur.
     const PAGES_ZONE_CLASSES = [
@@ -51,10 +53,19 @@
     // Entrées de l'étudiant connecté. « pages » : celles où l'entrée est mise en valeur.
     // Les liens mènent à SA classe : classes-nav.js les complète (GLNav.lierClasse).
     const ENTREES_ETUDIANT = [
-        { page: "index.html", texte: "Ma journée", court: "Journée", icone: "fa-sun", pages: ["index"] },
-        { page: "infos.html", texte: "Infos", court: "Infos", icone: "fa-bullhorn", pages: ["infos", "annoncer"] },
-        { page: "emploi-du-temps-l2.html", texte: "Semaine", court: "Semaine", icone: "fa-calendar-days", pages: ["emploi-du-temps-l2"] },
-        { page: "espace-l2.html", texte: "Matières", court: "Matières", icone: "fa-folder-open", pages: ["espace-l2", "responsable-l2"] }
+        { page: "index.html", texte: "Ma journée", icone: "fa-sun", pages: ["index"] },
+        { page: "infos.html", texte: "Infos", icone: "fa-bullhorn", pages: ["infos", "annoncer"] },
+        { page: "emploi-du-temps-l2.html", texte: "Semaine", icone: "fa-calendar-days", pages: ["emploi-du-temps-l2"] },
+        { page: "espace-l2.html", texte: "Matières", icone: "fa-folder-open", pages: ["espace-l2", "responsable-l2"] }
+    ];
+
+    // Raccourcis du bas (téléphone). « suite » choisit le filtre de la page ; le robot est au milieu.
+    const RACCOURCIS = [
+        { page: "infos.html", suite: "#devoirs", texte: "Devoirs", icone: "fa-file-pen" },
+        { page: "infos.html", suite: "#examens", texte: "Examens", icone: "fa-stopwatch" },
+        { page: "espace-l2.html", suite: "?assistant=1", texte: "Question", icone: "fa-robot" },
+        { page: "espace-l2.html", suite: "#cours", texte: "Cours", icone: "fa-book-open" },
+        { page: "espace-l2.html", suite: "#td", texte: "TD", icone: "fa-pencil" }
     ];
 
     // Une session est-elle gardée sur cet appareil ? (évite d'afficher un instant le mauvais menu)
@@ -86,7 +97,15 @@
     // Nom de la page sans le .html : "contact.html" devient "contact", "/" devient "index"
     function nomPage() {
         const dernier = window.location.pathname.split("/").pop() || "index";
-        return dernier.replace(/\.html$/, "") || "index";
+        return pageReelle(dernier).replace(/\.html$/, "") || "index";
+    }
+
+    // Adresses par classe : « espace-l1-gl-2026-2027.html » est servie par la page espace-l2.html
+    // (règles « rewrites » de vercel.json). Donne le nom du vrai fichier, ou le nom reçu.
+    function pageReelle(nom) {
+        const m = /^(acces|espace|responsable|emploi-du-temps|gestion-classe|infos|annoncer)-[a-z0-9-]+-\d{4}-\d{4}\.html$/.exec(nom);
+        if (!m) return nom;
+        return m[1] + (/^(acces|espace|responsable|emploi-du-temps)$/.test(m[1]) ? "-l2" : "") + ".html";
     }
 
     const page = nomPage();
@@ -107,29 +126,55 @@
     // 1. BARRE DU HAUT
     // =================================================================
     racine.classList.add("nav-gl");
-    racine.setAttribute("aria-label", "Navigation principale");
+    racine.setAttribute("aria-label", "Menu, notifications et thème");
 
     // .nav-interieur : la cloche (notifications-l2.js) cherche ce nom, ne le renomme pas.
     const interieur = creer("div", "nav-interieur nav-gl-interieur");
 
-    // ----- Logo -----
+    // Bouton qui ouvre la barre latérale (caché quand elle est affichée sur grand écran)
+    const boutonMenu = creer("button", "nav-gl-rond nav-gl-ouvrir");
+    boutonMenu.type = "button";
+    boutonMenu.id = "boutonMenu";
+    boutonMenu.title = "Afficher le menu";
+    boutonMenu.setAttribute("aria-label", "Afficher le menu");
+    boutonMenu.setAttribute("aria-controls", "navCote");
+    boutonMenu.appendChild(icone("fa-bars"));
+
+    // =================================================================
+    // 2. BARRE LATÉRALE
+    // =================================================================
+    const cote = creer("nav", "nav-gl-cote");
+    cote.id = "navCote";
+    cote.setAttribute("aria-label", "Navigation principale");
+
+    // ----- Logo et bouton qui cache la barre -----
     const logo = creer("a", "nav-logo nav-gl-logo");
     logo.href = "index.html";
     logo.append(icone("fa-user-graduate"), document.createTextNode("GL HUB"));
 
-    // ----- Menu du centre (ordinateur) -----
+    const boutonCacher = creer("button", "nav-gl-cacher");
+    boutonCacher.type = "button";
+    boutonCacher.title = "Cacher le menu";
+    boutonCacher.setAttribute("aria-label", "Cacher le menu");
+    boutonCacher.setAttribute("aria-controls", "navCote");
+    boutonCacher.appendChild(icone("fa-angles-left"));
+
+    const enteteCote = creer("div", "nav-gl-cote-entete");
+    enteteCote.append(logo, boutonCacher);
+
+    // ----- Menu -----
     // On garde la classe "menu" : pwa.js y place le bouton « Installer l'application ».
     const menu = creer("ul", "menu nav-gl-menu");
 
     // Chaque ligne du menu et de la barre du bas est pour l'étudiant connecté, pour le visiteur,
     // ou pour les deux (sans data-pour). afficherPour() montre les bonnes.
-    function fabriquerEntree(entree, telephone) {
+    function fabriquerEntree(entree) {
         const li = creer("li");
         li.dataset.pour = "etudiant";
-        const lien = creer("a", telephone ? "nav-gl-onglet" : "");
+        const lien = creer("a");
         lien.href = entree.page;
         if (entree.page !== "index.html") lien.dataset.pageClasse = entree.page;
-        lien.append(icone(entree.icone), telephone ? creer("span", null, entree.court) : document.createTextNode(entree.texte));
+        lien.append(icone(entree.icone), document.createTextNode(entree.texte));
         if (entree.pages.indexOf(page) !== -1) lien.setAttribute("aria-current", "page");
         li.appendChild(lien);
         return li;
@@ -139,7 +184,7 @@
     itemAccueil.dataset.pour = "visiteur";
     itemAccueil.appendChild(fabriquerLien("index.html", "fa-house", "Accueil"));
 
-    // Classes : bouton + panneau large (rempli par classes-nav.js)
+    // Classes : bouton + liste qui se déplie dessous (remplie par classes-nav.js)
     const itemClasses = creer("li", "menu-classes");
 
     const declencheur = creer("button", "nav-gl-lien menu-classes-declencheur");
@@ -162,31 +207,20 @@
 
     itemClasses.append(declencheur, panneauClasses);
 
+    // Pour tout le monde, sur tous les écrans
     const itemContact = creer("li");
-    itemContact.dataset.pour = "visiteur";
     itemContact.appendChild(fabriquerLien("contact.html", "fa-envelope", "Contact"));
 
     const itemApropos = creer("li");
-    itemApropos.dataset.pour = "visiteur";
     itemApropos.appendChild(fabriquerLien("apropos.html", "fa-circle-info", "À propos"));
 
     menu.append(itemAccueil);
-    ENTREES_ETUDIANT.forEach(function (entree) { menu.appendChild(fabriquerEntree(entree, false)); });
+    ENTREES_ETUDIANT.forEach(function (entree) { menu.appendChild(fabriquerEntree(entree)); });
     menu.append(itemClasses, itemApropos, itemContact);
 
     // ----- Recherche -----
-    // Ordinateur : une icône qui ouvre un champ. Téléphone : l'onglet « Recherche » du bas
-    // fait apparaître le même champ sous la barre. On garde #rechercheCours et
-    // #resultatsRecherche : auth.js s'en sert pour lancer la recherche.
-    const recherche = creer("div", "nav-gl-recherche item-recherche");
-
-    const boutonRecherche = creer("button", "nav-gl-rond");
-    boutonRecherche.type = "button";
-    boutonRecherche.id = "boutonRecherche";
-    boutonRecherche.setAttribute("aria-label", "Rechercher un cours");
-    boutonRecherche.setAttribute("aria-expanded", "false");
-    boutonRecherche.setAttribute("aria-controls", "formRecherche");
-    boutonRecherche.appendChild(icone("fa-magnifying-glass"));
+    // On garde #rechercheCours et #resultatsRecherche : auth.js s'en sert pour lancer la recherche.
+    const recherche = creer("div", "nav-gl-recherche");
 
     const formRecherche = creer("form", "barre-recherche nav-gl-champ");
     formRecherche.id = "formRecherche";
@@ -207,11 +241,11 @@
     const resultats = creer("div", "resultats-recherche");
     resultats.id = "resultatsRecherche";
 
-    recherche.append(boutonRecherche, formRecherche, resultats);
+    recherche.append(formRecherche, resultats);
 
-    // ----- Zone de droite : cloche + thème + compte -----
+    // ----- En haut à droite : cloche + thème -----
     // La cloche est ajoutée AU DÉBUT de .nav-actions par notifications-l2.js
-    // (seulement pour les personnes concernées). Ordre final : cloche, thème, compte.
+    // (seulement pour les personnes concernées).
     const actions = creer("div", "nav-actions");
 
     const boutonTheme = creer("button", "theme-toggle");
@@ -220,6 +254,7 @@
     boutonTheme.setAttribute("aria-label", "Changer de thème");
     boutonTheme.appendChild(icone("fa-moon"));
 
+    // ----- Bas de la barre latérale : le compte -----
     // #zoneAuthNav : auth.js affiche soit « Se connecter », soit l'avatar.
     const zoneAuth = creer("div", "nav-gl-auth");
     zoneAuth.id = "zoneAuthNav";
@@ -231,7 +266,7 @@
     boutonAuth.hidden = sessionProbable();       // auth.js le remontre si la session a expiré
     boutonAuth.append(icone("fa-user"), document.createTextNode("Se connecter"));
 
-    // État connecté : avatar rond (initiales) + petit menu
+    // État connecté : initiales, nom et e-mail + petit menu qui s'ouvre au-dessus
     const compte = creer("div", "nav-gl-compte");
     compte.id = "compteNav";
     compte.hidden = true;
@@ -246,21 +281,20 @@
     const initiales = creer("span", "nav-gl-initiales");
     initiales.id = "initialesAvatar";
     initiales.setAttribute("aria-hidden", "true");
-    boutonAvatar.appendChild(initiales);
 
     const menuAvatar = creer("ul", "nav-gl-menu-avatar");
     menuAvatar.id = "menuAvatar";
     menuAvatar.setAttribute("role", "menu");
     menuAvatar.hidden = true;
 
-    // En-tête du menu : nom et e-mail (remplis par auth.js avec textContent)
-    const enteteMenu = creer("li", "nav-gl-menu-entete");
-    enteteMenu.setAttribute("role", "presentation");
+    // Nom et e-mail (remplis par auth.js avec textContent)
+    const identite = creer("span", "nav-gl-identite");
     const nomAvatar = creer("strong");
     nomAvatar.id = "nomAvatar";
     const emailAvatar = creer("span");
     emailAvatar.id = "emailAvatar";
-    enteteMenu.append(nomAvatar, emailAvatar);
+    identite.append(nomAvatar, emailAvatar);
+    boutonAvatar.append(initiales, identite, icone("fa-chevron-up"));
 
     // Fabrique une ligne du menu de l'avatar (lien ou bouton)
     function ligneMenu(balise, nomIcone, texte, id) {
@@ -289,170 +323,146 @@
 
     const ligneSortie = ligneMenu("button", "fa-right-from-bracket", "Se déconnecter", "boutonDeconnexion");
 
-    menuAvatar.append(enteteMenu, ligneProfil.li, ligneMessagerie.li, ligneAdmin.li, ligneSortie.li);
+    menuAvatar.append(ligneProfil.li, ligneMessagerie.li, ligneAdmin.li, ligneSortie.li);
     compte.append(boutonAvatar, menuAvatar);
     zoneAuth.append(boutonAuth, compte);
 
-    actions.append(boutonTheme, zoneAuth);
-
-    interieur.append(logo, menu, recherche, actions);
+    actions.append(boutonTheme);
+    interieur.append(boutonMenu, actions);
     racine.replaceChildren(interieur);
 
+    // Seule cette partie défile : le logo et le compte restent visibles
+    const milieu = creer("div", "nav-gl-cote-milieu");
+    milieu.append(recherche, menu);
+    cote.append(enteteCote, milieu, zoneAuth);
+    racine.after(cote);
+
+    // Avant le premier affichage : la barre est là, sauf sur petit écran ou si on l'a cachée
+    function coteCacheRetenu() {
+        try { return localStorage.getItem(CLE_COTE) === "1"; } catch (_) { return false; }
+    }
+    document.body.classList.toggle("cote-ouvert", !tiroir.matches && !coteCacheRetenu());
+
     // =================================================================
-    // 2. BARRE D'ONGLETS DU BAS (téléphone) + FEUILLE CLASSES
+    // 3. RACCOURCIS DU BAS (téléphone)
     // =================================================================
     const barreBas = creer("nav", "nav-gl-bas");
     barreBas.id = "navBas";
-    barreBas.setAttribute("aria-label", "Navigation mobile");
+    barreBas.setAttribute("aria-label", "Raccourcis");
 
     const listeOnglets = creer("ul");
 
-    function fabriquerOnglet(balise, nomIcone, texte, id) {
+    function fabriquerOnglet(balise, nomIcone, texte, pour) {
         const li = creer("li");
+        li.dataset.pour = pour;
         const element = creer(balise, "nav-gl-onglet");
         if (balise === "button") element.type = "button";
-        if (id) element.id = id;
         element.append(icone(nomIcone), creer("span", null, texte));
         li.appendChild(element);
-        return { li: li, element: element };
+        listeOnglets.appendChild(li);
+        return element;
     }
 
-    const ongletAccueil = fabriquerOnglet("a", "fa-house", "Accueil");
-    ongletAccueil.element.href = "index.html";
-    if (page === "index") ongletAccueil.element.setAttribute("aria-current", "page");
-
-    const ongletClasses = fabriquerOnglet("button", "fa-people-group", "Classes", "ongletClasses");
-    ongletClasses.element.setAttribute("aria-haspopup", "dialog");
-    ongletClasses.element.setAttribute("aria-expanded", "false");
-    ongletClasses.element.setAttribute("aria-controls", "feuilleClasses");
-    if (surZoneClasses) ongletClasses.element.setAttribute("aria-current", "true");
-
-    const ongletRecherche = fabriquerOnglet("button", "fa-magnifying-glass", "Recherche", "ongletRecherche");
-    ongletRecherche.element.setAttribute("aria-expanded", "false");
-    ongletRecherche.element.setAttribute("aria-controls", "formRecherche");
-
-    const ongletProfil = fabriquerOnglet("a", "fa-user", "Profil", "ongletProfil");
-    ongletProfil.element.href = "profil.html";
-    if (page === "profil") ongletProfil.element.setAttribute("aria-current", "page");
-
-    // « Plus » : donne accès à Contact et À propos, absents de la barre fine sur téléphone.
-    const ongletPlus = fabriquerOnglet("button", "fa-ellipsis", "Plus", "ongletPlus");
-    ongletPlus.element.setAttribute("aria-haspopup", "dialog");
-    ongletPlus.element.setAttribute("aria-expanded", "false");
-    ongletPlus.element.setAttribute("aria-controls", "feuillePlus");
-    if (page === "contact" || page === "apropos") ongletPlus.element.setAttribute("aria-current", "true");
-
-    [ongletAccueil, ongletClasses, ongletRecherche, ongletProfil].forEach(function (onglet) {
-        onglet.li.dataset.pour = "visiteur";
-        listeOnglets.appendChild(onglet.li);
+    // Visiteur : les raccourcis de classe ne lui servent pas encore
+    const ongletGratuit = fabriquerOnglet("a", "fa-book-open", "Cours gratuits", "visiteur");
+    ongletGratuit.href = "l1-2025-2026.html";
+    if (page === "l1-2025-2026") ongletGratuit.setAttribute("aria-current", "page");
+    fabriquerOnglet("button", "fa-user", "Se connecter", "visiteur").addEventListener("click", function () {
+        if (window.ouvrirModaleAuth) window.ouvrirModaleAuth();
     });
-    ENTREES_ETUDIANT.forEach(function (entree) { listeOnglets.appendChild(fabriquerEntree(entree, true)); });
-    listeOnglets.appendChild(ongletPlus.li);
+
+    RACCOURCIS.forEach(function (raccourci) {
+        const lien = fabriquerOnglet("a", raccourci.icone, raccourci.texte, "etudiant");
+        lien.dataset.pageClasse = raccourci.page;
+        lien.dataset.suite = raccourci.suite;
+        lien.href = raccourci.page + raccourci.suite;
+        if (raccourci.icone === "fa-robot") {
+            lien.classList.add("nav-gl-robot");
+            lien.title = "Poser une question";
+            lien.setAttribute("aria-label", "Poser une question");
+            lien.addEventListener("click", ouvrirAssistant);
+        }
+    });
     barreBas.appendChild(listeOnglets);
 
-    // Fond assombri : on réutilise la classe .voile qui existe déjà (auth.css).
-    // Il est partagé par les deux feuilles (une seule peut être ouverte à la fois).
-    const voileFeuille = creer("div", "voile");
-    voileFeuille.id = "voileFeuille";
-
-    // Fabrique une feuille qui monte du bas : titre, bouton fermer et une zone de liste.
-    function creerFeuille(id, titre, idListe, onglet) {
-        const feuille = creer("div", "nav-gl-feuille");
-        feuille.id = id;
-        feuille.setAttribute("role", "dialog");
-        feuille.setAttribute("aria-modal", "true");
-        feuille.setAttribute("aria-labelledby", id + "Titre");
-        feuille.hidden = true;
-
-        const entete = creer("div", "nav-gl-feuille-entete");
-        const titreFeuille = creer("h2", null, titre);
-        titreFeuille.id = id + "Titre";
-        const fermer = creer("button", "nav-gl-rond");
-        fermer.type = "button";
-        fermer.setAttribute("aria-label", "Fermer");
-        fermer.appendChild(icone("fa-xmark"));
-        entete.append(titreFeuille, fermer);
-
-        const liste = creer("div", "nav-gl-feuille-liste");
-        liste.id = idListe;
-
-        feuille.append(entete, liste);
-        return { feuille: feuille, liste: liste, fermer: fermer, onglet: onglet, delai: null };
+    // L'assistant s'ouvre sur place si la page l'a (assistant.js), sinon dans l'espace de la classe
+    function ouvrirAssistant(evenement) {
+        if (window.GLAssistant) {
+            evenement.preventDefault();
+            window.GLAssistant.ouvrir();
+        } else if (page === "espace-l2" && window.GLAnnonces) {
+            evenement.preventDefault();
+            window.GLAnnonces.prevenir("L'assistant ne répond pas pour l'instant. Réessaie dans un moment.", "fa-solid fa-triangle-exclamation");
+        }
     }
 
-    // Feuille Classes : sa liste est remplie par classes-nav.js
-    const feuilleClasses = creerFeuille("feuilleClasses", "Classes", "feuilleClassesListe", ongletClasses.element);
-
-    // Feuille Plus : Contact et À propos (pwa.js y ajoute « Installer l'application » si besoin)
-    const feuillePlus = creerFeuille("feuillePlus", "Plus", "feuillePlusListe", ongletPlus.element);
-    const listePlus = creer("ul");
-    listePlus.id = "menuPlus";
-    const lignePlusContact = creer("li");
-    lignePlusContact.appendChild(fabriquerLien("contact.html", "fa-envelope", "Contact"));
-    const lignePlusApropos = creer("li");
-    lignePlusApropos.appendChild(fabriquerLien("apropos.html", "fa-circle-info", "À propos"));
-    // Étudiant connecté : ce qui n'a pas d'onglet dans la barre du bas
-    function lignePlus(balise, nomIcone, texte, auClic) {
-        const li = creer("li");
-        li.dataset.pour = "etudiant";
-        const element = creer(balise);
-        if (balise === "button") element.type = "button";
-        element.append(icone(nomIcone), document.createTextNode(texte));
-        // setTimeout : la feuille « Plus » se ferme d'abord (écouteur général plus bas)
-        if (auClic) element.addEventListener("click", function () { setTimeout(auClic, 0); });
-        li.appendChild(element);
-        return li;
+    // Raccourci mis en valeur : celui du filtre affiché (les pages rappellent GLNav.marquerRaccourci)
+    function marquerRaccourci() {
+        listeOnglets.querySelectorAll("[data-suite]").forEach(function (lien) {
+            const ici = lien.dataset.pageClasse === page + ".html" && lien.dataset.suite === window.location.hash;
+            if (ici) lien.setAttribute("aria-current", "page"); else lien.removeAttribute("aria-current");
+        });
     }
-    const lignePlusProfil = lignePlus("a", "fa-user", "Mon profil et mes notifications");
-    lignePlusProfil.firstChild.href = "profil.html";
-    listePlus.append(
-        lignePlusProfil,
-        lignePlus("button", "fa-magnifying-glass", "Rechercher un cours", function () {
-            window.scrollTo({ top: 0 });
-            ouvrirRecherche();
-        }),
-        lignePlus("button", "fa-people-group", "Toutes les classes", function () { ouvrirFeuille(feuilleClasses); }),
-        lignePlusContact, lignePlusApropos
-    );
-    feuillePlus.liste.appendChild(listePlus);
+    marquerRaccourci();
+    window.addEventListener("hashchange", marquerRaccourci);
 
-    document.body.append(barreBas, voileFeuille, feuilleClasses.feuille, feuillePlus.feuille);
+    // Fond assombri derrière la barre latérale, sur petit écran : la classe .voile existe déjà (auth.css)
+    const voileMenu = creer("div", "voile");
+    voileMenu.id = "voileMenu";
+
+    document.body.append(barreBas, voileMenu);
     document.body.classList.add("nav-gl-bas-actif");   // sert au padding-bas (nav.css)
 
     // =================================================================
-    // 3. COMPORTEMENTS
+    // 4. COMPORTEMENTS
     // =================================================================
+
+    // ---------- Barre latérale ----------
+    function coteOuvert() {
+        return document.body.classList.contains("cote-ouvert");
+    }
+
+    function afficherCote(ouvert) {
+        document.body.classList.toggle("cote-ouvert", ouvert);
+        voileMenu.classList.toggle("visible", ouvert && tiroir.matches);
+        if (!ouvert) { fermerMenuAvatar(false); resultats.classList.remove("visible"); }
+    }
+
+    function ouvrirCote() {
+        afficherCote(true);
+        if (!tiroir.matches) retenirCote(false);
+        boutonCacher.focus();
+    }
+
+    function cacherCote() {
+        afficherCote(false);
+        if (!tiroir.matches) retenirCote(true);
+        boutonMenu.focus();
+    }
+
+    function retenirCote(cache) {
+        try { localStorage.setItem(CLE_COTE, cache ? "1" : "0"); } catch (_) { /* stockage bloqué */ }
+    }
+
+    boutonMenu.addEventListener("click", ouvrirCote);
+    boutonCacher.addEventListener("click", cacherCote);
+    voileMenu.addEventListener("click", cacherCote);
+
+    // Passage d'un petit à un grand écran, ou l'inverse
+    tiroir.addEventListener("change", function () { afficherCote(!tiroir.matches && !coteCacheRetenu()); });
+
+    // Petit écran : la barre se referme dès qu'on a choisi quelque chose
+    cote.addEventListener("click", function (evenement) {
+        if (tiroir.matches && evenement.target.closest("a, #boutonAuth, #boutonDeconnexion, #pwaInstaller")) {
+            afficherCote(false);
+        }
+    });
 
     // ---------- Recherche ----------
     function ouvrirRecherche() {
-        recherche.classList.add("ouvert");
-        racine.classList.add("nav-gl--recherche");
-        boutonRecherche.setAttribute("aria-expanded", "true");
-        ongletRecherche.element.setAttribute("aria-expanded", "true");
+        if (!coteOuvert()) ouvrirCote();
         champ.focus();
     }
-
-    function fermerRecherche() {
-        recherche.classList.remove("ouvert");
-        racine.classList.remove("nav-gl--recherche");
-        boutonRecherche.setAttribute("aria-expanded", "false");
-        ongletRecherche.element.setAttribute("aria-expanded", "false");
-        resultats.classList.remove("visible");
-    }
-
-    function recherchePasOuverte() {
-        return !racine.classList.contains("nav-gl--recherche");
-    }
-
-    boutonRecherche.addEventListener("click", function () {
-        if (recherchePasOuverte()) ouvrirRecherche(); else fermerRecherche();
-    });
-
-    ongletRecherche.element.addEventListener("click", function () {
-        fermerFeuilles();
-        if (recherchePasOuverte()) ouvrirRecherche(); else fermerRecherche();
-        window.scrollTo({ top: 0 });
-    });
 
     // ---------- Menu de l'avatar ----------
     function menuAvatarOuvert() {
@@ -475,100 +485,6 @@
         if (rendreLeFocus) boutonAvatar.focus();
     }
 
-    // ---------- Feuilles qui montent du bas (téléphone) ----------
-    // Une seule feuille peut être ouverte à la fois : feuilleActive la retient.
-    let feuilleActive = null;
-    let focusAvantFeuille = null;
-
-    function ouvrirFeuille(f) {
-        if (!mobile.matches) return;
-        if (feuilleActive === f) return;
-        if (feuilleActive) fermerFeuille(false);   // on referme l'autre d'abord
-
-        clearTimeout(f.delai);
-        fermerRecherche();
-        focusAvantFeuille = document.activeElement;
-        feuilleActive = f;
-
-        f.feuille.hidden = false;
-        voileFeuille.classList.add("visible");
-        document.body.classList.add("modale-ouverte");   // bloque le défilement derrière (classes-nav.css)
-        f.onglet.setAttribute("aria-expanded", "true");
-
-        // On attend une image avant d'ajouter la classe : sinon l'animation ne se joue pas
-        requestAnimationFrame(function () { f.feuille.classList.add("ouverte"); });
-
-        const premier = f.feuille.querySelector(".nav-gl-feuille-liste a, .nav-gl-feuille-liste button") || f.fermer;
-        premier.focus();
-    }
-
-    function fermerFeuille(rendreLeFocus) {
-        const f = feuilleActive;
-        if (!f) return;
-        feuilleActive = null;
-
-        f.feuille.classList.remove("ouverte");
-        voileFeuille.classList.remove("visible");
-        document.body.classList.remove("modale-ouverte");
-        f.onglet.setAttribute("aria-expanded", "false");
-
-        // On cache vraiment la feuille après l'animation de descente
-        f.delai = setTimeout(function () { f.feuille.hidden = true; }, 300);
-
-        if (rendreLeFocus !== false) {
-            (focusAvantFeuille && document.contains(focusAvantFeuille) ? focusAvantFeuille : f.onglet).focus();
-        }
-    }
-
-    function fermerFeuilles() {
-        fermerFeuille(false);
-    }
-
-    function basculerFeuille(f) {
-        if (feuilleActive === f) fermerFeuille(); else ouvrirFeuille(f);
-    }
-
-    ongletClasses.element.addEventListener("click", function () { basculerFeuille(feuilleClasses); });
-    ongletPlus.element.addEventListener("click", function () { basculerFeuille(feuillePlus); });
-    feuilleClasses.fermer.addEventListener("click", function () { fermerFeuille(); });
-    feuillePlus.fermer.addEventListener("click", function () { fermerFeuille(); });
-    voileFeuille.addEventListener("click", function () { fermerFeuille(); });
-
-    // Le tap sur un lien ou un bouton d'une liste ferme la feuille (l'action se lance ensuite toute seule)
-    document.addEventListener("click", function (evenement) {
-        if (feuilleActive && evenement.target.closest(".nav-gl-feuille-liste a, .nav-gl-feuille-liste button")) {
-            fermerFeuille(false);
-        }
-    });
-
-    // Si l'écran devient large (rotation de la tablette...), on referme la feuille
-    function surChangementDeTaille() {
-        if (!mobile.matches) {
-            fermerFeuille(false);
-            feuilleClasses.feuille.hidden = true;
-            feuillePlus.feuille.hidden = true;
-        }
-    }
-    if (mobile.addEventListener) mobile.addEventListener("change", surChangementDeTaille);
-    else if (mobile.addListener) mobile.addListener(surChangementDeTaille);   // anciens Safari
-
-    // ---------- Onglet Profil : si on n'est pas connecté, on ouvre la fenêtre de connexion ----------
-    ongletProfil.element.addEventListener("click", async function (evenement) {
-        if (typeof supabaseClient === "undefined" || !window.ouvrirModaleAuth) return;   // comportement normal du lien
-        if (evenement.metaKey || evenement.ctrlKey || evenement.shiftKey) return;
-        evenement.preventDefault();
-        try {
-            const reponse = await supabaseClient.auth.getSession();
-            if (reponse && reponse.data && reponse.data.session) {
-                window.location.href = "profil.html";
-            } else {
-                window.ouvrirModaleAuth();
-            }
-        } catch (erreur) {
-            window.location.href = "profil.html";
-        }
-    });
-
     // ---------- Clics : un seul écouteur pour tout ce qui est reconstruit par d'autres scripts ----------
     document.addEventListener("click", function (evenement) {
         const cible = evenement.target;
@@ -585,11 +501,6 @@
                 fermerMenuAvatar(false);
             }
         }
-
-        // Recherche : clic en dehors du champ (ordinateur seulement) -> on referme si le champ est vide
-        if (!mobile.matches && !recherchePasOuverte() && !cible.closest(".nav-gl-recherche") && champ.value.trim() === "") {
-            fermerRecherche();
-        }
     });
 
     // ---------- Clavier ----------
@@ -597,13 +508,8 @@
         const touche = evenement.key;
 
         if (touche === "Escape") {
-            if (feuilleActive) { fermerFeuille(); return; }
             if (menuAvatarOuvert()) { fermerMenuAvatar(true); return; }
-            if (!recherchePasOuverte()) {
-                const etaitDansRecherche = recherche.contains(document.activeElement);
-                fermerRecherche();
-                if (etaitDansRecherche) (mobile.matches ? ongletRecherche.element : boutonRecherche).focus();
-            }
+            if (tiroir.matches && coteOuvert()) cacherCote();
             return;
         }
 
@@ -623,9 +529,10 @@
             if (premier) premier.focus();
         }
 
-        // Garder le focus dans la feuille tant qu'elle est ouverte (Tab / Maj+Tab)
-        if (touche === "Tab" && feuilleActive) {
-            const focusables = Array.prototype.slice.call(feuilleActive.feuille.querySelectorAll("a[href], button:not([disabled])"));
+        // Garder le focus dans la barre latérale quand elle couvre la page (Tab / Maj+Tab)
+        if (touche === "Tab" && tiroir.matches && coteOuvert()) {
+            const focusables = Array.prototype.slice.call(cote.querySelectorAll("a[href], button:not([disabled]), input"))
+                .filter(function (el) { return el.checkVisibility ? el.checkVisibility() : el.offsetParent; });
             if (!focusables.length) return;
             const premier = focusables[0];
             const dernier = focusables[focusables.length - 1];
@@ -641,7 +548,7 @@
 
     // ---------- Menu de l'étudiant connecté ou du visiteur ----------
     function afficherPour(connecte) {
-        [menu, listeOnglets, listePlus].forEach(function (liste) {
+        [menu, listeOnglets].forEach(function (liste) {
             liste.querySelectorAll("[data-pour]").forEach(function (li) {
                 li.hidden = (li.dataset.pour === "etudiant") !== connecte;
             });
@@ -658,12 +565,14 @@
         // adresse(page) donne l'adresse de cette page pour la classe de l'étudiant
         lierClasse: function (adresse) {
             document.querySelectorAll("[data-page-classe]").forEach(function (lien) {
-                lien.href = adresse(lien.dataset.pageClasse);
+                const base = adresse(lien.dataset.pageClasse);
+                const suite = lien.dataset.suite || "";
+                lien.href = base + (base.indexOf("?") !== -1 ? suite.replace("?", "&") : suite);
             });
         },
-        fermerFeuilles: fermerFeuilles,
+        marquerRaccourci: marquerRaccourci,
+        pageReelle: pageReelle,
         fermerMenuAvatar: function () { fermerMenuAvatar(false); },
-        ouvrirRecherche: ouvrirRecherche,
-        fermerRecherche: fermerRecherche
+        ouvrirRecherche: ouvrirRecherche
     });
 })();

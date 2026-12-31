@@ -2,7 +2,7 @@
 // ========================================================
 // CLASSES - Menu "Classes" et adaptation des pages d'espace
 //
-// 1. Le menu "Classes" est construit ici (grand panneau + feuille mobile).
+// 1. Le menu "Classes" est construit ici (barre latérale).
 // 2. window.GLClasse indique la classe de la page courante.
 // 3. Les liens, textes et fonctionnalités sont adaptés selon
 //    la classe sélectionnée.
@@ -70,7 +70,6 @@
             court: "L1",
             long: "Licence 1",
             icone: "fa-book-open",
-            idHistorique: "choixL1",
             pageAdmin: "admin-l1.html",      // page d'administration de cette classe (lien « Administration »)
             annee: "2026-2027",
             archive: false,
@@ -86,7 +85,6 @@
             court: "L2",
             long: "Licence 2",
             icone: "fa-graduation-cap",
-            idHistorique: "choixL2",
             pageAdmin: "admin-l2.html",
             annee: "2026-2027",
             archive: false,
@@ -120,8 +118,29 @@
     // DÉTECTION DE LA CLASSE COURANTE
     // ====================================================
 
+    // Dans l'ordre : l'adresse (espace-l1-gl-2026-2027.html), l'ancien « ?classe= » des liens
+    // déjà envoyés, puis la classe notée par auth.js avant un passage par Google.
+
+    const CLE_RETOUR = "glhubRetourClasse";
+
+    const nomFichier = window.location.pathname.split("/").pop() || "index.html";
+
+    const lireRetour = () => {
+        try {
+            const slug = sessionStorage.getItem(CLE_RETOUR);
+            sessionStorage.removeItem(CLE_RETOUR);
+            return slug;
+        } catch (_) {
+            return null;                       // stockage bloqué
+        }
+    };
+
+    const slugRetour = lireRetour();
+
     const slugDemande =
-        new URLSearchParams(window.location.search).get("classe");
+        (CLASSES.find(c => nomFichier.endsWith(`-${c.slug}.html`)) || {}).slug ||
+        new URLSearchParams(window.location.search).get("classe") ||
+        slugRetour;
 
     const configCourante =
         CLASSES.find(c => c.slug === slugDemande) ||
@@ -135,17 +154,25 @@
     // CONSTRUCTION DES URLS
     // ====================================================
 
-    // La L2 conserve ses anciennes adresses.
-    // Les autres classes utilisent ?classe=...
+    // Chaque classe a ses adresses : espace-l2.html donne espace-l1-gl-2026-2027.html,
+    // infos.html donne infos-l1-gl-2026-2027.html. Un seul fichier sert toutes les classes :
+    // voir « rewrites » dans vercel.json et pageReelle() dans nav-etudiant.js.
 
-    const url = (page, slug) => {
+    const url = (page, slug) => PAGES_CLASSE.includes(page)
+        ? page.replace(/(-l2)?\.html$/, `-${slug || configCourante.slug}.html`)
+        : page;
 
-        const cible = slug || configCourante.slug;
+    const pageCourante = () => window.GLNav ? window.GLNav.pageReelle(nomFichier) : nomFichier;
 
-        return cible === SLUG_PAR_DEFAUT
-            ? page
-            : `${page}?classe=${encodeURIComponent(cible)}`;
-    };
+    // Ancien lien (espace-l2.html, infos.html?classe=...) : on affiche la nouvelle adresse,
+    // sans recharger et sans perdre la suite (?matiere=, #td, retour de Google).
+    if (PAGES_CLASSE.includes(nomFichier)) {
+        const reste = new URLSearchParams(window.location.search);
+        reste.delete("classe");
+        const suite = reste.toString();
+        window.history.replaceState(window.history.state, "",
+            url(nomFichier) + (suite ? `?${suite}` : "") + window.location.hash);
+    }
 
 
     // ====================================================
@@ -233,8 +260,6 @@
     });
 
 
-    const pageCourante = () =>
-        window.location.pathname.split("/").pop() || "index.html";
 
 
     // ====================================================
@@ -407,10 +432,7 @@
     // CONSTRUCTION DU MENU "CLASSES"
     // ====================================================
     //
-    // Deux endroits sont remplis avec les mêmes données :
-    //  - #sousMenuClasses     : grand panneau à 3 colonnes (ordinateur) ;
-    //  - #feuilleClassesListe : liste de la feuille qui monte du bas (téléphone).
-    // Ces deux éléments sont créés par nav-etudiant.js.
+    // La liste dépliée sous « Classes », dans la barre latérale (créée par nav-etudiant.js).
 
     const declencheur =
         document.querySelector("#declencheurClasses");
@@ -418,11 +440,7 @@
     const sousMenu =
         document.querySelector("#sousMenuClasses");
 
-    const listeFeuille =
-        document.querySelector("#feuilleClassesListe");
-
-
-    // Les 5 matières (mêmes pages que dans l1-2025-2026.html).
+    // Les 5 matières (cartes de l'accueil ; mêmes pages que dans l1-2025-2026.html).
 
     const MATIERES = [
         { nom: "Langage C",              page: "langageC.html",        icone: "fa-solid fa-bug" },
@@ -468,15 +486,6 @@
         declencheur.setAttribute("aria-expanded", "true");
     };
 
-    // Ferme la feuille du téléphone (si elle existe).
-    const fermerFeuilles = () => {
-
-        if (window.GLNav && window.GLNav.fermerFeuilles) {
-            window.GLNav.fermerFeuilles();
-        }
-    };
-
-
     // Ce qui se passe quand on choisit une classe : TOUTES les classes passent par ici.
 
     const ouvrirEntree = (config, evenement) => {
@@ -513,7 +522,7 @@
     const creerEtiquette = () =>
         creerTexte("span", "nav-gl-etiquette", "Gratuit");
 
-    // Lien d'une classe : même construction partout (panneau, feuille).
+    // Lien d'une classe : même construction partout.
     const creerLienClasse = (entree) => {
 
         const lien = document.createElement("a");
@@ -544,174 +553,44 @@
     };
 
 
-    const creerColonne = (titre, note) => {
-
-        const colonne = document.createElement("section");
-        colonne.className = "nav-gl-colonne";
-
-        const liste = document.createElement("ul");
-
-        colonne.appendChild(creerTexte("h3", "", titre));
-
-        // Petite phrase sous le titre pour éviter les erreurs (ex. : matières = L1 2025-2026).
-        if (note) {
-            colonne.appendChild(creerTexte("p", "nav-gl-colonne-note", note));
-        }
-
-        colonne.appendChild(liste);
-
-        return { colonne: colonne, liste: liste };
-    };
-
-
     const construireMenus = () => {
 
         const classesTriees = etatClasses
             .slice()
             .sort((a, b) => a.ordre - b.ordre);
 
-        // ----- Grand panneau (ordinateur) -----
-
-        if (sousMenu) {
-
-            // Colonne 1 : par niveau (les classes de l'année en cours)
-
-            const parNiveau = creerColonne("Par niveau");
-
-            classesTriees
-                .filter((entree) => !entree.config.archive)
-                .forEach((entree) => {
-
-                    const lien = creerLienClasse(entree);
-
-                    if (entree.config.idHistorique) {
-                        lien.id = entree.config.idHistorique;
-                    }
-
-                    lien.append(
-                        creerIcone(entree.config.icone),
-                        document.createTextNode(entree.config.libelle)
-                    );
-
-                    const item = document.createElement("li");
-                    item.appendChild(lien);
-                    parNiveau.liste.appendChild(item);
-                });
-
-
-            // Colonne 2 : par année académique (les années récentes d'abord)
-
-            const parAnnee = creerColonne("Année académique");
-
-            const annees = Array.from(
-                new Set(classesTriees.map((entree) => entree.annee))
-            ).sort().reverse();
-
-            annees.forEach((annee) => {
-
-                const classesDeLAnnee = classesTriees
-                    .filter((entree) => entree.annee === annee);
-
-                const bloc = document.createElement("li");
-                bloc.className = "nav-gl-annee";
-
-                const titre = creerTexte("p", "nav-gl-annee-titre", annee);
-
-                const sousListe = document.createElement("ul");
-
-                classesDeLAnnee.forEach((entree) => {
-
-                    const lien = creerLienClasse(entree);
-
-                    lien.append(document.createTextNode(entree.config.libelle));
-
-                    // "Gratuit" apparaît sur la classe concernée (L1 2025-2026), pas sur l'année.
-                    if (entree.gratuit) {
-                        lien.appendChild(creerEtiquette());
-                    }
-
-                    const item = document.createElement("li");
-                    item.appendChild(lien);
-                    sousListe.appendChild(item);
-                });
-
-                bloc.append(titre, sousListe);
-                parAnnee.liste.appendChild(bloc);
-            });
-
-
-            // Colonne 3 : par matière
-
-            // Les matières ne concernent que la classe archive (L1 2025-2026) :
-            // on le dit clairement sous le titre.
-            const archivePourMatieres = etatClasses.find((e) => e.config.archive);
-
-            const parMatiere = creerColonne(
-                "Par matière",
-                archivePourMatieres
-                    ? `Cours de la ${archivePourMatieres.config.libelle} ${archivePourMatieres.annee}`
-                    : ""
-            );
-
-            MATIERES.forEach((matiere) => {
-
-                const lien = document.createElement("a");
-                lien.href = matiere.page;
-
-                if (pageCourante() === matiere.page) {
-                    lien.setAttribute("aria-current", "page");
-                }
-
-                lien.append(
-                    creerIcone(matiere.icone),
-                    document.createTextNode(matiere.nom)
-                );
-
-                const item = document.createElement("li");
-                item.appendChild(lien);
-                parMatiere.liste.appendChild(item);
-            });
-
-
-            sousMenu.replaceChildren(
-                parNiveau.colonne,
-                parAnnee.colonne,
-                parMatiere.colonne
-            );
+        if (!sousMenu) {
+            return;
         }
 
+        // Une ligne par classe, toutes identiques
 
-        // ----- Feuille (téléphone) : une ligne par classe, toutes identiques -----
+        const liste = document.createElement("ul");
 
-        if (listeFeuille) {
+        classesTriees.forEach((entree) => {
 
-            const liste = document.createElement("ul");
+            const lien = creerLienClasse(entree);
 
-            classesTriees.forEach((entree) => {
+            const texte = document.createElement("span");
+            texte.className = "nav-gl-classe";
 
-                const lien = creerLienClasse(entree);
+            texte.append(
+                creerTexte("span", "", entree.config.libelle),
+                creerTexte("span", "nav-gl-classe-annee", entree.annee)
+            );
 
-                const texte = document.createElement("span");
-                texte.className = "nav-gl-feuille-texte";
+            lien.append(creerIcone(entree.config.icone), texte);
 
-                texte.append(
-                    creerTexte("span", "", entree.config.libelle),
-                    creerTexte("span", "nav-gl-feuille-sous", entree.annee)
-                );
+            if (entree.gratuit) {
+                lien.appendChild(creerEtiquette());
+            }
 
-                lien.append(creerIcone(entree.config.icone), texte);
+            const item = document.createElement("li");
+            item.appendChild(lien);
+            liste.appendChild(item);
+        });
 
-                if (entree.gratuit) {
-                    lien.appendChild(creerEtiquette());
-                }
-
-                const item = document.createElement("li");
-                item.appendChild(lien);
-                liste.appendChild(item);
-            });
-
-            listeFeuille.replaceChildren(liste);
-        }
+        sousMenu.replaceChildren(liste);
     };
 
 
@@ -779,7 +658,7 @@
     chargerClassesDepuisBase();
 
 
-    // ----- Ouverture, fermeture et clavier du grand panneau -----
+    // ----- Ouverture, fermeture et clavier de la liste -----
 
     if (declencheur && sousMenu) {
 
@@ -792,7 +671,7 @@
             }
         });
 
-        // Flèche bas : ouvre le panneau et va sur le premier lien.
+        // Flèche bas : ouvre la liste et va sur le premier lien.
         // (Entrée et Espace marchent déjà tout seuls : c'est un vrai bouton.)
 
         declencheur.addEventListener("keydown", (evenement) => {
@@ -847,18 +726,6 @@
 
             if (elements.length > 0) {
                 elements[(suivant + elements.length) % elements.length].focus();
-            }
-        });
-
-        // Clic en dehors du menu : on le ferme.
-
-        document.addEventListener("click", (evenement) => {
-
-            if (
-                !sousMenu.hidden &&
-                !evenement.target.closest(".menu-classes")
-            ) {
-                fermerMenu();
             }
         });
     }
@@ -1044,13 +911,6 @@
             }
 
 
-            // La L2 conserve ses liens d'origine.
-
-            if (parDefaut) {
-                return;
-            }
-
-
             // Adapter les liens internes à la classe.
 
             if (PAGES_CLASSE.includes(href)) {
@@ -1060,7 +920,7 @@
                     url(href)
                 );
 
-            } else if (href === "admin-l2.html") {
+            } else if (href === "admin-l2.html" && !parDefaut) {
 
                 // Le lien « Administration » mène à la page d'administration de CETTE classe
                 // (pageAdmin dans CLASSES). Sans pageAdmin, on garde la page de gestion réduite.

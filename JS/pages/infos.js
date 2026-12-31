@@ -1,8 +1,9 @@
 // ========================================================
 // INFOS DE LA CLASSE : ce qui arrive, et l'historique daté
 //
-// Adresse : infos.html?classe=...            à venir
-//           infos.html?classe=...#historique  tout ce qui est passé ou annulé
+// Adresse : infos-l1-gl-2026-2027.html       à venir (une adresse par classe, voir classes-nav.js)
+//           ...#historique                    tout ce qui est passé ou annulé
+//           ...#devoirs                       à venir, un seul type (ou #examens)
 //           infos.html?classe=...&annonce=id  ouvre cette annonce (lien des notifications)
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,7 +20,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const parametres = new URLSearchParams(location.search);
     const config = window.GLClasse.config;
 
-    const etat = { vue: location.hash === "#historique" ? "passe" : "avenir", type: "tout", cherche: "", donnees: null, options: null };
+    // Ce que dit l'adresse : la vue et le type d'annonces
+    const TYPES_ADRESSE = { "#devoirs": "devoir", "#examens": "examen" };
+    const lireAdresse = () => ({ vue: location.hash === "#historique" ? "passe" : "avenir", type: TYPES_ADRESSE[location.hash] || "tout" });
+    const ecrireAdresse = () => {
+        const suite = etat.vue === "passe" ? "#historique" : Object.keys(TYPES_ADRESSE).find((c) => TYPES_ADRESSE[c] === etat.type) || "";
+        history.replaceState(history.state, "", location.pathname + location.search + suite);
+        if (window.GLNav) window.GLNav.marquerRaccourci();
+    };
+
+    const etat = { ...lireAdresse(), cherche: "", donnees: null, options: null };
     let aOuvrir = parametres.get("annonce");
 
     const carte = (titreCarte, texte, action) => el("section", "carte-acces-l2", el("h2", "", titreCarte), el("p", "", texte), ...(action ? [action] : []));
@@ -57,11 +67,12 @@ document.addEventListener("DOMContentLoaded", () => {
             groupes.set(nom, [...(groupes.get(nom) || []), a]);
         });
 
-        const filtre = cherche || etat.type !== "tout";
+        const RIEN = { devoir: "Aucun devoir", examen: "Aucun examen", info: "Aucune information" };
         const contenu = [...groupes].map(([nom, annonces]) =>
             el("section", "groupe-infos", el("h2", "", nom), A.creerListe(annonces, etat.options)));
         if (!contenu.length) {
-            contenu.push(el("p", "message-chargement", filtre ? "Rien ne correspond à ta recherche."
+            contenu.push(el("p", "message-chargement", cherche ? "Rien ne correspond à ta recherche."
+                : RIEN[etat.type] ? `${RIEN[etat.type]} ${passe ? "dans l'historique" : "à venir pour l'instant"}.`
                 : passe ? "L'historique est vide pour l'instant. Chaque annonce y restera, avec sa date."
                 : "Rien de prévu pour l'instant. Les devoirs, les examens et les informations de ta classe s'afficheront ici."));
         } else if (passe) {
@@ -141,16 +152,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // ---------- Boutons ----------
     document.querySelectorAll("[data-vue]").forEach((b) => b.addEventListener("click", () => {
         etat.vue = b.dataset.vue;
-        history.replaceState(history.state, "", etat.vue === "passe" ? "#historique" : location.pathname + location.search);
+        ecrireAdresse();
         afficher();
     }));
     document.querySelectorAll("[data-type]").forEach((b) => b.addEventListener("click", () => {
         etat.type = b.dataset.type;
+        ecrireAdresse();
         afficher();
     }));
     champ.addEventListener("input", () => { etat.cherche = champ.value; afficher(); });
     window.addEventListener("hashchange", () => {
-        etat.vue = location.hash === "#historique" ? "passe" : "avenir";
+        Object.assign(etat, lireAdresse());
         if (etat.donnees) afficher();
     });
 

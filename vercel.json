@@ -12,6 +12,15 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    { "source": "/acces-:classe([a-z0-9-]+-\\d{4}-\\d{4}).html", "destination": "/acces-l2.html" },
+    { "source": "/espace-:classe([a-z0-9-]+-\\d{4}-\\d{4}).html", "destination": "/espace-l2.html" },
+    { "source": "/responsable-:classe([a-z0-9-]+-\\d{4}-\\d{4}).html", "destination": "/responsable-l2.html" },
+    { "source": "/emploi-du-temps-:classe([a-z0-9-]+-\\d{4}-\\d{4}).html", "destination": "/emploi-du-temps-l2.html" },
+    { "source": "/gestion-classe-:classe([a-z0-9-]+-\\d{4}-\\d{4}).html", "destination": "/gestion-classe.html" },
+    { "source": "/infos-:classe([a-z0-9-]+-\\d{4}-\\d{4}).html", "destination": "/infos.html" },
+    { "source": "/annoncer-:classe([a-z0-9-]+-\\d{4}-\\d{4}).html", "destination": "/annoncer.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

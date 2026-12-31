@@ -57,6 +57,8 @@ document.addEventListener("DOMContentLoaded", () => {
         { valeur: "lien", libelle: "Liens et vidéos" },
         { valeur: "autre", libelle: "Autres" }
     ];
+    // espace-l2.html#cours ou #td : la page s'ouvre sur cette catégorie (raccourcis du téléphone)
+    let categorieAdresse = () => CATEGORIES.some(c => `#${c.valeur}` === location.hash) ? location.hash.slice(1) : "toutes";
     let LIBELLES_CATEGORIE = { cours: "Cours", td: "TD", examen: "Examen", lien: "Lien", autre: "Autre" };
 
     let ICONES_FICHIER = {
@@ -389,6 +391,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (nombre === 0 && categorie.valeur !== "toutes" && categorie.valeur !== etat.filtreCategorie) return []; // rien à montrer
             return creerPuceFiltre(categorie.libelle, nombre, etat.filtreCategorie === categorie.valeur, () => {
                 etat.filtreCategorie = categorie.valeur;
+                history.replaceState(history.state, "", location.pathname + location.search + (categorie.valeur === "toutes" ? "" : `#${categorie.valeur}`));
+                if (window.GLNav) window.GLNav.marquerRaccourci();
                 afficher();
             });
         }));
@@ -440,6 +444,11 @@ document.addEventListener("DOMContentLoaded", () => {
             else window.GLAssistant.ouvrir(parametres.get("matiere"));
         }
     });
+
+    // Toujours rien après 8 secondes : on le dit, au lieu de laisser attendre
+    if (ouvrirAssistant) setTimeout(() => {
+        if (ouvrirAssistant && !vues.espace.hidden) window.GLAnnonces.prevenir("L'assistant ne répond pas pour l'instant. Réessaie dans un moment.", "fa-solid fa-triangle-exclamation");
+    }, 8000);
 
     let minuteurRecherche = null;
     champRecherche.addEventListener("input", () => {
@@ -526,12 +535,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 faites: annonces.faites,
                 matieres: new Map(etat.matieres.map(m => [m.id, m])),
                 idUtilisateur: utilisateur.id,
-                adresse: (m) => `${window.GLClasse.url("espace-l2.html")}${window.GLClasse.parDefaut ? "?" : "&"}matiere=${encodeURIComponent(m.slug)}`,
+                adresse: (m) => `${window.GLClasse.url("espace-l2.html")}?matiere=${encodeURIComponent(m.slug)}`,
                 apres: afficherAnnonces
             };
             let demandee = etat.matieres.find(m => m.slug === parametres.get("matiere")); // lien venant de l'accueil
             etat.filtreMatiere = demandee ? demandee.id : "toutes";
-            etat.filtreCategorie = "toutes";
+            etat.filtreCategorie = categorieAdresse();
             etat.recherche = "";
             champRecherche.value = "";
 
@@ -549,6 +558,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (window.ouvrirModaleAuth) window.ouvrirModaleAuth();
     });
     document.querySelector("#boutonReessayer").addEventListener("click", initialiser);
+
+    window.addEventListener("hashchange", () => {
+        etat.filtreCategorie = categorieAdresse();
+        etat.filtreMatiere = "toutes";
+        if (!vues.espace.hidden) afficher();
+        window.scrollTo(0, 0);
+    });
 
     // ---------- Réagir à la connexion / déconnexion ----------
     let dernierIdUtilisateur;
