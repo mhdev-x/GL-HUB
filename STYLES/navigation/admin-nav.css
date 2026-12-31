@@ -346,7 +346,7 @@ nav.nav-adm-haut button:focus-visible {
 
     .adm-bas ul {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         gap: 2px;
         margin: 0;
         padding: 4px 6px;

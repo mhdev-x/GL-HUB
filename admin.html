@@ -5,15 +5,15 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="STYLES/admin.css">
-    <link rel="stylesheet" href="STYLES/theme.css">
-    <link rel="stylesheet" href="STYLES/auth.css">
-    <link rel="stylesheet" href="STYLES/messagerie.css">
+    <link rel="stylesheet" href="STYLES/administration/admin.css">
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/pages/messagerie.css">
     <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
     <title>GL HUB - Admin</title>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabaseClient.js"></script>
+    <script src="JS/commun/supabaseClient.js"></script>
     <script>
         // GARDE D'ACCÈS ADMIN — connecté ET présent dans la table "admins"
         document.documentElement.style.visibility = "hidden";
@@ -36,20 +36,20 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="STYLES/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0B204C">
     <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
-    <script src="pwa.js" defer></script>
-    <script src="notifications.js" defer></script>
-    <script src="notifications-l2.js" defer></script>
-    <link rel="stylesheet" href="STYLES/admin-nav.css">
+    <script src="JS/pwa/pwa.js" defer></script>
+    <script src="JS/commun/notifications.js" defer></script>
+    <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/navigation/admin-nav.css">
 </head>
 <body>
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navAdmin" class="nav-adm-haut" aria-label="Barre d'administration"></nav>
-    <script src="admin-nav.js"></script>
+    <script src="JS/navigation/admin-nav.js"></script>
 
     <!-- ===================== HEADER SITE (Bandeau unifié 21:9) ===================== -->
     <header class="site-header">
@@ -110,7 +110,7 @@
 
     </footer>
 
-    <script src="theme.js"></script>
-    <script src="admin.js"></script>
+    <script src="JS/commun/theme.js"></script>
+    <script src="JS/administration/admin.js"></script>
 </body>
 </html>

@@ -1,116 +1,219 @@
 #!/usr/bin/env python3
 # ==========================================================================
-# Verifie que la navigation de GL HUB est correctement branchee sur chaque page.
+# Verifie la navigation de GL HUB.
+# Analyse les veritables balises HTML sans confondre commentaires et scripts.
 #
-# Utilisation, depuis la racine du depot :
+# Utilisation :
 #     python3 outils/verifier-nav.py
+#     python3 outils/verifier-nav.py chemin/vers/les/pages
 #
-# Pages publiques : chacune doit contenir
-#  - le conteneur <nav id="navPrincipale"> ;
-#  - le script nav-etudiant.js, place AVANT auth.js et classes-nav.js ;
-#  - STYLES/nav.css comme DERNIERE feuille de style du <head> ;
-#  - viewport-fit=cover dans la meta viewport ;
-#  - aucun ancien identifiant de nav ecrit en dur dans la page (zoneAuthNav, boutonMenuMobile...).
-#
-# Pages d'administration (admin*.html) : meme controle avec <nav id="navAdmin">, admin-nav.js
-# (place avant les scripts de la page), STYLES/admin-nav.css en derniere feuille et viewport-fit=cover.
-#
-# Code de sortie : 0 si tout est bon, 1 sinon (pratique avant un commit).
-# Aucune modification n'est faite : le script ne fait que lire les fichiers.
+# Aucune modification des fichiers HTML.
+# Code de sortie : 0 si tout est correct, 1 sinon.
 # ==========================================================================
-import glob
+
 import os
-import re
 import sys
+import glob
+from html.parser import HTMLParser
 
 DOSSIER = sys.argv[1] if len(sys.argv) > 1 else "."
-ANCIENS_IDS = ["zoneAuthNav", "boutonMenuMobile", "declencheurClasses", "sousMenuClasses"]
+
+CHEMIN_NAV = "JS/navigation/nav-etudiant.js"
+CHEMIN_ADMIN = "JS/navigation/admin-nav.js"
+CSS_NAV = "STYLES/navigation/nav.css"
+CSS_ADMIN = "STYLES/navigation/admin-nav.css"
+
+ANCIENS_IDS_PUBLICS = {
+    "zoneAuthNav",
+    "boutonMenuMobile",
+    "declencheurClasses",
+    "sousMenuClasses",
+}
+
+ANCIENS_IDS_ADMIN = {
+    "boutonDeconnexionAdmin",
+    "badgeMessagesAdmin",
+    "boutonMenuMobile",
+}
 
 
-def lire(chemin):
+class AnalyseurHTML(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.scripts = []
+        self.feuilles = []
+        self.ids = set()
+        self.nav_ids = set()
+        self.viewport = False
+
+    def handle_starttag(self, tag, attrs):
+        attributs = dict(attrs)
+
+        identifiant = attributs.get("id")
+        if identifiant:
+            self.ids.add(identifiant)
+
+        if tag == "nav" and identifiant:
+            self.nav_ids.add(identifiant)
+
+        if tag == "script":
+            src = attributs.get("src")
+            if src:
+                self.scripts.append(src)
+
+        if tag == "link":
+            rel = attributs.get("rel", "").lower().split()
+            href = attributs.get("href")
+            if href and "stylesheet" in rel:
+                self.feuilles.append(href)
+
+        if tag == "meta" and attributs.get("name", "").lower() == "viewport":
+            self.viewport = "viewport-fit=cover" in attributs.get("content", "")
+
+
+def analyser(chemin):
     with open(chemin, encoding="utf-8") as fichier:
-        return fichier.read()
+        contenu = fichier.read()
+
+    analyseur = AnalyseurHTML()
+    analyseur.feed(contenu)
+    analyseur.close()
+    return analyseur
+
+
+def verifier_page_publique(nom, analyseur):
+    problemes = []
+
+    if "navPrincipale" not in analyseur.nav_ids:
+        problemes.append("conteneur navPrincipale absent")
+
+    scripts = analyseur.scripts
+
+    if CHEMIN_NAV not in scripts:
+        problemes.append(f"script {CHEMIN_NAV} absent")
+    else:
+        position_nav = scripts.index(CHEMIN_NAV)
+
+        for dependance in (
+            "JS/commun/auth.js",
+            "JS/navigation/classes-nav.js",
+        ):
+            if dependance in scripts and scripts.index(dependance) < position_nav:
+                problemes.append(
+                    f"{CHEMIN_NAV} doit etre charge avant {dependance}"
+                )
+
+    if not analyseur.feuilles or analyseur.feuilles[-1] != CSS_NAV:
+        derniere = analyseur.feuilles[-1] if analyseur.feuilles else "aucune"
+        problemes.append(
+            f"{CSS_NAV} doit etre la derniere feuille CSS (derniere : {derniere})"
+        )
+
+    if not analyseur.viewport:
+        problemes.append("viewport-fit=cover absent de la meta viewport")
+
+    anciens = sorted(analyseur.ids & ANCIENS_IDS_PUBLICS)
+    if anciens:
+        problemes.append(
+            "anciens identifiants ecrits en dur : " + ", ".join(anciens)
+        )
+
+    return problemes
+
+
+def verifier_page_admin(nom, analyseur):
+    problemes = []
+
+    if "navAdmin" not in analyseur.nav_ids:
+        problemes.append("conteneur navAdmin absent")
+
+    scripts = analyseur.scripts
+
+    if CHEMIN_ADMIN not in scripts:
+        problemes.append(f"script {CHEMIN_ADMIN} absent")
+    else:
+        position_nav = scripts.index(CHEMIN_ADMIN)
+
+        scripts_admin = [
+            src for src in scripts
+            if src in (
+                "JS/administration/admin.js",
+                "JS/administration/admin-l2.js",
+                "JS/administration/admin-messages.js",
+            )
+        ]
+
+        for script in scripts_admin:
+            if scripts.index(script) < position_nav:
+                problemes.append(
+                    f"{CHEMIN_ADMIN} doit etre charge avant {script}"
+                )
+
+    if not analyseur.feuilles or analyseur.feuilles[-1] != CSS_ADMIN:
+        derniere = analyseur.feuilles[-1] if analyseur.feuilles else "aucune"
+        problemes.append(
+            f"{CSS_ADMIN} doit etre la derniere feuille CSS (derniere : {derniere})"
+        )
+
+    if not analyseur.viewport:
+        problemes.append("viewport-fit=cover absent de la meta viewport")
+
+    anciens = sorted(analyseur.ids & ANCIENS_IDS_ADMIN)
+    if anciens:
+        problemes.append(
+            "identifiants admin ecrits en dur : " + ", ".join(anciens)
+        )
+
+    return problemes
 
 
 erreurs = 0
+
 print("Pages publiques")
+
 for chemin in sorted(glob.glob(os.path.join(DOSSIER, "*.html"))):
     nom = os.path.basename(chemin)
+
     if nom.startswith(("admin", "google", "offline")):
         continue
-    html = lire(chemin)
-    if "<nav" not in html and "navPrincipale" not in html:
+
+    analyseur = analyser(chemin)
+
+    if "navPrincipale" not in analyseur.nav_ids:
         continue
 
-    problemes = []
-    if 'id="navPrincipale"' not in html:
-        problemes.append('conteneur <nav id="navPrincipale"> absent')
-    position_nav = html.find("nav-etudiant.js")
-    if position_nav == -1:
-        problemes.append("script nav-etudiant.js absent")
-    else:
-        for autre in ("auth.js", "classes-nav.js"):
-            position = html.find(autre)
-            if position != -1 and position < position_nav:
-                problemes.append(f"nav-etudiant.js doit etre place avant {autre}")
-    tete = html.split("</head>")[0]
-    feuilles = re.findall(r'<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"', tete)
-    if "STYLES/nav.css" not in feuilles:
-        problemes.append("STYLES/nav.css absent du <head>")
-    elif not feuilles[-1].endswith("STYLES/nav.css"):
-        problemes.append(f"nav.css doit etre la derniere feuille de style (derniere : {feuilles[-1]})")
-    if "viewport-fit=cover" not in html:
-        problemes.append("viewport-fit=cover absent de la meta viewport")
-    anciens = [i for i in ANCIENS_IDS if f'id="{i}"' in html]
-    if anciens:
-        problemes.append("anciens identifiants encore ecrits en dur : " + ", ".join(anciens))
+    problemes = verifier_page_publique(nom, analyseur)
 
     if problemes:
         erreurs += 1
         print(f"  [A CORRIGER] {nom}")
-        for p in problemes:
-            print(f"       - {p}")
+        for probleme in problemes:
+            print(f"       - {probleme}")
     else:
         print(f"  [ok]         {nom}")
+
 
 print("\nPages d'administration")
+
 for chemin in sorted(glob.glob(os.path.join(DOSSIER, "admin*.html"))):
     nom = os.path.basename(chemin)
-    html = lire(chemin)
+    analyseur = analyser(chemin)
 
-    problemes = []
-    if 'id="navAdmin"' not in html:
-        problemes.append('conteneur <nav id="navAdmin"> absent')
-    position_nav = html.find("admin-nav.js")
-    if position_nav == -1:
-        problemes.append("script admin-nav.js absent")
-    else:
-        # admin-nav.js doit passer avant les scripts de la page, qui cherchent #boutonDeconnexionAdmin
-        for autre in re.findall(r'<script src="(admin[a-z0-9-]*\.js)"', html):
-            if autre != "admin-nav.js" and html.find(autre) < position_nav:
-                problemes.append(f"admin-nav.js doit etre place avant {autre}")
-    tete = html.split("</head>")[0]
-    feuilles = re.findall(r'<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"', tete)
-    if "STYLES/admin-nav.css" not in feuilles:
-        problemes.append("STYLES/admin-nav.css absent du <head>")
-    elif not feuilles[-1].endswith("STYLES/admin-nav.css"):
-        problemes.append(f"admin-nav.css doit etre la derniere feuille de style (derniere : {feuilles[-1]})")
-    if "viewport-fit=cover" not in html:
-        problemes.append("viewport-fit=cover absent de la meta viewport")
-    anciens = [i for i in ("boutonDeconnexionAdmin", "badgeMessagesAdmin", "boutonMenuMobile") if f'id="{i}"' in html]
-    if anciens:
-        problemes.append("identifiants ecrits en dur (ils sont maintenant crees par admin-nav.js) : " + ", ".join(anciens))
+    problemes = verifier_page_admin(nom, analyseur)
 
     if problemes:
         erreurs += 1
         print(f"  [A CORRIGER] {nom}")
-        for p in problemes:
-            print(f"       - {p}")
+        for probleme in problemes:
+            print(f"       - {probleme}")
     else:
         print(f"  [ok]         {nom}")
 
+
 print()
+
 if erreurs:
     print(f"{erreurs} page(s) a corriger.")
     sys.exit(1)
-print("Toutes les pages sont correctement branchees.")
+
+print("Toutes les pages controlees sont correctement branchees.")
