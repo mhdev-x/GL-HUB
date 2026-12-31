@@ -8,11 +8,12 @@
 //     <script src="JS/navigation/nav-etudiant.js"></script>
 //
 // Ce que le script fabrique :
-//  1. en haut : logo, menu (Accueil, Classes, Contact, À propos), recherche,
-//     cloche, bouton de thème et zone du compte (bouton « Se connecter »
-//     ou avatar avec son petit menu) ;
-//  2. en bas, sur téléphone seulement : la barre d'onglets
-//     (Accueil, Classes, Recherche, Profil) ;
+//  1. en haut : logo, menu, recherche, cloche, bouton de thème et zone du compte
+//     (bouton « Se connecter » ou avatar avec son petit menu) ;
+//     - étudiant connecté : Ma journée, Infos, Semaine, Matières, Classes ;
+//     - visiteur : Accueil, Classes, À propos, Contact ;
+//  2. en bas, sur téléphone seulement : la barre d'onglets, avec les mêmes entrées
+//     (le reste est dans la feuille « Plus ») ;
 //  3. la « feuille » Classes qui monte du bas sur téléphone.
 //
 // Ce que ce fichier NE fait PAS (il le laisse aux autres fichiers) :
@@ -44,8 +45,26 @@
     // Pages qui appartiennent à la « zone Classes » : le bouton Classes est alors mis en valeur.
     const PAGES_ZONE_CLASSES = [
         "acces-l2", "espace-l2", "responsable-l2", "emploi-du-temps-l2", "gestion-classe",
-        "langageC", "systemedExploitation", "technologieWeb", "basedeDonnees", "algo"
+        "l1-2025-2026", "langageC", "systemedExploitation", "technologieWeb", "basedeDonnees", "algo"
     ];
+
+    // Entrées de l'étudiant connecté. « pages » : celles où l'entrée est mise en valeur.
+    // Les liens mènent à SA classe : classes-nav.js les complète (GLNav.lierClasse).
+    const ENTREES_ETUDIANT = [
+        { page: "index.html", texte: "Ma journée", court: "Journée", icone: "fa-sun", pages: ["index"] },
+        { page: "infos.html", texte: "Infos", court: "Infos", icone: "fa-bullhorn", pages: ["infos", "annoncer"] },
+        { page: "emploi-du-temps-l2.html", texte: "Semaine", court: "Semaine", icone: "fa-calendar-days", pages: ["emploi-du-temps-l2"] },
+        { page: "espace-l2.html", texte: "Matières", court: "Matières", icone: "fa-folder-open", pages: ["espace-l2", "responsable-l2"] }
+    ];
+
+    // Une session est-elle gardée sur cet appareil ? (évite d'afficher un instant le mauvais menu)
+    function sessionProbable() {
+        try {
+            return Object.keys(localStorage).some(function (cle) { return /^sb-.+-auth-token$/.test(cle); });
+        } catch (_) {
+            return false;                      // stockage bloqué
+        }
+    }
 
     // ---------- Petits outils ----------
     // Fabrique un élément : creer("div", "classe1 classe2", "texte")
@@ -102,7 +121,22 @@
     // On garde la classe "menu" : pwa.js y place le bouton « Installer l'application ».
     const menu = creer("ul", "menu nav-gl-menu");
 
+    // Chaque ligne du menu et de la barre du bas est pour l'étudiant connecté, pour le visiteur,
+    // ou pour les deux (sans data-pour). afficherPour() montre les bonnes.
+    function fabriquerEntree(entree, telephone) {
+        const li = creer("li");
+        li.dataset.pour = "etudiant";
+        const lien = creer("a", telephone ? "nav-gl-onglet" : "");
+        lien.href = entree.page;
+        if (entree.page !== "index.html") lien.dataset.pageClasse = entree.page;
+        lien.append(icone(entree.icone), telephone ? creer("span", null, entree.court) : document.createTextNode(entree.texte));
+        if (entree.pages.indexOf(page) !== -1) lien.setAttribute("aria-current", "page");
+        li.appendChild(lien);
+        return li;
+    }
+
     const itemAccueil = creer("li");
+    itemAccueil.dataset.pour = "visiteur";
     itemAccueil.appendChild(fabriquerLien("index.html", "fa-house", "Accueil"));
 
     // Classes : bouton + panneau large (rempli par classes-nav.js)
@@ -126,23 +160,19 @@
     panneauClasses.setAttribute("aria-label", "Classes");
     panneauClasses.hidden = true;
 
-    // Bouton caché : niveau.js et classes-nav.js cliquent dessus pour ouvrir
-    // le panneau latéral des matières (rien à changer de leur côté).
-    const boutonMatieres = creer("button", "lien-menu-bouton");
-    boutonMatieres.type = "button";
-    boutonMatieres.id = "boutonMatieres";
-    boutonMatieres.hidden = true;
-    boutonMatieres.append(icone("fa-book"), document.createTextNode("Matières"));
-
-    itemClasses.append(declencheur, panneauClasses, boutonMatieres);
+    itemClasses.append(declencheur, panneauClasses);
 
     const itemContact = creer("li");
+    itemContact.dataset.pour = "visiteur";
     itemContact.appendChild(fabriquerLien("contact.html", "fa-envelope", "Contact"));
 
     const itemApropos = creer("li");
+    itemApropos.dataset.pour = "visiteur";
     itemApropos.appendChild(fabriquerLien("apropos.html", "fa-circle-info", "À propos"));
 
-    menu.append(itemAccueil, itemClasses, itemContact, itemApropos);
+    menu.append(itemAccueil);
+    ENTREES_ETUDIANT.forEach(function (entree) { menu.appendChild(fabriquerEntree(entree, false)); });
+    menu.append(itemClasses, itemApropos, itemContact);
 
     // ----- Recherche -----
     // Ordinateur : une icône qui ouvre un champ. Téléphone : l'onglet « Recherche » du bas
@@ -198,6 +228,7 @@
     const boutonAuth = creer("button", "nav-gl-connexion");
     boutonAuth.type = "button";
     boutonAuth.id = "boutonAuth";
+    boutonAuth.hidden = sessionProbable();       // auth.js le remontre si la session a expiré
     boutonAuth.append(icone("fa-user"), document.createTextNode("Se connecter"));
 
     // État connecté : avatar rond (initiales) + petit menu
@@ -311,7 +342,12 @@
     ongletPlus.element.setAttribute("aria-controls", "feuillePlus");
     if (page === "contact" || page === "apropos") ongletPlus.element.setAttribute("aria-current", "true");
 
-    listeOnglets.append(ongletAccueil.li, ongletClasses.li, ongletRecherche.li, ongletProfil.li, ongletPlus.li);
+    [ongletAccueil, ongletClasses, ongletRecherche, ongletProfil].forEach(function (onglet) {
+        onglet.li.dataset.pour = "visiteur";
+        listeOnglets.appendChild(onglet.li);
+    });
+    ENTREES_ETUDIANT.forEach(function (entree) { listeOnglets.appendChild(fabriquerEntree(entree, true)); });
+    listeOnglets.appendChild(ongletPlus.li);
     barreBas.appendChild(listeOnglets);
 
     // Fond assombri : on réutilise la classe .voile qui existe déjà (auth.css).
@@ -355,7 +391,29 @@
     lignePlusContact.appendChild(fabriquerLien("contact.html", "fa-envelope", "Contact"));
     const lignePlusApropos = creer("li");
     lignePlusApropos.appendChild(fabriquerLien("apropos.html", "fa-circle-info", "À propos"));
-    listePlus.append(lignePlusContact, lignePlusApropos);
+    // Étudiant connecté : ce qui n'a pas d'onglet dans la barre du bas
+    function lignePlus(balise, nomIcone, texte, auClic) {
+        const li = creer("li");
+        li.dataset.pour = "etudiant";
+        const element = creer(balise);
+        if (balise === "button") element.type = "button";
+        element.append(icone(nomIcone), document.createTextNode(texte));
+        // setTimeout : la feuille « Plus » se ferme d'abord (écouteur général plus bas)
+        if (auClic) element.addEventListener("click", function () { setTimeout(auClic, 0); });
+        li.appendChild(element);
+        return li;
+    }
+    const lignePlusProfil = lignePlus("a", "fa-user", "Mon profil et mes notifications");
+    lignePlusProfil.firstChild.href = "profil.html";
+    listePlus.append(
+        lignePlusProfil,
+        lignePlus("button", "fa-magnifying-glass", "Rechercher un cours", function () {
+            window.scrollTo({ top: 0 });
+            ouvrirRecherche();
+        }),
+        lignePlus("button", "fa-people-group", "Toutes les classes", function () { ouvrirFeuille(feuilleClasses); }),
+        lignePlusContact, lignePlusApropos
+    );
     feuillePlus.liste.appendChild(listePlus);
 
     document.body.append(barreBas, voileFeuille, feuilleClasses.feuille, feuillePlus.feuille);
@@ -581,8 +639,28 @@
         }
     });
 
+    // ---------- Menu de l'étudiant connecté ou du visiteur ----------
+    function afficherPour(connecte) {
+        [menu, listeOnglets, listePlus].forEach(function (liste) {
+            liste.querySelectorAll("[data-pour]").forEach(function (li) {
+                li.hidden = (li.dataset.pour === "etudiant") !== connecte;
+            });
+        });
+    }
+    afficherPour(sessionProbable());
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof supabaseClient === "undefined") return;
+        supabaseClient.auth.onAuthStateChange(function (_evenement, session) { afficherPour(Boolean(session)); });
+    });
+
     // ---------- Petite API pour les autres scripts ----------
     window.GLNav = Object.freeze({
+        // adresse(page) donne l'adresse de cette page pour la classe de l'étudiant
+        lierClasse: function (adresse) {
+            document.querySelectorAll("[data-page-classe]").forEach(function (lien) {
+                lien.href = adresse(lien.dataset.pageClasse);
+            });
+        },
         fermerFeuilles: fermerFeuilles,
         fermerMenuAvatar: function () { fermerMenuAvatar(false); },
         ouvrirRecherche: ouvrirRecherche,

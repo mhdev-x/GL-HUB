@@ -26,53 +26,25 @@
     <meta name="twitter:title" content="GL HUB - Contact">
     <meta name="twitter:description" content="Contacte l'équipe GL HUB pour une question, une suggestion ou un problème d'accès à la plateforme.">
     <meta name="twitter:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
-    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B204C">
+    <meta name="theme-color" content="#1f43d6">
     <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
     <script src="JS/pwa/pwa.js" defer></script>
     <script src="JS/commun/notifications.js" defer></script>
     <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/pages/contact.css">
     <link rel="stylesheet" href="STYLES/navigation/nav.css">
 </head>
-<body>
+<body class="style-gl">
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
     <script src="JS/navigation/nav-etudiant.js"></script>
-
-    <!-- ===================== HEADER SITE (Bandeau unifié 21:9) ===================== -->
-    <header class="site-header">
-        <div class="hero-overlay-texte">
-            <div class="logo-text-hero">GL HUB</div>
-            <p class="slogan-hero">
-                <span>Un Hub</span>
-                <span>Une Communauté</span>
-                <span>Une Progression</span>
-            </p>
-        </div>
-    </header>
-
-    <!-- ===================== PANNEAU BURGER : MATIÈRES ===================== -->
-    <div id="voileMatieres" class="voile"></div>
-    <aside id="panneauMatieres" class="panneau-lateral">
-        <div class="panneau-entete">
-            <h3><i class="fa-solid fa-book"></i>Espace Matières</h3>
-            <button id="fermerPanneauMatieres" class="bouton-fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="matieresVerrouillees" class="panneau-message">
-            <i class="fa-solid fa-lock fa-2x"></i>
-            <p>Connecte-toi pour accéder aux cours, TD et examens de chaque matière.</p>
-            <button id="boutonConnexionDepuisPanneau" class="bouton-accent">Se connecter</button>
-        </div>
-        <ul id="listeMatieres" class="liste-matieres" style="display: none;">
-            <li><a href="langageC.html"><i class="fa-solid fa-bug" style="color: rgb(4, 51, 131);"></i>Langage C</a></li>
-            <li><a href="systemedExploitation.html"><i class="fa-brands fa-windows" style="color: rgb(6, 58, 147);"></i>Système d'Exploitation</a></li>
-            <li><a href="technologieWeb.html"><i class="fa-solid fa-laptop-code" style="color: rgb(6, 58, 147);"></i>Technologie Web</a></li>
-            <li><a href="basedeDonnees.html"><i class="fa-solid fa-database" style="color: rgb(6, 78, 146);"></i>Base de Données</a></li>
-            <li><a href="algo.html"><i class="fa-solid fa-brain" style="color: rgb(4, 51, 131);"></i>Algorithme</a></li>
-        </ul>
-    </aside>
 
     <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
     <div id="voileAuth" class="voile"></div>
@@ -82,60 +54,50 @@
 
     <!-- ===================== CONTENU PRINCIPAL ===================== -->
     <main class="container">
-        <h1 class="section-title"><i class="fa-solid fa-envelope fa-bounce" style="color: rgb(4, 51, 131);"></i>Contactez-Nous</h1>
-        <div class="contact-intro">
-            <p>Pour toute question, suggestion ou demande de collaboration, n'hésitez pas à nous contacter :</p>
+
+        <div class="tete-espace">
+            <div>
+                <p>GL HUB</p>
+                <h1>Contact</h1>
+                <p>Une question, une suggestion ou une idée ? Écris-moi là où tu préfères.</p>
+            </div>
         </div>
 
-        <section class="contact-grid">
-            <a class="contact-card" href="https://www.linkedin.com/in/mhdev-x/" target="_blank">
-                <div class="contact-card-icon"><i class="fa-brands fa-linkedin fa-fade"></i></div>
-                <h4>LinkedIn</h4>
-                <p>Mon parcours professionnel</p>
+        <section class="grille-contact" aria-label="Moyens de contact">
+            <a class="carte-contact" href="https://wa.me/221771216386/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                <span><strong>WhatsApp</strong>Réponse rapide</span>
             </a>
-
-            <a class="contact-card" href="https://www.instagram.com/mhdev_x/" target="_blank">
-                <div class="contact-card-icon"><i class="fa-brands fa-instagram fa-fade"></i></div>
-                <h4>Instagram</h4>
-                <p>Coulisses et mises à jour</p>
+            <a class="carte-contact" href="mailto:bathilymohamed0419@gmail.com">
+                <i class="fa-solid fa-at" aria-hidden="true"></i>
+                <span><strong>E-mail</strong>Demandes formelles</span>
             </a>
-
-            <a class="contact-card" href="https://www.tiktok.com/@mhdev_x/" target="_blank">
-                <div class="contact-card-icon"><i class="fa-brands fa-tiktok fa-fade"></i></div>
-                <h4>TikTok</h4>
-                <p>Contenu court et dev</p>
+            <a class="carte-contact" href="https://www.linkedin.com/in/mhdev-x/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                <span><strong>LinkedIn</strong>Mon parcours professionnel</span>
             </a>
-
-            <a class="contact-card" href="https://github.com/mhdev-x/GL-HUB/" target="_blank">
-                <div class="contact-card-icon"><i class="fa-brands fa-github fa-fade"></i></div>
-                <h4>GitHub</h4>
-                <p>Le code source du projet</p>
+            <a class="carte-contact" href="https://github.com/mhdev-x/GL-HUB/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span><strong>GitHub</strong>Le code source du projet</span>
             </a>
-
-            <a class="contact-card" href="https://wa.me/221771216386/" target="_blank">
-                <div class="contact-card-icon"><i class="fa-brands fa-whatsapp fa-fade"></i></div>
-                <h4>WhatsApp</h4>
-                <p>Réponse rapide</p>
+            <a class="carte-contact" href="https://www.instagram.com/mhdev_x/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                <span><strong>Instagram</strong>Coulisses et mises à jour</span>
             </a>
-
-            <a class="contact-card" href="mailto:bathilymohamed0419@gmail.com" target="_blank">
-                <div class="contact-card-icon"><i class="fa-solid fa-at fa-fade"></i></div>
-                <h4>E-Mail</h4>
-                <p>Demandes formelles</p>
+            <a class="carte-contact" href="https://www.tiktok.com/@mhdev_x/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                <span><strong>TikTok</strong>Contenu court et dev</span>
             </a>
-
-            <a class="contact-card" href="https://www.snapchat.com/@mhdev_x/" target="_blank">
-                <div class="contact-card-icon"><i class="fa-brands fa-snapchat fa-fade"></i></div>
-                <h4>Snapchat</h4>
-                <p>Vie quotidienne & coulisses</p>
+            <a class="carte-contact" href="https://www.snapchat.com/@mhdev_x/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-snapchat" aria-hidden="true"></i>
+                <span><strong>Snapchat</strong>Vie quotidienne et coulisses</span>
             </a>
-
-            <a class="contact-card" href="https://x.com/mhdev_x/" target="_blank">
-                <div class="contact-card-icon"><i class="fa-brands fa-x-twitter fa-fade"></i></div>
-                <h4>Twitter / X</h4>
-                <p>Threads & actus dev</p>
+            <a class="carte-contact" href="https://x.com/mhdev_x/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                <span><strong>X (Twitter)</strong>Threads et actus dev</span>
             </a>
         </section>
+
     </main>
 
     <!-- ===================== PIED DE PAGE ===================== -->

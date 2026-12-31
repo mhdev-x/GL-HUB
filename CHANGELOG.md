@@ -12,6 +12,15 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 
 ### Ajouté
 
+- **Interface refaite sur toutes les pages.** Grand bandeau de couleur qui prolonge la barre du haut, titres en grand, listes séparées par des traits, angles nets ; peu de couleurs (bleu et blanc en clair, bleu nuit et jaune en sombre, jaune pour les échéances). Couleurs et éléments communs dans `STYLES/commun/style-gl.css`. Les cinq pages de matières partagent `STYLES/pages/matiere.css`. Les feuilles de style remplacées ont été supprimées.
+- **Page `l1-2025-2026.html`** : la L1 2025-2026 ouvre une page où l'on choisit sa matière, à la place de la barre latérale (supprimée de toutes les pages).
+- **Police Schibsted Grotesk** (licence libre OFL), servie par le site depuis `MEDIAS/polices/`.
+- **Accueil connecté « Ma journée »** (`tableau-bord.js`) : cours du moment, journée heure par heure, devoir à rendre pendant ce cours, prochaines échéances, documents du cours et question à l'assistant.
+- **Devoirs, examens et informations de classe, en L1 et en L2.** Page `infos.html` (à venir, historique daté, recherche, ajout à l'agenda) et page `annoncer.html` pour le responsable et l'administrateur (publier, modifier, annuler). Une annonce annulée ou passée reste dans l'historique ; seul l'administrateur peut la supprimer. Code partagé : `JS/commun/annonces.js`. Nécessite les tables `annonces_classe`, `annonces_faites` et `preferences_notifications` ; sans elles, les pages affichent « Bientôt disponible ».
+- **Notifications et rappels** pour ces annonces, avec le choix de ce qui prévient dans le profil (`preferences-notifications.js`).
+- **Emploi du temps à l'échelle des heures** sur grand écran, avec les échéances au-dessus de chaque jour.
+- **Menu de l'étudiant connecté** : Ma journée, Infos, Semaine, Matières et Classes ; les mêmes entrées dans la barre du bas sur téléphone. Les liens mènent à sa classe.
+- **Tableaux de bord de l'administration** : chiffres clés, inscriptions par semaine, état de chaque classe et recherche d'un étudiant ; onglets dans les espaces L1, L2 et la gestion de classe. Code partagé : `JS/commun/tableau.js` et `STYLES/commun/tableau.css`.
 - **Messagerie privée entre l'administrateur et les utilisateurs.** Mise en place d'un système de messages privés accessible depuis le profil utilisateur et d'une interface dédiée côté administration.
 - Gestion des messages non lus avec la fonction `support_non_lus`.
 - Actualisation des messages et des indicateurs grâce à Supabase Realtime.

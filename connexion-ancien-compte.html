@@ -7,52 +7,20 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="STYLES/pages/acces-l2.css">
-    <link rel="stylesheet" href="STYLES/commun/theme.css">
-    <link rel="stylesheet" href="STYLES/commun/auth.css">
     <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
     <title>GL HUB - Ancien compte</title>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
     <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <link rel="stylesheet" href="STYLES/navigation/nav.css">
 </head>
-<body>
+<body class="style-gl">
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
     <script src="JS/navigation/nav-etudiant.js"></script>
-
-    <!-- ===================== HEADER SITE (Bandeau unifié 21:9) ===================== -->
-    <header class="site-header">
-        <div class="hero-overlay-texte">
-            <div class="logo-text-hero">GL HUB</div>
-            <p class="slogan-hero">
-                <span>Un Hub</span>
-                <span>Une Communauté</span>
-                <span>Une Progression</span>
-            </p>
-        </div>
-    </header>
-
-    <!-- ===================== PANNEAU BURGER : MATIÈRES ===================== -->
-    <div id="voileMatieres" class="voile"></div>
-    <aside id="panneauMatieres" class="panneau-lateral">
-        <div class="panneau-entete">
-            <h3><i class="fa-solid fa-book"></i>Espace Matières</h3>
-            <button id="fermerPanneauMatieres" class="bouton-fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="matieresVerrouillees" class="panneau-message">
-            <i class="fa-solid fa-lock fa-2x"></i>
-            <p>Connecte-toi pour accéder aux cours, TD et examens de chaque matière.</p>
-            <button id="boutonConnexionDepuisPanneau" class="bouton-accent">Se connecter</button>
-        </div>
-        <ul id="listeMatieres" class="liste-matieres" style="display: none;">
-            <li><a href="langageC.html"><i class="fa-solid fa-bug" style="color: rgb(4, 51, 131);"></i>Langage C</a></li>
-            <li><a href="systemedExploitation.html"><i class="fa-brands fa-windows" style="color: rgb(6, 58, 147);"></i>Système d'Exploitation</a></li>
-            <li><a href="technologieWeb.html"><i class="fa-solid fa-laptop-code" style="color: rgb(6, 58, 147);"></i>Technologie Web</a></li>
-            <li><a href="basedeDonnees.html"><i class="fa-solid fa-database" style="color: rgb(6, 78, 146);"></i>Base de Données</a></li>
-            <li><a href="algo.html"><i class="fa-solid fa-brain" style="color: rgb(4, 51, 131);"></i>Algorithme</a></li>
-        </ul>
-    </aside>
 
     <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
     <div id="voileAuth" class="voile"></div>
@@ -63,16 +31,22 @@
     <!-- ===================== CONTENU PRINCIPAL ===================== -->
     <main class="container">
 
-        <h2 class="section-title titre-acces-l2"><i class="fa-solid fa-key" style="color: rgb(4, 51, 131);"></i>Ancien compte GL HUB</h2>
+        <div class="tete-espace">
+            <div>
+                <p>Connexion</p>
+                <h1>Ancien compte GL HUB</h1>
+                <p>Pour les comptes créés avec une adresse @gl.com.</p>
+            </div>
+        </div>
 
-        <section class="card carte-acces-l2">
+        <section class="carte-acces-l2">
             <div class="card-icon"><i class="fa-solid fa-link"></i></div>
-            <h4>Tu avais un compte avec une adresse @gl.com ?</h4>
+            <h2>Tu avais un compte avec une adresse @gl.com ?</h2>
             <p>GL HUB se connecte désormais <strong>uniquement avec Google</strong>. Pour garder ta progression et tes accès,
                 connecte-toi ici une dernière fois avec ton ancienne adresse et ton mot de passe, puis lie ton compte Google
                 depuis ta page <strong>Profil</strong>. Ensuite, tu utiliseras toujours le bouton « Continuer avec Google ».</p>
 
-            <p id="messageDejaConnecte" class="bandeau-info-ancien" hidden></p>
+            <p id="messageDejaConnecte" class="bandeau-gl" hidden></p>
 
             <form id="formAncienCompte" class="formulaire-auth" novalidate>
                 <label for="champEmailAncien">Adresse e-mail</label>

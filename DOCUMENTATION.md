@@ -177,6 +177,9 @@ Depuis décembre 2026, la navigation n'est plus recopiée dans chaque page : ell
 | Fichier | Rôle |
 | --- | --- |
 | `JS/navigation/nav-etudiant.js` | Construit la barre étudiant : barre du haut, barre d'onglets du bas (téléphone), feuilles « Classes » et « Plus » |
+| `STYLES/commun/style-gl.css` | Interface commune à toutes les pages (`<body class="style-gl">`), chargée juste après `theme.css` : couleurs claires et sombres, en-têtes, boutons, champs, lignes de ressources |
+| `JS/commun/tableau.js`, `STYLES/commun/tableau.css` | Tableaux de bord (administration, gestion de classe) : chiffres clés, onglets, recherche dans une liste, graphique des inscriptions |
+| `STYLES/pages/matiere.css` | Style partagé par `l1-2025-2026.html` (choix de la matière) et les cinq pages de matières de l'archive L1 |
 | `STYLES/navigation/nav.css` | Style de la barre étudiant, uniquement avec les variables de `STYLES/commun/theme.css` |
 | `JS/navigation/admin-nav.js` | Construit la navigation de l'administration : barre latérale repliable, onglets du bas, feuille « Plus » |
 | `STYLES/navigation/admin-nav.css` | Style de la navigation admin |
@@ -203,20 +206,21 @@ Chaque classe a sa page d'administration (`admin-l1.html`, `admin-l2.html`). Les
 Deux règles à respecter :
 
 1. Le script de navigation se place juste après la balise `<nav>`, donc **avant** `JS/commun/auth.js`, `JS/navigation/classes-nav.js` et les scripts admin, qui cherchent les éléments qu'il crée.
-2. `STYLES/navigation/nav.css` (ou `STYLES/navigation/admin-nav.css`) est la **dernière** feuille de style du `<head>`, car les feuilles de page contiennent encore d'anciennes règles `nav` et `.menu` qu'elle doit battre. La balise `viewport` contient aussi `viewport-fit=cover`, nécessaire à la zone sûre des iPhone.
+2. `STYLES/navigation/nav.css` (ou `STYLES/navigation/admin-nav.css`) est la **dernière** feuille de style du `<head>`, pour que les styles des pages ne modifient jamais la barre. La balise `viewport` contient aussi `viewport-fit=cover`, nécessaire à la zone sûre des iPhone.
 
 ### Ce que voit l'utilisateur
 
 - **Sur ordinateur (étudiant) :** logo, menu centré (Accueil, Classes, Contact, À propos), recherche, cloche, thème et avatar. Le menu « Classes » ouvre un panneau à trois colonnes : « Par niveau », « Année académique » et « Par matière ». L'avatar ouvre un petit menu (profil, contact avec l'administrateur, accès admin si autorisé, déconnexion) et porte la pastille des messages non lus.
-- **Sur téléphone (étudiant) :** une barre fine en haut (logo, cloche, thème, avatar) et cinq onglets fixes en bas : Accueil, Classes, Recherche, Profil et Plus. « Classes » et « Plus » ouvrent une feuille qui monte du bas, avec un fond assombri. « Plus » donne accès à Contact, À propos et à l'installation de l'application.
-- **Administration sur ordinateur :** une barre latérale à gauche (Étudiants, Messages avec pastille, Espace L1, Espace L2), repliable en icônes seules, avec « Retour au site » et « Se déconnecter » séparés en bas. Le haut de page ne garde que le titre de la section, la cloche et le thème.
-- **Administration sur téléphone :** onglets Étudiants, Messages, L1, L2 et Plus. « Plus » contient Retour au site, Mon profil et Se déconnecter.
+- **Étudiant connecté :** Ma journée, Infos, Semaine, Matières et Classes. Ces liens mènent à sa classe : `classes-nav.js` retient la dernière ouverte (`GLClasse.trouver`) et la vérifie avec ses vraies classes.
+- **Sur téléphone (étudiant) :** une barre fine en haut (logo, cloche, thème, avatar) et cinq onglets fixes en bas : Accueil, Classes, Recherche, Profil et Plus pour un visiteur ; Journée, Infos, Semaine, Matières et Plus pour un étudiant connecté. « Classes » et « Plus » ouvrent une feuille qui monte du bas, avec un fond assombri. « Plus » donne accès à Contact, À propos et à l'installation de l'application.
+- **Administration sur ordinateur :** une barre latérale à gauche (Tableau de bord, Messages avec pastille, Espace L1, Espace L2), repliable en icônes seules, avec « Retour au site » et « Se déconnecter » séparés en bas. Le haut de page ne garde que le titre de la section, la cloche et le thème.
+- **Administration sur téléphone :** onglets Tableau, Messages, L1, L2 et Plus. « Plus » contient Retour au site, Mon profil et Se déconnecter.
 
 Le point de rupture est de **768 px**. Les cibles tactiles font au moins 44 px, et tous les menus sont accessibles au clavier (`aria-expanded`, `aria-current`, fermeture avec Échap).
 
 ### Les identifiants à ne pas renommer
 
-D'autres scripts s'en servent : `declencheurClasses`, `sousMenuClasses`, `choixL1`, `zoneAuthNav`, `lienProfil`, `boutonDeconnexion`, `boutonAuth`, `themeToggle`, `boutonMatieres` (bouton caché qui ouvre le panneau des matières), `rechercheCours`, `resultatsRecherche`, `boutonDeconnexionAdmin` et `badgeMessagesAdmin`.
+D'autres scripts s'en servent : `declencheurClasses`, `sousMenuClasses`, `choixL1`, `zoneAuthNav`, `lienProfil`, `boutonDeconnexion`, `boutonAuth`, `themeToggle`, `rechercheCours`, `resultatsRecherche`, `boutonDeconnexionAdmin` et `badgeMessagesAdmin`.
 
 Un identifiant ne peut exister qu'une seule fois par page. Pour l'administration sur téléphone, les éléments équivalents sont donc des copies qui renvoient vers les originaux : le bouton « Se déconnecter » de la feuille « Plus » clique sur `#boutonDeconnexionAdmin`, et la pastille des onglets recopie `#badgeMessagesAdmin`.
 
@@ -231,7 +235,7 @@ Le menu, la feuille mobile et les cartes de la page d'accueil se construisent en
 Le champ `espaceMigre` indique où se trouvent les cours d'une classe :
 
 - `true` : la classe a son propre espace (page d'accès, ressources, membres) ;
-- `false` : ses cours sont encore dans les pages de matières. C'est le cas de l'archive L1 2025–2026 : son clic ouvre le panneau des matières.
+- `false` : ses cours sont encore dans les pages de matières. C'est le cas de l'archive L1 2025–2026 : son clic ouvre `l1-2025-2026.html`, où l'on choisit sa matière.
 
 ### À propos de l'étiquette « Gratuit » et de `archive_gratuite`
 
@@ -294,7 +298,7 @@ L'archive conserve les ressources des cinq matières du premier semestre :
 
 Son fonctionnement est distinct des espaces actifs. Les ressources concernées sont accessibles aux utilisateurs authentifiés, sans paiement requis. Les contrôles d'accès restent appliqués côté serveur.
 
-Dans la navigation et sur la page d'accueil, l'archive est présentée comme les autres classes : même carte, même bouton « Accéder à cet espace », même entrée dans les menus, avec l'étiquette « Gratuit ». Ses cours restent toutefois dans les anciennes tables (`matieres` et `ressources`) et les pages de matières, et non dans le système des classes (`depots`, `matieres_classe`). Ce choix évite de modifier les règles d'accès tant qu'une migration n'est pas nécessaire.
+Dans la navigation et sur la page d'accueil, l'archive est présentée comme les autres classes : même carte, même entrée dans les menus, avec l'étiquette « Gratuit ». Ses cours restent toutefois dans les anciennes tables (`matieres` et `ressources`) et les pages de matières, et non dans le système des classes (`depots`, `matieres_classe`). Ce choix évite de modifier les règles d'accès tant qu'une migration n'est pas nécessaire.
 
 ### Gestion des ressources
 
@@ -309,6 +313,16 @@ Les règles d'accès sont définies par les permissions et les mécanismes de s�
 L'emploi du temps permet de consulter les séances de la classe et de suivre les changements.
 
 Les séances peuvent notamment être modifiées ou annulées par les personnes autorisées. Les étudiants peuvent voir les changements sans devoir rechercher une nouvelle version dans un groupe de discussion.
+
+### Devoirs, examens et informations
+
+Le responsable et l'administrateur publient depuis `annoncer.html` ; la classe lit dans `infos.html`, sur l'accueil, au-dessus des jours de l'emploi du temps et dans chaque matière. `JS/commun/annonces.js` charge et affiche les annonces partout de la même façon.
+
+- `annonces_classe` : une ligne par annonce. Passée ou annulée, elle devient l'historique daté de la classe. Seul l'administrateur peut la supprimer définitivement ; elle disparaît alors aussi des notifications reçues.
+- `annonces_faites` : la case « Fait », visible par l'étudiant seul.
+- `preferences_notifications` : ce que chacun veut recevoir.
+
+La base envoie elle-même la notification à chaque ajout, changement ou annulation, puis les rappels (une semaine avant, la veille à 18 h, le matin à 7 h, heure de Dakar). Les droits sont vérifiés en base, pas seulement dans la page.
 
 ### Notifications
 

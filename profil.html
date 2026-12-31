@@ -5,13 +5,9 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="STYLES/pages/profil.css">
-    <link rel="stylesheet" href="STYLES/commun/theme.css">
-    <link rel="stylesheet" href="STYLES/commun/auth.css">
-    <link rel="stylesheet" href="STYLES/pages/messagerie.css">
     <title>GL HUB - Mon Profil</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B204C">
+    <meta name="theme-color" content="#1f43d6">
     <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
     <script src="JS/pwa/pwa.js" defer></script>
 
@@ -29,49 +25,22 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <script src="JS/commun/notifications.js" defer></script>
     <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/pages/messagerie.css">
+    <link rel="stylesheet" href="STYLES/pages/profil.css">
     <link rel="stylesheet" href="STYLES/navigation/nav.css">
 </head>
-<body>
+<body class="style-gl">
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
     <script src="JS/navigation/nav-etudiant.js"></script>
-
-    <!-- ===================== HEADER SITE (Bandeau unifié 21:9) ===================== -->
-    <header class="site-header">
-        <div class="hero-overlay-texte">
-            <div class="logo-text-hero">GL HUB</div>
-            <p class="slogan-hero">
-                <span>Un Hub</span>
-                <span>Une Communauté</span>
-                <span>Une Progression</span>
-            </p>
-        </div>
-    </header>
-
-    <!-- ===================== PANNEAU BURGER : MATIÈRES ===================== -->
-    <div id="voileMatieres" class="voile"></div>
-    <aside id="panneauMatieres" class="panneau-lateral">
-        <div class="panneau-entete">
-            <h3><i class="fa-solid fa-book"></i>Espace Matières</h3>
-            <button id="fermerPanneauMatieres" class="bouton-fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="matieresVerrouillees" class="panneau-message">
-            <i class="fa-solid fa-lock fa-2x"></i>
-            <p>Connecte-toi pour accéder aux cours, TD et examens de chaque matière.</p>
-            <button id="boutonConnexionDepuisPanneau" class="bouton-accent">Se connecter</button>
-        </div>
-        <ul id="listeMatieres" class="liste-matieres" style="display: none;">
-            <li><a href="langageC.html"><i class="fa-solid fa-bug" style="color: rgb(4, 51, 131);"></i>Langage C</a></li>
-            <li><a href="systemedExploitation.html"><i class="fa-brands fa-windows" style="color: rgb(6, 58, 147);"></i>Système d'Exploitation</a></li>
-            <li><a href="technologieWeb.html"><i class="fa-solid fa-laptop-code" style="color: rgb(6, 58, 147);"></i>Technologies Web</a></li>
-            <li><a href="basedeDonnees.html"><i class="fa-solid fa-database" style="color: rgb(6, 78, 146);"></i>Base de Données</a></li>
-            <li><a href="algo.html"><i class="fa-solid fa-brain" style="color: rgb(4, 51, 131);"></i>Algorithme</a></li>
-        </ul>
-    </aside>
 
     <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
     <div id="voileAuth" class="voile"></div>
@@ -82,84 +51,101 @@
     <!-- ===================== CONTENU PRINCIPAL ===================== -->
     <main class="container">
 
-        <h2 class="section-title"><i class="fa-solid fa-id-card"></i>Mes informations</h2>
-        <section class="carte-profil">
-            <label for="champEmailInstitutionnel">Mon adresse de connexion</label>
-            <input type="text" id="champEmailInstitutionnel" readonly>
-            <button type="button" id="boutonCopierEmail" class="lien-mot-de-passe-oublie" style="text-align:left;">
-                <i class="fa-solid fa-copy"></i> Copier l'adresse
-            </button>
-
-            <label for="champNom">Nom complet</label>
-            <input type="text" id="champNom" placeholder="Ton nom complet">
-            <p class="message-erreur" id="erreurNom"></p>
-            <button id="boutonEnregistrerNom" class="bouton-accent">Enregistrer les modifications</button>
-        </section>
-
-        <hr>
-
-        <h2 class="section-title"><i class="fa-brands fa-google"></i>Connexion avec Google</h2>
-        <section class="carte-profil">
-            <p id="texteStatutGoogle" class="message-chargement">Vérification...</p>
-            <button type="button" id="boutonLierGoogle" class="bouton-accent" style="display:none;">
-                <i class="fa-brands fa-google"></i> Lier mon compte Google
-            </button>
-        </section>
-
-        <hr>
-
-        <h2 class="section-title"><i class="fa-solid fa-lock"></i>Changer mon mot de passe</h2>
-        <section class="carte-profil">
-            <label for="champNouveauMdp">Nouveau mot de passe</label>
-            <input type="password" id="champNouveauMdp" placeholder="6 caractères minimum">
-            <label for="champConfirmationMdp">Confirmer le nouveau mot de passe</label>
-            <input type="password" id="champConfirmationMdp" placeholder="Retape le même mot de passe">
-            <p class="message-erreur" id="erreurMdp"></p>
-            <button id="boutonChangerMdp" class="bouton-accent">Changer le mot de passe</button>
-        </section>
-
-        <hr>
-
-        <h2 class="section-title"><i class="fa-solid fa-book-open"></i>Mes dernières lectures</h2>
-        <div id="listeLectures" class="liste-mes-ressources">
-            <p class="message-chargement">Chargement...</p>
+        <div class="tete-espace">
+            <div>
+                <p>Mon compte</p>
+                <h1>Profil</h1>
+                <p>Tes informations, tes lectures et ta discussion avec l'administrateur.</p>
+            </div>
         </div>
 
-        <hr>
+        <div class="grille-profil">
+            <div>
+            <div class="bloc-profil">
+                <h2 class="section-title"><i class="fa-solid fa-id-card"></i>Mes informations</h2>
+                <section class="carte-profil">
+                    <label for="champEmailInstitutionnel">Mon adresse de connexion</label>
+                    <input type="text" id="champEmailInstitutionnel" readonly>
+                    <button type="button" id="boutonCopierEmail" class="lien-mot-de-passe-oublie">
+                        <i class="fa-solid fa-copy"></i> Copier l'adresse
+                    </button>
 
-        <h2 class="section-title"><i class="fa-solid fa-download"></i>Mes derniers téléchargements</h2>
-        <div id="listeTelechargements" class="liste-mes-ressources">
-            <p class="message-chargement">Chargement...</p>
-        </div>
+                    <label for="champNom">Nom complet</label>
+                    <input type="text" id="champNom" placeholder="Ton nom complet">
+                    <p class="message-erreur" id="erreurNom"></p>
+                    <button id="boutonEnregistrerNom" class="bouton-accent">Enregistrer les modifications</button>
+                </section>
+            </div>
+            <div class="bloc-profil">
+                <h2 class="section-title"><i class="fa-brands fa-google"></i>Connexion avec Google</h2>
+                <section class="carte-profil">
+                    <p id="texteStatutGoogle" class="message-chargement">Vérification...</p>
+                    <button type="button" id="boutonLierGoogle" class="bouton-accent" style="display:none;">
+                        <i class="fa-brands fa-google"></i> Lier mon compte Google
+                    </button>
+                </section>
+            </div>
+            <div class="bloc-profil">
+                <h2 class="section-title"><i class="fa-solid fa-lock"></i>Changer mon mot de passe</h2>
+                <section class="carte-profil">
+                    <label for="champNouveauMdp">Nouveau mot de passe</label>
+                    <input type="password" id="champNouveauMdp" placeholder="6 caractères minimum">
+                    <label for="champConfirmationMdp">Confirmer le nouveau mot de passe</label>
+                    <input type="password" id="champConfirmationMdp" placeholder="Retape le même mot de passe">
+                    <p class="message-erreur" id="erreurMdp"></p>
+                    <button id="boutonChangerMdp" class="bouton-accent">Changer le mot de passe</button>
+                </section>
+            </div>
+            <div class="bloc-profil">
+                <h2 class="section-title"><i class="fa-solid fa-triangle-exclamation"></i>Zone de danger</h2>
+                <section class="carte-profil carte-danger">
+                    <p>Supprimer ton compte est <strong>définitif et irréversible</strong>. Toutes tes données (profil et historique) seront effacées. Les ressources déjà téléchargées sur ton appareil ne sont pas concernées.</p>
+                    <button id="boutonSupprimerCompte" class="bouton-danger">Supprimer mon compte définitivement</button>
+                </section>
+            </div>
+            </div>
+            <div>
+                <!-- ===================== NOTIFICATIONS (preferences-notifications.js) ===================== -->
+                <div id="blocNotifications" class="bloc-profil" hidden>
+                    <h2 class="section-title" id="notifications">Ce qui me prévient</h2>
+                    <div id="listePreferences" class="liste-preferences"></div>
+                    <p class="messagerie-intro">Pour recevoir les notifications même quand GL HUB est fermé, ouvre la cloche en haut de la page et active-les sur cet appareil.</p>
+                </div>
 
-        <hr>
+                <!-- ===================== MESSAGERIE AVEC L'ADMINISTRATEUR ===================== -->
+                <div id="blocMessagerie" class="bloc-profil">
+                    <h2 class="section-title" id="messagerie"><i class="fa-solid fa-comments"></i>Contacter l'administrateur</h2>
+                    <p class="messagerie-intro">Une difficulté, une question ? Écris-moi ici. Cette discussion est privée : seuls toi et l'administrateur pouvez la lire.</p>
 
-        <!-- ===================== MESSAGERIE AVEC L'ADMINISTRATEUR ===================== -->
-        <div id="blocMessagerie">
-            <h2 class="section-title" id="messagerie"><i class="fa-solid fa-comments"></i>Contacter l'administrateur</h2>
-            <p class="messagerie-intro">Une difficulté, une question ? Écris-moi ici. Cette discussion est privée : seuls toi et l'administrateur pouvez la lire.</p>
+                    <section class="messagerie-profil">
+                        <div class="messagerie-fil" id="zoneMessages">
+                            <p class="message-chargement">Chargement...</p>
+                        </div>
+                        <p class="messagerie-erreur" id="erreurMessage"></p>
+                        <div class="messagerie-saisie">
+                            <textarea id="champMessage" rows="1" maxlength="2000" placeholder="Écris ton message..."></textarea>
+                            <button type="button" id="boutonEnvoyerMessage" class="bouton-accent">
+                                <i class="fa-solid fa-paper-plane"></i> Envoyer
+                            </button>
+                        </div>
+                    </section>
 
-            <section class="messagerie-profil">
-                <div class="messagerie-fil" id="zoneMessages">
+                </div>
+            <div class="bloc-profil">
+                <h2 class="section-title"><i class="fa-solid fa-book-open"></i>Mes dernières lectures</h2>
+                <div id="listeLectures" class="liste-mes-ressources">
                     <p class="message-chargement">Chargement...</p>
                 </div>
-                <p class="messagerie-erreur" id="erreurMessage"></p>
-                <div class="messagerie-saisie">
-                    <textarea id="champMessage" rows="1" maxlength="2000" placeholder="Écris ton message..."></textarea>
-                    <button type="button" id="boutonEnvoyerMessage" class="bouton-accent">
-                        <i class="fa-solid fa-paper-plane"></i> Envoyer
-                    </button>
+            </div>
+            <div class="bloc-profil">
+                <h2 class="section-title"><i class="fa-solid fa-download"></i>Mes derniers téléchargements</h2>
+                <div id="listeTelechargements" class="liste-mes-ressources">
+                    <p class="message-chargement">Chargement...</p>
                 </div>
-            </section>
-
-            <hr>
+            </div>
+            </div>
         </div>
 
-        <h2 class="section-title" style="color:#dc2626;"><i class="fa-solid fa-triangle-exclamation"></i>Zone de danger</h2>
-        <section class="carte-profil carte-danger">
-            <p>Supprimer ton compte est <strong>définitif et irréversible</strong>. Toutes tes données (profil et historique) seront effacées. Les ressources déjà téléchargées sur ton appareil ne sont pas concernées.</p>
-            <button id="boutonSupprimerCompte" class="bouton-danger">Supprimer mon compte définitivement</button>
-        </section>
 
     </main>
 
@@ -187,6 +173,7 @@
     <script src="JS/commun/theme.js"></script>
     <script src="JS/commun/auth.js"></script>
     <script src="JS/navigation/classes-nav.js"></script>
+    <script src="JS/pages/preferences-notifications.js"></script>
     <script src="JS/pages/profil.js"></script>
     <script src="JS/pages/messagerie-profil.js"></script>
 </body>
