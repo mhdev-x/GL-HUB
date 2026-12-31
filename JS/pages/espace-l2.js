@@ -120,6 +120,13 @@ document.addEventListener("DOMContentLoaded", () => {
     let nomDeLaMatiere = (ressource) => window.GLMatieres.nom(ressource.matieres_classe && ressource.matieres_classe.nom);
 
 
+    // Matières de L2 qui ont une fiche pour comprendre (fiches-l2.html)
+    let FICHES = [
+        "algo", "python", "dev-front-end", "base-de-donnees-sql", "modelisation-uml", "theorie-des-graphes",
+        "probabilite-statistique", "machine-learning", "virtualisation-conteneurisation", "communication-professionnelle"
+    ];
+    let lienFiche = document.querySelector("#lienFiche");
+
     // En-tête : la classe, ou la matière choisie
     let habillerTete = (matiere) => {
         let config = window.GLClasse.config;
@@ -127,6 +134,8 @@ document.addEventListener("DOMContentLoaded", () => {
         surtitreEspace.textContent = matiere ? `${config.libelle}, ${annee}` : annee;
         titreEspace.textContent = matiere ? window.GLMatieres.nom(matiere.nom) : config.libelle;
         if (!matiere) compteurResultats.textContent = "";
+        lienFiche.hidden = !(matiere && SLUG_CLASSE_L2 === "l2-gl-2026-2027" && FICHES.includes(matiere.slug));
+        if (matiere) lienFiche.href = `fiches-l2.html?matiere=${encodeURIComponent(matiere.slug)}`;
         actualiserBoutonAssistant();
     };
 

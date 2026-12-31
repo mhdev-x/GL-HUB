@@ -1,0 +1,1575 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Comprendre les matières de L2 - GL HUB</title>
+
+    <meta name="author" content="Mohamed BATHILY">
+    <meta name="description"
+        content="Une fiche simple pour chaque matière de L2 Génie Logiciel : l'idée, des exemples, les pièges et des questions pour s'entraîner.">
+
+    <meta name="theme-color" content="#1f43d6">
+
+    <meta property="og:title" content="Comprendre les matières de L2 - GL HUB">
+    <meta property="og:description"
+        content="Une fiche simple pour chaque matière de L2 Génie Logiciel : l'idée, des exemples, les pièges et des questions pour s'entraîner.">
+    <meta property="og:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
+    <meta property="og:image:alt" content="GL HUB, plateforme éducative pour les étudiants en Génie Logiciel">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.glhub.app/fiches-l2.html">
+    <meta property="og:site_name" content="GL HUB">
+    <meta property="og:locale" content="fr_FR">
+
+    <link rel="canonical" href="https://www.glhub.app/fiches-l2.html">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Comprendre les matières de L2 - GL HUB">
+    <meta name="twitter:description" content="Une fiche simple pour chaque matière de L2 Génie Logiciel : l'idée, des exemples, les pièges et des questions pour s'entraîner.">
+    <meta name="twitter:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <!-- Icônes -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
+
+    <!-- Feuilles de style -->
+
+    <!-- Favicon et PWA -->
+    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
+    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Scripts PWA et notifications -->
+    <script src="JS/pwa/pwa.js" defer></script>
+    <script src="JS/commun/notifications.js" defer></script>
+    <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/pages/fiches.css">
+    <link rel="stylesheet" href="STYLES/navigation/nav.css">
+</head>
+
+<body class="style-gl">
+
+    <!-- =====================================================
+         NAVIGATION PRINCIPALE
+    ====================================================== -->
+
+    <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
+    <script src="JS/navigation/nav-etudiant.js"></script>
+
+
+    <main class="container">
+
+        <section id="listeFiches">
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel</p>
+                    <h1>Comprendre les matières</h1>
+                    <p>Une fiche par matière : l'idée, des exemples, les pièges et des questions pour t'entraîner.</p>
+                </div>
+            </header>
+
+            <ul class="liste-fiche">
+                <li><a href="fiches-l2.html?matiere=algo">Algorithmique</a><br>Pointeurs, listes chaînées et fichiers, expliqués simplement.</li>
+                <li><a href="fiches-l2.html?matiere=python">Python</a><br>Fonctions, collections et fichiers, expliqués simplement.</li>
+                <li><a href="fiches-l2.html?matiere=dev-front-end">Développement front-end</a><br>JavaScript moderne, page web, stockage et serveur, expliqués simplement.</li>
+                <li><a href="fiches-l2.html?matiere=base-de-donnees-sql">Base de données &amp; SQL</a><br>Sous-requêtes, CTE et fonctions de fenêtre, expliquées simplement.</li>
+                <li><a href="fiches-l2.html?matiere=modelisation-uml">Modélisation UML</a><br>Cas d'utilisation, classes et séquence, expliqués simplement.</li>
+                <li><a href="fiches-l2.html?matiere=theorie-des-graphes">Théorie des graphes</a><br>Vocabulaire, parcours et plus courts chemins, expliqués simplement.</li>
+                <li><a href="fiches-l2.html?matiere=probabilite-statistique">Probabilité &amp; statistique</a><br>Les deux premiers chapitres, expliqués simplement.</li>
+                <li><a href="fiches-l2.html?matiere=machine-learning">Machine learning</a><br>Le premier chapitre, expliqué simplement.</li>
+                <li><a href="fiches-l2.html?matiere=virtualisation-conteneurisation">Virtualisation &amp; conteneurisation</a><br>Git, l'intégration continue et Docker, expliqués simplement.</li>
+                <li><a href="fiches-l2.html?matiere=communication-professionnelle">Communication professionnelle</a><br>Les deux premières leçons, expliquées simplement.</li>
+            </ul>
+        </section>
+
+        <article class="fiche" data-matiere="algo" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Algorithmique</h1>
+                    <p>Pointeurs, listes chaînées et fichiers, expliqués simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#algo-idee">L'idée</a>
+                <a href="#algo-pointeur">Les pointeurs</a>
+                <a href="#algo-liste">Les listes</a>
+                <a href="#algo-fichier">Les fichiers</a>
+                <a href="#algo-pieges">Pièges</a>
+                <a href="#algo-essayer">À toi</a>
+            </nav>
+
+            <section id="algo-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>Un tableau a une taille fixée au départ. Mais comment faire si tu ne sais pas combien de clients vont arriver ? Il faut pouvoir <strong>demander de la place au fur et à mesure</strong>. C'est le rôle des pointeurs.</p>
+                <p>Une variable normale est une boîte qui contient une valeur. Un pointeur est un papier sur lequel est écrite <strong>l'adresse d'une boîte</strong>. Pour lire la valeur, tu lis l'adresse, puis tu vas à cette adresse.</p>
+                <p>Les listes chaînées utilisent ces adresses pour relier des éléments. Les fichiers, eux, gardent les données quand le programme s'arrête.</p>
+                <dl class="mots-fiche">
+                    <div><dt>NIL</dt><dd>« Aucune adresse ». Le pointeur ne mène nulle part.</dd></div>
+                    <div><dt>Allouer(P)</dt><dd>Demande une nouvelle boîte et met son adresse dans P.</dd></div>
+                    <div><dt>Liberer(P)</dt><dd>Rend la boîte quand tu n'en as plus besoin.</dd></div>
+                    <div><dt>Structure</dt><dd>Une boîte à plusieurs cases, appelées champs : nom, âge…</dd></div>
+                </dl>
+            </section>
+
+            <section id="algo-pointeur" class="partie-fiche">
+                <h2>Lire un pointeur sans se perdre</h2>
+                <p>Tout vient de la flèche. <strong>Sans flèche, c'est l'adresse. Avec la flèche, c'est ce qu'il y a à cette adresse.</strong></p>
+                <div class="tableau-fiche" role="region" aria-label="Notations d&#x27;un pointeur" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Tu écris…</th><th scope="col">Tu parles de…</th><th scope="col">Exemple</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>P</code></td><td>L'adresse de la boîte</td><td><code>P = NIL</code> : P ne mène nulle part</td></tr>
+                            <tr><td><code>P↑</code></td><td>Le contenu de la boîte</td><td><code>P↑ &lt;- 15</code> : on range 15 dans la boîte</td></tr>
+                            <tr><td><code>P↑.age</code></td><td>Le champ « age » de la boîte</td><td><code>P↑.age &lt;- 20</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Après <code>Q &lt;- P</code>, il y a deux papiers avec la même adresse, mais toujours <strong>une seule boîte</strong>. Si tu changes <code>Q↑</code>, alors <code>P↑</code> change aussi.</p>
+            </section>
+
+            <section id="algo-liste" class="partie-fiche">
+                <h2>Construire une liste, étape par étape</h2>
+                <p>Pense à une chasse au trésor : chaque élément contient une information <strong>et</strong> l'adresse du suivant. Il faut trois pointeurs : <code>Tete</code> garde le début, <code>PC</code> crée le nouvel élément, <code>PP</code> se souvient du dernier.</p>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Au départ, la liste est vide</h3>
+                        <pre class="code-fiche" tabindex="0"><code>Tete &lt;- NIL</code></pre>
+                        <p class="formule">Tete → NIL</p>
+                    </li>
+                    <li>
+                        <h3>On ajoute 12, le premier élément</h3>
+                        <pre class="code-fiche" tabindex="0"><code>Allouer(PC)
+PC↑.info &lt;- 12
+PC↑.suiv &lt;- NIL
+Tete &lt;- PC
+PP &lt;- PC</code></pre>
+                        <p class="formule">Tete → [12] → NIL</p>
+                    </li>
+                    <li>
+                        <h3>On ajoute 7, à la suite</h3>
+                        <pre class="code-fiche" tabindex="0"><code>Allouer(PC)
+PC↑.info &lt;- 7
+PC↑.suiv &lt;- NIL
+PP↑.suiv &lt;- PC
+PP &lt;- PC</code></pre>
+                        <p class="formule">Tete → [12] → [7] → NIL</p>
+                    </li>
+                    <li>
+                        <h3>On parcourt la liste, ici pour compter</h3>
+                        <pre class="code-fiche" tabindex="0"><code>P &lt;- Tete
+nb &lt;- 0
+TantQue (P != NIL) Faire
+  nb &lt;- nb + 1
+  P &lt;- P↑.suiv
+FinTantQue</code></pre>
+                        <p class="formule">P vaut l'adresse de 12, puis celle de 7, puis NIL : nb = 2</p>
+                    </li>
+                </ol>
+                <p>La ligne <code>P &lt;- P↑.suiv</code> veut dire « passe au suivant ». Sans elle, la boucle ne s'arrête jamais.</p>
+                <div class="tableau-fiche" role="region" aria-label="Les trois sortes de listes" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Liste</th><th scope="col">Particularité</th><th scope="col">Utile pour…</th></tr></thead>
+                        <tbody>
+                            <tr><td>Monodirectionnelle</td><td>Chaque élément connaît le suivant. Le dernier mène à NIL.</td><td>Lire du début à la fin</td></tr>
+                            <tr><td>Circulaire</td><td>Le dernier mène au premier : il n'y a pas de NIL.</td><td>Des tours de rôle</td></tr>
+                            <tr><td>Bidirectionnelle</td><td>Chaque élément connaît le suivant et le précédent. On garde Tete et Queue.</td><td>Lire dans les deux sens</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="algo-fichier" class="partie-fiche">
+                <h2>Quel mode pour ouvrir un fichier ?</h2>
+                <p>Un fichier, c'est comme un cahier : tu l'ouvres, tu travailles, tu le fermes. Le mode dit ce que tu as le droit de faire.</p>
+                <div class="tableau-fiche" role="region" aria-label="Modes d&#x27;ouverture d&#x27;un fichier" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Tu veux…</th><th scope="col">Mode</th><th scope="col">Opérations permises</th></tr></thead>
+                        <tbody>
+                            <tr><td>Créer un nouveau fichier</td><td>Ecriture</td><td><code>Ecrire</code></td></tr>
+                            <tr><td>Consulter, compter, chercher</td><td>Lecture</td><td><code>Lire</code></td></tr>
+                            <tr><td>Ajouter, modifier ou supprimer</td><td>Lecture/Ecriture</td><td><code>Lire</code>, <code>Ecrire</code>, <code>Reecrire</code>, <code>Supprimer</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Pour tout lire, on répète jusqu'à la fin du fichier (<code>EOF</code>). Le <strong>tampon</strong> est une variable qui reçoit un enregistrement à la fois.</p>
+                <pre class="code-fiche" tabindex="0"><code>OUVRIR(F) Lecture
+TantQue (non EOF(F)) Faire
+  Lire(F, tampon)
+  Afficher(tampon.nom)
+FinTantQue
+Fermer(F)</code></pre>
+            </section>
+
+            <section id="algo-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Utiliser la flèche sur NIL.</strong> Si P vaut NIL, <code>P↑.info</code> n'existe pas. Vérifie toujours <code>P != NIL</code> avant.</li>
+                    <li><strong>Avancer avec Tete.</strong> Si tu écris <code>Tete &lt;- Tete↑.suiv</code> pour parcourir, tu perds le début de la liste. Utilise un autre pointeur.</li>
+                    <li><strong>Oublier le chaînage.</strong> Créer PC ne suffit pas : sans <code>PP↑.suiv &lt;- PC</code>, l'élément existe mais personne ne connaît son adresse.</li>
+                    <li><strong>Ouvrir en Ecriture un fichier qui existe.</strong> Son ancien contenu est effacé. Pour ajouter, choisis Lecture/Ecriture.</li>
+                </ul>
+            </section>
+
+            <section id="algo-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary><code>P↑</code> vaut 5. On fait <code>Q &lt;- P</code>, puis <code>Q↑ &lt;- 9</code>. Combien vaut <code>P↑</code> ?</summary>
+                    <p>9. P et Q contiennent la même adresse : il n'y a qu'une seule boîte, et on vient de changer son contenu.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Dans une liste bidirectionnelle, Tete est égale à Queue et différente de NIL. Combien y a-t-il d'éléments ?</summary>
+                    <p>Un seul : il est à la fois le premier et le dernier. Si les deux valaient NIL, la liste serait vide.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Pourquoi teste-t-on <code>EOF</code> au lieu d'utiliser une boucle Pour ?</summary>
+                    <p>Parce qu'on ne connaît pas d'avance le nombre d'enregistrements. On lit donc tant que la fin n'est pas atteinte.</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=algo" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=algo&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="python" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Python</h1>
+                    <p>Fonctions, collections et fichiers, expliqués simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#python-idee">L'idée</a>
+                <a href="#python-fonctions">Les fonctions</a>
+                <a href="#python-collections">Les collections</a>
+                <a href="#python-fichiers">Les fichiers</a>
+                <a href="#python-pieges">Pièges</a>
+                <a href="#python-essayer">À toi</a>
+            </nav>
+
+            <section id="python-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>Une fonction est comme une recette : tu l'écris une fois, tu lui donnes des ingrédients et elle te rend un plat. <strong>Écrire la recette ne cuisine rien</strong> : il faut l'appeler.</p>
+                <pre class="code-fiche" tabindex="0"><code>def prix_total(prix, quantite):
+    return prix * quantite
+
+print(prix_total(250, 4))    # 1000</code></pre>
+                <dl class="mots-fiche">
+                    <div><dt>Paramètre</dt><dd>Le nom de l'ingrédient dans la recette : <code>prix</code>.</dd></div>
+                    <div><dt>Argument</dt><dd>La vraie valeur donnée à l'appel : 250.</dd></div>
+                    <div><dt>return</dt><dd>Ce que la fonction rend. Elle s'arrête à cet endroit.</dd></div>
+                    <div><dt>Collection</dt><dd>Une variable qui contient plusieurs valeurs : liste, tuple, set, dictionnaire.</dd></div>
+                </dl>
+            </section>
+
+            <section id="python-fonctions" class="partie-fiche">
+                <h2>Bien utiliser les fonctions</h2>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>return ou print ?</h3>
+                        <p><code>print</code> montre une valeur à l'écran, <code>return</code> la rend au programme pour continuer à travailler avec. Une fonction sans <code>return</code> rend <code>None</code>.</p>
+                    </li>
+                    <li>
+                        <h3>Une valeur par défaut</h3>
+                        <pre class="code-fiche" tabindex="0"><code>def livraison(prix, frais=500):
+    return prix + frais
+
+print(livraison(2000))             # 2500
+print(livraison(2000, frais=0))    # 2000</code></pre>
+                    </li>
+                    <li>
+                        <h3>Un nombre d'arguments libre</h3>
+                        <p><code>*args</code> range les arguments en plus dans un tuple, <code>**kwargs</code> range les arguments nommés dans un dictionnaire.</p>
+                        <pre class="code-fiche" tabindex="0"><code>def total(*montants):
+    return sum(montants)
+
+print(total(100, 200, 300))    # 600</code></pre>
+                    </li>
+                    <li>
+                        <h3>La portée : qui voit quoi ?</h3>
+                        <p>Une variable créée dans une fonction disparaît à la fin de la fonction. Pour trouver un nom, Python cherche dans cet ordre : dans la fonction, dans la fonction qui l'entoure, dans le fichier, puis dans les mots de Python. C'est la règle <strong>LEGB</strong>.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="python-collections" class="partie-fiche">
+                <h2>Quelle collection choisir ?</h2>
+                <p>Pose-toi deux questions : <strong>ai-je besoin de modifier ?</strong> et <strong>comment vais-je retrouver une valeur ?</strong></p>
+                <div class="tableau-fiche" role="region" aria-label="Quelle collection choisir" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Collection</th><th scope="col">Elle sert à…</th><th scope="col">Exemple</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Liste</strong> <code>[ ]</code></td><td>Garder un ordre et modifier</td><td><code>courses = ["riz", "lait"]</code></td></tr>
+                            <tr><td><strong>Tuple</strong> <code>( )</code></td><td>Garder un ordre, sans modification</td><td><code>bleu = (31, 67, 214)</code></td></tr>
+                            <tr><td><strong>Set</strong> <code>{ }</code></td><td>Enlever les doublons, tester la présence</td><td><code>{"riz", "riz"}</code> donne <code>{'riz'}</code></td></tr>
+                            <tr><td><strong>Dictionnaire</strong> <code>{clé: valeur}</code></td><td>Retrouver une valeur grâce à un nom</td><td><code>stock["riz"]</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Exemple très courant : compter avec un dictionnaire. <code>get(mot, 0)</code> veut dire « donne le compte de ce mot, ou 0 s'il n'existe pas encore ».</p>
+                <pre class="code-fiche" tabindex="0"><code>votes = ["oui", "non", "oui"]
+compte = {}
+for vote in votes:
+    compte[vote] = compte.get(vote, 0) + 1
+
+print(compte)    # {'oui': 2, 'non': 1}</code></pre>
+            </section>
+
+            <section id="python-fichiers" class="partie-fiche">
+                <h2>Lire et écrire un fichier</h2>
+                <p><code>with</code> ouvre le fichier et le ferme tout seul, même en cas d'erreur.</p>
+                <pre class="code-fiche" tabindex="0"><code>with open("notes.txt", "w", encoding="utf-8") as fichier:
+    fichier.write("Awa,15\n")
+    fichier.write("Modou,12\n")
+
+with open("notes.txt", "r", encoding="utf-8") as fichier:
+    for ligne in fichier:
+        nom, note = ligne.strip().split(",")
+        print(nom, int(note) + 1)</code></pre>
+                <p>Ce programme affiche <code>Awa 16</code>, puis <code>Modou 13</code>. <code>strip()</code> retire le retour à la ligne, <code>split(",")</code> coupe à la virgule.</p>
+                <div class="tableau-fiche" role="region" aria-label="Modes d&#x27;ouverture en Python" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Mode</th><th scope="col">Effet</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>"r"</code></td><td>Lire. Erreur si le fichier n'existe pas.</td></tr>
+                            <tr><td><code>"w"</code></td><td>Écrire. <strong>Efface l'ancien contenu.</strong></td></tr>
+                            <tr><td><code>"a"</code></td><td>Ajouter à la fin.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Si le fichier peut manquer, prévois-le : <code>try:</code> pour essayer, <code>except FileNotFoundError:</code> pour réagir.</p>
+            </section>
+
+            <section id="python-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Oublier les parenthèses.</strong> <code>total</code> désigne la recette, <code>total(5)</code> l'exécute.</li>
+                    <li><strong>Oublier int().</strong> <code>input()</code> et les fichiers donnent du texte : <code>"12" + "3"</code> vaut <code>"123"</code>, pas 15.</li>
+                    <li><strong>Croire que { } est un set vide.</strong> C'est un dictionnaire vide. Pour un set vide, écris <code>set()</code>.</li>
+                    <li><strong>Mettre une liste par défaut.</strong> Avec <code>def ajouter(x, liste=[])</code>, la même liste sert à tous les appels. Utilise <code>liste=None</code>, puis crée la liste dans la fonction.</li>
+                    <li><strong>Lire une clé absente.</strong> <code>stock["sel"]</code> arrête le programme si « sel » n'existe pas. <code>stock.get("sel")</code> rend <code>None</code>.</li>
+                </ul>
+            </section>
+
+            <section id="python-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>Une fonction fait <code>print(x * 2)</code> sans <code>return</code>. Que contient <code>r</code> après <code>r = double(4)</code> ?</summary>
+                    <p><code>None</code>. Le 8 s'affiche à l'écran, mais il n'est pas rendu au programme. Il faut écrire <code>return x * 2</code>.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Tu as 500 numéros de téléphone avec des doublons. Comment compter les numéros différents ?</summary>
+                    <p>Avec un set : <code>len(set(numeros))</code>. Le set garde chaque numéro une seule fois.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Tu veux ajouter une ligne à un journal chaque jour. Quel mode choisis-tu ?</summary>
+                    <p><code>"a"</code>, pour ajouter à la fin. Avec <code>"w"</code>, tu perdrais les jours précédents.</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=python" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=python&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="dev-front-end" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Développement front-end</h1>
+                    <p>JavaScript moderne, page web, stockage et serveur, expliqués simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#front-idee">L'idée</a>
+                <a href="#front-donnees">Les données</a>
+                <a href="#front-page">La page</a>
+                <a href="#front-attendre">Attendre</a>
+                <a href="#front-pieges">Pièges</a>
+                <a href="#front-essayer">À toi</a>
+            </nav>
+
+            <section id="front-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>Une application web répète toujours la même boucle : <strong>l'utilisateur agit, les données changent, l'écran se met à jour.</strong> Tout le cours sert à une de ces trois étapes.</p>
+                <p>Pense à un panier d'achats. Tu cliques sur « Ajouter », le panier passe de 2 à 3 articles, puis la page affiche 3.</p>
+                <dl class="mots-fiche">
+                    <div><dt>DOM</dt><dd>La page vue par JavaScript : un arbre d'éléments que l'on peut changer.</dd></div>
+                    <div><dt>Événement</dt><dd>Une action à écouter : clic, saisie, envoi d'un formulaire.</dd></div>
+                    <div><dt>JSON</dt><dd>Du texte qui décrit des données, pour les garder ou les envoyer.</dd></div>
+                    <div><dt>Promise</dt><dd>Un ticket d'attente : la réponse arrivera plus tard.</dd></div>
+                </dl>
+            </section>
+
+            <section id="front-donnees" class="partie-fiche">
+                <h2>Travailler sur un tableau</h2>
+                <p>Une fonction fléchée est une écriture courte. Ces deux lignes font la même chose :</p>
+                <pre class="code-fiche" tabindex="0"><code>function double(n) { return n * 2; }
+const double2 = (n) =&gt; n * 2;</code></pre>
+                <p>On les donne aux méthodes de tableaux, qui remplacent beaucoup de boucles.</p>
+                <pre class="code-fiche" tabindex="0"><code>const fruits = [
+  { nom: "Mangue", prix: 300 },
+  { nom: "Banane", prix: 100 },
+  { nom: "Ananas", prix: 700 }
+];</code></pre>
+                <div class="tableau-fiche" role="region" aria-label="Méthodes de tableaux" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Ta question</th><th scope="col">Méthode</th><th scope="col">Résultat</th></tr></thead>
+                        <tbody>
+                            <tr><td>Transformer chaque élément</td><td><code>fruits.map((f) =&gt; f.nom)</code></td><td><code>["Mangue", "Banane", "Ananas"]</code></td></tr>
+                            <tr><td>Garder seulement certains</td><td><code>fruits.filter((f) =&gt; f.prix &lt; 500)</code></td><td>Mangue et Banane</td></tr>
+                            <tr><td>Trouver le premier qui convient</td><td><code>fruits.find((f) =&gt; f.prix &gt; 200)</code></td><td>Mangue</td></tr>
+                            <tr><td>Tout réduire à une valeur</td><td><code>fruits.reduce((t, f) =&gt; t + f.prix, 0)</code></td><td>1100</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Les trois points <code>...</code> copient le contenu. Tu changes ainsi une copie, sans abîmer l'original :</p>
+                <pre class="code-fiche" tabindex="0"><code>const promo = { ...fruits[0], prix: 250 };
+// promo vaut { nom: "Mangue", prix: 250 }, fruits[0] n'a pas changé</code></pre>
+            </section>
+
+            <section id="front-page" class="partie-fiche">
+                <h2>Changer la page</h2>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Trouver l'élément</h3>
+                        <pre class="code-fiche" tabindex="0"><code>const bouton = document.querySelector("#ajouter");
+const compteur = document.querySelector("#compteur");</code></pre>
+                    </li>
+                    <li>
+                        <h3>Écouter l'action</h3>
+                        <pre class="code-fiche" tabindex="0"><code>let articles = 0;
+bouton.addEventListener("click", () =&gt; {
+  articles = articles + 1;
+  compteur.textContent = articles;
+});</code></pre>
+                    </li>
+                    <li>
+                        <h3>Garder la valeur après un rechargement</h3>
+                        <p>Le <code>localStorage</code> ne garde que du texte. On transforme donc l'objet en JSON pour l'écrire, puis on fait l'inverse pour le lire.</p>
+                        <pre class="code-fiche" tabindex="0"><code>localStorage.setItem("panier", JSON.stringify(["Mangue"]));
+const panier = JSON.parse(localStorage.getItem("panier")) ?? [];</code></pre>
+                        <p><code>?? []</code> donne un panier vide si rien n'a encore été enregistré.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="front-attendre" class="partie-fiche">
+                <h2>Attendre un serveur</h2>
+                <p>Au restaurant, le serveur ne reste pas devant la cuisine : il prend d'autres commandes et revient quand le plat est prêt. JavaScript fait pareil avec <code>async</code> et <code>await</code>.</p>
+                <pre class="code-fiche" tabindex="0"><code>async function chargerProduits() {
+  try {
+    const reponse = await fetch("/produits");
+    if (!reponse.ok) throw new Error("Erreur " + reponse.status);
+    return await reponse.json();
+  } catch (erreur) {
+    console.error(erreur.message);
+    return [];
+  }
+}</code></pre>
+                <p>Il y a deux attentes : la réponse du serveur, puis la lecture de son contenu.</p>
+                <div class="tableau-fiche" role="region" aria-label="Verbes HTTP" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Tu veux…</th><th scope="col">Verbe</th></tr></thead>
+                        <tbody>
+                            <tr><td>Lire</td><td>GET</td></tr>
+                            <tr><td>Créer</td><td>POST</td></tr>
+                            <tr><td>Modifier</td><td>PUT ou PATCH</td></tr>
+                            <tr><td>Supprimer</td><td>DELETE</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="front-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Oublier return avec des accolades.</strong> <code>(n) =&gt; { n * 2 }</code> rend <code>undefined</code>. Écris <code>(n) =&gt; n * 2</code> ou ajoute <code>return</code>.</li>
+                    <li><strong>Afficher un texte reçu avec innerHTML.</strong> Il peut contenir du code dangereux. Utilise <code>textContent</code>.</li>
+                    <li><strong>Oublier preventDefault().</strong> À l'envoi d'un formulaire, la page se recharge et ton code semble ne rien faire.</li>
+                    <li><strong>Croire que fetch échoue sur une erreur 404.</strong> Il a bien reçu une réponse. C'est à toi de tester <code>reponse.ok</code>.</li>
+                    <li><strong>Oublier await.</strong> Tu obtiens le ticket (<code>Promise</code>) à la place des données.</li>
+                </ul>
+            </section>
+
+            <section id="front-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>Quelle méthode donne la liste des prix : <code>map</code>, <code>filter</code> ou <code>find</code> ?</summary>
+                    <p><code>map</code> : <code>fruits.map((f) =&gt; f.prix)</code> donne <code>[300, 100, 700]</code>. Il y a autant de résultats que d'éléments.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Que s'affiche-t-il en premier : <code>setTimeout(() =&gt; console.log("A"), 0); console.log("B");</code> ?</summary>
+                    <p>B, puis A. Même avec 0 milliseconde, <code>setTimeout</code> attend que le code en cours soit terminé.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Tu lis <code>localStorage.getItem("age")</code> après y avoir mis 20. Combien vaut <code>valeur + 1</code> ?</summary>
+                    <p><code>"201"</code>, car la valeur lue est du texte. Écris <code>Number(valeur) + 1</code> pour obtenir 21.</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=dev-front-end" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=dev-front-end&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="base-de-donnees-sql" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Base de données &amp; SQL</h1>
+                    <p>Sous-requêtes, CTE et fonctions de fenêtre, expliquées simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#sql-idee">L'idée</a>
+                <a href="#sql-sous-requete">Sous-requêtes</a>
+                <a href="#sql-cte">Les CTE</a>
+                <a href="#sql-fenetre">Les fenêtres</a>
+                <a href="#sql-pieges">Pièges</a>
+                <a href="#sql-essayer">À toi</a>
+            </nav>
+
+            <section id="sql-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>En première année, une requête répond à une question simple. Maintenant, une question peut en cacher une autre. « Quelles ventes dépassent la moyenne ? » demande <strong>d'abord</strong> de calculer la moyenne, <strong>ensuite</strong> de comparer.</p>
+                <p>Toute la fiche utilise cette petite table, <code>vente</code> :</p>
+                <div class="tableau-fiche" role="region" aria-label="Table vente" tabindex="0">
+                    <table class="tableau-nombres">
+                        <thead><tr><th scope="col">id</th><th scope="col">vendeur</th><th scope="col">montant</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">1</th><td>Awa</td><td>500</td></tr>
+                            <tr><th scope="row">2</th><td>Awa</td><td>900</td></tr>
+                            <tr><th scope="row">3</th><td>Modou</td><td>700</td></tr>
+                            <tr><th scope="row">4</th><td>Modou</td><td>300</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Et retiens cet ordre, car il explique beaucoup d'erreurs. SQL ne lit pas la requête de haut en bas :</p>
+                <p class="formule">FROM → WHERE → GROUP BY → HAVING → fenêtres → ORDER BY</p>
+                <p><code>WHERE</code> choisit des lignes avant le regroupement. <code>HAVING</code> choisit des groupes après.</p>
+            </section>
+
+            <section id="sql-sous-requete" class="partie-fiche">
+                <h2>Une question dans une question</h2>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Comparer à une seule valeur</h3>
+                        <p>La requête entre parenthèses calcule la moyenne, 600. L'autre s'en sert.</p>
+                        <pre class="code-fiche" tabindex="0"><code>SELECT id, montant FROM vente
+WHERE montant &gt; (SELECT AVG(montant) FROM vente);</code></pre>
+                        <p class="formule">Résultat : les ventes 2 (900) et 3 (700)</p>
+                    </li>
+                    <li>
+                        <h3>Comparer à son propre groupe</h3>
+                        <p>« Quelles ventes dépassent la moyenne <strong>de leur vendeur</strong> ? » La moyenne change selon la ligne : 700 pour Awa, 500 pour Modou. C'est une sous-requête <strong>corrélée</strong>.</p>
+                        <pre class="code-fiche" tabindex="0"><code>SELECT v.id FROM vente v
+WHERE v.montant &gt; (SELECT AVG(x.montant) FROM vente x
+                   WHERE x.vendeur = v.vendeur);</code></pre>
+                        <p class="formule">Résultat : les ventes 2 et 3</p>
+                    </li>
+                    <li>
+                        <h3>Vérifier qu'un lien existe, ou non</h3>
+                        <p><code>EXISTS</code> répond par oui ou non. Avec une table <code>vendeur</code> qui contient aussi Fatou, voici ceux qui n'ont rien vendu :</p>
+                        <pre class="code-fiche" tabindex="0"><code>SELECT p.nom FROM vendeur p
+WHERE NOT EXISTS (SELECT 1 FROM vente v WHERE v.vendeur = p.nom);</code></pre>
+                        <p class="formule">Résultat : Fatou</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="sql-cte" class="partie-fiche">
+                <h2>Donner un nom à une étape</h2>
+                <p>Une CTE est un brouillon nommé : tu prépares un résultat avec <code>WITH</code>, puis tu l'utilises comme une table. Elle disparaît à la fin de la requête.</p>
+                <pre class="code-fiche" tabindex="0"><code>WITH totaux AS (
+    SELECT vendeur, SUM(montant) AS total
+    FROM vente
+    GROUP BY vendeur
+)
+SELECT vendeur, total FROM totaux WHERE total &gt; 1200;</code></pre>
+                <p class="formule">Résultat : Awa, 1400</p>
+                <p>Avec <code>WITH RECURSIVE</code>, une CTE peut se rappeler elle-même. C'est utile pour un arbre : un chef, ses employés, les employés de ses employés…</p>
+            </section>
+
+            <section id="sql-fenetre" class="partie-fiche">
+                <h2>Calculer sans perdre les lignes</h2>
+                <p><code>GROUP BY</code> écrase les lignes : il en reste une par vendeur. Une fonction de fenêtre, avec <code>OVER</code>, <strong>garde toutes les lignes</strong> et ajoute une colonne.</p>
+                <pre class="code-fiche" tabindex="0"><code>SELECT id, vendeur, montant,
+       SUM(montant) OVER (PARTITION BY vendeur) AS total_vendeur,
+       RANK() OVER (ORDER BY montant DESC) AS rang
+FROM vente
+ORDER BY id;</code></pre>
+                <div class="tableau-fiche" role="region" aria-label="Résultat de la requête avec fenêtres" tabindex="0">
+                    <table class="tableau-nombres">
+                        <thead><tr><th scope="col">id</th><th scope="col">vendeur</th><th scope="col">montant</th><th scope="col">total_vendeur</th><th scope="col">rang</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">1</th><td>Awa</td><td>500</td><td>1400</td><td>3</td></tr>
+                            <tr><th scope="row">2</th><td>Awa</td><td>900</td><td>1400</td><td>1</td></tr>
+                            <tr><th scope="row">3</th><td>Modou</td><td>700</td><td>1000</td><td>2</td></tr>
+                            <tr><th scope="row">4</th><td>Modou</td><td>300</td><td>1000</td><td>4</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><code>PARTITION BY</code> dit « recommence pour chaque vendeur ». <code>ORDER BY</code> dans la parenthèse dit dans quel ordre classer.</p>
+                <div class="tableau-fiche" role="region" aria-label="Quel outil choisir" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Tu veux…</th><th scope="col">Pense à…</th></tr></thead>
+                        <tbody>
+                            <tr><td>Comparer à une moyenne générale</td><td>Une sous-requête</td></tr>
+                            <tr><td>Trouver ceux qui n'ont jamais…</td><td><code>NOT EXISTS</code></td></tr>
+                            <tr><td>Mettre deux listes l'une sous l'autre</td><td><code>UNION</code> ou <code>UNION ALL</code></td></tr>
+                            <tr><td>Découper une longue requête</td><td>Une CTE</td></tr>
+                            <tr><td>Classer</td><td><code>RANK</code>, <code>DENSE_RANK</code> ou <code>ROW_NUMBER</code></td></tr>
+                            <tr><td>Comparer à la ligne d'avant</td><td><code>LAG</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="sql-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Utiliser NOT IN avec des NULL.</strong> Un seul <code>NULL</code> dans la liste, et la requête ne rend aucune ligne. Utilise <code>NOT EXISTS</code>.</li>
+                    <li><strong>Écrire = NULL.</strong> <code>NULL</code> veut dire « inconnu », on ne peut pas le comparer. Écris <code>IS NULL</code>.</li>
+                    <li><strong>Filtrer un rang dans WHERE.</strong> Le rang est calculé après <code>WHERE</code>. Mets la requête dans une CTE, puis filtre.</li>
+                    <li><strong>Mettre = devant plusieurs valeurs.</strong> Si la sous-requête peut rendre plusieurs lignes, utilise <code>IN</code>.</li>
+                    <li><strong>Perdre des lignes avec UNION.</strong> Il supprime les doublons. <code>UNION ALL</code> garde tout.</li>
+                </ul>
+            </section>
+
+            <section id="sql-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>Combien de lignes rend <code>SELECT vendeur, SUM(montant) FROM vente GROUP BY vendeur</code> ?</summary>
+                    <p>Deux : Awa 1400 et Modou 1000. Avec <code>SUM(montant) OVER (PARTITION BY vendeur)</code>, il y en aurait quatre.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Deux ventes sont premières à égalité. Quel est le rang de la suivante avec <code>RANK</code>, puis avec <code>DENSE_RANK</code> ?</summary>
+                    <p>3 avec <code>RANK</code>, qui saute une place. 2 avec <code>DENSE_RANK</code>, qui ne saute rien.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Pour garder les vendeurs qui ont au moins 3 ventes : <code>WHERE</code> ou <code>HAVING</code> ?</summary>
+                    <p><code>HAVING COUNT(*) &gt;= 3</code>, car on compte après le regroupement.</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=base-de-donnees-sql" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=base-de-donnees-sql&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="modelisation-uml" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Modélisation UML</h1>
+                    <p>Cas d'utilisation, classes et séquence, expliqués simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#uml-idee">L'idée</a>
+                <a href="#uml-cas">Cas d'utilisation</a>
+                <a href="#uml-classes">Les classes</a>
+                <a href="#uml-sequence">La séquence</a>
+                <a href="#uml-pieges">Pièges</a>
+                <a href="#uml-essayer">À toi</a>
+            </nav>
+
+            <section id="uml-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>Avant de construire une maison, on dessine des plans : un pour les pièces, un autre pour l'électricité. UML fait pareil pour un logiciel. <strong>Chaque diagramme répond à une seule question.</strong></p>
+                <div class="tableau-fiche" role="region" aria-label="Quel diagramme pour quelle question" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Ta question</th><th scope="col">Diagramme</th></tr></thead>
+                        <tbody>
+                            <tr><td>Qui utilise le système, et pour faire quoi ?</td><td>Cas d'utilisation</td></tr>
+                            <tr><td>De quoi le système est-il fait ?</td><td>Classes</td></tr>
+                            <tr><td>Qui parle à qui, et dans quel ordre ?</td><td>Séquence</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Dans cette fiche, on prend toujours le même exemple : un <strong>salon de coiffure</strong> qui reçoit des rendez-vous en ligne.</p>
+            </section>
+
+            <section id="uml-cas" class="partie-fiche">
+                <h2>Qui fait quoi ?</h2>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Cherche les acteurs</h3>
+                        <p>Un acteur est un <strong>rôle extérieur</strong> au système : cliente, coiffeur, service de paiement. Une même personne peut avoir deux rôles.</p>
+                    </li>
+                    <li>
+                        <h3>Cherche leurs buts</h3>
+                        <p>Un cas d'utilisation commence par un verbe : « Réserver un rendez-vous », « Consulter le planning ». Ce n'est pas un bouton ni une étape technique.</p>
+                    </li>
+                    <li>
+                        <h3>Relie les cas si c'est utile</h3>
+                        <div class="tableau-fiche" role="region" aria-label="Relations entre cas d&#x27;utilisation" tabindex="0">
+                            <table>
+                                <thead><tr><th scope="col">Relation</th><th scope="col">Sens</th><th scope="col">Exemple</th></tr></thead>
+                                <tbody>
+                                    <tr><td>« include »</td><td><strong>Toujours</strong> nécessaire</td><td>« Réserver » inclut « S'identifier »</td></tr>
+                                    <tr><td>« extend »</td><td><strong>Parfois</strong>, selon une condition</td><td>« Ajouter un message » étend « Réserver »</td></tr>
+                                    <tr><td>Généralisation</td><td>Une version particulière</td><td>« Payer par téléphone » est une façon de « Payer »</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </li>
+                </ol>
+                <p>Attention au sens des flèches en pointillés : « include » part du cas principal, « extend » <strong>va vers</strong> le cas principal.</p>
+            </section>
+
+            <section id="uml-classes" class="partie-fiche">
+                <h2>De quoi est-ce fait ?</h2>
+                <p>Une classe est un moule, un objet est ce qui sort du moule. <code>Cliente</code> est la classe, Awa est un objet. Le rectangle a trois parties : le nom, les attributs, les méthodes.</p>
+                <pre class="code-fiche" tabindex="0"><code>RendezVous
+- date : Date
+- duree : int
++ annuler() : void</code></pre>
+                <p>Le signe <code>-</code> veut dire privé, <code>+</code> public et <code>#</code> protégé (la classe et ses filles).</p>
+                <div class="tableau-fiche" role="region" aria-label="Relations entre classes" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Relation</th><th scope="col">Phrase à tester</th><th scope="col">Exemple</th></tr></thead>
+                        <tbody>
+                            <tr><td>Dépendance</td><td>« utilise un moment »</td><td>Un export utilise une imprimante</td></tr>
+                            <tr><td>Association</td><td>« est lié à »</td><td>Une cliente a des rendez-vous</td></tr>
+                            <tr><td>Agrégation (losange vide)</td><td>« regroupe », chacun peut vivre seul</td><td>Une équipe et ses coiffeurs</td></tr>
+                            <tr><td>Composition (losange plein)</td><td>« est fait de », disparaît avec le tout</td><td>Une facture et ses lignes</td></tr>
+                            <tr><td>Héritage (triangle vide)</td><td>« est une sorte de »</td><td>Un gérant est un employé</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Les <strong>multiplicités</strong> se lisent de l'autre côté du trait :</p>
+                <p class="formule">Cliente 1 —— 0..* RendezVous</p>
+                <p>Une cliente a zéro, un ou plusieurs rendez-vous. Un rendez-vous concerne une seule cliente.</p>
+            </section>
+
+            <section id="uml-sequence" class="partie-fiche">
+                <h2>Dans quel ordre ?</h2>
+                <p>On lit de haut en bas : le temps descend. Chaque participant a sa ligne de vie, chaque flèche est un message.</p>
+                <p class="formule">1 : Cliente → Site : choisirHoraire()</p>
+                <p class="formule">2 : Site → Planning : verifier(horaire)</p>
+                <p class="formule">3 : Planning → Site : libre (retour, en pointillés)</p>
+                <p class="formule">4 : Site → Cliente : confirmation (retour, en pointillés)</p>
+                <p>Un message <strong>synchrone</strong> attend la réponse, comme un appel téléphonique. Un message <strong>asynchrone</strong> n'attend pas, comme un SMS.</p>
+                <dl class="mots-fiche">
+                    <div><dt>opt</dt><dd>Se passe seulement si la condition est vraie.</dd></div>
+                    <div><dt>alt</dt><dd>Un choix : si… sinon…</dd></div>
+                    <div><dt>loop</dt><dd>Se répète.</dd></div>
+                    <div><dt>par</dt><dd>Se passe en même temps.</dd></div>
+                </dl>
+            </section>
+
+            <section id="uml-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Mettre le système comme acteur.</strong> Le site ne s'utilise pas lui-même : les acteurs sont dehors.</li>
+                    <li><strong>Écrire les étapes comme des cas d'utilisation.</strong> « Cliquer sur Valider » est une étape, pas un but.</li>
+                    <li><strong>Confondre agrégation et composition.</strong> Demande-toi : si je supprime le tout, la partie existe-t-elle encore ? Oui : agrégation. Non : composition.</li>
+                    <li><strong>Utiliser l'héritage pour partager du code.</strong> Teste la phrase « est une sorte de ». Si elle est fausse, ce n'est pas un héritage.</li>
+                    <li><strong>Tout mettre dans un seul diagramme de séquence.</strong> Fais-en un par cas d'utilisation, en commençant par le cas où tout se passe bien.</li>
+                </ul>
+            </section>
+
+            <section id="uml-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>« Imprimer un reçu » est proposé après un paiement, si la cliente le veut. « include » ou « extend » ?</summary>
+                    <p>« extend » : c'est facultatif. La flèche va de « Imprimer un reçu » vers « Payer ».</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Un livre et ses chapitres : agrégation ou composition ?</summary>
+                    <p>Composition : si le livre disparaît, ses chapitres disparaissent avec lui.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Que veut dire 1..* à côté de « Ligne », sur le trait entre Facture et Ligne ?</summary>
+                    <p>Une facture a au moins une ligne, sans maximum.</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=modelisation-uml" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=modelisation-uml&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="theorie-des-graphes" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Théorie des graphes</h1>
+                    <p>Vocabulaire, parcours et plus courts chemins, expliqués simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#graphes-idee">L'idée</a>
+                <a href="#graphes-representer">Représenter</a>
+                <a href="#graphes-parcourir">Parcourir</a>
+                <a href="#graphes-dijkstra">Dijkstra</a>
+                <a href="#graphes-pieges">Pièges</a>
+                <a href="#graphes-essayer">À toi</a>
+            </nav>
+
+            <section id="graphes-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>Un graphe, ce sont <strong>des points reliés par des traits</strong>. Des villes et des routes, des amis sur un réseau social, des ordinateurs et des câbles : c'est toujours le même dessin.</p>
+                <p>Une fois le problème dessiné ainsi, des méthodes connues répondent à ta question : « tout le monde est-il relié ? », « quel est le trajet le plus court ? »</p>
+                <dl class="mots-fiche">
+                    <div><dt>Sommet</dt><dd>Un point : une ville, une machine, une personne.</dd></div>
+                    <div><dt>Arête</dt><dd>Un trait sans sens : une route à double sens.</dd></div>
+                    <div><dt>Arc</dt><dd>Une flèche : une route à sens unique.</dd></div>
+                    <div><dt>Degré</dt><dd>Le nombre d'arêtes qui touchent un sommet.</dd></div>
+                    <div><dt>Poids</dt><dd>Un nombre sur un trait : distance, durée ou coût.</dd></div>
+                    <div><dt>Connexe</dt><dd>On peut aller de n'importe quel sommet à n'importe quel autre.</dd></div>
+                </dl>
+            </section>
+
+            <section id="graphes-representer" class="partie-fiche">
+                <h2>Donner un graphe à un programme</h2>
+                <p>Prenons quatre quartiers A, B, C, D et quatre routes à double sens : A–B, A–C, B–C et C–D.</p>
+                <div class="tableau-fiche" role="region" aria-label="Matrice d&#x27;adjacence" tabindex="0">
+                    <table class="tableau-nombres">
+                        <thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">A</th><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+                            <tr><th scope="row">B</th><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                            <tr><th scope="row">C</th><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                            <tr><th scope="row">D</th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>C'est la <strong>matrice d'adjacence</strong> : 1 si une route relie les deux, 0 sinon. Additionne une ligne et tu obtiens le degré : A 2, B 2, C 3, D 1.</p>
+                <p>La <strong>liste d'adjacence</strong> dit la même chose autrement : pour chaque sommet, ses voisins. Elle prend moins de place quand il y a peu de routes.</p>
+                <pre class="code-fiche" tabindex="0"><code>G = {"A": ["B", "C"], "B": ["A", "C"], "C": ["A", "B", "D"], "D": ["C"]}</code></pre>
+                <p class="formule">Somme des degrés = 2 × nombre d'arêtes : 2 + 2 + 3 + 1 = 8 = 2 × 4</p>
+                <p>C'est logique : chaque route a deux bouts, donc elle est comptée deux fois.</p>
+            </section>
+
+            <section id="graphes-parcourir" class="partie-fiche">
+                <h2>Visiter tous les sommets</h2>
+                <p>Voici un autre graphe : A est relié à B et C, B est relié à D, C est relié à E. On part de A.</p>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>En largeur (BFS) : par cercles</h3>
+                        <p>D'abord les voisins directs, puis les voisins des voisins, comme une rumeur qui se propage. On utilise une <strong>file</strong> : premier arrivé, premier servi.</p>
+                        <p class="formule">A, puis B, C, puis D, E</p>
+                    </li>
+                    <li>
+                        <h3>En profondeur (DFS) : jusqu'au bout</h3>
+                        <p>On suit un chemin le plus loin possible, puis on revient en arrière, comme dans un labyrinthe. On utilise une <strong>pile</strong> ou la récursivité.</p>
+                        <p class="formule">A, B, D, puis retour, C, E</p>
+                    </li>
+                </ol>
+                <p>Le BFS donne le chemin avec <strong>le moins d'arêtes</strong>. Si le parcours ne visite pas tous les sommets d'un graphe non orienté, ce graphe n'est pas connexe.</p>
+            </section>
+
+            <section id="graphes-dijkstra" class="partie-fiche">
+                <h2>Le chemin le moins cher : Dijkstra</h2>
+                <p>Quand les routes ont une durée, moins de routes ne veut pas dire plus rapide. Durées en minutes : A–B 4, A–C 1, C–B 2, B–D 1, C–D 5. On part de A.</p>
+                <p>La règle : <strong>choisir le sommet non traité le plus proche, puis regarder si passer par lui améliore les autres.</strong></p>
+                <div class="tableau-fiche" role="region" aria-label="Déroulement de Dijkstra depuis A" tabindex="0">
+                    <table class="tableau-nombres">
+                        <thead><tr><th scope="col">Sommet traité</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Départ</th><td>0</td><td>∞</td><td>∞</td><td>∞</td></tr>
+                            <tr><th scope="row">A</th><td>0</td><td>4</td><td>1</td><td>∞</td></tr>
+                            <tr><th scope="row">C (1)</th><td>0</td><td>3</td><td>1</td><td>6</td></tr>
+                            <tr><th scope="row">B (3)</th><td>0</td><td>3</td><td>1</td><td>4</td></tr>
+                            <tr><th scope="row">D (4)</th><td>0</td><td>3</td><td>1</td><td>4</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>En passant par C, on atteint B en 1 + 2 = 3 minutes au lieu de 4. Le meilleur trajet vers D est A, C, B, D : 4 minutes, avec trois routes.</p>
+                <div class="tableau-fiche" role="region" aria-label="Quel algorithme choisir" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Tu cherches…</th><th scope="col">Pense à…</th></tr></thead>
+                        <tbody>
+                            <tr><td>Le moins d'arêtes possible</td><td>BFS</td></tr>
+                            <tr><td>Le coût le plus petit, poids positifs ou nuls</td><td>Dijkstra</td></tr>
+                            <tr><td>Le coût le plus petit, avec des poids négatifs</td><td>Bellman-Ford</td></tr>
+                            <tr><td>Toutes les distances entre tous les sommets</td><td>Floyd-Warshall</td></tr>
+                            <tr><td>Relier tout le monde au coût total le plus petit</td><td>Kruskal ou Prim</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="graphes-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Utiliser Dijkstra avec un poids négatif.</strong> Il considère qu'un sommet traité est terminé : un poids négatif peut rendre ce choix faux.</li>
+                    <li><strong>Oublier le sens des flèches.</strong> Dans un graphe orienté, l'arc A → B ne permet pas d'aller de B à A. On compte séparément les flèches qui sortent et celles qui entrent.</li>
+                    <li><strong>Compter une boucle une seule fois.</strong> Une boucle relie un sommet à lui-même : elle ajoute 2 au degré.</li>
+                    <li><strong>Confondre arbre et graphe connexe.</strong> Un arbre est connexe <strong>et</strong> sans cycle. Avec n sommets, il a toujours n − 1 arêtes.</li>
+                </ul>
+            </section>
+
+            <section id="graphes-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>Peut-on relier 5 ordinateurs pour que chacun ait exactement 3 câbles vers les autres ?</summary>
+                    <p>Non. La somme des degrés serait 5 × 3 = 15. Or elle vaut toujours 2 fois le nombre d'arêtes, donc elle est paire.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>6 personnes se serrent toutes la main une fois. Combien de poignées de main ?</summary>
+                    <p>C'est un graphe complet : 6 × 5 / 2 = 15.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Dans l'exemple des durées, quel trajet de A à D a le moins de routes ? Est-ce le plus rapide ?</summary>
+                    <p>A, B, D prend 5 minutes et A, C, D prend 6 minutes, avec deux routes chacun. Le plus rapide a trois routes et prend 4 minutes : le BFS et Dijkstra ne répondent pas à la même question.</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=theorie-des-graphes" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=theorie-des-graphes&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="probabilite-statistique" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Probabilité &amp; statistique</h1>
+                    <p>Les deux premiers chapitres, expliqués simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#proba-idee">L'idée</a>
+                <a href="#proba-compter">Compter</a>
+                <a href="#proba-sachant">« Sachant que »</a>
+                <a href="#proba-choisir">Choisir la formule</a>
+                <a href="#proba-pieges">Pièges</a>
+                <a href="#proba-essayer">À toi</a>
+            </nav>
+
+            <section id="proba-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>Une probabilité répond à une question simple : <strong>sur tous les cas possibles, quelle part m'intéresse ?</strong> C'est un nombre entre 0 (impossible) et 1 (certain).</p>
+                <p>Tu lances une pièce : deux cas possibles, un seul donne « pile ». La probabilité est 1/2. Cette division marche quand tous les cas ont la même chance d'arriver.</p>
+                <p>En informatique, on s'en sert pour estimer le risque de panne d'un serveur, filtrer les messages indésirables ou entraîner un modèle de machine learning.</p>
+                <dl class="mots-fiche">
+                    <div><dt>Univers, Ω</dt><dd>Tous les cas possibles. Pour une pièce : pile, face.</dd></div>
+                    <div><dt>Événement</dt><dd>Les cas qui t'intéressent, réunis sous un nom : A, B, C…</dd></div>
+                    <div><dt>A ∩ B</dt><dd>« A <em>et</em> B » : les deux arrivent en même temps.</dd></div>
+                    <div><dt>A ∪ B</dt><dd>« A <em>ou</em> B » : au moins un des deux arrive.</dd></div>
+                    <div><dt>Contraire de A</dt><dd>A n'arrive pas. Sa probabilité est 1 − P(A).</dd></div>
+                </dl>
+            </section>
+
+            <section id="proba-compter" class="partie-fiche">
+                <h2>D'abord, savoir compter</h2>
+                <p>Avant de diviser, il faut connaître le nombre de cas. Pose-toi deux questions : <strong>est-ce que l'ordre compte ?</strong> et <strong>peut-on reprendre le même élément ?</strong> On choisit p éléments parmi n.</p>
+                <div class="tableau-fiche" role="region" aria-label="Quelle formule pour compter" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Ordre ?</th><th scope="col">Reprise ?</th><th scope="col">Formule</th><th scope="col">Exemple</th></tr></thead>
+                        <tbody>
+                            <tr><td data-titre="L'ordre compte ?">Oui</td><td data-titre="On peut reprendre le même ?">Non</td><td><strong>Arrangement</strong><br>n! / (n − p)!</td><td>Un délégué puis un adjoint parmi 10 étudiants : 10 × 9 = 90</td></tr>
+                            <tr><td data-titre="L'ordre compte ?">Oui</td><td data-titre="On peut reprendre le même ?">Oui</td><td><strong>Arrangement avec répétition</strong><br>n<sup>p</sup></td><td>Un cadenas à 3 chiffres : 10 × 10 × 10 = 1 000</td></tr>
+                            <tr><td data-titre="L'ordre compte ?">Oui, on range tout</td><td data-titre="On peut reprendre le même ?">Non</td><td><strong>Permutation</strong><br>n!</td><td>4 livres sur une étagère : 4 × 3 × 2 × 1 = 24</td></tr>
+                            <tr><td data-titre="L'ordre compte ?">Non</td><td data-titre="On peut reprendre le même ?">Non</td><td><strong>Combinaison</strong><br>n! / (p! × (n − p)!)</td><td>2 étudiants parmi 10 pour un exposé : 90 / 2 = 45</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Compare la première et la dernière ligne. « Awa déléguée, Modou adjoint » et « Modou délégué, Awa adjointe » sont deux résultats différents. Pour un exposé à deux, c'est le même binôme : on divise donc par 2.</p>
+            </section>
+
+            <section id="proba-sachant" class="partie-fiche">
+                <h2>« Sachant que » : on réduit les cas possibles</h2>
+                <p>Voici une classe de 100 étudiants, un matin :</p>
+                <div class="tableau-fiche" role="region" aria-label="Étudiants en retard selon le transport" tabindex="0">
+                    <table class="tableau-nombres">
+                        <thead><tr><td></td><th scope="col">En retard</th><th scope="col">À l'heure</th><th scope="col">Total</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">En bus</th><td>10</td><td>30</td><td>40</td></tr>
+                            <tr><th scope="row">Autrement</th><td>3</td><td>57</td><td>60</td></tr>
+                            <tr><th scope="row">Total</th><td>13</td><td>87</td><td>100</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Probabilité conditionnelle</h3>
+                        <p>Un étudiant est venu en bus. Quelle est la probabilité qu'il soit en retard ? On ne regarde plus que la ligne « En bus » : 10 sur 40, soit 0,25.</p>
+                        <p class="formule">P(retard | bus) = P(retard ∩ bus) / P(bus) = 0,10 / 0,40 = 0,25</p>
+                    </li>
+                    <li>
+                        <h3>Probabilités totales</h3>
+                        <p>Et pour un étudiant pris au hasard dans toute la classe ? On additionne les retards de chaque groupe, selon la taille du groupe.</p>
+                        <p class="formule">P(retard) = 0,25 × 0,40 + 0,05 × 0,60 = 0,13</p>
+                    </li>
+                    <li>
+                        <h3>Formule de Bayes</h3>
+                        <p>Maintenant l'inverse : un étudiant est en retard, était-il en bus ? On connaît l'effet et on cherche la cause. On ne regarde plus que la colonne « En retard » : 10 sur 13.</p>
+                        <p class="formule">P(bus | retard) = (0,25 × 0,40) / 0,13 ≈ 0,77</p>
+                    </li>
+                </ol>
+                <p>Si une formule te bloque, dessine ce tableau avec 100 ou 1 000 personnes : la réponse se lit souvent dedans.</p>
+            </section>
+
+            <section id="proba-choisir" class="partie-fiche">
+                <h2>Quelle formule choisir ?</h2>
+                <p>Les mots de l'énoncé donnent presque toujours un indice.</p>
+                <div class="tableau-fiche" role="region" aria-label="Mots de l'énoncé et formule à utiliser" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Tu lis…</th><th scope="col">Pense à…</th></tr></thead>
+                        <tbody>
+                            <tr><td>« au moins un »</td><td>Le contraire : 1 − P(aucun)</td></tr>
+                            <tr><td>« A ou B »</td><td>P(A) + P(B) − P(A ∩ B)</td></tr>
+                            <tr><td>« sachant que », « parmi ceux qui »</td><td>P(A | B) = P(A ∩ B) / P(B)</td></tr>
+                            <tr><td>« l'un après l'autre, sans remise »</td><td>P(A) × P(B | A) : le deuxième choix dépend du premier</td></tr>
+                            <tr><td>Plusieurs groupes : machines, usines, trajets</td><td>Probabilités totales</td></tr>
+                            <tr><td>« on constate que… quelle est l'origine ? »</td><td>Bayes</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="proba-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Inverser la condition.</strong> Dans la classe, P(retard | bus) vaut 0,25 mais P(bus | retard) vaut 0,77. Ce sont deux questions différentes.</li>
+                    <li><strong>Confondre incompatibles et indépendants.</strong> Incompatibles : ils ne peuvent pas arriver ensemble. Indépendants : l'un ne change pas la probabilité de l'autre, et P(A ∩ B) = P(A) × P(B).</li>
+                    <li><strong>Compter deux fois.</strong> Pour « A ou B », les cas communs sont dans A et dans B : il faut les retirer une fois.</li>
+                    <li><strong>Diviser sans vérifier.</strong> « Cas favorables / cas possibles » marche seulement si tous les cas ont la même chance. Avec un dé truqué, c'est faux.</li>
+                </ul>
+            </section>
+
+            <section id="proba-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>Combien de codes de 2 lettres différentes peut-on former avec les 26 lettres ?</summary>
+                    <p>L'ordre compte (AB n'est pas BA) et on ne reprend pas la même lettre : c'est un arrangement. 26 × 25 = 650.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>On lance une pièce 3 fois. Quelle est la probabilité d'avoir au moins une fois « face » ?</summary>
+                    <p>« Au moins un » : on passe par le contraire, « aucune face », donc pile trois fois : 1/2 × 1/2 × 1/2 = 1/8. La réponse est 1 − 1/8 = 7/8.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Dans la classe du tableau, « venir en bus » et « être en retard » sont-ils indépendants ?</summary>
+                    <p>Non. S'ils l'étaient, P(retard | bus) serait égale à P(retard). Or 0,25 est différent de 0,13 : prendre le bus change la probabilité d'être en retard.</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=probabilite-statistique" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=probabilite-statistique&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="machine-learning" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Machine learning</h1>
+                    <p>Le premier chapitre, expliqué simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#ml-idee">L'idée</a>
+                <a href="#ml-exemple">Un exemple</a>
+                <a href="#ml-familles">Les familles</a>
+                <a href="#ml-projet">Un projet</a>
+                <a href="#ml-pieges">Pièges</a>
+                <a href="#ml-essayer">À toi</a>
+            </nav>
+
+            <section id="ml-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>D'habitude, tu écris les règles et l'ordinateur les applique. En machine learning, <strong>tu donnes des exemples et l'ordinateur trouve la règle</strong>.</p>
+                <p>Un enfant n'apprend pas à reconnaître un chat avec une définition : on lui montre des chats, et il finit par en reconnaître un nouveau. C'est la même idée, avec des nombres.</p>
+                <dl class="mots-fiche">
+                    <div><dt>Donnée, exemple</dt><dd>Une ligne du tableau : un trajet, un client, un message.</dd></div>
+                    <div><dt>Variable</dt><dd>Une colonne connue : la distance, l'heure… On la note X.</dd></div>
+                    <div><dt>Cible</dt><dd>Ce qu'on veut prédire : le prix. On la note y.</dd></div>
+                    <div><dt>Modèle</dt><dd>La règle apprise, qui transforme X en prédiction.</dd></div>
+                    <div><dt>Entraîner</dt><dd>Régler le modèle pour qu'il se trompe le moins possible sur les exemples.</dd></div>
+                </dl>
+            </section>
+
+            <section id="ml-exemple" class="partie-fiche">
+                <h2>Prédire le prix d'un taxi</h2>
+                <p>On note quelques trajets passés :</p>
+                <div class="tableau-fiche" role="region" aria-label="Trajets de taxi" tabindex="0">
+                    <table class="tableau-nombres">
+                        <thead><tr><th scope="col">Trajet</th><th scope="col">Distance (km)</th><th scope="col">Prix (F)</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">1</th><td>2</td><td>1 000</td></tr>
+                            <tr><th scope="row">2</th><td>4</td><td>1 500</td></tr>
+                            <tr><th scope="row">3</th><td>10</td><td>3 000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>La machine cherche une règle</h3>
+                        <p>Ici, une droite convient parfaitement : 500 F au départ, puis 250 F par kilomètre.</p>
+                        <p class="formule">prix = 500 + 250 × distance</p>
+                    </li>
+                    <li>
+                        <h3>Elle prédit un trajet jamais vu</h3>
+                        <p class="formule">Pour 6 km : 500 + 250 × 6 = 2 000 F</p>
+                    </li>
+                    <li>
+                        <h3>On vérifie</h3>
+                        <p>On compare la prédiction au vrai prix, sur des trajets <strong>que la machine n'a pas vus</strong>. Dans la vraie vie, la règle ne tombe jamais parfaitement juste : on cherche la plus petite erreur.</p>
+                    </li>
+                </ol>
+                <p>500 et 250 sont des <strong>paramètres</strong> : la machine les a trouvés. Un <strong>hyperparamètre</strong> est un réglage que toi, tu choisis avant l'entraînement, comme la profondeur maximale d'un arbre de décision.</p>
+            </section>
+
+            <section id="ml-familles" class="partie-fiche">
+                <h2>Quel type d'apprentissage ?</h2>
+                <p>Pose-toi une question : <strong>est-ce que je connais déjà la bonne réponse pour mes exemples ?</strong></p>
+                <div class="tableau-fiche" role="region" aria-label="Types d&#x27;apprentissage" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Situation</th><th scope="col">Type</th><th scope="col">Exemple</th></tr></thead>
+                        <tbody>
+                            <tr><td>Oui, et la réponse est un nombre</td><td><strong>Supervisé, régression</strong></td><td>Prédire la température de demain</td></tr>
+                            <tr><td>Oui, et la réponse est une catégorie</td><td><strong>Supervisé, classification</strong></td><td>Message indésirable ou normal</td></tr>
+                            <tr><td>Non, je cherche des groupes</td><td><strong>Non supervisé</strong></td><td>Réunir les clients qui achètent de la même façon</td></tr>
+                            <tr><td>Un agent essaie et reçoit des points</td><td><strong>Par renforcement</strong></td><td>Apprendre à jouer aux dames</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Et les autres mots à la mode ? L'<strong>intelligence artificielle</strong> est le grand domaine. Le <strong>machine learning</strong> en fait partie. Le <strong>deep learning</strong> est une partie du machine learning, avec des réseaux de neurones à plusieurs couches.</p>
+            </section>
+
+            <section id="ml-projet" class="partie-fiche">
+                <h2>Les étapes d'un projet</h2>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Comprendre le problème</h3>
+                        <p>Que veut-on prédire, et combien coûte une erreur ?</p>
+                    </li>
+                    <li>
+                        <h3>Réunir et préparer les données</h3>
+                        <p>Corriger les valeurs fausses ou manquantes. C'est souvent l'étape la plus longue.</p>
+                    </li>
+                    <li>
+                        <h3>Séparer, entraîner, évaluer</h3>
+                        <p>On garde une partie des données de côté pour le test, par exemple 30 %.</p>
+                        <p class="formule">17 bonnes réponses sur 20 au test : 17 / 20 = 85 %</p>
+                    </li>
+                    <li>
+                        <h3>Mettre en service et surveiller</h3>
+                        <p>Le monde change : si les prix des taxis augmentent, le modèle se trompe. On recommence alors avec des données récentes.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="ml-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Évaluer sur les données d'entraînement.</strong> C'est donner à l'examen les exercices déjà corrigés en classe : la note ne prouve rien.</li>
+                    <li><strong>Apprendre par cœur.</strong> Un modèle parfait à l'entraînement et mauvais au test n'a pas compris la règle. C'est le surapprentissage.</li>
+                    <li><strong>Croire qu'un chiffre veut dire régression.</strong> Un numéro de catégorie (0 = normal, 1 = indésirable) reste une catégorie : c'est une classification.</li>
+                    <li><strong>Se fier au seul pourcentage.</strong> Si 99 messages sur 100 sont normaux, répondre toujours « normal » donne 99 %, sans jamais trouver un message indésirable.</li>
+                </ul>
+            </section>
+
+            <section id="ml-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>Une banque veut savoir si un client remboursera son prêt, avec l'historique des anciens clients. Quel type ?</summary>
+                    <p>Supervisé, car on connaît la réponse des anciens clients. C'est une classification : « rembourse » ou « ne rembourse pas ».</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Avec la règle du taxi, quel prix pour 8 km ?</summary>
+                    <p>500 + 250 × 8 = 2 500 F.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Un modèle a 100 % à l'entraînement et 60 % au test. Que s'est-il passé ?</summary>
+                    <p>Il a appris les exemples par cœur au lieu de trouver une règle générale : c'est le surapprentissage.</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=machine-learning" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=machine-learning&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="virtualisation-conteneurisation" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Virtualisation &amp; conteneurisation</h1>
+                    <p>Git, l'intégration continue et Docker, expliqués simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#docker-idee">L'idée</a>
+                <a href="#docker-git">Git</a>
+                <a href="#docker-vm">VM ou conteneur</a>
+                <a href="#docker-docker">Docker</a>
+                <a href="#docker-pieges">Pièges</a>
+                <a href="#docker-essayer">À toi</a>
+            </nav>
+
+            <section id="docker-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>Ces outils répondent à trois problèmes que tu as sûrement déjà eus :</p>
+                <div class="tableau-fiche" role="region" aria-label="Les trois problèmes" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Le problème</th><th scope="col">L'outil</th></tr></thead>
+                        <tbody>
+                            <tr><td>« Quelle est la bonne version du projet ? »</td><td><strong>Git</strong> garde l'historique</td></tr>
+                            <tr><td>« Qui a cassé le code ? »</td><td><strong>L'intégration continue</strong> teste à chaque envoi</td></tr>
+                            <tr><td>« Chez moi, ça marche ! »</td><td><strong>Docker</strong> emballe l'application avec ce qu'il lui faut</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <dl class="mots-fiche">
+                    <div><dt>Commit</dt><dd>Une photo du projet, avec un message qui dit ce qui a changé.</dd></div>
+                    <div><dt>Branche</dt><dd>Une copie de travail pour essayer sans toucher à la version principale.</dd></div>
+                    <div><dt>Image</dt><dd>Le modèle d'une application, en lecture seule.</dd></div>
+                    <div><dt>Conteneur</dt><dd>Une image en train de fonctionner.</dd></div>
+                </dl>
+            </section>
+
+            <section id="docker-git" class="partie-fiche">
+                <h2>Git : préparer, enregistrer, envoyer</h2>
+                <p>Imagine un colis : tu choisis ce que tu mets dedans, tu le fermes, puis tu l'envoies.</p>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Regarder ce qui a changé</h3>
+                        <pre class="code-fiche" tabindex="0"><code>git status</code></pre>
+                    </li>
+                    <li>
+                        <h3>Choisir ce qui part dans la photo</h3>
+                        <pre class="code-fiche" tabindex="0"><code>git add accueil.html</code></pre>
+                    </li>
+                    <li>
+                        <h3>Prendre la photo, sur ton ordinateur</h3>
+                        <pre class="code-fiche" tabindex="0"><code>git commit -m "Ajoute le menu"</code></pre>
+                    </li>
+                    <li>
+                        <h3>Envoyer sur GitHub</h3>
+                        <pre class="code-fiche" tabindex="0"><code>git push</code></pre>
+                    </li>
+                </ol>
+                <p>GitHub n'est donc pas Git : Git travaille sur ton ordinateur, GitHub garde une copie en ligne et permet de travailler à plusieurs.</p>
+                <p><strong>Et un conflit ?</strong> Deux branches ont changé la même ligne, et Git te demande de choisir :</p>
+                <pre class="code-fiche" tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Ouvert de 8 h à 18 h
+=======
+Ouvert de 9 h à 20 h
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; horaires</code></pre>
+                <p>Garde la bonne ligne, supprime les trois lignes de marques, puis fais <code>git add</code> et <code>git commit</code>.</p>
+            </section>
+
+            <section id="docker-vm" class="partie-fiche">
+                <h2>Machine virtuelle ou conteneur ?</h2>
+                <p>Une machine virtuelle est une <strong>maison</strong> : elle a ses propres murs, son eau, son électricité. Un conteneur est un <strong>appartement</strong> : chacun est chez soi, mais l'immeuble est partagé.</p>
+                <div class="tableau-fiche" role="region" aria-label="Machine virtuelle ou conteneur" tabindex="0">
+                    <table class="tableau-nombres">
+                        <thead><tr><td></td><th scope="col">Machine virtuelle</th><th scope="col">Conteneur</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Contient</th><td>Un système complet</td><td>L'application et ses bibliothèques</td></tr>
+                            <tr><th scope="row">Taille</th><td>Souvent des gigaoctets</td><td>Souvent des mégaoctets</td></tr>
+                            <tr><th scope="row">Démarrage</th><td>Souvent des minutes</td><td>Souvent des secondes</td></tr>
+                            <tr><th scope="row">Isolation</th><td>Plus forte</td><td>Partage le noyau de l'hôte</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="docker-docker" class="partie-fiche">
+                <h2>De la recette au conteneur</h2>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Le Dockerfile : la recette</h3>
+                        <pre class="code-fiche" tabindex="0"><code>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["python", "app.py"]</code></pre>
+                        <p>On copie <code>requirements.txt</code> avant le reste : si seul ton code change, Docker réutilise l'installation déjà faite.</p>
+                    </li>
+                    <li>
+                        <h3>L'image : le plat préparé</h3>
+                        <pre class="code-fiche" tabindex="0"><code>docker build -t boutique:1.0 .</code></pre>
+                    </li>
+                    <li>
+                        <h3>Le conteneur : le plat servi</h3>
+                        <pre class="code-fiche" tabindex="0"><code>docker run -d --name ma-boutique -p 8080:5000 boutique:1.0</code></pre>
+                        <p><code>-d</code> le laisse tourner en arrière-plan. <code>-p 8080:5000</code> relie le port 8080 de ton ordinateur au port 5000 du conteneur, si c'est celui qu'écoute l'application.</p>
+                    </li>
+                </ol>
+                <p>Un conteneur supprimé perd ce qui a été écrit dedans. Pour garder les données, par exemple celles d'une base, on utilise un <strong>volume</strong> : <code>-v donnees:/chemin/dans/le/conteneur</code>.</p>
+            </section>
+
+            <section id="docker-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Oublier git add.</strong> Un fichier modifié mais non ajouté n'est pas dans le commit. Vérifie avec <code>git status</code>.</li>
+                    <li><strong>Envoyer un mot de passe sur GitHub.</strong> Le supprimer ensuite ne suffit pas : il reste dans l'historique. Il faut le changer.</li>
+                    <li><strong>Inverser les ports.</strong> C'est toujours <code>-p ordinateur:conteneur</code>.</li>
+                    <li><strong>Confondre image et conteneur.</strong> Une image peut donner dix conteneurs. Si tu changes le Dockerfile, il faut reconstruire l'image, puis recréer le conteneur.</li>
+                    <li><strong>Garder les données dans le conteneur.</strong> Sans volume, <code>docker rm</code> les efface.</li>
+                </ul>
+            </section>
+
+            <section id="docker-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>Tu as fait un commit, mais ton camarade ne le voit pas sur GitHub. Pourquoi ?</summary>
+                    <p>Le commit est encore seulement sur ton ordinateur. Il faut l'envoyer avec <code>git push</code>.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Avec <code>-p 3000:80</code>, quelle adresse ouvres-tu dans ton navigateur ?</summary>
+                    <p><code>http://localhost:3000</code>. Le port 80 est celui de l'intérieur du conteneur.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Une tâche d'intégration continue finit avec le code de sortie 1. Qu'est-ce que cela veut dire ?</summary>
+                    <p>Elle a échoué : 0 veut dire « réussi », tout autre nombre veut dire « erreur ».</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=virtualisation-conteneurisation" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=virtualisation-conteneurisation&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+        <article class="fiche" data-matiere="communication-professionnelle" hidden>
+            <header class="tete-espace">
+                <div>
+                    <p>L2 Génie Logiciel, fiche pour comprendre</p>
+                    <h1>Communication professionnelle</h1>
+                    <p>Les deux premières leçons, expliquées simplement. La fiche prépare au cours, elle ne le remplace pas.</p>
+                </div>
+            </header>
+
+            <nav class="sommaire-fiche" aria-label="Parties de la fiche">
+                <a href="#com-idee">L'idée</a>
+                <a href="#com-message">Le message</a>
+                <a href="#com-ecouter">Écouter</a>
+                <a href="#com-dire">S'affirmer</a>
+                <a href="#com-pieges">Pièges</a>
+                <a href="#com-essayer">À toi</a>
+            </nav>
+
+            <section id="com-idee" class="partie-fiche">
+                <h2>L'idée en une minute</h2>
+                <p>Parler ne suffit pas. <strong>Un message est réussi quand l'autre a compris ce que tu voulais dire.</strong> Au travail, un message mal compris coûte du temps, de l'argent ou un client.</p>
+                <p>Compare : « Regarde le site, il y a un souci » et « La page de paiement affiche une erreur depuis 9 h. Peux-tu la vérifier avant midi ? » Le deuxième message dit quoi, depuis quand et pour quand.</p>
+                <p>Le cours donne cinq caractéristiques. Voici une question pour retenir chacune :</p>
+                <dl class="mots-fiche">
+                    <div><dt>Finalisée</dt><dd>Quel est mon but ?</dd></div>
+                    <div><dt>Située</dt><dd>À qui je parle, et dans quelle situation ?</dd></div>
+                    <div><dt>Codifiée</dt><dd>Quelles règles dois-je respecter ?</dd></div>
+                    <div><dt>Traçable</dt><dd>Pourra-t-on retrouver ce message ?</dd></div>
+                    <div><dt>Adaptée</dt><dd>Cette personne peut-elle comprendre mes mots ?</dd></div>
+                </dl>
+            </section>
+
+            <section id="com-message" class="partie-fiche">
+                <h2>Le chemin d'un message</h2>
+                <p>Exemple : Fatou, cheffe de projet, écrit à Ibou, développeur.</p>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>L'émetteur code</h3>
+                        <p>Fatou a une idée et la met en mots. C'est le <strong>codage</strong>.</p>
+                    </li>
+                    <li>
+                        <h3>Le message passe par un canal</h3>
+                        <p>Un appel, un courriel, une messagerie. Le bon canal dépend de l'urgence et de ce qu'il faut garder par écrit.</p>
+                    </li>
+                    <li>
+                        <h3>Le récepteur décode</h3>
+                        <p>Ibou lit et donne un sens aux mots. Ce sens peut être différent de celui de Fatou.</p>
+                    </li>
+                    <li>
+                        <h3>Le retour vérifie</h3>
+                        <p>Ibou répond : « Tu veux donc la correction en ligne ce soir ? » C'est le <strong>feedback</strong>. Sans lui, personne ne sait si le message est passé.</p>
+                    </li>
+                </ol>
+                <p>Tout ce qui gêne le message s'appelle un <strong>bruit</strong>, même s'il ne fait aucun son.</p>
+                <div class="tableau-fiche" role="region" aria-label="Les bruits et leurs solutions" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Bruit</th><th scope="col">Exemple</th><th scope="col">Solution</th></tr></thead>
+                        <tbody>
+                            <tr><td>Technique</td><td>La visioconférence coupe</td><td>Rappeler ou confirmer par écrit</td></tr>
+                            <tr><td>Linguistique</td><td>« Déploie la PR » dit à une cliente</td><td>Employer des mots connus</td></tr>
+                            <tr><td>Psychologique</td><td>Ibou est inquiet et écoute à moitié</td><td>Choisir un moment calme</td></tr>
+                            <tr><td>Organisationnel</td><td>Une partie de l'équipe n'a pas été prévenue</td><td>Écrire à toutes les personnes concernées</td></tr>
+                            <tr><td>Culturel ou social</td><td>Un stagiaire n'ose pas dire qu'il n'a pas compris</td><td>L'inviter à poser ses questions</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="com-ecouter" class="partie-fiche">
+                <h2>Écouter pour comprendre</h2>
+                <p>Écouter, ce n'est pas attendre son tour de parler. L'écoute active suit quatre gestes : <strong>écouter, questionner, reformuler, vérifier.</strong></p>
+                <p class="formule">« Si je comprends bien, le bouton marche sur ordinateur mais pas sur téléphone. C'est bien cela ? »</p>
+                <p>L'<strong>empathie</strong>, c'est reconnaître ce que l'autre ressent : « Je vois que ce retard te met en difficulté. » Tu peux comprendre quelqu'un sans être d'accord avec lui.</p>
+            </section>
+
+            <section id="com-dire" class="partie-fiche">
+                <h2>Dire les choses sans blesser</h2>
+                <p>Ton binôme n'a pas rendu sa partie du projet. Trois réactions possibles :</p>
+                <div class="tableau-fiche" role="region" aria-label="Trois attitudes" tabindex="0">
+                    <table>
+                        <thead><tr><th scope="col">Attitude</th><th scope="col">Ce que tu dis</th></tr></thead>
+                        <tbody>
+                            <tr><td>Passive</td><td>Rien, et tu fais tout le travail seul</td></tr>
+                            <tr><td>Agressive</td><td>« On ne peut jamais compter sur toi ! »</td></tr>
+                            <tr><td><strong>Assertive</strong></td><td>« Il me manque ta partie. Quand peux-tu me l'envoyer ? »</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Pour trouver la phrase assertive, suis trois étapes :</p>
+                <ol class="etapes-fiche">
+                    <li>
+                        <h3>Le fait, sans jugement</h3>
+                        <p class="formule">« Ta partie n'est pas encore dans le dossier. »</p>
+                    </li>
+                    <li>
+                        <h3>La conséquence</h3>
+                        <p class="formule">« Je ne peux pas tester l'application. »</p>
+                    </li>
+                    <li>
+                        <h3>La demande, précise</h3>
+                        <p class="formule">« Peux-tu la déposer avant demain 18 h ? »</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="com-pieges" class="partie-fiche">
+                <h2>Les pièges fréquents</h2>
+                <ul class="liste-fiche">
+                    <li><strong>Écrire « vite » ou « dès que possible ».</strong> Chacun imagine un délai différent. Donne une date et une heure.</li>
+                    <li><strong>Demander « Tu as compris ? »</strong> Beaucoup de gens répondent oui par politesse. Demande plutôt : « Par quoi vas-tu commencer ? »</li>
+                    <li><strong>Confondre fait et jugement.</strong> « Tu es arrivé à 9 h 20 » est un fait. « Tu n'es pas sérieux » est un jugement.</li>
+                    <li><strong>Répondre sous la colère.</strong> Attends, relis, puis envoie. Un message écrit reste.</li>
+                    <li><strong>Parler à tout le monde de la même façon.</strong> Une cliente, un enseignant et un ami n'attendent pas les mêmes mots.</li>
+                </ul>
+            </section>
+
+            <section id="com-essayer" class="partie-fiche">
+                <h2>À toi d'essayer</h2>
+                <p>Cherche d'abord sur une feuille, puis ouvre la réponse.</p>
+                <details class="question-fiche">
+                    <summary>« Envoie-moi le rapport rapidement. » Que manque-t-il à ce message ?</summary>
+                    <p>De quel rapport on parle, l'heure limite et le moyen d'envoi. Par exemple : « Peux-tu m'envoyer le rapport de tests par courriel avant 16 h ? »</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>Un client dit : « Votre application est nulle. » Que réponds-tu avec l'écoute active ?</summary>
+                    <p>Une question, sans te défendre. Par exemple : « Je comprends que vous soyez déçu. Qu'est-ce qui n'a pas fonctionné ? » Puis reformule sa réponse.</p>
+                </details>
+                <details class="question-fiche">
+                    <summary>« Tu ne m'écoutes jamais » : est-ce un fait ou un jugement ? Comment le dire autrement ?</summary>
+                    <p>Un jugement. Avec un fait : « Pendant ma présentation, tu regardais ton téléphone. J'ai perdu le fil. Peux-tu le ranger la prochaine fois ? »</p>
+                </details>
+            </section>
+
+            <div class="fin-fiche">
+                <a href="espace-l2-gl-2026-2027.html?matiere=communication-professionnelle" class="bouton-gl">Voir les cours et les TD</a>
+                <a href="espace-l2-gl-2026-2027.html?matiere=communication-professionnelle&amp;assistant=1" class="bouton-accent bouton-clair">Poser une question à l'assistant</a>
+                <a href="fiches-l2.html" class="bouton-gl">Toutes les fiches</a>
+            </div>
+        </article>
+
+    </main>
+    <script src="JS/pages/fiches-l2.js"></script>
+
+
+    <!-- =====================================================
+         MODALE AUTHENTIFICATION
+    ====================================================== -->
+
+    <div id="voileAuth" class="voile"></div>
+
+    <div id="modaleAuth" class="modale">
+        <!-- Contenu généré par auth.js -->
+    </div>
+
+
+    <!-- =====================================================
+         PIED DE PAGE
+    ====================================================== -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 GL HUB.
+            Projet personnel développé dans un cadre académique.
+        </p>
+
+        <p>
+            Une initiative indépendante, sans représentation
+            institutionnelle officielle.
+        </p>
+
+        <p>
+            <a href="apropos.html">À propos du projet</a>
+            <span aria-hidden="true"> · </span>
+            <a href="contact.html">Contact</a>
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================================
+         SCRIPTS
+    ====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="JS/commun/supabaseClient.js"></script>
+    <script src="JS/commun/theme.js"></script>
+    <script src="JS/commun/auth.js"></script>
+    <script src="JS/navigation/classes-nav.js"></script>
+
+</body>
+</html>

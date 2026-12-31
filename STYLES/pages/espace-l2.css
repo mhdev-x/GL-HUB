@@ -5,6 +5,8 @@
 /* Le compteur garde sa place avant d'être rempli */
 .tete-espace p { min-height: 1.55em; }
 
+.actions-tete { display: flex; flex-wrap: wrap; gap: 10px; }
+
 /* ---- Recherche, raccourcis ---- */
 .barre-outils-l2 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 22px; }
 .recherche-l2 { flex: 1; min-width: 220px; }
