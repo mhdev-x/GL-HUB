@@ -228,3 +228,7 @@
         border-radius: 14px 14px 0 0;
     }
 }
+
+/* Clés personnelles : quelle IA a répondu */
+.assistant-origine { margin: 10px 0 0; font-size: 0.82rem; color: var(--color-text-secondary); }
+.assistant-note a { color: inherit; text-decoration: underline; }

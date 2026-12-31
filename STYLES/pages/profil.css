@@ -4,6 +4,7 @@
 
 .grille-profil { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 64px; align-items: start; }
 .bloc-profil { margin-bottom: 48px; }
+.bloc-profil, .bloc-profil .section-title { scroll-margin-top: 90px; }   /* sous la barre du haut */
 .bloc-profil:not(:has(*)) { display: none; }          /* bloc vidé par profil.js (administrateur) */
 body.style-gl .grille-profil .section-title { margin-top: 0; }
 
@@ -48,3 +49,22 @@ a.carte-lien:hover strong { text-decoration: underline; }
 .liste-preferences input:checked { border-color: var(--gl-plein); background: var(--gl-plein); }
 .liste-preferences input:checked::after { background: var(--gl-sur-plein); translate: 22px 0; }
 @media (prefers-reduced-motion: reduce) { .liste-preferences input, .liste-preferences input::after { transition: none; } }
+
+/* ---- Mes clés d'IA ---- */
+.liste-cles { margin: 14px 0; border-bottom: 1px solid var(--gl-trait); }
+.ligne-cle { border-top: 1px solid var(--gl-trait); }
+.ligne-cle summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 8px 0; cursor: pointer; list-style: none; }
+.ligne-cle summary::-webkit-details-marker { display: none; }
+.ligne-cle summary strong::before { content: "+"; display: inline-block; width: 1.3em; }
+.ligne-cle[open] summary strong::before { content: "−"; }
+.etat-cle { color: var(--color-text-secondary); font-size: 0.88rem; text-align: right; }
+.etat-cle.cle-ajoutee { color: var(--color-text); font-weight: 700; }
+.ligne-cle form { padding: 0 0 18px; }
+.ligne-cle form p { color: var(--color-text-secondary); font-size: 0.92rem; }
+.ligne-cle form a { color: var(--color-text); font-weight: 600; text-decoration: underline; }
+.ligne-cle label { display: block; margin-top: 12px; font-size: 0.92rem; font-weight: 600; }
+.ligne-cle label span { display: block; margin-bottom: 6px; }
+.ligne-cle .message-cle { margin-top: 10px; color: var(--color-text); }
+.ligne-cle .message-cle:empty { display: none; }
+.boutons-cle { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.boutons-cle [hidden] { display: none; }

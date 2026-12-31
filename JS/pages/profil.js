@@ -322,6 +322,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             await supabaseClient.auth.signOut();
+            Object.keys(localStorage).filter((cle) => cle.startsWith("glhubClesIA:")).forEach((cle) => localStorage.removeItem(cle));
             window.location.href = "index.html";
         });
     });

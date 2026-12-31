@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({ classe, matiere: matiere || undefined, ...corps }),
-            signal: AbortSignal.timeout(60000)
+            signal: AbortSignal.timeout(corps.cles ? 110000 : 60000)      // plusieurs IA peuvent être essayées
         });
         return { statut: reponse.status, corps: await reponse.json() };
     };
@@ -70,10 +70,28 @@ document.addEventListener("DOMContentLoaded", () => {
         return message;
     };
 
+    let restantesCommunes;
     let afficherRestantes = (nombre) => {
         if (typeof nombre !== "number") return;
+        restantesCommunes = nombre;
+        if (window.GLClesIA && window.GLClesIA.pourServeur(utilisateur).length) {      // ses clés d'abord : les questions communes sont la réserve
+            ui.restantes.textContent = `Avec tes clés, et ${nombre} question${nombre > 1 ? "s" : ""} en réserve`;
+            return;
+        }
         ui.restantes.textContent = nombre > 1 ? `${nombre} questions restantes aujourd'hui`
             : nombre === 1 ? "1 question restante aujourd'hui" : "Plus de question aujourd'hui";
+    };
+
+    // Clés personnelles : ce qui n'a pas marché avant la réponse
+    let RAISONS = { epuisee: "limite atteinte", refusee: "clé refusée, vérifie-la dans ton profil", panne: "ne répond pas" };
+    let texteAvis = (avis) => (avis || []).map((a) => `${a.nom} : ${RAISONS[a.raison]}.`).join(" ");
+
+    let afficherNote = () => {
+        let ias = window.GLClesIA ? window.GLClesIA.pourServeur(utilisateur).map((c) => window.GLClesIA.IA.find((ia) => ia.id === c.ia).nom) : [];
+        let lien = el("a", "", ias.length ? "Gérer mes clés" : "Poser plus de questions avec ma clé");
+        lien.href = "profil.html#cles-ia";
+        let trajet = ias.length ? `Ta question est envoyée à ${ias.join(", puis ")} avec ta clé, puis à Cloudflare si besoin` : "Ta question est envoyée à Cloudflare, qui fait tourner l'IA";
+        ui.note.replaceChildren(`L'IA peut se tromper : vérifie dans le cours. ${trajet} ; n'écris rien de personnel. `, lien);
     };
 
     let envoyer = async () => {
@@ -92,7 +110,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let resultat;
         try {
-            resultat = await appeler({ action: "question", question, historique });
+            let cles = window.GLClesIA ? window.GLClesIA.pourServeur(utilisateur) : [];
+            resultat = await appeler({ action: "question", question, historique, ...(cles.length && { cles }) });
         } catch (e) {
             console.error("assistant :", e);
             resultat = { statut: 0, corps: { error: "Impossible de joindre l'assistant. Vérifie ta connexion, puis réessaie." } };
@@ -106,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let { statut, corps } = resultat;
         if (statut !== 200) {
-            ajouterMessage("assistant-erreur", (corps && corps.error) || "Une erreur est survenue. Réessaie dans un instant.");
+            ajouterMessage("assistant-erreur", [(corps && corps.error) || "Une erreur est survenue. Réessaie dans un instant.", texteAvis(corps && corps.avis)].filter(Boolean).join(" "));
             if (corps && corps.code === "quota") afficherRestantes(0);
             if (!ui.champ.value) ui.champ.value = question;      // rien n'est perdu
             return;
@@ -116,6 +135,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (corps.sources.length) {
             message.append(el("ul", "assistant-sources", ...corps.sources.map((s) => el("li", "", `[${s.numero}] ${s.titre}, page ${s.page}`))));
         }
+        let origine = [texteAvis(corps.avis), corps.ia ? `Réponse de ${corps.ia}, avec ta clé.` : corps.avis && "Réponse de l'assistant commun."].filter(Boolean).join(" ");
+        if (origine) message.append(el("p", "assistant-origine", origine));
         message.scrollIntoView({ block: "start" });      // on lit une réponse depuis son début
         historique = [...historique, { question, reponse: corps.reponse }].slice(-2);
         afficherRestantes(corps.restantes);
@@ -184,12 +205,12 @@ document.addEventListener("DOMContentLoaded", () => {
         fil.tabIndex = 0;
         fil.setAttribute("aria-label", "Conversation");
 
-        let note = el("p", "assistant-note", "L'IA peut se tromper : vérifie dans le cours. Ta question est envoyée à Cloudflare, qui fait tourner l'IA ; n'écris rien de personnel.");
+        let note = el("p", "assistant-note");
 
         let fenetre = el("dialog", "assistant-fenetre", el("div", "assistant-entete", titre, fermer), ...(liste ? [liste.bloc] : []), fil, formulaire, note);
         fenetre.setAttribute("aria-labelledby", titre.id);
 
-        ouvrir.addEventListener("click", () => { fenetre.showModal(); (liste && !matiere ? liste.choix : champ).focus(); });
+        ouvrir.addEventListener("click", () => { afficherNote(); afficherRestantes(restantesCommunes); fenetre.showModal(); (liste && !matiere ? liste.choix : champ).focus(); });
         fermer.addEventListener("click", () => fenetre.close());
         fenetre.addEventListener("click", (e) => { if (e.target === fenetre) fenetre.close(); });
         formulaire.addEventListener("submit", (e) => { e.preventDefault(); envoyer(); });
@@ -198,7 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         document.body.append(ouvrir, fenetre);
-        ui = { ouvrir, fenetre, fil, accueil, champ, restantes, envoyer: boutonEnvoyer, choix: liste && liste.choix };
+        ui = { note, ouvrir, fenetre, fil, accueil, champ, restantes, envoyer: boutonEnvoyer, choix: liste && liste.choix };
     };
 
     // Pour les autres scripts de la page : window.GLAssistant existe quand l'assistant est disponible.
