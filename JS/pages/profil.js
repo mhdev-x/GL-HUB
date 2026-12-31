@@ -322,7 +322,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             await supabaseClient.auth.signOut();
-            Object.keys(localStorage).filter((cle) => cle.startsWith("glhubClesIA:")).forEach((cle) => localStorage.removeItem(cle));
+            window.GLClesIA.ecrire(utilisateur.id, {});      // ses clés seulement : un autre compte garde les siennes
             window.location.href = "index.html";
         });
     });

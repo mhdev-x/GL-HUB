@@ -3,7 +3,8 @@
 //
 // Facultatif : l'étudiant peut ajouter la clé de zéro à sept IA (profil.html#cles-ia).
 // Les clés restent dans ce navigateur, une liste par compte. Elles sont envoyées au serveur
-// seulement avec une question, qui ne les enregistre pas. auth.js les efface à la déconnexion.
+// seulement avec une question, qui ne les enregistre pas. Elles restent après la déconnexion ;
+// l'étudiant les supprime dans son profil, et la suppression du compte les efface (profil.js).
 // etapes : le guide affiché dans le profil, relu sur les pages officielles le 31 décembre 2026.
 // Même ordre que fournisseurs.ts (serveur) : les gratuites d'abord, puis les payantes.
 // ========================================================
