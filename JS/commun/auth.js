@@ -127,21 +127,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ---------- Éléments de la modale Connexion ----------
-    let boutonConnexionDepuisPanneau = document.querySelector("#boutonConnexionDepuisPanneau");
     let voileAuth = document.querySelector("#voileAuth");
     let modaleAuth = document.querySelector("#modaleAuth");
     let fermerModaleAuth = null;
     let boutonGoogleAuth = null;
     let erreurGoogleAuth = null;
-
-
-    // ---------- Éléments du panneau Matières ----------
-    let boutonMatieres = document.querySelector("#boutonMatieres");
-    let voileMatieres = document.querySelector("#voileMatieres");
-    let panneauMatieres = document.querySelector("#panneauMatieres");
-    let fermerPanneauMatieres = document.querySelector("#fermerPanneauMatieres");
-    let matieresVerrouillees = document.querySelector("#matieresVerrouillees");
-    let listeMatieres = document.querySelector("#listeMatieres");
 
 
     // ---------- Zone d'authentification dans la navigation ----------
@@ -221,42 +211,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (voileAuth) {
         voileAuth.addEventListener("click", fermerLaModaleAuth);
     }
-
-    if (boutonConnexionDepuisPanneau) {
-        boutonConnexionDepuisPanneau.addEventListener("click", () => {
-            fermerLePanneauMatieres();
-            ouvrirModaleAuth();
-        });
-    }
-
-
-    // ---------- Ouvrir / fermer le panneau Matières ----------
-    let ouvrirLePanneauMatieres = () => {
-        if (!voileMatieres || !panneauMatieres) return;
-
-        voileMatieres.classList.add("visible");
-        panneauMatieres.classList.add("ouvert");
-    };
-
-    let fermerLePanneauMatieres = () => {
-        if (!voileMatieres || !panneauMatieres) return;
-
-        voileMatieres.classList.remove("visible");
-        panneauMatieres.classList.remove("ouvert");
-    };
-
-    if (boutonMatieres) {
-        boutonMatieres.addEventListener("click", ouvrirLePanneauMatieres);
-    }
-
-    if (fermerPanneauMatieres) {
-        fermerPanneauMatieres.addEventListener("click", fermerLePanneauMatieres);
-    }
-
-    if (voileMatieres) {
-        voileMatieres.addEventListener("click", fermerLePanneauMatieres);
-    }
-
 
     // ---------- Recherche de cours dans la navigation ----------
     let champRecherche = document.querySelector("#rechercheCours");
@@ -393,14 +347,6 @@ document.addEventListener("DOMContentLoaded", () => {
         completerProfilGoogle(utilisateur).catch(error => {
             console.warn("Complément du profil Google impossible :", error);
         });
-
-        if (matieresVerrouillees) {
-            matieresVerrouillees.style.display = "none";
-        }
-
-        if (listeMatieres) {
-            listeMatieres.style.display = "block";
-        }
 
         let { data: admin, error: erreurAdmin } = await supabaseClient
             .from("admins")
@@ -594,14 +540,6 @@ document.addEventListener("DOMContentLoaded", () => {
         utilisateurEnCoursId = null;
 
         nettoyerCanauxUtilisateur();
-
-        if (matieresVerrouillees) {
-            matieresVerrouillees.style.display = "none";
-        }
-
-        if (listeMatieres) {
-            listeMatieres.style.display = "block";
-        }
 
         // On remet simplement la zone du compte à l'état « déconnecté » (rien n'est reconstruit).
         if (zoneAuthNav) {

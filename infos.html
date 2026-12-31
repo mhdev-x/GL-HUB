@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/commun/supabaseClient.js"></script>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
+    <title>GL HUB - Infos de la classe</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f43d6">
+    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
+    <script src="JS/pwa/pwa.js" defer></script>
+    <script src="JS/commun/notifications.js" defer></script>
+    <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/commun/annonces.css">
+    <link rel="stylesheet" href="STYLES/pages/infos.css">
+    <link rel="stylesheet" href="STYLES/navigation/nav.css">
+</head>
+<body class="style-gl">
+
+    <!-- ===================== BARRE DE NAVIGATION ===================== -->
+    <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
+    <script src="JS/navigation/nav-etudiant.js"></script>
+
+    <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
+    <div id="voileAuth" class="voile"></div>
+    <div id="modaleAuth" class="modale">
+            <!-- Contenu construit par auth.js : un seul bouton, "Continuer avec Google" -->
+        </div>
+
+    <!-- ===================== CONTENU PRINCIPAL ===================== -->
+    <main class="container">
+        <div class="tete-espace">
+            <div>
+                <p id="surtitreInfos">Infos de la classe</p>
+                <h1 id="titreInfos">Ce qui t'attend</h1>
+                <a href="annoncer.html" id="lienAnnoncer" class="bouton-gl" hidden>Prévenir la classe</a>
+            </div>
+            <p id="prochainExamen" class="cote-bandeau" hidden></p>
+        </div>
+
+        <div id="outilsInfos" class="outils-infos" hidden>
+            <div class="choix-gl" role="group" aria-label="Période">
+                <button type="button" data-vue="avenir" aria-pressed="true">À venir</button>
+                <button type="button" data-vue="passe" aria-pressed="false">Historique</button>
+            </div>
+            <div class="choix-gl" role="group" aria-label="Type">
+                <button type="button" data-type="tout" aria-pressed="true">Tout</button>
+                <button type="button" data-type="devoir" aria-pressed="false">Devoirs</button>
+                <button type="button" data-type="examen" aria-pressed="false">Examens</button>
+                <button type="button" data-type="info" aria-pressed="false">Informations</button>
+            </div>
+            <input type="search" id="rechercheInfos" class="champ-recherche" placeholder="Chercher" aria-label="Chercher dans les informations" autocomplete="off">
+        </div>
+
+        <!-- Rempli par infos.js -->
+        <div id="zoneInfos" aria-live="polite">
+            <p class="message-chargement">Chargement des informations…</p>
+        </div>
+    </main>
+
+    <footer>
+
+        <p>
+            &copy; 2026 GL HUB.
+            Projet personnel développé dans un cadre académique.
+        </p>
+
+        <p>
+            Une initiative indépendante, sans représentation
+            institutionnelle officielle.
+        </p>
+
+        <p>
+            <a href="apropos.html">À propos du projet</a>
+            <span aria-hidden="true"> · </span>
+            <a href="contact.html">Contact</a>
+        </p>
+
+    </footer>
+
+    <script src="JS/commun/theme.js"></script>
+    <script src="JS/commun/auth.js"></script>
+    <script src="JS/navigation/classes-nav.js"></script>
+    <script src="JS/commun/matieres.js"></script>
+    <script src="JS/commun/annonces.js"></script>
+    <script src="JS/pages/infos.js"></script>
+</body>
+</html>

@@ -5,14 +5,10 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="STYLES/administration/admin.css">
-    <link rel="stylesheet" href="STYLES/commun/theme.css">
-    <link rel="stylesheet" href="STYLES/commun/auth.css">
-    <link rel="stylesheet" href="STYLES/administration/admin-l2.css">
     <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
     <title>GL HUB - Admin : Espace L2</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B204C">
+    <meta name="theme-color" content="#1f43d6">
     <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
     <script src="JS/pwa/pwa.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -39,99 +35,154 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
     <script src="JS/commun/notifications.js" defer></script>
     <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/tableau.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/administration/admin.css">
     <link rel="stylesheet" href="STYLES/navigation/admin-nav.css">
 </head>
-<body data-classe="l2-gl-2026-2027">
+<body class="style-gl" data-classe="l2-gl-2026-2027">
 
     <!-- ===================== BARRE DE NAVIGATION ===================== -->
     <nav id="navAdmin" class="nav-adm-haut" aria-label="Barre d'administration"></nav>
     <script src="JS/navigation/admin-nav.js"></script>
 
-    <!-- ===================== HEADER SITE ===================== -->
-    <header class="site-header">
-        <div class="hero-overlay-texte">
-            <div class="logo-text-hero">GL HUB - Admin</div>
-            <p class="slogan-hero">
-                <span>Espace L2 : demandes, dépôts, matières et membres</span>
-            </p>
-        </div>
-    </header>
-
     <!-- ===================== CONTENU PRINCIPAL ===================== -->
     <main class="container">
 
+        <div class="tete-tableau">
+            <div>
+                <h1>Classe L2</h1>
+                <p>Génie Logiciel, 2026–2027</p>
+            </div>
+            <div class="actions-tete">
+                <a href="annoncer.html?classe=l2-gl-2026-2027" class="bouton-mini"><i class="fa-solid fa-bullhorn"></i>Prévenir la classe</a>
+                <a href="espace-l2.html?classe=l2-gl-2026-2027" class="bouton-mini"><i class="fa-solid fa-folder-open"></i>Voir l'espace</a>
+                <button type="button" id="boutonActualiserL2" class="bouton-mini"><i class="fa-solid fa-rotate"></i>Actualiser</button>
+            </div>
+        </div>
+
         <p id="messageAdminL2" class="message-admin-l2" role="status" aria-live="polite" hidden></p>
 
-        <div class="stats-admin">
-            <div class="stat-card">
-                <span class="stat-number" id="statDepotsL2">–</span>
-                Dépôts à valider
-            </div>
-            <div class="stat-card">
-                <span class="stat-number" id="statEnAttenteL2">–</span>
-                Demandes en attente
-            </div>
-            <div class="stat-card">
-                <span class="stat-number" id="statMembresL2">–</span>
-                Membres de la classe
-            </div>
-            <div class="stat-card">
-                <span class="stat-number" id="statResponsablesL2">–</span>
-                Responsable(s)
-            </div>
+        <div class="chiffres">
+            <button type="button" data-ouvre="a-traiter" class="chiffre chiffre-principal">
+                <span class="chiffre-nom">À traiter</span>
+                <span class="chiffre-valeur" id="statATraiterL2">–</span>
+                <span class="chiffre-detail" id="detailATraiterL2">Demandes et dépôts</span>
+            </button>
+            <button type="button" data-ouvre="membres" class="chiffre">
+                <span class="chiffre-nom">Membres</span>
+                <span class="chiffre-valeur" id="statMembresL2">–</span>
+                <span class="chiffre-detail" id="detailMembresL2">Dans la classe</span>
+            </button>
+            <button type="button" data-ouvre="documents" class="chiffre">
+                <span class="chiffre-nom">Documents publiés</span>
+                <span class="chiffre-valeur" id="statDocumentsL2">–</span>
+                <span class="chiffre-detail" id="detailDocumentsL2">Pour la classe</span>
+            </button>
+            <button type="button" data-ouvre="matieres" class="chiffre">
+                <span class="chiffre-nom">Matières</span>
+                <span class="chiffre-valeur" id="statMatieresL2">–</span>
+                <span class="chiffre-detail" id="detailMatieresL2">Dans la classe</span>
+            </button>
         </div>
 
-        <h2 class="section-title"><i class="fa-solid fa-inbox"></i>Dépôts à valider</h2>
-        <p class="aide-admin">Le responsable et toi publiez directement : cette liste ne contient que d'éventuels anciens dépôts restés en attente. Ouvre chaque fichier ou lien avant de le publier.</p>
-        <div id="listeDepots" class="liste-paiements">
-            <p class="message-chargement">Chargement...</p>
+        <div class="onglets-tableau" role="tablist" aria-label="Gestion de la classe L2">
+            <button type="button" role="tab" id="onglet-a-traiter" aria-controls="a-traiter" aria-selected="true">À traiter<span class="onglet-nombre" hidden></span></button>
+            <button type="button" role="tab" id="onglet-membres" aria-controls="membres" aria-selected="false">Membres</button>
+            <button type="button" role="tab" id="onglet-documents" aria-controls="documents" aria-selected="false">Documents</button>
+            <button type="button" role="tab" id="onglet-matieres" aria-controls="matieres" aria-selected="false">Matières</button>
+            <button type="button" role="tab" id="onglet-historique" aria-controls="historique" aria-selected="false">Historique</button>
         </div>
 
-        <hr>
-
-        <div class="entete-liste">
-            <h2 class="section-title"><i class="fa-solid fa-hourglass-half"></i>Demandes en attente</h2>
-            <button type="button" id="boutonActualiserL2" class="bouton-mini"><i class="fa-solid fa-rotate"></i>Actualiser</button>
-        </div>
-        <p class="aide-admin">Compare le numéro avec celui du groupe WhatsApp de la classe : accepte s'il correspond, refuse sinon.</p>
-        <div id="listeDemandes" class="liste-paiements">
-            <p class="message-chargement">Chargement...</p>
-        </div>
-
-        <hr>
-
-        <h2 class="section-title"><i class="fa-solid fa-book"></i>Matières de la L2</h2>
-        <form id="formMatiere" class="form-matiere" novalidate>
-            <label for="nomMatiere" class="libelle-cache">Nom de la nouvelle matière</label>
-            <input type="text" id="nomMatiere" maxlength="100" placeholder="Ex : Algorithmique avancée" required>
-            <button type="submit" id="boutonAjouterMatiere" class="bouton-valider"><i class="fa-solid fa-plus"></i>Ajouter la matière</button>
-        </form>
-        <div id="listeMatieresL2" class="liste-paiements">
-            <p class="message-chargement">Chargement...</p>
-        </div>
-
-        <hr>
-
-        <h2 class="section-title"><i class="fa-solid fa-users"></i>Membres de la classe</h2>
-        <div id="listeMembres" class="liste-paiements">
-            <p class="message-chargement">Chargement...</p>
+        <div id="a-traiter" role="tabpanel" aria-labelledby="onglet-a-traiter">
+            <section class="panneau-tableau">
+                <div class="entete-panneau">
+                    <div>
+                        <h2>Demandes d'accès</h2>
+                        <p class="sous-titre">Compare le numéro avec celui du groupe WhatsApp de la classe : accepte s'il correspond, refuse sinon.</p>
+                    </div>
+                </div>
+                <div id="listeDemandes">
+                    <p class="message-chargement">Chargement...</p>
+                </div>
+            </section>
+            <section class="panneau-tableau" id="blocDepots">
+                <div class="entete-panneau">
+                    <div>
+                        <h2>Dépôts à valider</h2>
+                        <p class="sous-titre">Ouvre chaque fichier ou lien avant de le publier.</p>
+                    </div>
+                </div>
+                <div id="listeDepots">
+                    <p class="message-chargement">Chargement...</p>
+                </div>
+            </section>
         </div>
 
-        <hr>
-
-        <h2 class="section-title"><i class="fa-solid fa-folder-open"></i>Ressources publiées</h2>
-        <div id="listePublieesL2" class="liste-paiements">
-            <p class="message-chargement">Chargement...</p>
+        <div id="membres" role="tabpanel" aria-labelledby="onglet-membres" hidden>
+            <section class="panneau-tableau">
+                <div class="entete-panneau">
+                    <div>
+                        <h2>Membres de la classe</h2>
+                    </div>
+                    <input type="search" class="champ-filtre" data-filtre="listeMembres" placeholder="Nom ou e-mail" aria-label="Rechercher : membres de la classe">
+                </div>
+                <div id="listeMembres">
+                    <p class="message-chargement">Chargement...</p>
+                </div>
+            </section>
         </div>
 
-        <hr>
+        <div id="documents" role="tabpanel" aria-labelledby="onglet-documents" hidden>
+            <section class="panneau-tableau">
+                <div class="entete-panneau">
+                    <div>
+                        <h2>Documents publiés</h2>
+                    </div>
+                    <input type="search" class="champ-filtre" data-filtre="listePublieesL2" placeholder="Titre ou matière" aria-label="Rechercher : documents publiés">
+                </div>
+                <div id="listePublieesL2">
+                    <p class="message-chargement">Chargement...</p>
+                </div>
+            </section>
+        </div>
 
-        <h2 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i>Historique des demandes</h2>
-        <div id="listeHistoriqueL2" class="liste-paiements">
-            <p class="message-chargement">Chargement...</p>
+        <div id="matieres" role="tabpanel" aria-labelledby="onglet-matieres" hidden>
+            <section class="panneau-tableau">
+                <div class="entete-panneau">
+                    <div>
+                        <h2>Matières</h2>
+                        <p class="sous-titre">Nombre de documents publiés dans chaque matière.</p>
+                    </div>
+                </div>
+                <form id="formMatiere" class="form-matiere" novalidate>
+                    <label for="nomMatiere" class="libelle-cache">Nom de la nouvelle matière</label>
+                    <input type="text" id="nomMatiere" maxlength="100" placeholder="Ex : Algorithmique avancée" required>
+                    <button type="submit" id="boutonAjouterMatiere" class="bouton-valider"><i class="fa-solid fa-plus"></i>Ajouter la matière</button>
+                </form>
+                <div id="listeMatieresL2">
+                    <p class="message-chargement">Chargement...</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="historique" role="tabpanel" aria-labelledby="onglet-historique" hidden>
+            <section class="panneau-tableau">
+                <div class="entete-panneau">
+                    <div>
+                        <h2>Demandes déjà traitées</h2>
+                    </div>
+                </div>
+                <div id="listeHistoriqueL2">
+                    <p class="message-chargement">Chargement...</p>
+                </div>
+            </section>
         </div>
 
     </main>
@@ -157,6 +208,7 @@
     </footer>
 
     <script src="JS/commun/theme.js"></script>
+    <script src="JS/commun/tableau.js"></script>
     <script src="JS/commun/l2-outils.js"></script>
     <script src="JS/administration/admin-l2.js"></script>
 </body>

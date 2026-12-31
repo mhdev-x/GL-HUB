@@ -36,6 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return i;
     };
 
+    // Même écriture que dans la page (matieres.js), sinon le nom tel quel
+    let nomAffiche = (nom) => window.GLMatieres ? window.GLMatieres.nom(nom) : nom;
+
     // ---------- Appel du serveur ----------
     let appeler = async (corps) => {
         let { data } = await supabaseClient.auth.getSession();
@@ -127,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     let construireChoix = (matieres) => {
-        let choix = el("select", "", new Option("Choisis une matière", ""), ...matieres.map((m) => new Option(m.nom, m.slug)));
+        let choix = el("select", "", new Option("Choisis une matière", ""), ...matieres.map((m) => new Option(nomAffiche(m.nom), m.slug)));
         choix.id = "matiereAssistant";
         choix.required = true;
         choix.options[0].disabled = true;
@@ -143,8 +146,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // ---------- Fenêtre ----------
     // matieres : liste reçue du serveur dans un espace de classe, sinon undefined
     let construire = (matieres) => {
-        let ouvrir = el("button", "assistant-ouvrir", icone("fa-solid fa-comments"), el("span", "", "Poser une question"));
+        let ouvrir = el("button", "assistant-ouvrir", icone("fa-solid fa-robot"));
         ouvrir.type = "button";
+        ouvrir.title = "Poser une question";
+        ouvrir.setAttribute("aria-label", "Poser une question");
 
         let fermer = el("button", "assistant-fermer", icone("fa-solid fa-xmark"));
         fermer.type = "button";
@@ -171,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let liste = matieres && matieres.length > 1 ? construireChoix(matieres) : null;
         if (matieres && !liste) matiere = matieres[0].slug;
         let sujet = liste ? "Choisis une matière, puis pose une question sur son cours ou ses TD."
-            : matieres ? `Pose une question sur le cours ou les TD de la matière ${matieres[0].nom}, la seule disponible ici pour l'instant.`
+            : matieres ? `Pose une question sur le cours ou les TD de la matière ${nomAffiche(matieres[0].nom)}, la seule disponible ici pour l'instant.`
             : "Pose une question sur le cours ou les TD de cette matière.";
         let accueil = el("p", "assistant-accueil", `${sujet} L'assistant répond à partir des documents de GL HUB et indique les pages utilisées.`);
         let fil = el("div", "assistant-fil", accueil);
@@ -196,8 +201,27 @@ document.addEventListener("DOMContentLoaded", () => {
         ui = { ouvrir, fenetre, fil, accueil, champ, restantes, envoyer: boutonEnvoyer, choix: liste && liste.choix };
     };
 
+    // Pour les autres scripts de la page : window.GLAssistant existe quand l'assistant est disponible.
+    let publier = (matieres) => {
+        window.GLAssistant = matieres && {
+            connait: (slug) => matieres.some((m) => m.slug === slug),
+            ouvrir: (slug) => {
+                let m = matieres.find((x) => x.slug === slug);
+                if (m && ui.choix && !enCours) { ui.choix.value = slug; choisirMatiere(slug, nomAffiche(m.nom)); }
+                ui.ouvrir.click();
+            },
+            // Question écrite sur l'accueil : envoyée tout de suite si la matière est connue, sinon à compléter
+            demander: (slug, question) => {
+                window.GLAssistant.ouvrir(slug);
+                ui.champ.value = question.slice(0, MAX_QUESTION);
+                if (matiere && window.GLAssistant.connait(slug)) envoyer();
+            }
+        };
+        document.dispatchEvent(new CustomEvent("assistant-change"));
+    };
+
     let retirer = () => {
-        if (ui) { ui.ouvrir.remove(); ui.fenetre.remove(); }
+        if (ui) { ui.ouvrir.remove(); ui.fenetre.remove(); publier(null); }
         ui = null;
         historique = [];
         if (classe) matiere = "";
@@ -217,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (classe && !(corps.matieres && corps.matieres.length)) return;      // serveur pas encore à jour
                 construire(classe ? corps.matieres : undefined);
                 afficherRestantes(corps.restantes);
+                publier(corps.matieres || []);
             } catch (_) { /* assistant pas en service : la page reste comme avant */ }
         });
     });
