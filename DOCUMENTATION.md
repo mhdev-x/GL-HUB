@@ -245,7 +245,7 @@ Le tableau de bord de l'administrateur a un bouton « Ajouter une classe ». Il 
 
 - Le nom de la classe donne son adresse : `l1-rt-2026-2027` donne `espace-l1-rt-2026-2027.html` et `admin-l1-rt-2026-2027.html` (servie par `admin-l2.html`, voir `vercel.json`).
 - Le nom de la filière vient de la colonne `classes.nom` (« Licence 1 Réseaux et Télécoms »).
-- Une classe vide peut être supprimée depuis sa page d'administration (`supprimer_classe`).
+- Une classe vide peut être supprimée depuis le tableau de bord ou sa page d'administration (`supprimer_classe`).
 
 Le champ `espaceMigre` indique où se trouvent les cours d'une classe :
 

@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let [classes, membres, demandes, depots] = await Promise.all([
             supabaseClient.from("classes").select("id, slug, nom"),
             supabaseClient.from("membres_classe").select("classe_id"),
-            supabaseClient.from("demandes_acces").select("classe_id").eq("statut", "en_attente"),
+            supabaseClient.from("demandes_acces").select("classe_id, statut"),
             supabaseClient.from("depots").select("classe_id").eq("statut", "en_attente")
         ]);
         let erreur = classes.error || membres.error || demandes.error || depots.error;
@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let totalDepots = 0;
         listeClasses.replaceChildren(...lignes.map(classe => {
             let combien = (reponse) => reponse.data.filter(l => l.classe_id === classe.id).length;
-            let nbDemandes = combien(demandes);
+            let nbDemandes = demandes.data.filter(d => d.classe_id === classe.id && d.statut === "en_attente").length;
             let nbDepots = combien(depots);
             totalDemandes += nbDemandes;
             totalDepots += nbDepots;
@@ -103,7 +103,23 @@ document.addEventListener("DOMContentLoaded", () => {
             let aFaire = nbDemandes + nbDepots;
             let lien = creer("a", "ligne-classe");
             lien.href = classe.page;
-            lien.append(infos, creer("span", `etat${aFaire ? " a-faire" : ""}`, aFaire ? `${aFaire} à traiter` : classe.annee === anneeEnCours ? "À jour" : "Archive"));
+            lien.append(infos);
+
+            // Classe vide : « Supprimer » à la place de l'état (la base vérifie aussi les séances et les annonces)
+            let vide = ![membres, demandes, depots].some(r => combien(r) > 0);
+            if (vide && lignes.some(c => c.annee === classe.annee && c !== classe)) {
+                let nomComplet = `${classe.libelle} ${classe.annee.replace("-", "–")}`;
+                let suppression = creerBouton("button", "bouton-mini bouton-mini-danger", "fa-trash", "Supprimer");
+                suppression.type = "button";
+                suppression.setAttribute("aria-label", `Supprimer ${nomComplet}`);
+                suppression.addEventListener("click", () => lancerAction(suppression, "supprimer_classe", { p_slug: classe.slug },
+                    `Supprimer la classe « ${nomComplet} » et ses matières ?\nElle est vide : aucun étudiant ni document n'est perdu.`,
+                    `« ${nomComplet} » est supprimée.`));
+                let bloc = creer("div", "classe-vide");
+                bloc.append(lien, suppression);
+                return bloc;
+            }
+            lien.append(creer("span", `etat${aFaire ? " a-faire" : ""}`, aFaire ? `${aFaire} à traiter` : classe.annee === anneeEnCours ? "À jour" : "Archive"));
             return lien;
         }));
 
@@ -123,12 +139,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // L'année suivante se crée à partir du 1er juillet. Annuler n'est proposé que si elle est vide.
     let blocAnnee = document.querySelector("#blocAnnee");
 
-    let changerAnnee = async (bouton, fonction, annee, question, succes) => {
+    let lancerAction = async (bouton, fonction, parametres, question, succes) => {
         if (!confirm(question)) return;
         bouton.disabled = true;
-        let { error } = await supabaseClient.rpc(fonction, { p_annee: annee });
+        let { error } = await supabaseClient.rpc(fonction, parametres);
         if (error) {
-            console.error("Année scolaire :", error);
+            console.error(`${fonction} :`, error);
             bouton.disabled = false;
             // P0001 : refus expliqué par la base
             afficherMessageAnnee(error.code === "P0001" ? `${error.message}.` : "L'opération n'a pas marché, rien n'a changé. Réessaie plus tard.", "erreur");
@@ -154,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let creation = creerBouton("button", "bouton-mini", "fa-calendar-plus", "Nouvelle année scolaire");
         creation.type = "button";
         creation.disabled = !ouvert;
-        creation.addEventListener("click", () => changerAnnee(creation, "nouvelle_annee", suivante,
+        creation.addEventListener("click", () => lancerAction(creation, "nouvelle_annee", { p_annee: suivante },
             `Créer les classes ${lisible(suivante)} ?\n\n`
             + `- Les classes ${lisible(enCours)} passent en archive. Leurs étudiants gardent l'accès à leurs cours.\n`
             + "- Les nouvelles classes ont les mêmes matières, sans étudiant, responsable ni document.\n"
@@ -166,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (annulable) {
             let annulation = creerBouton("button", "bouton-mini bouton-mini-danger", "fa-rotate-left", `Annuler ${lisible(enCours)}`);
             annulation.type = "button";
-            annulation.addEventListener("click", () => changerAnnee(annulation, "annuler_annee", enCours,
+            annulation.addEventListener("click", () => lancerAction(annulation, "annuler_annee", { p_annee: enCours },
                 `Supprimer les classes ${lisible(enCours)}, encore vides ?\nL'année précédente redevient l'année en cours.`,
                 `Les classes ${lisible(enCours)} sont supprimées.`));
             actions.append(annulation);

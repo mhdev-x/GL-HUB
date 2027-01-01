@@ -27,6 +27,7 @@ window.GLTableau = (() => {
         const [niveau, sigle] = slug.split("-");
         const gl = sigle === "gl";
         return {
+            slug: slug,
             niveau: `${niveau}-${sigle}`,
             annee: slug.slice(-9),
             filiere: nom.replace(/^(Licence|Master) \d /, ""),
