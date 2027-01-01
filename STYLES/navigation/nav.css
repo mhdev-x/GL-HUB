@@ -161,6 +161,8 @@ nav.nav-gl-cote .nav-gl-lien .icone-chevron { margin-left: auto; font-size: 0.7r
 
 /* ---- Liste des classes, dépliée sous « Classes » ---- */
 .nav-gl-cote .nav-gl-panneau { margin: 4px 0 8px 18px; padding-left: 4px; border-left: 1px solid var(--gl-trait); }
+.nav-gl-cote .nav-gl-niveau { margin: 0; padding: 12px 8px 2px; color: var(--color-text-secondary); font-size: 0.8rem; font-weight: 700; }
+.nav-gl-cote .nav-gl-panneau > div:first-child .nav-gl-niveau { padding-top: 2px; }
 .nav-gl-cote .nav-gl-panneau ul { margin: 0; padding: 0; list-style: none; }
 nav.nav-gl-cote .nav-gl-panneau a { gap: 8px; min-height: 50px; padding: 4px 8px; }
 nav.nav-gl-cote .nav-gl-panneau a > i { display: none; }

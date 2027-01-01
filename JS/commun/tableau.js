@@ -29,6 +29,7 @@ window.GLTableau = (() => {
         return {
             slug: slug,
             niveau: `${niveau}-${sigle}`,
+            niveauLong: `${niveau[0] === "l" ? "Licence" : "Master"} ${niveau[1]}`,
             annee: slug.slice(-9),
             filiere: nom.replace(/^(Licence|Master) \d /, ""),
             sigle: sigle,

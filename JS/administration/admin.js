@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
             supabaseClient.from("classes").select("id, slug, nom"),
             supabaseClient.from("membres_classe").select("classe_id"),
             supabaseClient.from("demandes_acces").select("classe_id, statut"),
-            supabaseClient.from("depots").select("classe_id").eq("statut", "en_attente")
+            supabaseClient.from("depots").select("classe_id, statut")
         ]);
         let erreur = classes.error || membres.error || demandes.error || depots.error;
         if (erreur) {
@@ -82,24 +82,25 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // L'année en cours en premier, puis les archives
+        // L'année en cours en premier, puis les archives ; dans une année, par niveau puis par filière
         let lignes = classes.data
             .map(c => ({ id: c.id, ...window.GLTableau.lireClasse(c) }))
-            .sort((a, b) => b.annee.localeCompare(a.annee) || (b.sigle === "gl") - (a.sigle === "gl")
-                || a.filiere.localeCompare(b.filiere) || a.niveau.localeCompare(b.niveau));
+            .sort((a, b) => b.annee.localeCompare(a.annee) || a.niveauLong.localeCompare(b.niveauLong)
+                || (b.sigle === "gl") - (a.sigle === "gl") || a.filiere.localeCompare(b.filiere));
         let anneeEnCours = lignes.length ? lignes[0].annee : null;
 
         let totalDemandes = 0;
         let totalDepots = 0;
-        listeClasses.replaceChildren(...lignes.map(classe => {
-            let combien = (reponse) => reponse.data.filter(l => l.classe_id === classe.id).length;
-            let nbDemandes = demandes.data.filter(d => d.classe_id === classe.id && d.statut === "en_attente").length;
-            let nbDepots = combien(depots);
+        let creerLigneClasse = (classe) => {
+            let combien = (reponse, statut) => reponse.data.filter(l => l.classe_id === classe.id && (!statut || l.statut === statut)).length;
+            let nbDemandes = combien(demandes, "en_attente");
+            let nbDepots = combien(depots, "en_attente");
             totalDemandes += nbDemandes;
             totalDepots += nbDepots;
 
             let infos = creer("div");
-            infos.append(creer("strong", "", classe.libelle), creer("span", "detail", `${classe.annee.replace("-", "–")}, ${accorder(combien(membres), "membre")}`));
+            let archive = classe.annee !== anneeEnCours;
+            infos.append(creer("strong", "", archive ? classe.libelle : classe.filiere), creer("span", "detail", `${classe.annee.replace("-", "–")}, ${accorder(combien(membres), "membre")}`));
             let aFaire = nbDemandes + nbDepots;
             let lien = creer("a", "ligne-classe");
             lien.href = classe.page;
@@ -119,8 +120,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 bloc.append(lien, suppression);
                 return bloc;
             }
-            lien.append(creer("span", `etat${aFaire ? " a-faire" : ""}`, aFaire ? `${aFaire} à traiter` : classe.annee === anneeEnCours ? "À jour" : "Archive"));
+            lien.append(creer("span", `etat${aFaire ? " a-faire" : ""}`, aFaire ? `${aFaire} à traiter` : archive ? "Archive" : "À jour"));
             return lien;
+        };
+
+        // Un titre par niveau, puis ses filières ; les archives ensemble à la fin
+        let titreDe = (classe) => classe.annee === anneeEnCours ? classe.niveauLong : "Anciennes promotions";
+        listeClasses.replaceChildren(...lignes.flatMap((classe, i) => {
+            let nouveau = i === 0 || titreDe(lignes[i - 1]) !== titreDe(classe);
+            return [...(nouveau ? [creer("h3", "titre-niveau", titreDe(classe))] : []), creerLigneClasse(classe)];
         }));
 
         ecrire("#statATraiter", totalDemandes + totalDepots);

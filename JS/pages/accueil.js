@@ -1,229 +1,82 @@
 // ========================================================
-// ACCUEIL GL HUB
-// Construit les cartes de la page d'accueil à partir de la configuration
-// centralisée exposée par classes-nav.js (window.GLClasse).
+// ACCUEIL GL HUB - Les classes, rangées par niveau
 //
-// TOUTES les classes passent par le même constructeur de carte, y compris
-// l'archive L1 2025-2026 : même mise en page, même bouton, même comportement
-// de clic que dans le menu Classes (window.GLClasses.ouvrirEntree).
-// Seule différence tant que ses cours restent dans les pages de matières
-// (espaceMigre: false dans classes-nav.js) : sa carte affiche la liste des matières.
+// Un bloc par niveau (Licence 1, Licence 2...), avec ses filières, puis un bloc pour les
+// anciennes promotions. La liste vient de classes-nav.js (window.GLClasse.groupes) et le clic
+// fait la même chose que dans le menu Classes (window.GLClasses.ouvrirEntree).
+// La dernière classe ouverte est notée sur cet appareil : « Ton dernier choix ».
 //
 // Les éléments HTML sont créés avec createElement() et textContent.
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
 
     const conteneur = document.querySelector("#cartesClasses");
+    if (!conteneur || !window.GLClasse) return;
 
-    if (!conteneur) return;
+    const CLE_CHOIX = "niveauGL";
 
+    const lireChoix = () => {
+        try { return localStorage.getItem(CLE_CHOIX); }
+        catch (_) { return null; }            // stockage bloqué : pas de « dernier choix »
+    };
+    const retenirChoix = (valeur) => {
+        try { localStorage.setItem(CLE_CHOIX, valeur); }
+        catch (_) { /* pas grave : le choix ne sera pas noté */ }
+    };
 
-    // ====================================================
-    // OUTILS DE CRÉATION DES ÉLÉMENTS
-    // ====================================================
-
-    const creer = (balise, classe, texte) => {
-
+    const creer = (balise, classe, ...contenu) => {
         const element = document.createElement(balise);
-
-        if (classe) {
-            element.className = classe;
-        }
-
-        if (texte !== undefined) {
-            element.textContent = texte;
-        }
-
+        if (classe) element.className = classe;
+        element.append(...contenu);
         return element;
     };
+    const annee = (config) => config.annee.replace("-", "–");
 
-    const creerIcone = (nom) => {
+    // Une filière : un bouton qui ouvre la classe
+    const creerFiliere = (config) => {
+        const choix = config.cleMemoire || config.court;
+        const gratuit = !config.espaceMigre;
 
-        const icone = document.createElement("i");
+        // Dans les anciennes promotions, le niveau et l'année ne sont pas dans le titre du bloc
+        const nom = creer("strong", "", config.archive ? config.libelle : config.filiere);
+        const texte = creer("span", "filiere-texte", nom);
+        if (config.archive) texte.append(creer("span", "filiere-detail", gratuit ? `${annee(config)}, gratuit` : annee(config)));
+        if (choix === lireChoix()) texte.append(creer("span", "filiere-detail", "Ton dernier choix"));
 
-        icone.className = `fa-solid ${nom || "fa-book-open"}`;
-        icone.setAttribute("aria-hidden", "true");
+        const fleche = creer("i", "fa-solid fa-arrow-right");
+        fleche.setAttribute("aria-hidden", "true");
 
-        return icone;
-    };
-
-    // Extrait l'année académique depuis le slug.
-    // Exemple : l2-gl-2026-2027 → 2026–2027
-    const anneeDepuisSlug = (slug) => {
-
-        const correspondance = String(slug || "")
-            .match(/(20\d{2})-(20\d{2})$/);
-
-        return correspondance
-            ? `${correspondance[1]}–${correspondance[2]}`
-            : "Promotion en cours";
-    };
-
-    // Année affichée sur la carte : celle de la configuration ("2026-2027" devient "2026–2027").
-    const anneeAffichee = (config) =>
-        config.annee
-            ? String(config.annee).replace("-", "–")
-            : anneeDepuisSlug(config.slug);
-
-    // ====================================================
-    // CARTE D'UNE CLASSE (active ou archive)
-    // ====================================================
-
-    const creerCarte = (config) => {
-
-        const estArchive = config.archive === true;
-
-        // Archive dont les cours sont encore dans les pages de matières
-        // (espaceMigre: false) : on affiche en plus la liste des matières.
-        const coursDansLesMatieres = config.espaceMigre === false;
-
-        const carte = creer(
-            "article",
-            estArchive ? "carte-niveau carte-archive" : "carte-niveau"
-        );
-
-        // niveau.js se sert de data-niveau pour mémoriser « Ton dernier choix ».
-        carte.dataset.niveau = config.cleMemoire || config.court || config.slug;
-        carte.dataset.type = estArchive ? "archive" : "classe";
-        carte.dataset.slug = config.slug;
-
-
-        if (estArchive) {
-
-            // Badge de l'ancienne promotion.
-            carte.append(
-                creer("span", "badge-archive", coursDansLesMatieres ? "Ancienne promotion · Gratuit" : "Ancienne promotion")
-            );
-
-        } else {
-
-            // Badge du dernier espace consulté.
-            const badge = creer("span", "badge-dernier-choix");
-
-            badge.hidden = true;
-
-            badge.append(
-                creerIcone("fa-clock-rotate-left"),
-                document.createTextNode("Ton dernier choix")
-            );
-
-            carte.append(badge);
-        }
-
-
-        // Année académique et nom de la classe.
-        carte.append(
-            creer("p", "etiquette-promotion", anneeAffichee(config))
-        );
-
-        carte.append(
-            creer("h3", "", config.libelle || "Espace de classe")
-        );
-
-
-        // Contenu de la carte.
-        const contenu = creer("div", "contenu-niveau");
-
-        contenu.append(
-            creer(
-                "p",
-                "description-espace-classe",
-                coursDansLesMatieres
-                    ? "Les cours de l'ancienne promotion, ouverts à tout compte connecté."
-                    : estArchive
-                    ? "Les cours de l'ancienne promotion, pour ses étudiants."
-                    : "Cours, TD et emploi du temps. L'accès se fait sur demande."
-            )
-        );
-
-
-        if (coursDansLesMatieres) {
-
-            // Même liste que le menu Classes : une seule source, classes-nav.js.
-            const matieres = window.GLClasses ? window.GLClasses.matieresArchive() : [];
-
-            if (matieres.length > 0) {
-
-                const liste = creer("ul", "liens-matieres-l1");
-
-                liste.setAttribute(
-                    "aria-label",
-                    `Matières de ${config.libelle} ${anneeAffichee(config)}`
-                );
-
-                matieres.forEach((source) => {
-
-                    const item = document.createElement("li");
-
-                    const lien = creer(
-                        "a",
-                        "",
-                        source.nom
-                    );
-
-                    lien.href = source.page;
-
-                    item.append(lien);
-                    liste.append(item);
-                });
-
-                contenu.append(liste);
-            }
-
-        }
-
-        carte.append(contenu);
-
-
-        // Bouton d'accès : même texte et même comportement pour toutes les classes.
-        const bouton = creer(
-            "button",
-            "bouton-gl bouton-niveau",
-            estArchive ? "Voir les cours" : `Ouvrir ${config.court.startsWith("M") ? "le" : "la"} ${config.court}`
-        );
-
+        const bouton = creer("button", "bouton-filiere", texte, fleche);
         bouton.type = "button";
-
+        bouton.dataset.slug = config.slug;
         bouton.addEventListener("click", (evenement) => {
-
-            if (
-                window.GLClasses &&
-                typeof window.GLClasses.ouvrirEntree === "function"
-            ) {
-                window.GLClasses.ouvrirEntree(config, evenement);
-
-            } else if (coursDansLesMatieres) {
-
-                // Repli : la page des matières.
-                window.location.href = "l1-2025-2026.html";
-
-            } else {
-
-                window.location.href =
-                    window.GLClasse.url("acces-l2.html", config.slug);
-            }
+            retenirChoix(choix);
+            window.GLClasses.ouvrirEntree(config, evenement);
         });
 
-        carte.append(bouton);
+        const ligne = creer("li", "", bouton);
 
-        return carte;
+        // L1 2025-2026 : ses cours sont dans les pages de matières, on y va directement
+        if (gratuit) {
+            const matieres = creer("ul", "liens-matieres-l1", ...window.GLClasses.matieresArchive().map((m) => {
+                const lien = creer("a", "", m.nom);
+                lien.href = m.page;
+                return creer("li", "", lien);
+            }));
+            matieres.setAttribute("aria-label", `Matières de ${config.libelle} ${annee(config)}`);
+            ligne.append(matieres);
+        }
+        return ligne;
     };
 
+    const creerNiveau = (groupe) => creer("article", "carte-niveau",
+        creer("h3", "", groupe.titre),
+        creer("p", "etiquette-promotion", !groupe.archive ? annee(groupe)
+            : groupe.classes.some((c) => c.espaceMigre) ? "Ouvertes à leurs étudiants" : "Ouvertes à tout compte connecté"),
+        creer("ul", "filieres", ...groupe.classes.map(creerFiliere)));
 
-    // ====================================================
-    // CHARGEMENT DES CLASSES
-    // ====================================================
-
-    // Année en cours puis archives : classes-nav.js donne la liste déjà dans l'ordre.
-    // Elle est refaite si la base annonce d'autres classes (nouvelle année).
-    const afficherClasses = () => {
-        const classes = window.GLClasse ? window.GLClasse.toutesAvecArchives : [];
-        conteneur.replaceChildren(...(classes.length
-            ? classes.map(creerCarte)
-            : [creer("p", "message-chargement", "Les espaces de classe ne sont pas disponibles pour le moment. Réessaie ultérieurement.")]));
-    };
+    const afficherClasses = () => conteneur.replaceChildren(...window.GLClasse.groupes.map(creerNiveau));
 
     afficherClasses();
-    document.addEventListener("gl:classes", afficherClasses);
-
+    document.addEventListener("gl:classes", afficherClasses);      // la base annonce d'autres classes
 });
