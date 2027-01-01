@@ -7,9 +7,8 @@
 // 3. Les liens, textes et fonctionnalités sont adaptés selon
 //    la classe sélectionnée.
 //
-// Les classes viennent de la table Supabase "classes" : une nouvelle année (bouton
-// « Nouvelle année scolaire » de l'admin) apparaît toute seule. Pour un nouveau niveau
-// ou une autre filière, ajouter une entrée dans NIVEAUX.
+// Les classes viennent de la table Supabase "classes" : celles que l'admin crée
+// (« Nouvelle année scolaire », « Ajouter une classe ») apparaissent toutes seules.
 //
 // IMPORTANT :
 // La véritable protection des données est assurée par les
@@ -48,34 +47,35 @@
     // CONFIGURATION DES CLASSES
     // ====================================================
 
-    // Une classe = un niveau + une année : « l1-gl-2026-2027 ». Un clic passe par ouvrirClasse()
-    // (connexion si besoin, puis page d'accès ou espace de la classe).
+    // Une classe = un niveau, une filière et une année : « l1-gl-2026-2027 ». Un clic passe par
+    // ouvrirClasse() (connexion si besoin, puis page d'accès ou espace de la classe).
     //
+    //  - niveau      : niveau et filière, sans l'année (« l1-gl ») ;
+    //  - filiere     : son nom, lu en base ;
+    //  - court       : « L1 », ou « L1 RT » pour une autre filière que le Génie Logiciel ;
     //  - annee       : année académique affichée ;
-    //  - archive     : true dès qu'une année plus récente existe pour ce niveau ;
+    //  - archive     : true dès qu'une année plus récente existe ;
     //  - espaceMigre : true = la classe a son propre espace (acces-l2.html, espace-l2.html...).
     //                  false = ses cours sont dans les pages de matières (L1 2025-2026 seulement).
 
     const NIVEAUX = {
-        "l1-gl": {
-            libelle: "L1 Génie Logiciel",
-            court: "L1",
-            long: "Licence 1",
-            icone: "fa-book-open",
-            pageAdmin: "admin-l1.html"       // page d'administration (lien « Administration »)
-        },
-        "l2-gl": {
-            libelle: "L2 Génie Logiciel",
-            court: "L2",
-            long: "Licence 2",
-            icone: "fa-graduation-cap",
-            pageAdmin: "admin-l2.html"
-        }
+        l1: { long: "Licence 1", icone: "fa-book-open" },
+        l2: { long: "Licence 2", icone: "fa-graduation-cap" },
+        l3: { long: "Licence 3", icone: "fa-graduation-cap" },
+        m1: { long: "Master 1", icone: "fa-user-graduate" },
+        m2: { long: "Master 2", icone: "fa-user-graduate" }
     };
+
+    // Page d'administration : admin-l1.html et admin-l2.html pour le Génie Logiciel,
+    // admin-l3-gl-2026-2027.html pour les autres (« rewrites » de vercel.json)
+    const pageAdmin = (config) => /^l[12]-gl$/.test(config.niveau)
+        ? `admin-${config.niveau.slice(0, 2)}.html?classe=${config.slug}`
+        : `admin-${config.slug}.html`;
 
     const ARCHIVE_2025 = {
         slug: "l1-gl-2025-2026",
         niveau: "l1-gl",
+        filiere: "Génie Logiciel",
         libelle: "L1 Génie Logiciel",
         court: "L1",
         long: "Licence 1",
@@ -91,48 +91,58 @@
     const SLUGS_DE_DEPART = ["l1-gl-2026-2027", "l2-gl-2026-2027"];
     const CLE_CLASSES = "glhubClasses";
 
-    // null si le nom n'est pas celui d'une classe connue (niveau + année)
-    const lireSlug = (slug) => {
-        const m = /^(.+)-(\d{4}-\d{4})$/.exec(slug || "");
-        if (!m || !Object.prototype.hasOwnProperty.call(NIVEAUX, m[1])) return null;
+    // ligne : { slug, nom } de la base, ou le slug seul (le nom de la filière manque alors,
+    // et son sigle le remplace). null si ce n'est pas celui d'une classe.
+    const lireClasse = (ligne) => {
+        const { slug, nom } = typeof ligne === "string" ? { slug: ligne } : ligne || {};
+        const m = /^(l[1-3]|m[12])-([a-z]{2,8})-(\d{4}-\d{4})$/.exec(slug || "");
+        if (!m) return null;
+        const sigle = m[2].toUpperCase();
+        const filiere = nom ? nom.replace(/^(Licence|Master) \d /, "") : sigle === "GL" ? "Génie Logiciel" : sigle;
         return {
             slug: slug,
-            niveau: m[1],
+            niveau: `${m[1]}-${m[2]}`,
+            filiere: filiere,
+            libelle: `${m[1].toUpperCase()} ${filiere}`,
+            court: m[1].toUpperCase() + (sigle === "GL" ? "" : ` ${sigle}`),
             ...NIVEAUX[m[1]],
-            annee: m[2],
+            annee: m[3],
             archive: false,
             espaceMigre: true,
             gestionParResponsable: true
         };
     };
 
-    // Les classes de l'année en cours d'abord, puis les archives, la plus récente en premier
-    const construireClasses = (slugs) => {
-        const rang = Object.keys(NIVEAUX);
-        const classes = slugs.filter((s) => s !== ARCHIVE_2025.slug).map(lireSlug).filter(Boolean);
+    // L'année en cours d'abord, puis les archives, la plus récente en premier ;
+    // dans une année, le Génie Logiciel puis les autres filières, du premier au dernier niveau.
+    const construireClasses = (lignes) => {
+        const classes = lignes.map(lireClasse).filter((c) => c && c.slug !== ARCHIVE_2025.slug);
         classes.forEach((c) => {
-            c.archive = classes.some((autre) => autre.niveau === c.niveau && autre.annee > c.annee);
+            c.archive = classes.some((autre) => autre.annee > c.annee);
             if (c.archive) {
                 c.icone = "fa-box-archive";
                 c.cleMemoire = c.slug;
             }
         });
+        const autreFiliere = (c) => !c.niveau.endsWith("-gl");
         return classes.concat(ARCHIVE_2025).sort((a, b) =>
-            a.archive - b.archive || b.annee.localeCompare(a.annee) || rang.indexOf(a.niveau) - rang.indexOf(b.niveau));
+            a.archive - b.archive || b.annee.localeCompare(a.annee) || autreFiliere(a) - autreFiliere(b)
+            || a.filiere.localeCompare(b.filiere) || a.niveau.localeCompare(b.niveau));
     };
 
-    const lireSlugsRetenus = () => {
+    const lireClassesRetenues = () => {
         try {
-            const slugs = JSON.parse(localStorage.getItem(CLE_CLASSES));
-            return Array.isArray(slugs) && slugs.some(lireSlug) ? slugs : SLUGS_DE_DEPART;
+            const lignes = JSON.parse(localStorage.getItem(CLE_CLASSES));
+            return Array.isArray(lignes) && lignes.some(lireClasse) ? lignes : SLUGS_DE_DEPART;
         } catch (_) {
             return SLUGS_DE_DEPART;            // stockage bloqué ou illisible
         }
     };
 
-    let CLASSES = construireClasses(lireSlugsRetenus());
+    let CLASSES = construireClasses(lireClassesRetenues());
 
-    const classeEnCours = (niveau) => CLASSES.find((c) => c.niveau === niveau && !c.archive);
+    // La plus récente de ce niveau
+    const classeEnCours = (niveau) => CLASSES.find((c) => c.niveau === niveau) || CLASSES[0];
 
 
     // ====================================================
@@ -169,19 +179,19 @@
     };
 
     const slugDemande =
-        (/-(l\d-[a-z]+-\d{4}-\d{4})\.html$/.exec(nomFichier) || [])[1] ||
+        (/-([lm]\d-[a-z]+-\d{4}-\d{4})\.html$/.exec(nomFichier) || [])[1] ||
         new URLSearchParams(window.location.search).get("classe") ||
         slugRetour;
 
     // Sans classe dans l'adresse : sa propre classe de L2 si on la connaît, sinon celle de l'année en cours
-    const maClasse = lireSlug(lireMaClasse());
+    const maClasse = lireClasse(lireMaClasse());
 
     const configCourante =
         CLASSES.find(c => c.slug === slugDemande) ||
-        lireSlug(slugDemande) ||               // classe toute neuve, pas encore retenue sur cet appareil
+        lireClasse(slugDemande) ||               // classe toute neuve, pas encore retenue sur cet appareil
         (maClasse && maClasse.niveau === NIVEAU_PAR_DEFAUT ? maClasse : classeEnCours(NIVEAU_PAR_DEFAUT));
 
-    // Les pages sont écrites pour la L2 : rien à adapter pour ce niveau, quelle que soit l'année
+    // Les pages sont écrites pour la L2 Génie Logiciel : rien à adapter pour ce niveau, quelle que soit l'année
     const parDefaut =
         configCourante.niveau === NIVEAU_PAR_DEFAUT;
 
@@ -230,14 +240,15 @@
     };
 
     // La base a répondu : on garde la liste, et on prévient les pages qui l'affichent si elle a changé.
-    const actualiserClasses = (slugs) => {
-        if (!slugs.some(lireSlug)) return;
-        const avant = CLASSES.map((c) => c.slug).join();
-        CLASSES = construireClasses(slugs);
+    const actualiserClasses = (lignes) => {
+        if (!lignes.some(lireClasse)) return;
+        const resume = () => CLASSES.map((c) => c.slug + c.libelle).join();
+        const avant = resume();
+        CLASSES = construireClasses(lignes);
         try {
-            localStorage.setItem(CLE_CLASSES, JSON.stringify(slugs));
+            localStorage.setItem(CLE_CLASSES, JSON.stringify(lignes.map(({ slug, nom }) => ({ slug, nom }))));
         } catch (_) { /* pas grave : la base sera relue à la prochaine page */ }
-        if (CLASSES.map((c) => c.slug).join() !== avant) {
+        if (resume() !== avant) {
             document.dispatchEvent(new CustomEvent("gl:classes"));
         }
     };
@@ -250,11 +261,11 @@
         const [membre, admin, classes] = await Promise.all([
             supabaseClient.from("membres_classe").select("classe_id, role").eq("user_id", idUtilisateur),
             supabaseClient.from("admins").select("user_id").eq("user_id", idUtilisateur).maybeSingle(),
-            supabaseClient.from("classes").select("id, slug")
+            supabaseClient.from("classes").select("id, slug, nom")
         ]);
         const erreur = membre.error || admin.error || classes.error;
         if (erreur) throw erreur;
-        actualiserClasses(classes.data.map((c) => c.slug));
+        actualiserClasses(classes.data);
 
         const roles = new Map(membre.data.map((m) => [m.classe_id, m.role]));
         const possibles = CLASSES
@@ -623,9 +634,9 @@
     construireMenus();
     document.addEventListener("gl:classes", construireMenus);
 
-    supabaseClient.from("classes").select("slug").then(({ data, error }) => {
+    supabaseClient.from("classes").select("slug, nom").then(({ data, error }) => {
         if (error) console.warn("[GL HUB] Classes : lecture de la table impossible.", error);
-        else actualiserClasses(data.map((ligne) => ligne.slug));
+        else actualiserClasses(data);
     });
 
 
@@ -897,7 +908,7 @@
 
                 lien.setAttribute(
                     "href",
-                    `${configCourante.pageAdmin}?classe=${configCourante.slug}`
+                    pageAdmin(configCourante)
                 );
             }
         });
@@ -915,11 +926,20 @@
         }
 
 
+        // « L2 RT » contient déjà « L2 » : un texte adapté ne doit pas l'être une seconde fois
+        const suite = [configCourante.filiere, configCourante.court.slice(3)].filter(Boolean)
+            .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+        const l2 = configCourante.court.startsWith("L2")
+            ? new RegExp(`\\bL2\\b(?! (?:${suite}))`, "g")
+            : /\bL2\b/g;
+
         const remplacer = (texte) => {
 
             let resultat = texte
 
-                .replace(/\bL2\b/g, configCourante.court)
+                .replace(/\bL2 Génie Logiciel/g, () => configCourante.libelle)
+
+                .replace(l2, configCourante.court)
 
                 .replace(
                     /Licence 2/g,

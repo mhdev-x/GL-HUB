@@ -10,16 +10,22 @@
 // ========================================================
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // Le niveau vient de la page (<body data-niveau="l1-gl">) et l'année de l'adresse
-    // (admin-l1.html?classe=l1-gl-2026-2027) ; sans elle, c'est la classe la plus récente.
+    // La classe vient de l'adresse : admin-l3-gl-2026-2027.html (servie par admin-l2.html, voir
+    // vercel.json) ou admin-l1.html?classe=l1-gl-2026-2027. Sinon, la plus récente du niveau de
+    // la page (<body data-niveau="l1-gl">).
     // La vraie protection reste en base : l'accès admin est vérifié côté serveur (RLS).
-    let NIVEAU = document.body.dataset.niveau;
-    let COURT = NIVEAU.slice(0, 2).toUpperCase();   // "L1" ou "L2" : utilisé dans les textes
+    let SLUG_DEMANDE = (/admin-([lm]\d-[a-z]+-\d{4}-\d{4})\.html$/.exec(window.location.pathname) || [])[1]
+        || new URLSearchParams(window.location.search).get("classe");
+    let [, NIVEAU_DEMANDE] = /^([lm]\d-[a-z]+)-\d{4}-\d{4}$/.exec(SLUG_DEMANDE || "") || [];
+    let NIVEAU = NIVEAU_DEMANDE || document.body.dataset.niveau;
+    let COURT = NIVEAU.replace(/-gl$/, "").replace("-", " ").toUpperCase();   // "L1", "L2", "L1 RT" : utilisé dans les textes
 
     // Les textes écrits en dur dans la page parlent de la L2 : on les adapte à la classe affichée.
     let adapterTextesDeLaPage = () => {
         if (COURT === "L2") return;
-        document.title = document.title.replace(/\bL2\b/g, COURT);
+        document.title = document.title.replace(/\bL[12]\b/g, COURT);
+        document.querySelector(".tete-tableau h1").textContent = `Classe ${COURT}`;
+        document.querySelector(".onglets-tableau").setAttribute("aria-label", `Gestion de la classe ${COURT}`);
         document.querySelectorAll(".panneau-tableau h2").forEach(element => {
             element.childNodes.forEach(noeud => {
                 if (noeud.nodeType === Node.TEXT_NODE) {
@@ -621,24 +627,36 @@ document.addEventListener("DOMContentLoaded", async () => {
         return carte;
     };
 
+    // ---------- Supprimer une classe vide ----------
+    let boutonSupprimerClasse = document.querySelector("#boutonSupprimerClasse");
+    boutonSupprimerClasse.addEventListener("click", async () => {
+        if (!confirm(`Supprimer la classe ${COURT} et ses matières ?\nElle est vide : aucun étudiant ni document n'est perdu.`)) return;
+        boutonSupprimerClasse.disabled = true;
+        let { error } = await supabaseClient.rpc("supprimer_classe", { p_slug: classeL2.slug });
+        if (!error) return window.location.replace("admin.html");
+        console.error("Suppression de la classe :", error);
+        boutonSupprimerClasse.disabled = false;
+        afficherMessage(error.code === "P0001" ? `${error.message}.` : "La classe n'a pas pu être supprimée. Réessaie plus tard.", "erreur");
+    });
+
     // ---------- Chargement des données ----------
     let chargerTout = async () => {
         try {
             if (!classeL2) {
-                let { data: classes, error: erreurClasse } = await supabaseClient.from("classes").select("id, slug");
+                let { data: classes, error: erreurClasse } = await supabaseClient.from("classes").select("id, slug, nom");
                 if (erreurClasse) throw erreurClasse;
                 let duNiveau = classes.filter(c => c.slug.startsWith(`${NIVEAU}-`)).sort((a, b) => b.slug.localeCompare(a.slug));
-                let demandee = new URLSearchParams(window.location.search).get("classe");
-                let classe = duNiveau.find(c => c.slug === demandee) || duNiveau[0];
+                let classe = duNiveau.find(c => c.slug === SLUG_DEMANDE) || duNiveau[0];
                 if (!classe) {
-                    listeDemandes.replaceChildren(messageVide(`La classe ${COURT} est introuvable : vérifie qu'elle existe dans la table classes.`));
+                    listeDemandes.replaceChildren(messageVide(`La classe ${COURT} est introuvable. Retrouve tes classes dans le tableau de bord.`));
                     [listeDepots, listeMatieresL2, listeMembres, listePublieesL2, listeHistoriqueL2]
                         .forEach(zone => zone.replaceChildren(messageVide("—")));
                     return;
                 }
                 classeL2 = classe;
-                let annee = classe.slug.slice(-9).replace("-", "–");
-                document.querySelector("#anneeClasse").textContent = `Génie Logiciel, ${annee}${classe === duNiveau[0] ? "" : " (archive)"}`;
+                let { filiere, annee } = window.GLTableau.lireClasse(classe);
+                let derniereAnnee = classes.map(c => c.slug.slice(-9)).sort().at(-1);
+                document.querySelector("#anneeClasse").textContent = `${filiere}, ${annee.replace("-", "–")}${annee === derniereAnnee ? "" : " (archive)"}`;
                 document.querySelector("#lienAnnoncer").href = `annoncer-${classe.slug}.html`;
                 document.querySelector("#lienEspace").href = `espace-${classe.slug}.html`;
             }
@@ -704,6 +722,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             ressourcesPubliees.forEach(d => { documentsParMatiere[d.matiere_id] = (documentsParMatiere[d.matiere_id] || 0) + 1; });
             let plusGrandNombre = Math.max(1, ...Object.values(documentsParMatiere));
 
+            // Classe vide : elle peut être supprimée (la base vérifie aussi les séances et les annonces)
+            boutonSupprimerClasse.hidden = Boolean(membres.length || demandes.length || depots.length);
+
             // Chiffres clés
             let ecrire = (id, texte) => { document.querySelector(id).textContent = texte; };
             let accorder = (nombre, mot) => `${nombre} ${mot}${nombre > 1 ? "s" : ""}`;
@@ -719,7 +740,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             ecrire("#statDocumentsL2", ressourcesPubliees.length);
             ecrire("#detailDocumentsL2", ressourcesPubliees.length === 0 ? "Aucun pour le moment" : `Dernier le ${new Date(ressourcesPubliees[0].cree_le).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}`);
             ecrire("#statMatieresL2", matieres.length);
-            ecrire("#detailMatieresL2", sansDocument === 0 ? "Toutes ont un document" : `${sansDocument} sans document`);
+            ecrire("#detailMatieresL2", matieres.length === 0 ? "À ajouter" : sansDocument === 0 ? "Toutes ont un document" : `${sansDocument} sans document`);
             window.GLTableau.compter("a-traiter", aTraiter);
             blocDepots.hidden = depotsAValider.length === 0;   // anciens dépôts seulement : souvent vide
 

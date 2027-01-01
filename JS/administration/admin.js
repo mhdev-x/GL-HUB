@@ -7,11 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let boutonDeconnexionAdmin = document.querySelector("#boutonDeconnexionAdmin");
     let badgeMessagesAdmin = document.querySelector("#badgeMessagesAdmin");
 
-    // Page d'administration de chaque niveau ; les classes et leurs années viennent de la base
-    const NIVEAUX = {
-        "l1-gl": { nom: "L1 Génie Logiciel", page: "admin-l1.html" },
-        "l2-gl": { nom: "L2 Génie Logiciel", page: "admin-l2.html" }
-    };
     const NB_SEMAINES = 8;
 
     // ---------- Petits outils (textContent : aucun texte reçu n'est lu comme du HTML) ----------
@@ -75,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ---------- Classes : membres, demandes et dépôts en attente ----------
     let chargerClasses = async () => {
         let [classes, membres, demandes, depots] = await Promise.all([
-            supabaseClient.from("classes").select("id, slug"),
+            supabaseClient.from("classes").select("id, slug, nom"),
             supabaseClient.from("membres_classe").select("classe_id"),
             supabaseClient.from("demandes_acces").select("classe_id").eq("statut", "en_attente"),
             supabaseClient.from("depots").select("classe_id").eq("statut", "en_attente")
@@ -89,9 +84,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // L'année en cours en premier, puis les archives
         let lignes = classes.data
-            .map(c => ({ id: c.id, slug: c.slug, annee: c.slug.slice(-9), ...NIVEAUX[c.slug.slice(0, -10)] }))
-            .filter(c => c.page)
-            .sort((a, b) => b.annee.localeCompare(a.annee) || a.slug.localeCompare(b.slug));
+            .map(c => ({ id: c.id, ...window.GLTableau.lireClasse(c) }))
+            .sort((a, b) => b.annee.localeCompare(a.annee) || (b.sigle === "gl") - (a.sigle === "gl")
+                || a.filiere.localeCompare(b.filiere) || a.niveau.localeCompare(b.niveau));
         let anneeEnCours = lignes.length ? lignes[0].annee : null;
 
         let totalDemandes = 0;
@@ -104,10 +99,10 @@ document.addEventListener("DOMContentLoaded", () => {
             totalDepots += nbDepots;
 
             let infos = creer("div");
-            infos.append(creer("strong", "", classe.nom), creer("span", "detail", `${classe.annee.replace("-", "–")}, ${accorder(combien(membres), "membre")}`));
+            infos.append(creer("strong", "", classe.libelle), creer("span", "detail", `${classe.annee.replace("-", "–")}, ${accorder(combien(membres), "membre")}`));
             let aFaire = nbDemandes + nbDepots;
             let lien = creer("a", "ligne-classe");
-            lien.href = `${classe.page}?classe=${classe.slug}`;
+            lien.href = classe.page;
             lien.append(infos, creer("span", `etat${aFaire ? " a-faire" : ""}`, aFaire ? `${aFaire} à traiter` : classe.annee === anneeEnCours ? "À jour" : "Archive"));
             return lien;
         }));
@@ -118,6 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
             : `${accorder(totalDemandes, "demande")}, ${accorder(totalDepots, "dépôt")}`);
 
         if (!anneeEnCours) return;
+        afficherFilieres(lignes);
         let recentes = lignes.filter(c => c.annee === anneeEnCours).map(c => c.id);
         let utilisee = [membres, demandes, depots].some(r => r.data.some(l => recentes.includes(l.classe_id)));
         afficherAnnee(anneeEnCours, !utilisee && lignes.some(c => c.annee !== anneeEnCours));
@@ -181,6 +177,56 @@ document.addEventListener("DOMContentLoaded", () => {
                 : `Année en cours : ${lisible(enCours)}. L'année ${lisible(suivante)} se prépare à partir du 1er juillet ${debut}.`),
             actions);
     };
+
+    // ---------- Ajouter une classe (fonction SQL ajouter_classe) ----------
+    let formClasse = document.querySelector("#formClasse");
+    let boutonFormClasse = document.querySelector("#boutonFormClasse");
+    let choixFiliere = document.querySelector("#filiereClasse");
+    let nouvelleFiliere = document.querySelector("#nouvelleFiliere");
+    let champNomFiliere = document.querySelector("#nomFiliere");
+    let champSigle = document.querySelector("#sigleFiliere");
+
+    let ouvrirFormClasse = (ouvert) => {
+        formClasse.hidden = !ouvert;
+        boutonFormClasse.setAttribute("aria-expanded", String(ouvert));
+    };
+    boutonFormClasse.addEventListener("click", () => ouvrirFormClasse(formClasse.hidden));
+    let montrerNouvelleFiliere = () => { nouvelleFiliere.hidden = choixFiliere.value !== ""; };
+    choixFiliere.addEventListener("change", montrerNouvelleFiliere);
+
+    // Les filières qui existent déjà, puis « Autre filière »
+    let afficherFilieres = (lignes) => {
+        let choix = choixFiliere.value;
+        let filieres = new Map(lignes.map(c => [c.sigle, c.filiere]));
+        choixFiliere.replaceChildren(...[...filieres].map(([sigle, nom]) => new Option(nom, sigle)), new Option("Autre filière…", ""));
+        if (filieres.has(choix)) choixFiliere.value = choix;
+        montrerNouvelleFiliere();
+    };
+
+    formClasse.addEventListener("submit", async (evenement) => {
+        evenement.preventDefault();
+        let existante = choixFiliere.value !== "";
+        let nom = existante ? choixFiliere.selectedOptions[0].textContent : champNomFiliere.value.trim();
+        let sigle = existante ? choixFiliere.value : champSigle.value.trim();
+        let niveau = document.querySelector("#niveauClasse");
+        if (nom.length < 3) return afficherMessageAnnee("Écris le nom de la filière.", "erreur");
+        if (!/^[a-z]{2,8}$/i.test(sigle)) return afficherMessageAnnee("Le sigle doit avoir entre 2 et 8 lettres, sans accent ni chiffre.", "erreur");
+        let libelle = `${niveau.selectedOptions[0].textContent} ${nom}`;
+        if (!confirm(`Créer la classe « ${libelle} » ?\nElle apparaîtra tout de suite dans le menu et sur l'accueil du site.`)) return;
+
+        let bouton = formClasse.querySelector("button");
+        bouton.disabled = true;
+        let { error } = await supabaseClient.rpc("ajouter_classe", { p_niveau: niveau.value, p_filiere: nom, p_sigle: sigle });
+        bouton.disabled = false;
+        if (error) {
+            console.error("Ajout d'une classe :", error);
+            return afficherMessageAnnee(error.code === "P0001" ? `${error.message}.` : "La classe n'a pas pu être créée. Réessaie plus tard.", "erreur");
+        }
+        formClasse.reset();
+        ouvrirFormClasse(false);
+        await chargerClasses();
+        afficherMessageAnnee(`« ${libelle} » est créée. Ouvre-la dans la liste pour ajouter ses matières.`, "succes");
+    });
 
     // ---------- Inscriptions par semaine (du lundi au dimanche) ----------
     let afficherInscriptions = (etudiants) => {

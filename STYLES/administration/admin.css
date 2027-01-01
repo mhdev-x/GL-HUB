@@ -56,7 +56,10 @@
 /* ---- Saisie ---- */
 .form-matiere { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .zone-refus { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.form-matiere input, .zone-refus input {
+.form-matiere[hidden], .nouvelle-filiere[hidden] { display: none; }
+.form-matiere label:not(.libelle-cache) { display: grid; flex: 1 1 100%; gap: 6px; font-weight: 600; }
+.nouvelle-filiere { display: grid; flex: 1 1 100%; gap: 10px; }
+.form-matiere input, .form-matiere select, .zone-refus input {
     flex: 1 1 220px;
     min-width: 0;
     min-height: 46px;
