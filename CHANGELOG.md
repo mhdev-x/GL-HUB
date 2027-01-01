@@ -79,6 +79,7 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 
 ### Corrigé
 
+- Pied de page : l'année suit la date toute seule (`theme.js`), au lieu de rester à 2026.
 - **Barre du bas sur téléphone** : elle garde une hauteur fixe pendant le défilement, dans Chrome sur Android (`safe-area-max-inset-bottom`) et dans Safari sur iPhone (marge fixe), côté étudiant et côté administration.
 - **Accessibilité de l'avatar** (audit axe-core) : le nom accessible du bouton commence par les initiales visibles (« MB, menu du compte de … »), et la pastille de messages non lus est posée à côté du bouton avec un libellé lisible par les lecteurs d'écran (« 3 messages non lus »).
 - **Contraste du badge « Ancienne promotion · Gratuit »** de la page d'accueil : le texte utilise maintenant `--color-text`, lisible en thème clair comme en thème sombre.
