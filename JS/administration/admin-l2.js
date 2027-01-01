@@ -60,6 +60,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let LIBELLES_CATEGORIE = { cours: "Cours", td: "TD", examen: "Examen", lien: "Lien", autre: "Autre" };
 
     let classeL2 = null;
+    let lectures = null;      // documents lus par l'assistant ; null : pas disponible
     let minuteurMessage = null;
 
     boutonDeconnexionAdmin.addEventListener("click", async () => {
@@ -456,6 +457,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         let actions = document.createElement("div");
         actions.className = "actions-paiement";
         actions.append(creerBoutonModifier(depot, titre), boutonSupprimer);
+        window.LectureAssistant.completer(depot, lectures, blocInfos, actions, "bouton-mini", afficherMessage);
 
         carte.append(blocInfos, actions);
         return carte;
@@ -649,7 +651,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 classeL2 = classe;
             }
 
-            let [reponseDemandes, reponseMembres, reponseDepots, reponseMatieres] = await Promise.all([
+            let [reponseDemandes, reponseMembres, reponseDepots, reponseMatieres, lus] = await Promise.all([
                 supabaseClient
                     .from("demandes_acces")
                     .select("id, user_id, nom_affiche, email, telephone_whatsapp, statut, motif_refus, cree_le, traite_le")
@@ -671,8 +673,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                     .select("id, nom, ordre")
                     .eq("classe_id", classeL2.id)
                     .order("ordre", { ascending: true })
-                    .order("nom", { ascending: true })
+                    .order("nom", { ascending: true }),
+                window.LectureAssistant.charger(classeL2.id)
             ]);
+            lectures = lus;
             if (reponseDemandes.error) throw reponseDemandes.error;
             if (reponseMembres.error) throw reponseMembres.error;
             if (reponseDepots.error) throw reponseDepots.error;

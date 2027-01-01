@@ -9,6 +9,7 @@
 //   1. on crée la ligne dans "depots" (avec le chemin prévu)
 //   2. on envoie le fichier dans le bucket privé "ressources-l2"
 //   3. si l'envoi échoue, on supprime la ligne : pas de dépôt fantôme
+//   4. l'assistant lit le document (lecture-assistant.js) ; un échec ici n'annule pas le dépôt
 //
 // La vraie protection est en base (RLS + triggers) : ici on ne fait
 // qu'afficher l'interface et vérifier les champs pour guider l'utilisateur.
@@ -47,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let utilisateurCourant = null;
     let classeL2 = null;
     let estAdmin = false;
+    let lectures = null;      // documents lus par l'assistant ; null : pas disponible
 
     let LIBELLES_CATEGORIE = { cours: "Cours", td: "TD", examen: "Examen", lien: "Lien", autre: "Autre" };
     let LIBELLES_STATUT = { en_attente: "En attente", publie: "Publié", refuse: "Refusé" };
@@ -175,17 +177,22 @@ document.addEventListener("DOMContentLoaded", () => {
         boutonSupprimer.addEventListener("click", () => supprimerDepot(depot, boutonSupprimer));
         actions.appendChild(boutonSupprimer);
 
+        window.LectureAssistant.completer(depot, lectures, infos, actions, "bouton-modifier-depot", notifier);
         carte.appendChild(actions);
         return carte;
     };
 
     let chargerMesDepots = async () => {
-        let { data: depots, error } = await supabaseClient
-            .from("depots")
-            .select("id, depose_par, titre, categorie, chemin_fichier, statut, motif_refus, cree_le, matieres_classe ( nom )")
-            .eq("classe_id", classeL2.id)
-            .order("cree_le", { ascending: false })
-            .limit(100);
+        let [{ data: depots, error }, lus] = await Promise.all([
+            supabaseClient
+                .from("depots")
+                .select("id, depose_par, titre, categorie, type_fichier, chemin_fichier, statut, motif_refus, cree_le, matieres_classe ( nom )")
+                .eq("classe_id", classeL2.id)
+                .order("cree_le", { ascending: false })
+                .limit(100),
+            window.LectureAssistant.charger(classeL2.id)
+        ]);
+        lectures = lus;
 
         if (error) {
             console.error("Erreur Supabase (ressources de la classe) :", error);
@@ -336,6 +343,12 @@ document.addEventListener("DOMContentLoaded", () => {
             mettreAJourChampsSelonCategorie();
             apercuYoutube.hidden = true;
             notifier("Ressource publiée : toute la classe peut la voir.");
+
+            // 4. Lecture par l'assistant
+            if (lectures) {
+                boutonEnvoyerDepot.textContent = "L'assistant lit le document...";
+                notifier(window.LectureAssistant.phrase(await window.LectureAssistant.importer({ ...donnees, id: depotCree.id }, fichier)));
+            }
             await chargerMesDepots();
 
         } catch (erreurReseau) {
