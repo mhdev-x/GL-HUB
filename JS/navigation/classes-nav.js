@@ -7,9 +7,9 @@
 // 3. Les liens, textes et fonctionnalités sont adaptés selon
 //    la classe sélectionnée.
 //
-// Pour ajouter une classe plus tard :
-// - ajouter une configuration dans CLASSES ;
-// - ajouter la classe correspondante dans Supabase.
+// Les classes viennent de la table Supabase "classes" : une nouvelle année (bouton
+// « Nouvelle année scolaire » de l'admin) apparaît toute seule. Pour un nouveau niveau
+// ou une autre filière, ajouter une entrée dans NIVEAUX.
 //
 // IMPORTANT :
 // La véritable protection des données est assurée par les
@@ -23,7 +23,7 @@
     // CONFIGURATION GÉNÉRALE
     // ====================================================
 
-    const SLUG_PAR_DEFAUT = "l2-gl-2026-2027";
+    const NIVEAU_PAR_DEFAUT = "l2-gl";         // espace-l2.html sans nom de classe
     const CLE_REPRISE = "glhubReprendreClasse";
 
     const PAGE_ACCES = "acces-l2.html";
@@ -48,70 +48,91 @@
     // CONFIGURATION DES CLASSES
     // ====================================================
 
-    // Chaque classe suit exactement la même logique dans la navigation :
-    // un clic passe par ouvrirClasse() (connexion si besoin, puis page d'accès
-    // ou espace de la classe).
+    // Une classe = un niveau + une année : « l1-gl-2026-2027 ». Un clic passe par ouvrirClasse()
+    // (connexion si besoin, puis page d'accès ou espace de la classe).
     //
-    //  - annee          : année académique affichée dans le menu ;
-    //  - archive        : true pour une ancienne année (rangée à part dans "Par niveau") ;
-    //  - espaceMigre    : true = la classe a son propre espace (acces-l2.html, espace-l2.html...).
-    //                     false = TEMPORAIRE : ses cours sont encore dans les pages de matières,
-    //                     le clic ouvre donc le panneau des matières (comme avant).
-    //                     Quand tu auras migré les anciennes ressources vers le système des
-    //                     classes, passe simplement espaceMigre à true.
-    //
-    // Pour ajouter une classe plus tard : une entrée ici + une ligne dans la table Supabase "classes".
-    // (La table donne ensuite l'année, l'étiquette "Gratuit" et l'ordre d'affichage.)
+    //  - annee       : année académique affichée ;
+    //  - archive     : true dès qu'une année plus récente existe pour ce niveau ;
+    //  - espaceMigre : true = la classe a son propre espace (acces-l2.html, espace-l2.html...).
+    //                  false = ses cours sont dans les pages de matières (L1 2025-2026 seulement).
 
-    const CLASSES = [
-        {
-            slug: "l1-gl-2026-2027",
+    const NIVEAUX = {
+        "l1-gl": {
             libelle: "L1 Génie Logiciel",
             court: "L1",
             long: "Licence 1",
             icone: "fa-book-open",
-            pageAdmin: "admin-l1.html",      // page d'administration de cette classe (lien « Administration »)
-            annee: "2026-2027",
-            archive: false,
-            espaceMigre: true,
-
-            emploiDuTemps: true,
-            gestionParResponsable: true
+            pageAdmin: "admin-l1.html"       // page d'administration (lien « Administration »)
         },
-
-        {
-            slug: "l2-gl-2026-2027",
+        "l2-gl": {
             libelle: "L2 Génie Logiciel",
             court: "L2",
             long: "Licence 2",
             icone: "fa-graduation-cap",
-            pageAdmin: "admin-l2.html",
-            annee: "2026-2027",
+            pageAdmin: "admin-l2.html"
+        }
+    };
+
+    const ARCHIVE_2025 = {
+        slug: "l1-gl-2025-2026",
+        niveau: "l1-gl",
+        libelle: "L1 Génie Logiciel",
+        court: "L1",
+        long: "Licence 1",
+        icone: "fa-box-archive",
+        annee: "2025-2026",
+        archive: true,
+        // Clé gardée par niveau.js pour mémoriser « ton dernier choix » sur la page d'accueil
+        cleMemoire: "archive-l1-2025-2026",
+        espaceMigre: false
+    };
+
+    // Liste de départ : la dernière lue sur cet appareil, sinon celle-ci. La base la met à jour.
+    const SLUGS_DE_DEPART = ["l1-gl-2026-2027", "l2-gl-2026-2027"];
+    const CLE_CLASSES = "glhubClasses";
+
+    // null si le nom n'est pas celui d'une classe connue (niveau + année)
+    const lireSlug = (slug) => {
+        const m = /^(.+)-(\d{4}-\d{4})$/.exec(slug || "");
+        if (!m || !Object.prototype.hasOwnProperty.call(NIVEAUX, m[1])) return null;
+        return {
+            slug: slug,
+            niveau: m[1],
+            ...NIVEAUX[m[1]],
+            annee: m[2],
             archive: false,
             espaceMigre: true,
-
-            emploiDuTemps: true,
             gestionParResponsable: true
-        },
+        };
+    };
 
-        {
-            slug: "l1-gl-2025-2026",
-            libelle: "L1 Génie Logiciel",
-            court: "L1",
-            long: "Licence 1",
-            icone: "fa-box-archive",
-            annee: "2025-2026",
-            archive: true,
+    // Les classes de l'année en cours d'abord, puis les archives, la plus récente en premier
+    const construireClasses = (slugs) => {
+        const rang = Object.keys(NIVEAUX);
+        const classes = slugs.filter((s) => s !== ARCHIVE_2025.slug).map(lireSlug).filter(Boolean);
+        classes.forEach((c) => {
+            c.archive = classes.some((autre) => autre.niveau === c.niveau && autre.annee > c.annee);
+            if (c.archive) {
+                c.icone = "fa-box-archive";
+                c.cleMemoire = c.slug;
+            }
+        });
+        return classes.concat(ARCHIVE_2025).sort((a, b) =>
+            a.archive - b.archive || b.annee.localeCompare(a.annee) || rang.indexOf(a.niveau) - rang.indexOf(b.niveau));
+    };
 
-            // Clé gardée par niveau.js pour mémoriser « ton dernier choix » sur la page d'accueil
-            // (même valeur qu'avant la refonte : les choix déjà mémorisés continuent de marcher).
-            cleMemoire: "archive-l1-2025-2026",
-            espaceMigre: false,          // TEMPORAIRE : voir le commentaire plus haut
-
-            emploiDuTemps: false,
-            gestionParResponsable: true
+    const lireSlugsRetenus = () => {
+        try {
+            const slugs = JSON.parse(localStorage.getItem(CLE_CLASSES));
+            return Array.isArray(slugs) && slugs.some(lireSlug) ? slugs : SLUGS_DE_DEPART;
+        } catch (_) {
+            return SLUGS_DE_DEPART;            // stockage bloqué ou illisible
         }
-    ];
+    };
+
+    let CLASSES = construireClasses(lireSlugsRetenus());
+
+    const classeEnCours = (niveau) => CLASSES.find((c) => c.niveau === niveau && !c.archive);
 
 
     // ====================================================
@@ -137,17 +158,32 @@
 
     const slugRetour = lireRetour();
 
+    const CLE_MA_CLASSE = "glhubMaClasse";
+
+    const lireMaClasse = () => {
+        try {
+            return localStorage.getItem(CLE_MA_CLASSE);
+        } catch (_) {
+            return null;                       // stockage bloqué
+        }
+    };
+
     const slugDemande =
-        (CLASSES.find(c => nomFichier.endsWith(`-${c.slug}.html`)) || {}).slug ||
+        (/-(l\d-[a-z]+-\d{4}-\d{4})\.html$/.exec(nomFichier) || [])[1] ||
         new URLSearchParams(window.location.search).get("classe") ||
         slugRetour;
 
+    // Sans classe dans l'adresse : sa propre classe de L2 si on la connaît, sinon celle de l'année en cours
+    const maClasse = lireSlug(lireMaClasse());
+
     const configCourante =
         CLASSES.find(c => c.slug === slugDemande) ||
-        CLASSES.find(c => c.slug === SLUG_PAR_DEFAUT);
+        lireSlug(slugDemande) ||               // classe toute neuve, pas encore retenue sur cet appareil
+        (maClasse && maClasse.niveau === NIVEAU_PAR_DEFAUT ? maClasse : classeEnCours(NIVEAU_PAR_DEFAUT));
 
+    // Les pages sont écrites pour la L2 : rien à adapter pour ce niveau, quelle que soit l'année
     const parDefaut =
-        configCourante.slug === SLUG_PAR_DEFAUT;
+        configCourante.niveau === NIVEAU_PAR_DEFAUT;
 
 
     // ====================================================
@@ -183,16 +219,6 @@
     // Les pages de classe la connaissent par leur adresse. Ailleurs (accueil, profil...),
     // on garde la dernière ouverte sur cet appareil, vérifiée avec ses vraies classes.
 
-    const CLE_MA_CLASSE = "glhubMaClasse";
-
-    const lireMaClasse = () => {
-        try {
-            return localStorage.getItem(CLE_MA_CLASSE);
-        } catch (_) {
-            return null;                       // stockage bloqué
-        }
-    };
-
     const retenirMaClasse = (slug) => {
         try {
             if (slug) localStorage.setItem(CLE_MA_CLASSE, slug);
@@ -203,8 +229,22 @@
         }
     };
 
-    // Les classes dont il est membre (toutes pour l'administrateur) ; s'il y en a plusieurs,
-    // la dernière ouverte. Donne { ...config, id, role } ou null s'il n'a pas de classe.
+    // La base a répondu : on garde la liste, et on prévient les pages qui l'affichent si elle a changé.
+    const actualiserClasses = (slugs) => {
+        if (!slugs.some(lireSlug)) return;
+        const avant = CLASSES.map((c) => c.slug).join();
+        CLASSES = construireClasses(slugs);
+        try {
+            localStorage.setItem(CLE_CLASSES, JSON.stringify(slugs));
+        } catch (_) { /* pas grave : la base sera relue à la prochaine page */ }
+        if (CLASSES.map((c) => c.slug).join() !== avant) {
+            document.dispatchEvent(new CustomEvent("gl:classes"));
+        }
+    };
+
+    // Les classes dont il est membre (toutes pour l'administrateur). S'il y en a plusieurs : celle
+    // de l'année en cours, la dernière ouverte en premier ; une archive seulement s'il n'a rien d'autre.
+    // Donne { ...config, id, role } ou null s'il n'a pas de classe.
     // La protection reste en base (RLS) : ici on choisit seulement quoi afficher.
     const trouverMaClasse = async (idUtilisateur, slugVoulu) => {
         const [membre, admin, classes] = await Promise.all([
@@ -214,10 +254,11 @@
         ]);
         const erreur = membre.error || admin.error || classes.error;
         if (erreur) throw erreur;
+        actualiserClasses(classes.data.map((c) => c.slug));
 
         const roles = new Map(membre.data.map((m) => [m.classe_id, m.role]));
         const possibles = CLASSES
-            .filter((config) => !config.archive)
+            .filter((config) => config.espaceMigre)
             .map((config) => ({ config, ligne: classes.data.find((c) => c.slug === config.slug) }))
             .filter(({ ligne }) => ligne && (admin.data || roles.has(ligne.id)));
 
@@ -226,10 +267,12 @@
             choisie = possibles.find(({ config }) => config.slug === slugVoulu);
         } else {
             const derniere = lireMaClasse();
-            choisie = possibles.find(({ config }) => config.slug === derniere)
-                || possibles.find(({ ligne }) => roles.has(ligne.id))
-                || possibles.find(({ config }) => config.slug === SLUG_PAR_DEFAUT)
-                || possibles[0];
+            const choisir = (liste) => liste.find(({ config }) => config.slug === derniere)
+                || liste.find(({ ligne }) => roles.has(ligne.id))
+                || liste.find(({ config }) => config.niveau === NIVEAU_PAR_DEFAUT)
+                || liste[0];
+            choisie = choisir(possibles.filter(({ config }) => !config.archive))
+                || choisir(possibles.filter(({ config }) => config.archive));
             retenirMaClasse(choisie ? choisie.config.slug : null);
         }
         if (!choisie) return null;
@@ -250,12 +293,9 @@
         parDefaut: parDefaut,
         url: url,
 
-        // "toutes" ne contient que les classes de l'année en cours : accueil.js s'en sert
-        // pour ses cartes et ajoute lui-même la carte de l'archive (pas de doublon).
-        toutes: CLASSES.filter(config => !config.archive),
-
-        // La liste complète, archives comprises.
-        toutesAvecArchives: CLASSES
+        // La liste complète : année en cours, puis archives. Elle peut changer quand la base
+        // répond : l'événement « gl:classes » le signale.
+        get toutesAvecArchives() { return CLASSES; }
 
     });
 
@@ -392,7 +432,7 @@
     window.GLClasses = Object.freeze({
 
         ouvrirL2: (evenement) =>
-            ouvrirClasse(SLUG_PAR_DEFAUT, evenement),
+            ouvrirClasse(classeEnCours(NIVEAU_PAR_DEFAUT).slug, evenement),
 
         ouvrirL1: ouvrirArchive,
 
@@ -449,19 +489,6 @@
         { nom: "Base de Données",        page: "basedeDonnees.html",   icone: "fa-solid fa-database" },
         { nom: "Algorithme",             page: "algo.html",            icone: "fa-solid fa-brain" }
     ];
-
-
-    // État affiché dans le menu. Au départ il vient de CLASSES (ci-dessus) ;
-    // si la table Supabase "classes" répond, on met à jour l'année, "Gratuit" et l'ordre.
-
-    const etatClasses = CLASSES.map((config, rang) => ({
-        config: config,
-        annee: config.annee,
-        // "Gratuit" ne concerne QUE l'archive (L1 2025-2026) : les classes de l'année en cours
-        // demandent d'être étudiant de la classe pour être acceptée par l'admin ou le responsable.
-        gratuit: config.archive === true,
-        ordre: rang
-    }));
 
 
     const fermerMenu = () => {
@@ -523,28 +550,28 @@
         creerTexte("span", "nav-gl-etiquette", "Gratuit");
 
     // Lien d'une classe : même construction partout.
-    const creerLienClasse = (entree) => {
+    const creerLienClasse = (config) => {
 
         const lien = document.createElement("a");
 
         // Le href sert au clic droit / ouverture dans un nouvel onglet.
-        lien.href = entree.config.espaceMigre === false
+        lien.href = config.espaceMigre === false
             ? PAGE_ARCHIVE
-            : url(PAGE_ACCES, entree.config.slug);
+            : url(PAGE_ACCES, config.slug);
 
         lien.addEventListener("click", (evenement) => {
 
             fermerMenu();
 
-            ouvrirEntree(entree.config, evenement);
+            ouvrirEntree(config, evenement);
         });
 
         // Mise en valeur de la classe dont on est en train de regarder la page.
         if (
-            entree.config.espaceMigre === false
+            config.espaceMigre === false
                 ? pageCourante() === PAGE_ARCHIVE
                 : PAGES_CLASSE.includes(pageCourante()) &&
-                  entree.config.slug === configCourante.slug
+                  config.slug === configCourante.slug
         ) {
             lien.setAttribute("aria-current", "page");
         }
@@ -555,10 +582,6 @@
 
     const construireMenus = () => {
 
-        const classesTriees = etatClasses
-            .slice()
-            .sort((a, b) => a.ordre - b.ordre);
-
         if (!sousMenu) {
             return;
         }
@@ -567,21 +590,22 @@
 
         const liste = document.createElement("ul");
 
-        classesTriees.forEach((entree) => {
+        CLASSES.forEach((config) => {
 
-            const lien = creerLienClasse(entree);
+            const lien = creerLienClasse(config);
 
             const texte = document.createElement("span");
             texte.className = "nav-gl-classe";
 
             texte.append(
-                creerTexte("span", "", entree.config.libelle),
-                creerTexte("span", "nav-gl-classe-annee", entree.annee)
+                creerTexte("span", "", config.libelle),
+                creerTexte("span", "nav-gl-classe-annee", config.annee)
             );
 
-            lien.append(creerIcone(entree.config.icone), texte);
+            lien.append(creerIcone(config.icone), texte);
 
-            if (entree.gratuit) {
+            // « Gratuit » : seulement la L1 2025-2026, ouverte à tout compte connecté
+            if (!config.espaceMigre) {
                 lien.appendChild(creerEtiquette());
             }
 
@@ -594,68 +618,15 @@
     };
 
 
-    // On construit tout de suite avec la configuration (le menu marche même sans réseau).
+    // On construit tout de suite (le menu marche même sans réseau), puis la base complète.
 
     construireMenus();
+    document.addEventListener("gl:classes", construireMenus);
 
-
-    // Puis on complète avec la table Supabase "classes".
-    // Si la lecture échoue (colonne absente, accès refusé...), le menu reste tel quel.
-
-    const chargerClassesDepuisBase = async () => {
-
-        if (typeof supabaseClient === "undefined") {
-            return;
-        }
-
-        try {
-
-            const { data, error } = await supabaseClient
-                .from("classes")
-                .select("slug, annee_academique, archive_gratuite, ordre");
-
-            if (error || !Array.isArray(data) || data.length === 0) {
-                return;
-            }
-
-            data.forEach((ligne) => {
-
-                const entree = etatClasses.find(
-                    (e) => e.config.slug === ligne.slug
-                );
-
-                // On ignore les classes inconnues du fichier : leurs pages ne sauraient pas s'adapter.
-                if (!entree) {
-                    return;
-                }
-
-                if (ligne.annee_academique) {
-
-                    // "2026/2027" s'affiche "2026-2027".
-                    entree.annee = String(ligne.annee_academique)
-                        .replace(/\//g, "-")
-                        .trim();
-                }
-
-                // Même si la base se trompe sur une classe de l'année en cours,
-                // l'étiquette "Gratuit" ne s'affiche que sur une archive.
-                entree.gratuit = entree.config.archive === true &&
-                    ligne.archive_gratuite === true;
-
-                if (typeof ligne.ordre === "number") {
-                    entree.ordre = ligne.ordre;
-                }
-            });
-
-            construireMenus();
-
-        } catch (erreur) {
-
-            console.warn("[GL HUB] Classes : lecture de la table impossible.", erreur);
-        }
-    };
-
-    chargerClassesDepuisBase();
+    supabaseClient.from("classes").select("slug").then(({ data, error }) => {
+        if (error) console.warn("[GL HUB] Classes : lecture de la table impossible.", error);
+        else actualiserClasses(data.map((ligne) => ligne.slug));
+    });
 
 
     // ----- Ouverture, fermeture et clavier de la liste -----
@@ -767,7 +738,7 @@
         // Vérifier que le slug existe toujours.
 
         if (!CLASSES.some(config => config.slug === slug)) {
-            slug = SLUG_PAR_DEFAUT;
+            slug = classeEnCours(NIVEAU_PAR_DEFAUT).slug;
         }
 
 
@@ -823,7 +794,7 @@
     if (PAGES_CLASSE.includes(page) && page !== PAGE_ACCES) {
         retenirMaClasse(configCourante.slug);
     } else {
-        retenirMaClasse(CLASSES.some((c) => c.slug === lireMaClasse()) ? lireMaClasse() : null);
+        retenirMaClasse(maClasse ? maClasse.slug : null);
 
         // Première visite sur cet appareil : on cherche sa classe une fois (l'accueil le fait déjà)
         supabaseClient.auth.onAuthStateChange((evenement, session) => {
@@ -920,14 +891,13 @@
                     url(href)
                 );
 
-            } else if (href === "admin-l2.html" && !parDefaut) {
+            } else if (href === "admin-l2.html") {
 
-                // Le lien « Administration » mène à la page d'administration de CETTE classe
-                // (pageAdmin dans CLASSES). Sans pageAdmin, on garde la page de gestion réduite.
+                // Le lien « Administration » mène à la page d'administration de CETTE classe.
 
                 lien.setAttribute(
                     "href",
-                    configCourante.pageAdmin || url(PAGE_GESTION)
+                    `${configCourante.pageAdmin}?classe=${configCourante.slug}`
                 );
             }
         });

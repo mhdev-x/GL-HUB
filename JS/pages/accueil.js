@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Badge de l'ancienne promotion.
             carte.append(
-                creer("span", "badge-archive", "Ancienne promotion · Gratuit")
+                creer("span", "badge-archive", coursDansLesMatieres ? "Ancienne promotion · Gratuit" : "Ancienne promotion")
             );
 
         } else {
@@ -128,8 +128,10 @@ document.addEventListener("DOMContentLoaded", () => {
             creer(
                 "p",
                 "description-espace-classe",
-                estArchive
+                coursDansLesMatieres
                     ? "Les cours de l'ancienne promotion, ouverts à tout compte connecté."
+                    : estArchive
+                    ? "Les cours de l'ancienne promotion, pour ses étudiants."
                     : "Cours, TD et emploi du temps. L'accès se fait sur demande."
             )
         );
@@ -212,42 +214,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // CHARGEMENT DES CLASSES
     // ====================================================
 
-    // La liste complète (archives comprises) ; à défaut, les classes de l'année en cours.
-    const toutes =
-        window.GLClasse &&
-        Array.isArray(window.GLClasse.toutesAvecArchives)
-            ? window.GLClasse.toutesAvecArchives
-            : (
-                window.GLClasse && Array.isArray(window.GLClasse.toutes)
-                    ? window.GLClasse.toutes
-                    : []
-            );
+    // Année en cours puis archives : classes-nav.js donne la liste déjà dans l'ordre.
+    // Elle est refaite si la base annonce d'autres classes (nouvelle année).
+    const afficherClasses = () => {
+        const classes = window.GLClasse ? window.GLClasse.toutesAvecArchives : [];
+        conteneur.replaceChildren(...(classes.length
+            ? classes.map(creerCarte)
+            : [creer("p", "message-chargement", "Les espaces de classe ne sont pas disponibles pour le moment. Réessaie ultérieurement.")]));
+    };
 
-    const classes = toutes.filter((config) => config && config.slug);
-
-    // Les classes de l'année en cours d'abord, les archives ensuite.
-    const classesActives = classes.filter((config) => !config.archive);
-    const classesArchives = classes.filter((config) => config.archive);
-
-
-    // Nettoyage du conteneur avant affichage.
-    conteneur.replaceChildren();
-
-    if (classes.length === 0) {
-
-        conteneur.append(
-            creer(
-                "p",
-                "message-chargement",
-                "Les espaces de classe ne sont pas disponibles pour le moment. Réessaie ultérieurement."
-            )
-        );
-
-    } else {
-
-        classesActives.concat(classesArchives).forEach((config) => {
-            conteneur.append(creerCarte(config));
-        });
-    }
+    afficherClasses();
+    document.addEventListener("gl:classes", afficherClasses);
 
 });
