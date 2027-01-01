@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-    
+
+    // ---------- Année du pied de page ----------
+    let annee = document.querySelector("[data-annee]");
+    if (annee) annee.textContent = new Date().getFullYear();
+
     // ---------- Gestion du Thème (Clair / Sombre) ----------
     let boutonTheme = document.querySelector("#themeToggle");
 
