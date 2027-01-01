@@ -3,7 +3,7 @@
 //
 // Réservé au responsable de classe (et à l'administrateur).
 // Une ressource est publiée tout de suite pour toute la classe : l'admin et le responsable
-// peuvent aussi corriger une erreur en supprimant la ressource.
+// peuvent aussi corriger son nom ou supprimer la ressource.
 //
 // Ordre d'un dépôt de fichier :
 //   1. on crée la ligne dans "depots" (avec le chemin prévu)
@@ -156,7 +156,16 @@ document.addEventListener("DOMContentLoaded", () => {
             actions.appendChild(boutonPublier);
         }
 
-        // Une erreur se corrige en supprimant la ressource, puis en la déposant à nouveau
+        // Faute de saisie : on corrige le nom. Mauvais fichier : on supprime, puis on dépose à nouveau
+        let boutonModifier = document.createElement("button");
+        boutonModifier.type = "button";
+        boutonModifier.className = "bouton-modifier-depot";
+        let iconeModifier = document.createElement("i");
+        iconeModifier.className = "fa-solid fa-pen";
+        boutonModifier.append(iconeModifier, "Modifier");
+        boutonModifier.addEventListener("click", () => window.L2Outils.modifierTitre(depot, titre, boutonModifier, notifier));
+        actions.appendChild(boutonModifier);
+
         let boutonSupprimer = document.createElement("button");
         boutonSupprimer.type = "button";
         boutonSupprimer.className = "bouton-supprimer-depot";

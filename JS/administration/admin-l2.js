@@ -359,6 +359,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         return bloc;
     };
 
+    let creerBoutonModifier = (depot, titre) => {
+        let bouton = creerBouton("bouton-mini", "fa-solid fa-pen", "Modifier", () => {
+            window.L2Outils.modifierTitre(depot, titre, bouton, afficherMessage);
+        });
+        return bouton;
+    };
+
     let creerEtiquetteCategorie = (categorie) => {
         let badge = document.createElement("span");
         badge.className = "badge-statut badge-role-etudiant";
@@ -422,7 +429,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             champMotif.focus();
         });
 
-        actions.append(boutonPublier, boutonRefuser);
+        actions.append(boutonPublier, creerBoutonModifier(depot, titre), boutonRefuser);
         carte.append(blocInfos, actions, zoneRefus);
         return carte;
     };
@@ -446,8 +453,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         let boutonSupprimer = creerBouton("bouton-mini bouton-mini-danger", "fa-solid fa-trash", "Supprimer", () => {
             supprimerRessource(depot, [boutonSupprimer]);
         });
+        let actions = document.createElement("div");
+        actions.className = "actions-paiement";
+        actions.append(creerBoutonModifier(depot, titre), boutonSupprimer);
 
-        carte.append(blocInfos, boutonSupprimer);
+        carte.append(blocInfos, actions);
         return carte;
     };
 
