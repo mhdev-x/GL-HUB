@@ -201,7 +201,7 @@ Chaque page publique ne garde que ces deux lignes à la place de l'ancien bloc `
 
 Les pages d'administration utilisent `<nav id="navAdmin" class="nav-adm-haut">` et `JS/navigation/admin-nav.js`.
 
-Chaque classe a sa page d'administration (`admin-l1.html`, `admin-l2.html`). Les deux pages sont identiques et partagent `JS/administration/admin-l2.js` : la classe vient de l'attribut `<body data-classe="...">`. Seules les classes listées dans `CLASSES_ADMIN` sont acceptées, et la vraie protection reste côté serveur (règles d'accès réservées à l'administrateur).
+Chaque classe a sa page d'administration : `admin-l1.html` et `admin-l2.html` pour le Génie Logiciel, `admin-l1-rt-2026-2027.html` pour les autres (servie par `admin-l2.html`). Toutes utilisent `JS/administration/admin-l2.js`, qui lit la classe dans l'adresse. La barre de l'administration (`admin-nav.js`) liste les classes par niveau puis par filière, depuis la base. La vraie protection reste côté serveur (règles d'accès réservées à l'administrateur).
 
 Deux règles à respecter :
 

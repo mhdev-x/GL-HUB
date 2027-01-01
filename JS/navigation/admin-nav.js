@@ -9,12 +9,13 @@
 //
 // Ce que le script fabrique :
 //  - ordinateur : une barre latérale à gauche (largeur fixe, repliable en icônes
-//    seules) avec Étudiants, Messages (pastille), Espace L2, puis, séparés en bas,
-//    « Retour au site » et « Se déconnecter » ;
+//    seules) avec Tableau de bord, Messages (pastille) et Classes (une liste par niveau,
+//    puis par filière, lue en base), puis, séparés en bas, « Retour au site » et
+//    « Se déconnecter » ;
 //    et en haut : le titre de la section, la cloche et le bouton de thème ;
 //  - téléphone : barre fine en haut + barre d'onglets fixe en bas
-//    (Étudiants, Messages avec pastille, L1, L2, Plus). « Plus » ouvre une feuille :
-//    Retour au site, Mon profil, Se déconnecter.
+//    (Tableau, Messages avec pastille, Classes, Plus). « Classes » et « Plus » ouvrent une
+//    feuille : les classes par niveau, ou Retour au site, Mon profil, Se déconnecter.
 //
 // À CONSERVER (les scripts admin.js, admin-messages.js et admin-l2.js s'en servent) :
 //    #boutonDeconnexionAdmin   (dans la barre latérale)
@@ -40,13 +41,11 @@
     // Même point de rupture que STYLES/navigation/admin-nav.css
     const mobile = window.matchMedia("(max-width: 768px)");
 
-    // Les sections de l'administration (fichier : nom de la page, sans .html). Les autres classes
-    // (admin-l3-gl-2026-2027.html) s'ouvrent depuis la liste du tableau de bord.
+    // Les pages de l'administration (fichier : nom de la page, sans .html).
+    // Les classes ne sont pas écrites ici : elles viennent de la base (voir « Classes »).
     const SECTIONS = [
         { fichier: "admin",          href: "admin.html",          icone: "fa-chart-simple",   texte: "Tableau de bord", court: "Tableau" },
-        { fichier: "admin-messages", href: "admin-messages.html", icone: "fa-comments",       texte: "Messages",  court: "Messages", pastille: true },
-        { fichier: "admin-l1",       href: "admin-l1.html",       icone: "fa-book-open",      texte: "Espace L1", court: "L1" },
-        { fichier: "admin-l2",       href: "admin-l2.html",       icone: "fa-graduation-cap", texte: "Espace L2", court: "L2" }
+        { fichier: "admin-messages", href: "admin-messages.html", icone: "fa-comments",       texte: "Messages",  court: "Messages", pastille: true }
     ];
 
     // Clé utilisée pour retenir « barre latérale repliée » d'une page à l'autre
@@ -69,19 +68,70 @@
 
     // "admin-messages.html" devient "admin-messages"
     const dernier = window.location.pathname.split("/").pop() || "admin";
-    let page = dernier.replace(/\.html$/, "") || "admin";
-    // Live Server ne lit pas vercel.json : 404.html ouvre admin-l2.html?classe=l3-gl-2026-2027
-    const demandee = new URLSearchParams(window.location.search).get("classe");
-    if (page === "admin-l2" && demandee && !/^l2-gl-/.test(demandee)) page = "admin-" + demandee;
+    const page = dernier.replace(/\.html$/, "") || "admin";
 
     function estSectionCourante(section) {
         return section.fichier === page;
     }
 
-    const classe = /^admin-([lm]\d)-([a-z]+)-\d{4}-\d{4}$/.exec(page);
-    const sectionCourante = SECTIONS.find(estSectionCourante) || (classe
-        ? { icone: "fa-graduation-cap", texte: "Espace " + classe[1].toUpperCase() + (classe[2] === "gl" ? "" : " " + classe[2].toUpperCase()) }
-        : SECTIONS[0]);
+    // ---------- Les classes ----------
+    // Une ligne de la base ({ slug: "l3-gl-2026-2027", nom: "Licence 3 Génie Logiciel" }) donne
+    // son niveau, sa filière, son nom court (« L3 », « L1 RT ») et sa page d'administration.
+    function lireClasse(ligne) {
+        const m = /^([lm]\d)-([a-z]+)-(\d{4}-\d{4})$/.exec((ligne && ligne.slug) || "");
+        if (!m || !ligne.nom) return null;
+        const filiere = ligne.nom.replace(/^(Licence|Master) \d /, "");
+        const gl = m[2] === "gl";
+        return {
+            id: ligne.id,
+            slug: ligne.slug,
+            sigle: m[2],
+            annee: m[3],
+            filiere: filiere,
+            niveauLong: (m[1][0] === "l" ? "Licence " : "Master ") + m[1][1],
+            libelle: m[1].toUpperCase() + " " + filiere,
+            court: m[1].toUpperCase() + (gl ? "" : " " + m[2].toUpperCase()),
+            page: gl && /^l[12]$/.test(m[1]) ? "admin-" + m[1] + ".html?classe=" + ligne.slug : "admin-" + ligne.slug + ".html"
+        };
+    }
+
+    // L'année en cours, par niveau puis par filière (Génie Logiciel d'abord), puis les archives.
+    // Chaque classe reçoit « archive » et « groupe », le titre sous lequel on la range.
+    function classer(lignes) {
+        const classes = lignes.map(lireClasse).filter(Boolean);
+        const enCours = classes.map(function (c) { return c.annee; }).sort().pop();
+        classes.forEach(function (c) {
+            c.archive = c.annee !== enCours;
+            c.groupe = c.archive ? "Anciennes promotions" : c.niveauLong;
+        });
+        return classes.sort(function (a, b) {
+            return b.annee.localeCompare(a.annee) || a.niveauLong.localeCompare(b.niveauLong)
+                || (b.sigle === "gl") - (a.sigle === "gl") || a.filiere.localeCompare(b.filiere);
+        });
+    }
+
+    // Classe affichée : admin-l3-gl-2026-2027.html, admin-l1.html?classe=..., ou admin-l1.html
+    // (la plus récente du niveau). Vide sur les autres pages.
+    const surUneClasse = /^admin-[lm]\d/.test(page);
+    const slugDemande = (/^admin-([lm]\d-[a-z]+-\d{4}-\d{4})$/.exec(page) || [])[1]
+        || new URLSearchParams(window.location.search).get("classe");
+    function estClasseCourante(classe, classes) {
+        if (!surUneClasse) return false;
+        if (slugDemande) return classe.slug === slugDemande;
+        return classe === classes.find(function (c) { return c.slug.startsWith(page.slice(6) + "-gl-"); });
+    }
+
+    // Même liste retenue que sur le site (classes-nav.js) : la barre s'affiche sans attendre la base
+    const CLE_CLASSES = "glhubClasses";
+    function lireClassesRetenues() {
+        try {
+            const lignes = JSON.parse(window.localStorage.getItem(CLE_CLASSES));
+            return Array.isArray(lignes) ? lignes : [];
+        } catch (erreur) { return []; }
+    }
+
+    const sectionCourante = SECTIONS.find(estSectionCourante)
+        || (surUneClasse ? { icone: "fa-people-group", texte: "Classe" } : SECTIONS[0]);
 
     // =================================================================
     // 1. BARRE DU HAUT : titre de la section, cloche, thème
@@ -90,7 +140,8 @@
     const interieur = creer("div", "nav-interieur adm-haut-interieur");
 
     const titre = creer("p", "adm-titre");
-    titre.append(icone(sectionCourante.icone), creer("span", null, sectionCourante.texte));
+    const texteTitre = creer("span", null, sectionCourante.texte);
+    titre.append(icone(sectionCourante.icone), texteTitre);
 
     const actions = creer("div", "nav-actions");
 
@@ -159,6 +210,23 @@
         listeHaut.appendChild(ligne.li);
     });
 
+    // Classes : un bouton, et la liste par niveau dépliée dessous (remplie par afficherClasses)
+    const ligneClasses = ligneBarre("button", "fa-people-group", "Classes");
+    const chevron = icone("fa-chevron-down");
+    chevron.classList.add("adm-chevron");
+    ligneClasses.element.appendChild(chevron);
+    const panneauClasses = creer("div", "adm-classes");
+    panneauClasses.id = "admClasses";
+    ligneClasses.element.setAttribute("aria-controls", "admClasses");
+    ligneClasses.li.appendChild(panneauClasses);
+    listeHaut.appendChild(ligneClasses.li);
+
+    function deplierClasses(ouvert) {
+        panneauClasses.hidden = !ouvert;
+        ligneClasses.element.setAttribute("aria-expanded", String(ouvert));
+    }
+    deplierClasses(true);
+
     // Groupe du bas, séparé : Retour au site, Se déconnecter
     const listeBas = creer("ul", "adm-liste adm-liste-bas");
 
@@ -210,12 +278,18 @@
         listeOnglets.appendChild(o.li);
     });
 
-    const ongletPlus = onglet("button", "fa-ellipsis", "Plus");
-    ongletPlus.element.id = "admPlus";
-    ongletPlus.element.setAttribute("aria-haspopup", "dialog");
-    ongletPlus.element.setAttribute("aria-expanded", "false");
-    ongletPlus.element.setAttribute("aria-controls", "admFeuillePlus");
-    listeOnglets.appendChild(ongletPlus.li);
+    function ongletFeuille(nomIcone, texte, id) {
+        const o = onglet("button", nomIcone, texte);
+        o.element.id = id;
+        o.element.setAttribute("aria-haspopup", "dialog");
+        o.element.setAttribute("aria-expanded", "false");
+        o.element.setAttribute("aria-controls", "admFeuillePlus");
+        listeOnglets.appendChild(o.li);
+        return o.element;
+    }
+    const ongletClasses = ongletFeuille("fa-people-group", "Classes", "admClassesMobile");
+    if (surUneClasse) ongletClasses.setAttribute("aria-current", "page");
+    const ongletPlus = ongletFeuille("fa-ellipsis", "Plus", "admPlus");
     barreBas.appendChild(listeOnglets);
 
     // Fond assombri : la classe .voile existe déjà (auth.css)
@@ -262,7 +336,8 @@
     boutonSortieMobile.id = "boutonDeconnexionAdminMobile";
 
     const zoneListePlus = creer("div", "adm-feuille-liste");
-    zoneListePlus.appendChild(listePlus);
+    const feuilleClasses = creer("div");
+    zoneListePlus.append(listePlus, feuilleClasses);
     feuille.append(enteteFeuille, zoneListePlus);
 
     document.body.append(barre, barreBas, voile, feuille);
@@ -297,6 +372,64 @@
         ecrireEtatReplie(replie);
     });
 
+    // ---------- Classes : par niveau, puis par filière (barre latérale et feuille du téléphone) ----------
+    // admin.js l'appelle aussi après avoir ajouté ou supprimé une classe.
+    function afficherClasses(lignes) {
+        const classes = classer(lignes);
+
+        function construire() {
+            const blocs = [];
+            classes.forEach(function (classe) {
+                let bloc = blocs[blocs.length - 1];
+                if (!bloc || bloc.groupe !== classe.groupe) {
+                    bloc = { groupe: classe.groupe, liste: creer("ul") };
+                    bloc.liste.setAttribute("aria-label", classe.groupe);
+                    blocs.push(bloc);
+                }
+                const lien = creer("a", "adm-classe");
+                lien.href = classe.page;
+                lien.append(creer("span", null, classe.archive ? classe.libelle : classe.filiere),
+                    creer("span", "adm-classe-annee", classe.annee));
+                if (estClasseCourante(classe, classes)) lien.setAttribute("aria-current", "page");
+                const li = creer("li");
+                li.appendChild(lien);
+                bloc.liste.appendChild(li);
+            });
+            if (!blocs.length) return [creer("p", "adm-niveau", "Aucune classe")];
+            return blocs.flatMap(function (bloc) { return [creer("p", "adm-niveau", bloc.groupe), bloc.liste]; });
+        }
+
+        panneauClasses.replaceChildren.apply(panneauClasses, construire());
+        feuilleClasses.replaceChildren.apply(feuilleClasses, construire());
+
+        const courante = classes.find(function (c) { return estClasseCourante(c, classes); });
+        if (courante) texteTitre.textContent = courante.niveauLong + ", " + courante.filiere;
+    }
+
+    function actualiserClasses(lignes) {
+        afficherClasses(lignes);
+        try {
+            window.localStorage.setItem(CLE_CLASSES, JSON.stringify(lignes.map(function (l) { return { slug: l.slug, nom: l.nom }; })));
+        } catch (erreur) { /* pas grave : la base sera relue à la prochaine page */ }
+    }
+
+    afficherClasses(lireClassesRetenues());
+    supabaseClient.from("classes").select("slug, nom").then(function (reponse) {
+        if (reponse.error) console.warn("[GL HUB] Classes : lecture de la table impossible.", reponse.error);
+        else actualiserClasses(reponse.data);
+    });
+
+    ligneClasses.element.addEventListener("click", function () {
+        // Barre repliée en icônes : on l'ouvre d'abord, sinon la liste serait illisible
+        if (document.body.classList.contains("adm-replie")) {
+            appliquerReplie(false);
+            ecrireEtatReplie(false);
+            deplierClasses(true);
+        } else {
+            deplierClasses(panneauClasses.hidden);
+        }
+    });
+
     // ---------- Pastille des onglets = copie de #badgeMessagesAdmin ----------
     const pastilleBarre = document.getElementById("badgeMessagesAdmin");
 
@@ -325,7 +458,8 @@
         if (vrai) vrai.click();
     });
 
-    // ---------- Feuille Plus ----------
+    // ---------- Feuille du bas : « Classes » ou « Plus » ----------
+    let ongletOuvert = ongletPlus;
     let delaiFermeture = null;
     let focusAvant = null;
 
@@ -333,20 +467,24 @@
         return !feuille.hidden;
     }
 
-    function ouvrirFeuille() {
+    function ouvrirFeuille(bouton) {
         if (feuilleOuverte() || !mobile.matches) return;
         clearTimeout(delaiFermeture);
+        ongletOuvert = bouton;
+        titreFeuille.textContent = bouton === ongletClasses ? "Classes" : "Plus";
+        listePlus.hidden = bouton === ongletClasses;
+        feuilleClasses.hidden = bouton !== ongletClasses;
         focusAvant = document.activeElement;
 
         feuille.hidden = false;
         voile.classList.add("visible");
         document.body.classList.add("modale-ouverte");    // bloque le défilement derrière
-        ongletPlus.element.setAttribute("aria-expanded", "true");
+        bouton.setAttribute("aria-expanded", "true");
 
         // On attend une image : sinon l'animation de montée ne se joue pas
         requestAnimationFrame(function () { feuille.classList.add("ouverte"); });
 
-        const premier = feuille.querySelector("a, button:not(.adm-rond)") || fermerFeuilleBouton;
+        const premier = (bouton === ongletClasses ? feuilleClasses : listePlus).querySelector("a, button") || fermerFeuilleBouton;
         premier.focus();
     }
 
@@ -355,17 +493,19 @@
         feuille.classList.remove("ouverte");
         voile.classList.remove("visible");
         document.body.classList.remove("modale-ouverte");
-        ongletPlus.element.setAttribute("aria-expanded", "false");
+        ongletOuvert.setAttribute("aria-expanded", "false");
 
         delaiFermeture = setTimeout(function () { feuille.hidden = true; }, 300);
 
         if (rendreLeFocus !== false) {
-            (focusAvant && document.contains(focusAvant) ? focusAvant : ongletPlus.element).focus();
+            (focusAvant && document.contains(focusAvant) ? focusAvant : ongletOuvert).focus();
         }
     }
 
-    ongletPlus.element.addEventListener("click", function () {
-        if (feuilleOuverte()) fermerFeuille(); else ouvrirFeuille();
+    [ongletClasses, ongletPlus].forEach(function (bouton) {
+        bouton.addEventListener("click", function () {
+            if (feuilleOuverte()) fermerFeuille(); else ouvrirFeuille(bouton);
+        });
     });
     fermerFeuilleBouton.addEventListener("click", function () { fermerFeuille(); });
     voile.addEventListener("click", function () { fermerFeuille(); });
@@ -394,7 +534,8 @@
         }
 
         if (evenement.key === "Tab") {
-            const focusables = Array.prototype.slice.call(feuille.querySelectorAll("a[href], button:not([disabled])"));
+            const focusables = Array.prototype.slice.call(feuille.querySelectorAll("a[href], button:not([disabled])"))
+                .filter(function (e) { return e.offsetParent !== null; });      // pas ceux de l'autre liste
             if (!focusables.length) return;
             const premier = focusables[0];
             const dernierEl = focusables[focusables.length - 1];
@@ -409,6 +550,8 @@
     });
 
     window.GLAdminNav = Object.freeze({
-        fermerFeuille: function () { fermerFeuille(false); }
+        fermerFeuille: function () { fermerFeuille(false); },
+        classer: classer,
+        actualiserClasses: actualiserClasses
     });
 })();

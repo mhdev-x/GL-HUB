@@ -22,23 +22,6 @@ window.GLTableau = (() => {
         return rond;
     };
 
-    // Classe de la base ({ slug, nom }) : niveau « l3-gl », annee, filiere, court « L3 » et page d'administration
-    const lireClasse = ({ slug, nom }) => {
-        const [niveau, sigle] = slug.split("-");
-        const gl = sigle === "gl";
-        return {
-            slug: slug,
-            niveau: `${niveau}-${sigle}`,
-            niveauLong: `${niveau[0] === "l" ? "Licence" : "Master"} ${niveau[1]}`,
-            annee: slug.slice(-9),
-            filiere: nom.replace(/^(Licence|Master) \d /, ""),
-            sigle: sigle,
-            libelle: `${niveau.toUpperCase()} ${nom.replace(/^(Licence|Master) \d /, "")}`,
-            court: niveau.toUpperCase() + (gl ? "" : ` ${sigle.toUpperCase()}`),
-            page: gl && /^l[12]$/.test(niveau) ? `admin-${niveau}.html?classe=${slug}` : `admin-${slug}.html`
-        };
-    };
-
     // Petit nombre affiché dans un onglet ; rien s'il n'y a rien à signaler
     const compter = (idPanneau, nombre) => {
         const bulle = document.querySelector(`[role="tab"][aria-controls="${idPanneau}"] .onglet-nombre`);
@@ -119,5 +102,5 @@ window.GLTableau = (() => {
         document.querySelectorAll("[data-filtre]").forEach(brancherFiltre);
     });
 
-    return Object.freeze({ avatar, compter, lireClasse });
+    return Object.freeze({ avatar, compter });
 })();
