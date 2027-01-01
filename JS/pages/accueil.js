@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const bouton = creer(
             "button",
             "bouton-gl bouton-niveau",
-            estArchive ? "Voir les cours" : `Ouvrir la ${config.court}`
+            estArchive ? "Voir les cours" : `Ouvrir ${config.court.startsWith("M") ? "le" : "la"} ${config.court}`
         );
 
         bouton.type = "button";

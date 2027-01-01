@@ -239,11 +239,13 @@ Le tableau de bord de l'administrateur a un bouton « Nouvelle année scolaire �
 
 Le site lit la liste des classes dans la table Supabase `classes` et la retient sur l'appareil (`glhubClasses`). Une classe devient une archive dès qu'une année plus récente existe pour son niveau : ses membres gardent l'accès, et elle reste visible dans le menu, sur l'accueil et dans l'administration (`admin-l1.html?classe=l1-gl-2026-2027`). Quand la liste change, `classes-nav.js` envoie l'événement `gl:classes`.
 
-### Ajouter un niveau ou une filière
+### Ajouter une classe, un niveau ou une filière
 
-1. Ajouter une entrée dans `NIVEAUX` de `JS/navigation/classes-nav.js` et de `JS/administration/admin.js`.
-2. Ajouter la ligne correspondante dans la table Supabase `classes` (nom, slug qui finit par l'année, année académique, ordre).
-3. Créer sa page `admin-lX.html` (copie de `admin-l2.html` avec son `data-niveau`) et une ligne dans `SECTIONS` de `JS/navigation/admin-nav.js`.
+Le tableau de bord de l'administrateur a un bouton « Ajouter une classe ». Il appelle la fonction SQL `ajouter_classe`, qui crée la classe pour l'année en cours : niveau (L1 à M2), filière et sigle. Rien n'est à changer dans le code.
+
+- Le nom de la classe donne son adresse : `l1-rt-2026-2027` donne `espace-l1-rt-2026-2027.html` et `admin-l1-rt-2026-2027.html` (servie par `admin-l2.html`, voir `vercel.json`).
+- Le nom de la filière vient de la colonne `classes.nom` (« Licence 1 Réseaux et Télécoms »).
+- Une classe vide peut être supprimée depuis sa page d'administration (`supprimer_classe`).
 
 Le champ `espaceMigre` indique où se trouvent les cours d'une classe :
 

@@ -103,6 +103,34 @@
                     <p class="message-chargement">Chargement...</p>
                 </div>
                 <p id="messageAnnee" class="message-admin-l2" role="status" aria-live="polite" hidden></p>
+                <div class="bloc-annee">
+                    <div class="actions-paiement">
+                        <button type="button" id="boutonFormClasse" class="bouton-mini" aria-expanded="false" aria-controls="formClasse"><i class="fa-solid fa-plus"></i>Ajouter une classe</button>
+                    </div>
+                    <form id="formClasse" class="form-matiere" novalidate hidden>
+                        <label>Niveau
+                            <select id="niveauClasse">
+                                <option value="l1">Licence 1</option>
+                                <option value="l2">Licence 2</option>
+                                <option value="l3" selected>Licence 3</option>
+                                <option value="m1">Master 1</option>
+                                <option value="m2">Master 2</option>
+                            </select>
+                        </label>
+                        <label>Filière
+                            <select id="filiereClasse"></select>
+                        </label>
+                        <div id="nouvelleFiliere" class="nouvelle-filiere" hidden>
+                            <label>Nom de la filière
+                                <input type="text" id="nomFiliere" maxlength="60" placeholder="Ex : Réseaux et Télécoms">
+                            </label>
+                            <label>Sigle, pour l'adresse de la classe
+                                <input type="text" id="sigleFiliere" maxlength="8" placeholder="Ex : RT" autocapitalize="characters" autocomplete="off">
+                            </label>
+                        </div>
+                        <button type="submit" class="bouton-valider">Créer la classe</button>
+                    </form>
+                </div>
                 <div id="blocAnnee" class="bloc-annee"></div>
             </section>
         </div>

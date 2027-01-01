@@ -95,7 +95,7 @@ a.chiffre-principal:hover .chiffre-nom, button.chiffre-principal:hover .chiffre-
 .ligne-classe .etat { flex-shrink: 0; padding: 3px 11px; border-radius: 9px; background: var(--matiere); color: var(--matiere-texte); font-size: 0.86rem; font-weight: 600; }
 .ligne-classe .etat.a-faire { background: var(--color-button-bg); color: var(--color-accent-text); }
 
-.bloc-annee { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--color-card-border); }
+.bloc-annee { margin-bottom: 14px; display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--color-card-border); }
 .bloc-annee .detail { color: var(--color-text-secondary); font-size: 0.9rem; }
 
 /* ---- Personnes ---- */

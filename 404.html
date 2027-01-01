@@ -10,7 +10,7 @@
         // Adresse de classe (espace-l1-gl-2026-2027.html) sur un serveur qui ne lit pas vercel.json,
         // comme Live Server : on ouvre le vrai fichier, et classes-nav.js réaffiche la belle adresse.
         (function () {
-            var m = /^\/(acces|espace|responsable|emploi-du-temps|gestion-classe|infos|annoncer)-([a-z0-9-]+-\d{4}-\d{4})\.html$/.exec(location.pathname);
+            var m = /^\/(acces|espace|responsable|emploi-du-temps|gestion-classe|infos|annoncer|admin)-([a-z0-9-]+-\d{4}-\d{4})\.html$/.exec(location.pathname);
             if (!m) return;
             var fichier = m[1] + (/^(gestion-classe|infos|annoncer)$/.test(m[1]) ? "" : "-l2") + ".html";
             location.replace("/" + fichier + "?classe=" + m[2] + location.search.replace("?", "&") + location.hash);

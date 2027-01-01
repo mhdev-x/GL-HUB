@@ -40,10 +40,8 @@
     // Même point de rupture que STYLES/navigation/admin-nav.css
     const mobile = window.matchMedia("(max-width: 768px)");
 
-    // Les trois sections de l'administration
-    // fichier : nom de la page (sans .html). Une page par espace de classe.
-    // Pour ajouter l'espace d'une nouvelle classe : une page admin-lX.html (copie de admin-l2.html
-    // avec son data-niveau), une ligne ici et une ligne dans NIVEAUX de admin.js et classes-nav.js.
+    // Les sections de l'administration (fichier : nom de la page, sans .html). Les autres classes
+    // (admin-l3-gl-2026-2027.html) s'ouvrent depuis la liste du tableau de bord.
     const SECTIONS = [
         { fichier: "admin",          href: "admin.html",          icone: "fa-chart-simple",   texte: "Tableau de bord", court: "Tableau" },
         { fichier: "admin-messages", href: "admin-messages.html", icone: "fa-comments",       texte: "Messages",  court: "Messages", pastille: true },
@@ -71,13 +69,19 @@
 
     // "admin-messages.html" devient "admin-messages"
     const dernier = window.location.pathname.split("/").pop() || "admin";
-    const page = dernier.replace(/\.html$/, "") || "admin";
+    let page = dernier.replace(/\.html$/, "") || "admin";
+    // Live Server ne lit pas vercel.json : 404.html ouvre admin-l2.html?classe=l3-gl-2026-2027
+    const demandee = new URLSearchParams(window.location.search).get("classe");
+    if (page === "admin-l2" && demandee && !/^l2-gl-/.test(demandee)) page = "admin-" + demandee;
 
     function estSectionCourante(section) {
         return section.fichier === page;
     }
 
-    const sectionCourante = SECTIONS.find(estSectionCourante) || SECTIONS[0];
+    const classe = /^admin-([lm]\d)-([a-z]+)-\d{4}-\d{4}$/.exec(page);
+    const sectionCourante = SECTIONS.find(estSectionCourante) || (classe
+        ? { icone: "fa-graduation-cap", texte: "Espace " + classe[1].toUpperCase() + (classe[2] === "gl" ? "" : " " + classe[2].toUpperCase()) }
+        : SECTIONS[0]);
 
     // =================================================================
     // 1. BARRE DU HAUT : titre de la section, cloche, thème
