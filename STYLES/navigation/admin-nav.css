@@ -248,6 +248,31 @@ body.adm-replie .adm-replier i {
     background-color: var(--color-nav-link-active-bg);
 }
 
+/* ----- Classes : un titre par niveau, puis ses filières (barre latérale et feuille) ----- */
+.adm-barre .adm-chevron { margin-left: auto; font-size: 0.7rem; transition: transform 0.2s ease; }
+.adm-barre .adm-lien[aria-expanded="false"] .adm-chevron { transform: rotate(-90deg); }
+.adm-classes { margin: 4px 0 12px 22px; padding-left: 6px; border-left: 1px solid var(--gl-trait); }
+.adm-classes ul { margin: 0; padding: 0; list-style: none; }
+.adm-niveau { margin: 0; padding: 12px 8px 2px; color: var(--color-text-secondary); font-size: 0.8rem; font-weight: 700; }
+.adm-niveau:first-child { padding-top: 2px; }
+.adm-classes .adm-classe {
+    display: grid;
+    align-content: center;
+    min-height: 46px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--color-nav-link);
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+.adm-classe-annee { color: var(--color-text-secondary); font-size: 0.8rem; font-weight: 500; }
+.adm-classes .adm-classe:hover { color: var(--color-accent); background-color: var(--color-nav-link-hover-bg); }
+.adm-classe[aria-current] { color: var(--color-accent); background-color: var(--color-nav-link-active-bg); }
+body.adm-replie .adm-barre :is(.adm-classes, .adm-chevron) { display: none; }
+
 /* Pastille de messages (la classe .badge-messages existe déjà) */
 .adm-barre .adm-lien .badge-messages {
     margin: 0 0 0 auto;
@@ -363,7 +388,7 @@ nav.nav-adm-haut button:focus-visible {
 
     .adm-bas ul {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 2px;
         margin: 0;
         padding: 4px 6px;
@@ -489,6 +514,10 @@ nav.nav-adm-haut button:focus-visible {
         text-decoration: none;
         cursor: pointer;
     }
+
+    .adm-feuille-liste .adm-classe { flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; min-height: 52px; }
+    .adm-feuille-liste .adm-classe[aria-current] { color: var(--color-accent); background-color: var(--color-nav-link-active-bg); }
+    .adm-feuille-liste .adm-niveau { padding-left: 12px; font-size: 0.88rem; }
 
     .adm-feuille-liste a:hover,
     .adm-feuille-liste button:hover {

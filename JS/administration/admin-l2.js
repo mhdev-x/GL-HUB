@@ -654,9 +654,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                     return;
                 }
                 classeL2 = classe;
-                let { filiere, annee } = window.GLTableau.lireClasse(classe);
-                let derniereAnnee = classes.map(c => c.slug.slice(-9)).sort().at(-1);
-                document.querySelector("#anneeClasse").textContent = `${filiere}, ${annee.replace("-", "–")}${annee === derniereAnnee ? "" : " (archive)"}`;
+                let { filiere, annee, archive } = window.GLAdminNav.classer(classes).find(c => c.slug === classe.slug);
+                document.querySelector("#anneeClasse").textContent = `${filiere}, ${annee.replace("-", "–")}${archive ? " (archive)" : ""}`;
                 document.querySelector("#lienAnnoncer").href = `annoncer-${classe.slug}.html`;
                 document.querySelector("#lienEspace").href = `espace-${classe.slug}.html`;
             }
