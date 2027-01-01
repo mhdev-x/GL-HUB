@@ -82,7 +82,7 @@
         icone: "fa-box-archive",
         annee: "2025-2026",
         archive: true,
-        // Clé gardée par niveau.js pour mémoriser « ton dernier choix » sur la page d'accueil
+        // Clé gardée par accueil.js pour mémoriser « ton dernier choix » sur la page d'accueil
         cleMemoire: "archive-l1-2025-2026",
         espaceMigre: false
     };
@@ -113,8 +113,8 @@
         };
     };
 
-    // L'année en cours d'abord, puis les archives, la plus récente en premier ;
-    // dans une année, le Génie Logiciel puis les autres filières, du premier au dernier niveau.
+    // L'année en cours d'abord, puis les archives, la plus récente en premier ; dans une année,
+    // du premier au dernier niveau ; dans un niveau, le Génie Logiciel puis les autres filières.
     const construireClasses = (lignes) => {
         const classes = lignes.map(lireClasse).filter((c) => c && c.slug !== ARCHIVE_2025.slug);
         classes.forEach((c) => {
@@ -126,8 +126,21 @@
         });
         const autreFiliere = (c) => !c.niveau.endsWith("-gl");
         return classes.concat(ARCHIVE_2025).sort((a, b) =>
-            a.archive - b.archive || b.annee.localeCompare(a.annee) || autreFiliere(a) - autreFiliere(b)
-            || a.filiere.localeCompare(b.filiere) || a.niveau.localeCompare(b.niveau));
+            a.archive - b.archive || b.annee.localeCompare(a.annee)
+            || a.niveau.slice(0, 2).localeCompare(b.niveau.slice(0, 2))
+            || autreFiliere(a) - autreFiliere(b) || a.filiere.localeCompare(b.filiere));
+    };
+
+    // Pour le menu et l'accueil : un groupe par niveau (Licence 1, Licence 2...) avec ses filières,
+    // puis un seul groupe pour toutes les anciennes promotions.
+    const grouper = () => {
+        const groupes = new Map();
+        CLASSES.forEach((c) => {
+            const titre = c.archive ? "Anciennes promotions" : c.long;
+            if (!groupes.has(titre)) groupes.set(titre, { titre: titre, annee: c.annee, archive: c.archive, classes: [] });
+            groupes.get(titre).classes.push(c);
+        });
+        return [...groupes.values()];
     };
 
     const lireClassesRetenues = () => {
@@ -306,7 +319,8 @@
 
         // La liste complète : année en cours, puis archives. Elle peut changer quand la base
         // répond : l'événement « gl:classes » le signale.
-        get toutesAvecArchives() { return CLASSES; }
+        get toutesAvecArchives() { return CLASSES; },
+        get groupes() { return grouper(); }
 
     });
 
@@ -597,35 +611,44 @@
             return;
         }
 
-        // Une ligne par classe, toutes identiques
+        // Un titre par niveau, puis une ligne par filière
 
-        const liste = document.createElement("ul");
+        sousMenu.replaceChildren(...grouper().map((groupe) => {
 
-        CLASSES.forEach((config) => {
+            const titre = creerTexte("p", "nav-gl-niveau", groupe.titre);
+            const liste = document.createElement("ul");
 
-            const lien = creerLienClasse(config);
+            liste.setAttribute("aria-label", groupe.titre);
+            liste.append(...groupe.classes.map(creerLigneClasse));
 
-            const texte = document.createElement("span");
-            texte.className = "nav-gl-classe";
+            const bloc = document.createElement("div");
+            bloc.append(titre, liste);
+            return bloc;
+        }));
+    };
 
-            texte.append(
-                creerTexte("span", "", config.libelle),
-                creerTexte("span", "nav-gl-classe-annee", config.annee)
-            );
+    const creerLigneClasse = (config) => {
 
-            lien.append(creerIcone(config.icone), texte);
+        const lien = creerLienClasse(config);
 
-            // « Gratuit » : seulement la L1 2025-2026, ouverte à tout compte connecté
-            if (!config.espaceMigre) {
-                lien.appendChild(creerEtiquette());
-            }
+        const texte = document.createElement("span");
+        texte.className = "nav-gl-classe";
 
-            const item = document.createElement("li");
-            item.appendChild(lien);
-            liste.appendChild(item);
-        });
+        texte.append(
+            creerTexte("span", "", config.archive ? config.libelle : config.filiere),
+            creerTexte("span", "nav-gl-classe-annee", config.annee)
+        );
 
-        sousMenu.replaceChildren(liste);
+        lien.append(creerIcone(config.icone), texte);
+
+        // « Gratuit » : seulement la L1 2025-2026, ouverte à tout compte connecté
+        if (!config.espaceMigre) {
+            lien.appendChild(creerEtiquette());
+        }
+
+        const item = document.createElement("li");
+        item.appendChild(lien);
+        return item;
     };
 
 
