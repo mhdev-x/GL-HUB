@@ -27,7 +27,7 @@
 .etiquette-publie { background: var(--gl-ok); color: var(--gl-ok-texte); }
 .etiquette-refuse { background: var(--gl-refus); color: var(--gl-refus-texte); }
 .actions-depot { display: flex; flex-wrap: wrap; gap: 8px; }
-.bouton-supprimer-depot, .bouton-publier-depot {
+.bouton-supprimer-depot, .bouton-publier-depot, .bouton-modifier-depot {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -42,8 +42,9 @@
     font-weight: 600;
     cursor: pointer;
 }
-.bouton-publier-depot { color: var(--color-accent); }
-.bouton-supprimer-depot:hover, .bouton-publier-depot:hover { background: var(--color-nav-link-active-bg); }
+.bouton-publier-depot, .bouton-modifier-depot { color: var(--color-accent); }
+.bouton-modifier-depot:disabled { opacity: 0.6; cursor: not-allowed; }
+.bouton-supprimer-depot:hover, .bouton-publier-depot:hover, .bouton-modifier-depot:hover { background: var(--color-nav-link-active-bg); }
 
 @media (max-width: 900px) { #vueResponsable { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .ligne-champs { grid-template-columns: 1fr; gap: 0; } }

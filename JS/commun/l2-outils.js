@@ -4,6 +4,7 @@
 //
 //  - détection des liens YouTube (même règle que le trigger SQL)
 //  - fichiers autorisés au dépôt (extensions, taille)
+//  - modification du nom d'une ressource (admin et responsable)
 //  - ouverture / téléchargement d'un fichier via l'Edge Function
 //    l2-resource-access, sur le modèle de acces.js (L1)
 //
@@ -152,6 +153,67 @@
         return true;
     };
 
+    // ---------- Modifier le nom d'une ressource ----------
+    // Le titre de la carte laisse place à un champ, avec Enregistrer et Annuler. Seul le nom
+    // change : le fichier, la matière et la date restent. Le droit est vérifié en base (RLS).
+    let modifierTitre = (depot, titre, bouton, notifier) => {
+        let form = document.createElement("form");
+        form.className = "modif-titre";
+
+        let champ = document.createElement("input");
+        champ.type = "text";
+        champ.maxLength = 150;                       // même limite que dans la table depots
+        champ.required = true;
+        champ.value = depot.titre;
+        champ.setAttribute("aria-label", "Nouveau nom de la ressource");
+
+        let creer = (type, texte) => {
+            let b = document.createElement("button");
+            b.type = type;
+            b.className = "bouton-mini-l2";
+            b.textContent = texte;
+            return b;
+        };
+        let enregistrer = creer("submit", "Enregistrer");
+        let annuler = creer("button", "Annuler");
+
+        let fermer = () => {
+            form.replaceWith(titre);
+            bouton.disabled = false;
+            bouton.focus();
+        };
+        annuler.addEventListener("click", fermer);
+        form.addEventListener("keydown", (e) => { if (e.key === "Escape" && !annuler.disabled) fermer(); });
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            let nouveau = champ.value.trim();
+            if (!nouveau) { notifier("Donne un nom à la ressource.", "erreur"); champ.focus(); return; }
+            if (nouveau === depot.titre) { fermer(); return; }
+
+            [champ, enregistrer, annuler].forEach(c => { c.disabled = true; });
+            try {
+                let { data, error } = await supabaseClient.from("depots").update({ titre: nouveau }).eq("id", depot.id).select("id");
+                if (error) throw error;
+                if (!data.length) throw new Error("aucune ressource modifiée");   // droit retiré ou ressource supprimée
+                depot.titre = nouveau;
+                titre.textContent = nouveau;
+                fermer();
+                notifier("Nom modifié.", "succes");
+            } catch (erreur) {
+                console.error("Modification du nom :", erreur);
+                [champ, enregistrer, annuler].forEach(c => { c.disabled = false; });
+                notifier("Modification impossible pour le moment. Vérifie ta connexion, puis réessaie.", "erreur");
+            }
+        });
+
+        bouton.disabled = true;
+        form.append(champ, enregistrer, annuler);
+        titre.replaceWith(form);
+        champ.focus();
+        champ.select();
+    };
+
     window.L2Outils = Object.freeze({
         EXTENSIONS_AUTORISEES,
         TAILLE_MAX_OCTETS,
@@ -164,6 +226,7 @@
         verifierFichier,
         nomPourTelechargement,
         recupererFichier,
-        ouvrirFichier
+        ouvrirFichier,
+        modifierTitre
     });
 })();

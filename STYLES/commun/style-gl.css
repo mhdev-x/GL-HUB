@@ -255,6 +255,21 @@ body.style-gl .bouton-lien, body.style-gl .bouton-pleine-largeur { display: flex
 .bouton-mini-l2:hover { background: var(--color-nav-link-active-bg); }
 .bouton-mini-l2:disabled { opacity: 0.6; cursor: not-allowed; }
 
+/* Modifier le nom d'une ressource, à la place de son titre (l2-outils.js) */
+.modif-titre { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.modif-titre input {
+    flex: 1 1 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-text-secondary);
+    border-radius: 6px;
+    background: var(--color-body-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;                    /* évite le zoom automatique sur iPhone */
+}
+
 /* ---- Champs de formulaire ---- */
 body.style-gl .carte-profil input,
 body.style-gl .ligne-cle input,
