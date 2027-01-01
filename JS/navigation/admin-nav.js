@@ -43,7 +43,7 @@
     // Les trois sections de l'administration
     // fichier : nom de la page (sans .html). Une page par espace de classe.
     // Pour ajouter l'espace d'une nouvelle classe : une page admin-lX.html (copie de admin-l2.html
-    // avec son data-classe), une ligne ici et une ligne dans CLASSES_ADMIN de admin-l2.js.
+    // avec son data-niveau), une ligne ici et une ligne dans NIVEAUX de admin.js et classes-nav.js.
     const SECTIONS = [
         { fichier: "admin",          href: "admin.html",          icone: "fa-chart-simple",   texte: "Tableau de bord", court: "Tableau" },
         { fichier: "admin-messages", href: "admin-messages.html", icone: "fa-comments",       texte: "Messages",  court: "Messages", pastille: true },

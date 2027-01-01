@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
         surtitreEspace.textContent = matiere ? `${config.libelle}, ${annee}` : annee;
         titreEspace.textContent = matiere ? window.GLMatieres.nom(matiere.nom) : config.libelle;
         if (!matiere) compteurResultats.textContent = "";
-        lienFiche.hidden = !(matiere && SLUG_CLASSE_L2 === "l2-gl-2026-2027" && FICHES.includes(matiere.slug));
+        lienFiche.hidden = !(matiere && config.niveau === "l2-gl" && FICHES.includes(matiere.slug));
         if (matiere) lienFiche.href = `fiches-l2.html?matiere=${encodeURIComponent(matiere.slug)}`;
         actualiserBoutonAssistant();
     };

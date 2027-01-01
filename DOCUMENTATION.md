@@ -233,13 +233,17 @@ Chaque page de classe a une adresse qui porte le nom de la classe : `espace-l1-g
 - Les anciens liens (`espace-l2.html`, `infos.html?classe=...`) restent valides : la nouvelle adresse s'affiche à l'ouverture.
 - En local, Live Server ne lit pas `vercel.json`. Il affiche `404.html` (réglage `liveServer.settings.file`), qui reconnaît une adresse de classe et ouvre le bon fichier. Après un changement de ce réglage, arrêter puis relancer Live Server.
 
-### Ajouter une classe
+### Nouvelle année scolaire
 
-1. Ajouter une entrée dans la liste `CLASSES` de `JS/navigation/classes-nav.js` (slug, libellé, année, icône, options).
-2. Ajouter la ligne correspondante dans la table Supabase `classes` (nom, slug, année académique, ordre).
-3. Pour qu'elle ait aussi son espace d'administration : une page `admin-lX.html` (copie de `admin-l2.html` avec son `data-classe`), une ligne dans `CLASSES_ADMIN` de `JS/administration/admin-l2.js`, une ligne dans `SECTIONS` de `JS/navigation/admin-nav.js` et `pageAdmin` dans sa configuration de `JS/navigation/classes-nav.js`.
+Le tableau de bord de l'administrateur a un bouton « Nouvelle année scolaire », ouvert à partir du 1er juillet. Il appelle la fonction SQL `nouvelle_annee`, qui crée les classes de l'année suivante avec les mêmes matières, sans membre ni document. `annuler_annee` supprime cette nouvelle année tant qu'elle est vide.
 
-Le menu, la feuille mobile et les cartes de la page d'accueil se construisent ensuite à partir de cette liste. La table Supabase complète l'année affichée et l'ordre ; si sa lecture échoue, le menu garde la liste du fichier.
+Le site lit la liste des classes dans la table Supabase `classes` et la retient sur l'appareil (`glhubClasses`). Une classe devient une archive dès qu'une année plus récente existe pour son niveau : ses membres gardent l'accès, et elle reste visible dans le menu, sur l'accueil et dans l'administration (`admin-l1.html?classe=l1-gl-2026-2027`). Quand la liste change, `classes-nav.js` envoie l'événement `gl:classes`.
+
+### Ajouter un niveau ou une filière
+
+1. Ajouter une entrée dans `NIVEAUX` de `JS/navigation/classes-nav.js` et de `JS/administration/admin.js`.
+2. Ajouter la ligne correspondante dans la table Supabase `classes` (nom, slug qui finit par l'année, année académique, ordre).
+3. Créer sa page `admin-lX.html` (copie de `admin-l2.html` avec son `data-niveau`) et une ligne dans `SECTIONS` de `JS/navigation/admin-nav.js`.
 
 Le champ `espaceMigre` indique où se trouvent les cours d'une classe :
 
@@ -248,7 +252,7 @@ Le champ `espaceMigre` indique où se trouvent les cours d'une classe :
 
 ### À propos de l'étiquette « Gratuit » et de `archive_gratuite`
 
-L'étiquette « Gratuit » n'est affichée que sur une classe marquée comme archive dans `JS/navigation/classes-nav.js`. La colonne `classes.archive_gratuite` est un reste de l'ancien système payant : elle n'est lue par aucun script de l'interface. **Elle ne doit jamais servir dans une règle d'accès** tant qu'elle est vraie sur une classe active, sous peine de rendre son contenu lisible par tous.
+L'étiquette « Gratuit » n'est affichée que sur la L1 2025-2026 (`espaceMigre: false` dans `JS/navigation/classes-nav.js`). La colonne `classes.archive_gratuite` est un reste de l'ancien système payant : elle n'est lue par aucun script de l'interface. **Elle ne doit jamais servir dans une règle d'accès** tant qu'elle est vraie sur une classe active, sous peine de rendre son contenu lisible par tous.
 
 ### Vérifier la navigation
 

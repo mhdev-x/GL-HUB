@@ -10,22 +10,11 @@
 // ========================================================
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // La classe vient de la page : <body data-classe="l1-gl-2026-2027"> dans admin-l1.html,
-    // <body data-classe="l2-gl-2026-2027"> dans admin-l2.html (L2 par défaut).
-    // Seules les classes de cette liste sont acceptées. Pour en ajouter une : une page
-    // admin-lX.html, une ligne ici, une ligne dans SECTIONS de admin-nav.js et dans CLASSES
-    // de classes-nav.js. La vraie protection reste en base : l'accès admin est vérifié côté
-    // serveur (RLS).
-    let CLASSES_ADMIN = {
-        "l2-gl-2026-2027": { court: "L2" },
-        "l1-gl-2026-2027": { court: "L1" }
-    };
-    let SLUG_PAR_DEFAUT = "l2-gl-2026-2027";
-    let slugDemande = document.body.dataset.classe;
-    let SLUG_CLASSE_L2 = Object.prototype.hasOwnProperty.call(CLASSES_ADMIN, slugDemande)
-        ? slugDemande
-        : SLUG_PAR_DEFAUT;
-    let COURT = CLASSES_ADMIN[SLUG_CLASSE_L2].court;   // "L1" ou "L2" : utilisé dans les textes
+    // Le niveau vient de la page (<body data-niveau="l1-gl">) et l'année de l'adresse
+    // (admin-l1.html?classe=l1-gl-2026-2027) ; sans elle, c'est la classe la plus récente.
+    // La vraie protection reste en base : l'accès admin est vérifié côté serveur (RLS).
+    let NIVEAU = document.body.dataset.niveau;
+    let COURT = NIVEAU.slice(0, 2).toUpperCase();   // "L1" ou "L2" : utilisé dans les textes
 
     // Les textes écrits en dur dans la page parlent de la L2 : on les adapte à la classe affichée.
     let adapterTextesDeLaPage = () => {
@@ -636,12 +625,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     let chargerTout = async () => {
         try {
             if (!classeL2) {
-                let { data: classe, error: erreurClasse } = await supabaseClient
-                    .from("classes")
-                    .select("id")
-                    .eq("slug", SLUG_CLASSE_L2)
-                    .maybeSingle();
+                let { data: classes, error: erreurClasse } = await supabaseClient.from("classes").select("id, slug");
                 if (erreurClasse) throw erreurClasse;
+                let duNiveau = classes.filter(c => c.slug.startsWith(`${NIVEAU}-`)).sort((a, b) => b.slug.localeCompare(a.slug));
+                let demandee = new URLSearchParams(window.location.search).get("classe");
+                let classe = duNiveau.find(c => c.slug === demandee) || duNiveau[0];
                 if (!classe) {
                     listeDemandes.replaceChildren(messageVide(`La classe ${COURT} est introuvable : vérifie qu'elle existe dans la table classes.`));
                     [listeDepots, listeMatieresL2, listeMembres, listePublieesL2, listeHistoriqueL2]
@@ -649,6 +637,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                     return;
                 }
                 classeL2 = classe;
+                let annee = classe.slug.slice(-9).replace("-", "–");
+                document.querySelector("#anneeClasse").textContent = `Génie Logiciel, ${annee}${classe === duNiveau[0] ? "" : " (archive)"}`;
+                document.querySelector("#lienAnnoncer").href = `annoncer-${classe.slug}.html`;
+                document.querySelector("#lienEspace").href = `espace-${classe.slug}.html`;
             }
 
             let [reponseDemandes, reponseMembres, reponseDepots, reponseMatieres, lus] = await Promise.all([

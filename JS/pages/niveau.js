@@ -24,19 +24,24 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (_) { /* pas grave : le choix ne sera simplement pas mémorisé */ }
     };
 
-    let niveauMemorise = lireNiveauMemorise();
+    let marquerDernierChoix = () => {
+        let niveauMemorise = lireNiveauMemorise();
 
-    document.querySelectorAll(".carte-niveau").forEach(carte => {
-        let niveau = carte.dataset.niveau;
+        document.querySelectorAll(".carte-niveau").forEach(carte => {
+            let niveau = carte.dataset.niveau;
 
-        if (niveau === niveauMemorise) {
-            carte.classList.add("carte-niveau-active");
-            let badge = carte.querySelector(".badge-dernier-choix");
-            if (badge) badge.hidden = false;
-            carte.parentElement.prepend(carte); // la carte du dernier choix passe en premier
-        }
+            if (niveau === niveauMemorise) {
+                carte.classList.add("carte-niveau-active");
+                let badge = carte.querySelector(".badge-dernier-choix");
+                if (badge) badge.hidden = false;
+                carte.parentElement.prepend(carte); // la carte du dernier choix passe en premier
+            }
 
-        let bouton = carte.querySelector(".bouton-niveau");
-        if (bouton) bouton.addEventListener("click", () => memoriserNiveau(niveau));
-    });
+            let bouton = carte.querySelector(".bouton-niveau");
+            if (bouton) bouton.addEventListener("click", () => memoriserNiveau(niveau));
+        });
+    };
+
+    marquerDernierChoix();
+    document.addEventListener("gl:classes", marquerDernierChoix);   // accueil.js vient de refaire les cartes
 });

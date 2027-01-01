@@ -7,11 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let boutonDeconnexionAdmin = document.querySelector("#boutonDeconnexionAdmin");
     let badgeMessagesAdmin = document.querySelector("#badgeMessagesAdmin");
 
-    // Classes affichées, et leur page d'administration
-    const CLASSES = [
-        { slug: "l1-gl-2026-2027", nom: "L1 Génie Logiciel", page: "admin-l1.html" },
-        { slug: "l2-gl-2026-2027", nom: "L2 Génie Logiciel", page: "admin-l2.html" }
-    ];
+    // Page d'administration de chaque niveau ; les classes et leurs années viennent de la base
+    const NIVEAUX = {
+        "l1-gl": { nom: "L1 Génie Logiciel", page: "admin-l1.html" },
+        "l2-gl": { nom: "L2 Génie Logiciel", page: "admin-l2.html" }
+    };
     const NB_SEMAINES = 8;
 
     // ---------- Petits outils (textContent : aucun texte reçu n'est lu comme du HTML) ----------
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ---------- Classes : membres, demandes et dépôts en attente ----------
     let chargerClasses = async () => {
         let [classes, membres, demandes, depots] = await Promise.all([
-            supabaseClient.from("classes").select("id, slug").in("slug", CLASSES.map(c => c.slug)),
+            supabaseClient.from("classes").select("id, slug"),
             supabaseClient.from("membres_classe").select("classe_id"),
             supabaseClient.from("demandes_acces").select("classe_id").eq("statut", "en_attente"),
             supabaseClient.from("depots").select("classe_id").eq("statut", "en_attente")
@@ -87,22 +87,28 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        // L'année en cours en premier, puis les archives
+        let lignes = classes.data
+            .map(c => ({ id: c.id, slug: c.slug, annee: c.slug.slice(-9), ...NIVEAUX[c.slug.slice(0, -10)] }))
+            .filter(c => c.page)
+            .sort((a, b) => b.annee.localeCompare(a.annee) || a.slug.localeCompare(b.slug));
+        let anneeEnCours = lignes.length ? lignes[0].annee : null;
+
         let totalDemandes = 0;
         let totalDepots = 0;
-        listeClasses.replaceChildren(...CLASSES.map(config => {
-            let classe = classes.data.find(c => c.slug === config.slug);
-            let combien = (reponse) => classe ? reponse.data.filter(l => l.classe_id === classe.id).length : 0;
+        listeClasses.replaceChildren(...lignes.map(classe => {
+            let combien = (reponse) => reponse.data.filter(l => l.classe_id === classe.id).length;
             let nbDemandes = combien(demandes);
             let nbDepots = combien(depots);
             totalDemandes += nbDemandes;
             totalDepots += nbDepots;
 
             let infos = creer("div");
-            infos.append(creer("strong", "", config.nom), creer("span", "detail", accorder(combien(membres), "membre")));
+            infos.append(creer("strong", "", classe.nom), creer("span", "detail", `${classe.annee.replace("-", "–")}, ${accorder(combien(membres), "membre")}`));
             let aFaire = nbDemandes + nbDepots;
             let lien = creer("a", "ligne-classe");
-            lien.href = config.page;
-            lien.append(infos, creer("span", `etat${aFaire ? " a-faire" : ""}`, aFaire ? `${aFaire} à traiter` : "À jour"));
+            lien.href = `${classe.page}?classe=${classe.slug}`;
+            lien.append(infos, creer("span", `etat${aFaire ? " a-faire" : ""}`, aFaire ? `${aFaire} à traiter` : classe.annee === anneeEnCours ? "À jour" : "Archive"));
             return lien;
         }));
 
@@ -110,6 +116,70 @@ document.addEventListener("DOMContentLoaded", () => {
         ecrire("#detailATraiter", totalDemandes + totalDepots === 0
             ? "Tout est à jour"
             : `${accorder(totalDemandes, "demande")}, ${accorder(totalDepots, "dépôt")}`);
+
+        if (!anneeEnCours) return;
+        let recentes = lignes.filter(c => c.annee === anneeEnCours).map(c => c.id);
+        let utilisee = [membres, demandes, depots].some(r => r.data.some(l => recentes.includes(l.classe_id)));
+        afficherAnnee(anneeEnCours, !utilisee && lignes.some(c => c.annee !== anneeEnCours));
+    };
+
+    // ---------- Année scolaire (fonctions SQL nouvelle_annee et annuler_annee) ----------
+    // L'année suivante se crée à partir du 1er juillet. Annuler n'est proposé que si elle est vide.
+    let blocAnnee = document.querySelector("#blocAnnee");
+
+    let changerAnnee = async (bouton, fonction, annee, question, succes) => {
+        if (!confirm(question)) return;
+        bouton.disabled = true;
+        let { error } = await supabaseClient.rpc(fonction, { p_annee: annee });
+        if (error) {
+            console.error("Année scolaire :", error);
+            bouton.disabled = false;
+            // P0001 : refus expliqué par la base
+            afficherMessageAnnee(error.code === "P0001" ? `${error.message}.` : "L'opération n'a pas marché, rien n'a changé. Réessaie plus tard.", "erreur");
+            return;
+        }
+        await chargerClasses();
+        afficherMessageAnnee(succes, "succes");
+    };
+
+    let afficherMessageAnnee = (texte, type) => {
+        let message = document.querySelector("#messageAnnee");
+        message.textContent = texte;
+        message.className = `message-admin-l2 ${type}`;
+        message.hidden = false;
+    };
+
+    let afficherAnnee = (enCours, annulable) => {
+        let debut = Number(enCours.slice(0, 4)) + 1;
+        let suivante = `${debut}-${debut + 1}`;
+        let lisible = (annee) => annee.replace("-", "–");
+        let ouvert = new Date() >= new Date(debut, 6, 1);
+
+        let creation = creerBouton("button", "bouton-mini", "fa-calendar-plus", "Nouvelle année scolaire");
+        creation.type = "button";
+        creation.disabled = !ouvert;
+        creation.addEventListener("click", () => changerAnnee(creation, "nouvelle_annee", suivante,
+            `Créer les classes ${lisible(suivante)} ?\n\n`
+            + `- Les classes ${lisible(enCours)} passent en archive. Leurs étudiants gardent l'accès à leurs cours.\n`
+            + "- Les nouvelles classes ont les mêmes matières, sans étudiant, responsable ni document.\n"
+            + "- Chaque étudiant demande l'accès à sa nouvelle classe.",
+            `Les classes ${lisible(suivante)} sont prêtes. Nomme leurs responsables quand ils auront rejoint leur classe.`));
+
+        let actions = creer("div", "actions-paiement");
+        actions.append(creation);
+        if (annulable) {
+            let annulation = creerBouton("button", "bouton-mini bouton-mini-danger", "fa-rotate-left", `Annuler ${lisible(enCours)}`);
+            annulation.type = "button";
+            annulation.addEventListener("click", () => changerAnnee(annulation, "annuler_annee", enCours,
+                `Supprimer les classes ${lisible(enCours)}, encore vides ?\nL'année précédente redevient l'année en cours.`,
+                `Les classes ${lisible(enCours)} sont supprimées.`));
+            actions.append(annulation);
+        }
+        blocAnnee.replaceChildren(
+            creer("p", "detail", ouvert
+                ? `Année en cours : ${lisible(enCours)}. Tu peux préparer ${lisible(suivante)}.`
+                : `Année en cours : ${lisible(enCours)}. L'année ${lisible(suivante)} se prépare à partir du 1er juillet ${debut}.`),
+            actions);
     };
 
     // ---------- Inscriptions par semaine (du lundi au dimanche) ----------
