@@ -89,6 +89,8 @@ a.chiffre-principal:hover .chiffre-nom, button.chiffre-principal:hover .chiffre-
 
 /* ---- Classes ---- */
 .ligne-classe { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--color-card-border); color: inherit; text-decoration: none; }
+.classe-vide { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--color-card-border); }
+.classe-vide .ligne-classe { flex: 1; min-width: 0; border-top: 0; }
 .ligne-classe:hover strong { text-decoration: underline; }
 .ligne-classe strong, .ligne-classe span { display: block; }
 .ligne-classe .detail { color: var(--color-text-secondary); font-size: 0.9rem; }
