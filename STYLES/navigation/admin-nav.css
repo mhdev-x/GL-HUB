@@ -324,7 +324,7 @@ nav.nav-adm-haut button:focus-visible {
     body.adm-actif.adm-replie {
         padding-left: 0;
         /* La barre du bas ne doit pas cacher le contenu ; zone sûre des iPhone */
-        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(64px + env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px)));
     }
 
     /* ----- Barre fine du haut ----- */
@@ -352,11 +352,11 @@ nav.nav-adm-haut button:focus-visible {
     .adm-bas {
         position: fixed;
         right: 0;
-        bottom: 0;
+        bottom: calc(env(safe-area-inset-bottom, 0px) - env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px)));   /* voir nav.css */
         left: 0;
         z-index: 250;                   /* sous le fond assombri (300) et la feuille (303) */
         display: block;
-        padding-bottom: env(safe-area-inset-bottom, 0px);   /* zone sûre des iPhone */
+        padding-bottom: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));   /* zone sûre du téléphone */
         background-color: var(--color-nav-bg);
         border-top: 1px solid var(--color-nav-border);
     }
@@ -509,5 +509,14 @@ nav.nav-adm-haut button:focus-visible {
     .adm-replier i,
     .adm-feuille {
         transition: none;
+    }
+}
+
+/* Safari (iPhone), dans un onglet : marge du bas fixe (voir nav.css) */
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: 768px) and (display-mode: browser) {
+        .adm-bas { bottom: 0; padding-bottom: 16px; }
+        body.adm-actif,
+        body.adm-actif.adm-replie { padding-bottom: 80px; }
     }
 }

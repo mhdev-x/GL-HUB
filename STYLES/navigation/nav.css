@@ -396,12 +396,13 @@ nav.nav-gl-bas,
         position: fixed;
         top: auto;
         right: 0;
-        bottom: 0;
+        /* Chrome Android change la zone sûre pendant le défilement : la barre garde sa hauteur et glisse, sinon ses icônes montent */
+        bottom: calc(env(safe-area-inset-bottom, 0px) - env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px)));
         left: 0;
         z-index: 250;                   /* sous le fond assombri (300) et la barre latérale (303) */
         display: block;
         width: 100%;
-        padding-bottom: env(safe-area-inset-bottom, 0px);   /* zone sûre des iPhone */
+        padding-bottom: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));   /* zone sûre du téléphone */
         background-color: var(--color-nav-bg);
         border-top: 1px solid var(--color-nav-border);
         border-bottom: none;
@@ -466,7 +467,17 @@ nav.nav-gl-bas,
 
     /* Le contenu de la page ne doit pas passer sous la barre du bas */
     body.nav-gl-bas-actif {
-        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(64px + env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    }
+}
+
+/* Safari (iPhone) change la zone sûre quand sa barre d'adresse se réduit : dans un onglet, la marge du bas
+   reste donc fixe. Dans l'application installée, la zone sûre ne change pas : on garde les règles ci-dessus.
+   admin-nav.css a la même règle. */
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: 768px) and (display-mode: browser) {
+        nav.nav-gl-bas { bottom: 0; padding-bottom: 16px; }
+        body.nav-gl-bas-actif { padding-bottom: 80px; }
     }
 }
 
