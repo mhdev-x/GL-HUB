@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/png" href="MEDIAS/LOGO-GL-HUB.png">
+    <title>GL HUB - Offre-moi un café</title>
+
+    <meta name="description" content="GL HUB est gratuit. S'il t'aide à réviser, tu peux offrir un café à son auteur, du montant que tu veux.">
+    <link rel="canonical" href="https://www.glhub.app/don.html">
+
+    <meta property="og:title" content="GL HUB - Offre-moi un café">
+    <meta property="og:description" content="GL HUB est gratuit. S'il t'aide à réviser, tu peux offrir un café à son auteur, du montant que tu veux.">
+    <meta property="og:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
+    <meta property="og:image:alt" content="GL HUB, plateforme éducative pour les étudiants en Génie Logiciel">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.glhub.app/don.html">
+    <meta property="og:site_name" content="GL HUB">
+    <meta property="og:locale" content="fr_FR">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GL HUB - Offre-moi un café">
+    <meta name="twitter:description" content="GL HUB est gratuit. S'il t'aide à réviser, tu peux offrir un café à son auteur, du montant que tu veux.">
+    <meta name="twitter:image" content="https://www.glhub.app/MEDIAS/og-image.jpg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f43d6">
+    <link rel="apple-touch-icon" href="MEDIAS/icons/icon-192.png">
+    <script src="JS/pwa/pwa.js" defer></script>
+    <script src="JS/commun/notifications.js" defer></script>
+    <script src="JS/pwa/notifications-l2.js" defer></script>
+    <link rel="stylesheet" href="STYLES/commun/theme.css">
+    <link rel="preload" href="MEDIAS/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="STYLES/commun/style-gl.css">
+    <link rel="stylesheet" href="STYLES/commun/auth.css">
+    <link rel="stylesheet" href="STYLES/navigation/classes-nav.css">
+    <link rel="stylesheet" href="STYLES/pages/don.css">
+    <link rel="stylesheet" href="STYLES/navigation/nav.css">
+</head>
+<body class="style-gl">
+
+    <!-- ===================== BARRE DE NAVIGATION ===================== -->
+    <nav id="navPrincipale" class="nav-gl" aria-label="Navigation principale"></nav>
+    <script src="JS/navigation/nav-etudiant.js"></script>
+
+    <!-- ===================== MODALE : CONNEXION / INSCRIPTION ===================== -->
+    <div id="voileAuth" class="voile"></div>
+    <div id="modaleAuth" class="modale">
+            <!-- Contenu construit par auth.js : un seul bouton, "Continuer avec Google" -->
+        </div>
+
+    <!-- ===================== CONTENU PRINCIPAL ===================== -->
+    <main class="container">
+
+        <div class="tete-espace">
+            <div>
+                <p>Soutenir GL HUB</p>
+                <h1>Offre-moi un café</h1>
+                <p>GL HUB fonctionne grâce à du code, beaucoup de patience et quelques cafés.</p>
+            </div>
+        </div>
+
+        <section class="bloc-don" aria-labelledby="titreDon">
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <div>
+                <h2 id="titreDon">Le prix du café ? C'est toi qui décides.</h2>
+                <p>Si le site t'a sauvé la veille d'un devoir, tu peux m'en offrir un. Petit café, grand café ou café avec beignet : tout est bon pour corriger les bugs.</p>
+
+                <!-- Lien de paiement SasPay à montant libre, créé dans le tableau de bord SasPay (aucune clé ici) -->
+                <a class="bouton-accent bouton-lien" href="https://link.saspay.me/gslp3a5qce4" target="_blank" rel="noopener noreferrer">Offrir un café</a>
+
+                <p class="precision-don">Montant libre, à partir de 200 F. Le paiement se fait sur la page de SasPay, qui demande ton nom et ton e-mail. GL HUB ne voit jamais ton code secret.</p>
+            </div>
+        </section>
+
+        <section class="a-savoir-don" aria-labelledby="titreSavoir">
+            <h2 id="titreSavoir">Pas de café ? Pas de problème.</h2>
+            <ul>
+                <li><strong>Aucune obligation.</strong> Le site reste le même pour tout le monde, avec ou sans don.</li>
+                <li><strong>Un don n'achète rien.</strong> Il soutient mon travail sur le site, pas l'accès aux cours des professeurs.</li>
+                <li><strong>Garde l'argent de ton transport.</strong> Un message pour dire ce qui te plaît ou ce qui bloque m'aide aussi.</li>
+            </ul>
+            <a href="contact.html">M'envoyer un message</a>
+        </section>
+
+    </main>
+
+    <!-- ===================== PIED DE PAGE ===================== -->
+    <footer>
+
+        <p>
+            &copy; <span data-annee>2027</span> GL HUB.
+            Projet personnel développé dans un cadre académique.
+        </p>
+
+        <p>
+            Une initiative indépendante, sans représentation
+            institutionnelle officielle.
+        </p>
+
+        <p>
+            <a href="apropos.html">À propos du projet</a>
+            <span aria-hidden="true"> · </span>
+            <a href="contact.html">Contact</a>
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/commun/supabaseClient.js"></script>
+    <script src="JS/commun/theme.js"></script>
+    <script src="JS/commun/auth.js"></script>
+    <script src="JS/navigation/classes-nav.js"></script>
+</body>
+</html>
