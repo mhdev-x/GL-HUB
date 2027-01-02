@@ -214,7 +214,10 @@
     const itemApropos = creer("li");
     itemApropos.appendChild(fabriquerLien("apropos.html", "fa-circle-info", "À propos"));
 
+    // Caché tant que classes-nav.js n'a pas vérifié que la personne est acceptée dans une classe
     const itemDon = creer("li");
+    itemDon.hidden = true;
+    itemDon.dataset.pourMembres = "";
     itemDon.appendChild(fabriquerLien("don.html", "fa-mug-hot", "Offre-moi un café"));
 
     menu.append(itemAccueil);

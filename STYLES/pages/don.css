@@ -6,8 +6,13 @@
 .bloc-don > i { flex: none; color: var(--color-accent); font-size: 3.4rem; }
 .bloc-don h2 { margin-bottom: 10px; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; }
 .bloc-don p { max-width: 60ch; line-height: 1.6; }
-.bloc-don .bouton-accent { margin: 20px 0 4px; }
-.precision-don { margin-top: 12px; font-size: 0.92rem; }
+.etat-don { margin-top: 16px; font-weight: 650; }
+.numero-don { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 10px; }
+.numero-don span { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 800; letter-spacing: 0.01em; white-space: nowrap; }
+.numero-don .bouton-accent { width: auto; margin: 0; }
+.etapes-don { margin: 16px 0 0 20px; line-height: 1.6; }
+.etapes-don li { padding-left: 4px; }
+.precision-don { margin-top: 8px; font-size: 0.92rem; }
 
 .a-savoir-don { margin-top: 44px; }
 .a-savoir-don h2 { margin-bottom: 8px; font-size: 1.4rem; }

@@ -8,6 +8,7 @@
     <title>GL HUB - Offre-moi un café</title>
 
     <meta name="description" content="GL HUB est gratuit. S'il t'aide à réviser, tu peux offrir un café à son auteur, du montant que tu veux.">
+    <meta name="robots" content="noindex">
     <link rel="canonical" href="https://www.glhub.app/don.html">
 
     <meta property="og:title" content="GL HUB - Offre-moi un café">
@@ -66,10 +67,18 @@
                 <h2 id="titreDon">Le prix du café ? C'est toi qui décides.</h2>
                 <p>Si le site t'a sauvé la veille d'un devoir, tu peux m'en offrir un. Petit café, grand café ou café avec beignet : tout est bon pour corriger les bugs.</p>
 
-                <!-- Lien de paiement SasPay à montant libre, créé dans le tableau de bord SasPay (aucune clé ici) -->
-                <a class="bouton-accent bouton-lien" href="https://link.saspay.me/gslp3a5qce4" target="_blank" rel="noopener noreferrer">Offrir un café</a>
-
-                <p class="precision-don">Montant libre, à partir de 200 F. Le paiement se fait sur la page de SasPay, qui demande ton nom et ton e-mail. GL HUB ne voit jamais ton code secret.</p>
+                <!-- Le numéro n'est pas écrit ici : don.js le demande à la base, réservé aux membres d'une classe -->
+                <p id="etatDon" class="etat-don" role="status" aria-live="polite">Chargement…</p>
+                <div id="blocNumero" hidden>
+                    <p class="numero-don"><span id="numeroDon" aria-label="Numéro masqué"></span>
+                        <button type="button" id="copierNumero" class="bouton-accent">Copier le numéro</button></p>
+                    <ol class="etapes-don">
+                        <li>Copie le numéro : il reste masqué ici.</li>
+                        <li>Ouvre ton application Wave ou Orange Money, choisis «&nbsp;Envoyer&nbsp;» et colle le numéro.</li>
+                        <li>Mets le montant que tu veux et vérifie que le nom affiché est bien Mohamed BATHILY.</li>
+                    </ol>
+                    <p class="precision-don">Tu envoies l'argent depuis ton application : GL HUB ne voit ni ton compte ni ton code secret.</p>
+                </div>
             </div>
         </section>
 
@@ -111,5 +120,6 @@
     <script src="JS/commun/theme.js"></script>
     <script src="JS/commun/auth.js"></script>
     <script src="JS/navigation/classes-nav.js"></script>
+    <script src="JS/pages/don.js"></script>
 </body>
 </html>
