@@ -840,6 +840,43 @@
         });
     }
 
+    // ====================================================
+    // RÉSERVÉ AUX MEMBRES : « Offre-moi un café »
+    // ====================================================
+
+    // Affiché aux personnes acceptées dans au moins une classe, et à l'administrateur. La réponse
+    // est gardée le temps de la visite. Simple affichage : le numéro est protégé en base.
+
+    const CLE_MEMBRE = "glhubMembre";
+
+    const montrerAuxMembres = (oui) =>
+        document.querySelectorAll("[data-pour-membres]").forEach((e) => { e.hidden = !oui; });
+
+    const verifierMembre = async (idUtilisateur) => {
+        try {
+            if (sessionStorage.getItem(CLE_MEMBRE) === idUtilisateur) return montrerAuxMembres(true);
+        } catch (_) { /* stockage bloqué : on demande à la base */ }
+
+        const [membre, admin] = await Promise.all([
+            supabaseClient.from("membres_classe").select("classe_id").eq("user_id", idUtilisateur).limit(1),
+            supabaseClient.from("admins").select("user_id").eq("user_id", idUtilisateur).maybeSingle()
+        ]);
+        const oui = Boolean((membre.data && membre.data.length) || admin.data);
+        montrerAuxMembres(oui);
+        try {
+            if (oui) sessionStorage.setItem(CLE_MEMBRE, idUtilisateur);
+        } catch (_) { /* pas grave */ }
+    };
+
+    supabaseClient.auth.onAuthStateChange((evenement, session) => {
+        if (session) {
+            setTimeout(() => verifierMembre(session.user.id).catch((e) => console.warn("Menu :", e)), 0);
+        } else {
+            montrerAuxMembres(false);
+            try { sessionStorage.removeItem(CLE_MEMBRE); } catch (_) { /* pas grave */ }
+        }
+    });
+
     const estPageClasse =
         PAGES_CLASSE.includes(page);
 
