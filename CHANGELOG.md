@@ -66,12 +66,14 @@ Les anciennes fonctionnalités sont conservées dans l'historique lorsqu'elles o
 
 ### Sécurité
 
+- `.vercelignore` : la documentation et les outils du projet ne sont plus mis en ligne sur glhub.app.
 - Ajout de directives empêchant l'indexation des pages privées par les moteurs de recherche.
 - Conservation des vérifications d'accès côté serveur après la suppression de l'exigence de paiement.
 - Amélioration de la gestion de la déconnexion et des abonnements Supabase Realtime.
 
 ### Supprimé
 
+- Page Contact : lien vers le dépôt GitHub retiré.
 - **Ancien système de discussion entre étudiants.** Cette fonctionnalité avait été retirée de l'interface dans la version 3.12.0. Elle ne fait plus partie des fonctionnalités actuelles.
 - Les mécanismes de paiement ne sont plus requis dans le flux d'accès aux ressources concernées de l'archive L1 2025–2026.
 - Les fonctionnalités de tarification par matière ne sont plus présentées comme des fonctionnalités actives.

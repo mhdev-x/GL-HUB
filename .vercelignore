@@ -1,0 +1,13 @@
+# Fichiers du projet que Vercel ne met pas en ligne (ils restent dans le dépôt).
+# Ne jamais ajouter ici vercel.json, sw.js, manifest.json, robots.txt, sitemap.xml ni google*.html.
+
+# Documentation
+/*.md
+/LICENSE
+
+# Outils et réglages de l'éditeur
+/outils
+/ajouter-pwa.js
+/.idea
+/.vscode
+/.nojekyll
