@@ -1,0 +1,21 @@
+/* ========================================================
+   DON (don.html) — avec style-gl.css
+   ======================================================== */
+
+.bloc-don { display: flex; gap: 28px; align-items: flex-start; padding: 32px; border-radius: 6px; background: var(--gl-soleil); color: var(--gl-soleil-texte); }
+.bloc-don > i { flex: none; color: var(--color-accent); font-size: 3.4rem; }
+.bloc-don h2 { margin-bottom: 10px; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; }
+.bloc-don p { max-width: 60ch; line-height: 1.6; }
+.bloc-don .bouton-accent { margin: 20px 0 4px; }
+.precision-don { margin-top: 12px; font-size: 0.92rem; }
+
+.a-savoir-don { margin-top: 44px; }
+.a-savoir-don h2 { margin-bottom: 8px; font-size: 1.4rem; }
+.a-savoir-don ul { margin-bottom: 16px; list-style: none; }
+.a-savoir-don li { padding: 14px 0; border-top: 1px solid var(--gl-trait); line-height: 1.55; }
+.a-savoir-don li:last-child { border-bottom: 1px solid var(--gl-trait); }
+.a-savoir-don a { color: var(--color-accent); font-weight: 600; }
+
+@media (max-width: 560px) {
+    .bloc-don { flex-direction: column; gap: 16px; padding: 24px 20px; }
+}

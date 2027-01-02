@@ -214,9 +214,12 @@
     const itemApropos = creer("li");
     itemApropos.appendChild(fabriquerLien("apropos.html", "fa-circle-info", "À propos"));
 
+    const itemDon = creer("li");
+    itemDon.appendChild(fabriquerLien("don.html", "fa-mug-hot", "Offre-moi un café"));
+
     menu.append(itemAccueil);
     ENTREES_ETUDIANT.forEach(function (entree) { menu.appendChild(fabriquerEntree(entree)); });
-    menu.append(itemClasses, itemApropos, itemContact);
+    menu.append(itemClasses, itemApropos, itemContact, itemDon);
 
     // ----- Recherche -----
     // On garde #rechercheCours et #resultatsRecherche : auth.js s'en sert pour lancer la recherche.
